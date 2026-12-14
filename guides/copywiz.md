@@ -27,7 +27,7 @@ cwz media ./Photos
 cwz copy --verify --json ./Photos ./Photos-report > copy-report.json
 ```
 
-`media` reports best-effort storage detection. CopyWiz chooses an available copy path based on the source, destination and options. Content verification compares regular-file BLAKE3 hashes. Keep the report to inspect errors and metadata notices.
+`media` reports best-effort storage detection. CopyWiz chooses an available copy path based on the source, destination and options. Content verification compares regular-file BLAKE3 hashes. Keep the report to inspect errors and metadata notices. To recheck the files later, [save a HashWiz checksum manifest](../hashwiz/#backup-manifest) while the tree is stable.
 
 ### Preview an additive sync · development {#sync-preview}
 

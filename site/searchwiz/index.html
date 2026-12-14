@@ -19,7 +19,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="DocWiz documentation for the Wiz file tools">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","about":{"@type":"SoftwareApplication","name":"SearchWiz"},"description":"Index folders you choose and find files from the desktop or a terminal, even while the index is building.","headline":"SearchWiz: Find files by name","isPartOf":{"@type":"WebSite","name":"DocWiz","url":"https://batchrouter.github.io/DocWiz/"},"publisher":{"@type":"Organization","name":"BatchRouter","url":"https://batchrouter.com"},"url":"https://batchrouter.github.io/DocWiz/searchwiz/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","about":{"@type":"SoftwareApplication","name":"SearchWiz"},"description":"Index folders you choose and find files from the desktop or a terminal, even while the index is building.","headline":"SearchWiz: Find files by name","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"DocWiz","url":"https://batchrouter.github.io/DocWiz/"},"mainEntityOfPage":"https://batchrouter.github.io/DocWiz/searchwiz/","publisher":{"@type":"Organization","name":"BatchRouter","url":"https://batchrouter.com"},"url":"https://batchrouter.github.io/DocWiz/searchwiz/"}</script>
   <link rel="stylesheet" href="../assets/wiz-shell.css">
   <link rel="stylesheet" href="../assets/docwiz.css">
   <script src="../assets/docwiz.js" defer></script>
@@ -85,7 +85,7 @@
 <pre><code class="language-sh">sha256sum ./searchwiz-linux-x64.deb
 </code></pre>
 <h2 id="quick-start">Quick start <a class="permalink" href="#quick-start" aria-label="Link to Quick start">#</a></h2>
-<p>In the desktop app, pick the folders to index, choose <strong>Start indexing</strong>, and type part of a filename or folder name. The desktop and terminal share the same per-user index. The index records names and paths, with <a href="../grepwiz/">GrepWiz</a> available for content searches.</p>
+<p>In the desktop app, pick the folders to index, choose <strong>Start indexing</strong>, and type part of a filename or folder name. The desktop and terminal share the same per-user index. The index records names and paths, with <a href="../grepwiz/#context">GrepWiz text and regex searches</a> available for file contents.</p>
 <p>In a terminal, index a source first. <code>index</code> sets the saved roots, so pass every folder you want to keep searching.</p>
 <pre><code class="language-powershell">srw index (Join-Path $env:USERPROFILE 'Documents')
 srw search "report" --limit 10
@@ -160,6 +160,7 @@ srw --json search "report" --kind folder --limit 25
             <li><a href="https://github.com/BatchRouter/SearchWiz">Source</a></li>
             <li><a href="https://github.com/BatchRouter/SearchWiz/issues">Report an issue</a></li>
             <li><a href="https://github.com/BatchRouter/SearchWiz/blob/main/LICENSE">License</a></li>
+            <li><a href="../privacy/">Privacy notice</a></li>
             <li><a href="../sitemap.xml">Sitemap</a></li>
           </ul>
         </nav>

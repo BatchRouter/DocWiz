@@ -19,7 +19,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="DocWiz documentation for the Wiz file tools">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","about":{"@type":"SoftwareApplication","name":"StartWiz"},"description":"Choose an operating system, find the right installer and verify it against the release checksum.","headline":"StartWiz: Download the Wiz tools","isPartOf":{"@type":"WebSite","name":"DocWiz","url":"https://batchrouter.github.io/DocWiz/"},"publisher":{"@type":"Organization","name":"BatchRouter","url":"https://batchrouter.com"},"url":"https://batchrouter.github.io/DocWiz/startwiz/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","about":{"@type":"SoftwareApplication","name":"StartWiz"},"description":"Choose an operating system, find the right installer and verify it against the release checksum.","headline":"StartWiz: Download the Wiz tools","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"DocWiz","url":"https://batchrouter.github.io/DocWiz/"},"mainEntityOfPage":"https://batchrouter.github.io/DocWiz/startwiz/","publisher":{"@type":"Organization","name":"BatchRouter","url":"https://batchrouter.com"},"url":"https://batchrouter.github.io/DocWiz/startwiz/"}</script>
   <link rel="stylesheet" href="../assets/wiz-shell.css">
   <link rel="stylesheet" href="../assets/docwiz.css">
   <script src="../assets/docwiz.js" defer></script>
@@ -77,11 +77,13 @@ sha256sum ./startwiz-v0.1.0.tar.gz
 <h2 id="recipes">Recipes <a class="permalink" href="#recipes" aria-label="Link to Recipes">#</a></h2>
 <h3 id="scoop">Install a Windows tool with Scoop <a class="permalink" href="#scoop" aria-label="Link to Install a Windows tool with Scoop">#</a></h3>
 <p>In PowerShell with Scoop already available, install CopyWiz from the published catalog manifest.</p>
+<div data-install-command data-wiz-product="copywiz" data-wiz-os="windows" data-wiz-method="scoop">
 <pre><code class="language-powershell">scoop install https://raw.githubusercontent.com/BatchRouter/StartWiz/main/bucket/copywiz.json
 cwz --help
 </code></pre>
-<h3 id="verify-app">Verify a Linux or macOS app download <a class="permalink" href="#verify-app" aria-label="Link to Verify a Linux or macOS app download">#</a></h3>
-<p>These examples use pinned SearchWiz filenames. Compare the output for your OS with the <a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.0/SHA256SUMS">SearchWiz v0.4.0 manifest</a>.</p>
+</div>
+<h3 id="verify-app">Verify an app download with SHA-256 <a class="permalink" href="#verify-app" aria-label="Link to Verify an app download with SHA-256">#</a></h3>
+<p>These examples use pinned SearchWiz filenames. Compare the output for your OS with the <a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.0/SHA256SUMS">SearchWiz v0.4.0 manifest</a>. On Windows, use <code>Get-FileHash -Algorithm SHA256 .\searchwiz-windows-x64-setup.exe</code>.</p>
 <pre><code class="language-sh"># Apple Silicon Mac
 shasum -a 256 ./searchwiz-macos-apple-silicon.dmg
 # Linux x64
@@ -118,6 +120,7 @@ sha256sum ./searchwiz-linux-x64.deb
             <li><a href="https://github.com/BatchRouter/StartWiz">Source</a></li>
             <li><a href="https://github.com/BatchRouter/StartWiz/issues">Report an issue</a></li>
             <li><a href="https://github.com/BatchRouter/StartWiz/blob/main/LICENSE">License</a></li>
+            <li><a href="../privacy/">Privacy notice</a></li>
             <li><a href="../sitemap.xml">Sitemap</a></li>
           </ul>
         </nav>

@@ -262,9 +262,9 @@ fn portable(tool: &Tool) -> String {
          Download [install.ps1]({base}/install.ps1) for Windows or [install.sh]({base}/install.sh) \
          for macOS and Linux. Compare the script's checksum with the release manifest before running it.\n\n\
          **Windows x64 (PowerShell)**\n\n\
-         ```powershell\n.\\install.ps1 {tag}\n& \"$env:LOCALAPPDATA\\{name}\\{command}.exe\" --version\n$env:PATH = \"$env:LOCALAPPDATA\\{name};$env:PATH\"\n```\n\n\
+         <div data-install-command data-wiz-product=\"{command}\" data-wiz-os=\"windows\" data-wiz-method=\"script\">\n\n```powershell\n.\\install.ps1 {tag}\n& \"$env:LOCALAPPDATA\\{name}\\{command}.exe\" --version\n$env:PATH = \"$env:LOCALAPPDATA\\{name};$env:PATH\"\n```\n\n</div>\n\n\
          **macOS or Linux (terminal)**\n\n\
-         ```sh\nsh ./install.sh {tag}\n\"${{XDG_BIN_HOME:-$HOME/.local/bin}}/{command}\" --version\nexport PATH=\"${{XDG_BIN_HOME:-$HOME/.local/bin}}:$PATH\"\n```\n\n\
+         <div data-install-command data-wiz-product=\"{command}\" data-wiz-os=\"cross-platform\" data-wiz-method=\"script\">\n\n```sh\nsh ./install.sh {tag}\n\"${{XDG_BIN_HOME:-$HOME/.local/bin}}/{command}\" --version\nexport PATH=\"${{XDG_BIN_HOME:-$HOME/.local/bin}}:$PATH\"\n```\n\n</div>\n\n\
          The last line adds the installation directory to PATH for the current terminal. \
          You can also use the verified portable downloads below.\n\n"
     );

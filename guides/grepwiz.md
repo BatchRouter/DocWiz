@@ -4,7 +4,7 @@
 
 ## Quick start {#quick-start}
 
-Run from a project with a `src` folder. GrepWiz prints each matched line with its path and line number.
+Run from a project with a `src` folder. GrepWiz prints each matched line with its path and line number. To find a filename you remember, [search indexed filenames with SearchWiz](../searchwiz/#quick-start).
 
 ```sh
 grepwiz --literal TODO ./src

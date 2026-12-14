@@ -19,7 +19,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="DocWiz documentation for the Wiz file tools">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","about":{"@type":"SoftwareApplication","name":"DiskWiz"},"description":"Read inventory and partition geometry, rehearse a change, and write a fresh GPT image to inspect.","headline":"DiskWiz: Inspect disks and plan partitions","isPartOf":{"@type":"WebSite","name":"DocWiz","url":"https://batchrouter.github.io/DocWiz/"},"publisher":{"@type":"Organization","name":"BatchRouter","url":"https://batchrouter.com"},"url":"https://batchrouter.github.io/DocWiz/diskwiz/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","about":{"@type":"SoftwareApplication","name":"DiskWiz"},"description":"Read inventory and partition geometry, rehearse a change, and write a fresh GPT image to inspect.","headline":"DiskWiz: Inspect disks and plan partitions","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"DocWiz","url":"https://batchrouter.github.io/DocWiz/"},"mainEntityOfPage":"https://batchrouter.github.io/DocWiz/diskwiz/","publisher":{"@type":"Organization","name":"BatchRouter","url":"https://batchrouter.com"},"url":"https://batchrouter.github.io/DocWiz/diskwiz/"}</script>
   <link rel="stylesheet" href="../assets/wiz-shell.css">
   <link rel="stylesheet" href="../assets/docwiz.css">
   <script src="../assets/docwiz.js" defer></script>
@@ -65,15 +65,19 @@
     <div class="doc-content"><h2 id="install">Install <a class="permalink" href="#install" aria-label="Link to Install">#</a></h2>
 <p>The install scripts select a package for your system and verify its SHA-256. Download <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.1.0/install.ps1">install.ps1</a> for Windows or <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.1.0/install.sh">install.sh</a> for macOS and Linux. Compare the script's checksum with the release manifest before running it.</p>
 <p><strong>Windows x64 (PowerShell)</strong></p>
+<div data-install-command data-wiz-product="diskwiz" data-wiz-os="windows" data-wiz-method="script">
 <pre><code class="language-powershell">.\install.ps1 v0.1.0
 &amp; "$env:LOCALAPPDATA\DiskWiz\diskwiz.exe" --version
 $env:PATH = "$env:LOCALAPPDATA\DiskWiz;$env:PATH"
 </code></pre>
+</div>
 <p><strong>macOS or Linux (terminal)</strong></p>
+<div data-install-command data-wiz-product="diskwiz" data-wiz-os="cross-platform" data-wiz-method="script">
 <pre><code class="language-sh">sh ./install.sh v0.1.0
 "${XDG_BIN_HOME:-$HOME/.local/bin}/diskwiz" --version
 export PATH="${XDG_BIN_HOME:-$HOME/.local/bin}:$PATH"
 </code></pre>
+</div>
 <p>The last line adds the installation directory to PATH for the current terminal. You can also use the verified portable downloads below.</p>
 <p>On macOS, extract the app archive for your processor and open <code>DiskWiz.app</code> in Finder. On Windows or Linux, launch <code>diskwiz</code> without arguments for the desktop app.</p>
 <p><a href="https://github.com/BatchRouter/DiskWiz/releases/tag/v0.1.0">Release v0.1.0</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.1.0/SHA256SUMS">SHA-256 manifest</a></p>
@@ -164,6 +168,7 @@ diskwiz create-image --output demo.img --image-size 33554432 --operations operat
             <li><a href="https://github.com/BatchRouter/DiskWiz">Source</a></li>
             <li><a href="https://github.com/BatchRouter/DiskWiz/issues">Report an issue</a></li>
             <li><a href="https://github.com/BatchRouter/DiskWiz/blob/main/LICENSE">License</a></li>
+            <li><a href="../privacy/">Privacy notice</a></li>
             <li><a href="../sitemap.xml">Sitemap</a></li>
           </ul>
         </nav>

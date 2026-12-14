@@ -62,7 +62,7 @@ Save the environment below as `environment.json`.
 apiwiz run collection.json status --env environment.json --json
 ```
 
-Use collection environment files for shareable values such as service URLs. Configure credentials in your process environment and refer to variable names with `--bearer-env`, or with `--basic-user-env` and `--basic-password-env` together.
+Use collection environment files for shareable values such as service URLs. To use a process environment variable in a collection, explicitly allow its name with `--allow-env VAR`. For a direct request, `--bearer-env VAR` or the paired `--basic-user-env VAR` and `--basic-password-env VAR` flags allow the named credentials. Keep credential values out of the collection.
 
 ## Reference {#reference}
 
@@ -73,6 +73,7 @@ Use collection environment files for shareable values such as service URLs. Conf
 | `--query NAME=VALUE` / `--header NAME:VALUE` | Add repeatable query or header fields. |
 | `--data TEXT` / `--json-body JSON` / `--body-file PATH` | Choose the request body. |
 | `--env PATH` | Load a JSON environment for placeholder resolution. |
+| `--allow-env VAR` | Allow a named process environment variable for this request. Repeat to allow several. |
 | `--timeout SECONDS` / `--max-body-bytes N` | Bound time and captured response bytes. Defaults are 30 seconds and 4 MiB. |
 | `--json` | Print a structured response with the request URL template, status, headers, body text, captured byte count, elapsed milliseconds and truncation flag. |
 
@@ -82,5 +83,5 @@ For response bodies containing invalid UTF-8, structured output also includes `b
 
 - **No response is received.** Check the URL, whether the server is listening, and whether the request timed out. Raise `--timeout` only if the expected operation needs longer.
 - **A redirect or HTTP error appears.** Inspect the status and headers. Confirm the URL and method, and review the service's response before sending another request.
-- **A placeholder has no value.** Match its name exactly in the environment file or process environment. Keep real credentials out of shared collection files.
+- **A placeholder has no value.** Match its case in the loaded environment file or allow the process variable explicitly with `--allow-env`. ApiWiz resolves values before sending the request.
 - **The response says it is truncated.** The server returned more bytes than you chose to capture. Raise `--max-body-bytes` if the full response fits your workflow.

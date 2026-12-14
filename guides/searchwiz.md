@@ -10,7 +10,7 @@
 
 ## Quick start {#quick-start}
 
-In the desktop app, pick the folders to index, choose **Start indexing**, and type part of a filename or folder name. The desktop and terminal share the same per-user index. The index records names and paths, with [GrepWiz](../grepwiz/) available for content searches.
+In the desktop app, pick the folders to index, choose **Start indexing**, and type part of a filename or folder name. The desktop and terminal share the same per-user index. The index records names and paths, with [GrepWiz text and regex searches](../grepwiz/#context) available for file contents.
 
 In a terminal, index a source first. `index` sets the saved roots, so pass every folder you want to keep searching.
 
