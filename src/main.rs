@@ -1,7 +1,7 @@
 mod catalog;
 mod packages;
 
-use catalog::{TOOLS, Tool};
+use catalog::{TASKS, TOOLS, Tool};
 use pulldown_cmark::{CowStr, Event, HeadingLevel, Options, Parser, Tag, TagEnd, html};
 use serde_json::json;
 use std::collections::BTreeSet;
@@ -12,7 +12,9 @@ use std::path::Path;
 
 const BASE: &str = "https://batchrouter.github.io/DocWiz/";
 const SOURCE: &str = "https://github.com/BatchRouter/DocWiz";
-const DESCRIPTION: &str = "Install and use the Wiz file tools. Find command references, tutorials, troubleshooting and local MCP setup for Windows, macOS and Linux.";
+const DESCRIPTION: &str = "Find files by name or content, check disk space, verify copies and archives, and connect an MCP client. Wiz guides for Windows, macOS and Linux.";
+const PRIVACY_TITLE: &str = "Wiz website privacy and analytics | DocWiz";
+const PRIVACY_DESCRIPTION: &str = "Learn which Wiz websites offer optional Google Analytics, what it measures and how to withdraw your consent.";
 
 fn main() -> Result<(), Box<dyn Error>> {
     let check = match std::env::args().skip(1).collect::<Vec<_>>().as_slice() {
@@ -33,11 +35,24 @@ fn main() -> Result<(), Box<dyn Error>> {
             )
         })
         .collect::<String>();
+    let tasks = TASKS
+        .iter()
+        .map(|(slug, anchor, title)| {
+            format!(
+                r#"<li><a href="./{slug}/#{anchor}">{}</a></li>"#,
+                escape(title)
+            )
+        })
+        .collect::<String>();
     let cards = TOOLS.iter().map(card).collect::<String>();
-    let home = include_str!("../templates/home.html").replace("$cards", &cards);
+    let home = fill(
+        include_str!("../templates/home.html"),
+        &[("tasks", &tasks), ("cards", &cards)],
+    );
     output.write(
         "index.html",
         &page(
+            "",
             None,
             "DocWiz | Wiz tools documentation",
             DESCRIPTION,
@@ -46,11 +61,47 @@ fn main() -> Result<(), Box<dyn Error>> {
         ),
     )?;
 
-    let mut index = Vec::new();
+    let privacy = guide(include_str!("../guides/privacy.md"))?;
+    let privacy_body = fill(
+        include_str!("../templates/privacy.html"),
+        &[("content", &privacy.html)],
+    );
+    output.write(
+        "privacy/index.html",
+        &page(
+            "privacy/",
+            None,
+            PRIVACY_TITLE,
+            PRIVACY_DESCRIPTION,
+            &privacy_body,
+            &footer,
+        ),
+    )?;
+
+    let mut index = vec![json!({
+        "tool": "DocWiz",
+        "title": "Wiz website privacy and analytics",
+        "url": "privacy/",
+        "text": PRIVACY_DESCRIPTION,
+    })];
+    for heading in privacy.headings {
+        index.push(json!({
+            "tool": "DocWiz",
+            "title": heading.title,
+            "url": format!("privacy/#{}", heading.id),
+            "text": heading.text,
+        }));
+    }
     let mut sitemap = String::from(
         "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n",
     );
     writeln!(sitemap, "  <url><loc>{BASE}</loc></url>")?;
+    writeln!(sitemap, "  <url><loc>{BASE}privacy/</loc></url>")?;
+    for (slug, _, _) in TASKS {
+        if !TOOLS.iter().any(|tool| tool.slug == *slug) {
+            return Err(format!("Task links to unknown tool {slug}").into());
+        }
+    }
     for tool in TOOLS {
         let path = format!("guides/{}.md", tool.slug);
         let source = fs::read_to_string(path)?.replace("\r\n", "\n");
@@ -70,6 +121,11 @@ fn main() -> Result<(), Box<dyn Error>> {
         ] {
             if !ids.contains(required) {
                 return Err(format!("{} is missing #{required}", tool.name).into());
+            }
+        }
+        for (slug, anchor, _) in TASKS {
+            if *slug == tool.slug && !ids.contains(anchor) {
+                return Err(format!("Task links to unknown anchor {slug}/#{anchor}").into());
             }
         }
         let sections = guide
@@ -103,9 +159,10 @@ fn main() -> Result<(), Box<dyn Error>> {
             ],
         );
         let title = format!("{} | {} | DocWiz", tool.name, tool.title);
+        let route = format!("{}/", tool.slug);
         output.write(
-            &format!("{}/index.html", tool.slug),
-            &page(Some(tool), &title, tool.summary, &body, &footer),
+            &format!("{route}index.html"),
+            &page(&route, Some(tool), &title, tool.summary, &body, &footer),
         )?;
         index.push(json!({
             "tool": tool.name,
@@ -114,11 +171,18 @@ fn main() -> Result<(), Box<dyn Error>> {
             "text": format!("{} {}", tool.summary, tool.command),
         }));
         for heading in guide.headings {
+            let task = TASKS
+                .iter()
+                .find(|(slug, anchor, _)| *slug == tool.slug && *anchor == heading.id);
+            let (title, text) = match task {
+                Some((_, _, title)) => (*title, format!("{} {}", heading.title, heading.text)),
+                None => (heading.title.as_str(), heading.text),
+            };
             index.push(json!({
                 "tool": tool.name,
-                "title": heading.title,
-                "url": format!("{}/#{}", tool.slug, heading.id),
-                "text": heading.text,
+                "title": title,
+                "url": format!("{route}#{}", heading.id),
+                "text": text,
             }));
         }
         writeln!(sitemap, "  <url><loc>{BASE}{}/</loc></url>", tool.slug)?;
@@ -248,18 +312,33 @@ fn collapse_whitespace(text: &str) -> String {
     text.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-fn page(tool: Option<&Tool>, title: &str, description: &str, body: &str, footer: &str) -> String {
-    let root = if tool.is_some() { "../" } else { "./" };
-    let canonical = tool.map_or_else(|| BASE.to_owned(), |tool| format!("{BASE}{}/", tool.slug));
+fn page(
+    route: &str,
+    tool: Option<&Tool>,
+    title: &str,
+    description: &str,
+    body: &str,
+    footer: &str,
+) -> String {
+    let root = if route.is_empty() { "./" } else { "../" };
+    let canonical = format!("{BASE}{route}");
     let source = tool.map_or_else(|| SOURCE.to_owned(), Tool::source);
     let schema = tool.map_or_else(
-        || json!({"@context": "https://schema.org", "@type": "WebSite", "name": "DocWiz", "url": BASE, "description": description}),
+        || {
+            if route.is_empty() {
+                json!({"@context": "https://schema.org", "@type": "WebSite", "name": "DocWiz", "url": BASE, "description": description, "inLanguage": "en"})
+            } else {
+                json!({"@context": "https://schema.org", "@type": "WebPage", "name": "Wiz website privacy and analytics", "url": canonical, "description": description, "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "DocWiz", "url": BASE}})
+            }
+        },
         |tool| json!({
             "@context": "https://schema.org",
             "@type": "TechArticle",
             "headline": format!("{}: {}", tool.name, tool.title),
             "description": description,
             "url": canonical,
+            "mainEntityOfPage": canonical,
+            "inLanguage": "en",
             "isPartOf": {"@type": "WebSite", "name": "DocWiz", "url": BASE},
             "about": {"@type": "SoftwareApplication", "name": tool.name},
             "publisher": {"@type": "Organization", "name": "BatchRouter", "url": "https://batchrouter.com"}

@@ -36,7 +36,7 @@ For an offline copy, download the [v0.1.0 site ZIP](https://github.com/BatchRout
 
 ## Quick start
 
-Select a tool or press `/` to search. Try `verify archive` or `SHA-256`. Use the arrow keys to select a result, Enter to open it and Escape to close the search. Use **Copy** beside a command block to copy it.
+Start with a [common task](https://batchrouter.github.io/DocWiz/#tasks), select a tool or press `/` to search. Try `verify archive` or `SHA-256`. Use the arrow keys to select a result, Enter to open it and Escape to close the search. Use **Copy** beside a command block to copy it.
 
 The **Install** section shows supported platforms and package checksums for released tools. Sections labeled **development** describe features that still require local builds.
 
@@ -80,6 +80,8 @@ The same workflow publishes `docwiz-v0.1.0.zip` and `SHA256SUMS` when the `v0.1.
 ## The Wiz family
 
 [StartWiz](https://batchrouter.github.io/StartWiz/) publishes installers, [CoreWiz](https://batchrouter.github.io/CoreWiz/) provides the developer workspace, and [DocWiz](https://batchrouter.github.io/DocWiz/) documents the tools. All are made by [BatchRouter](https://batchrouter.com).
+
+Read the [Wiz website privacy and analytics notice](https://batchrouter.github.io/DocWiz/privacy/).
 
 ## License
 

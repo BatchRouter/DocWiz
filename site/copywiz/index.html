@@ -19,7 +19,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="DocWiz documentation for the Wiz file tools">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","about":{"@type":"SoftwareApplication","name":"CopyWiz"},"description":"Move a working copy across drives or filesystems with content verification and a transfer report.","headline":"CopyWiz: Copy and verify files","isPartOf":{"@type":"WebSite","name":"DocWiz","url":"https://batchrouter.github.io/DocWiz/"},"publisher":{"@type":"Organization","name":"BatchRouter","url":"https://batchrouter.com"},"url":"https://batchrouter.github.io/DocWiz/copywiz/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","about":{"@type":"SoftwareApplication","name":"CopyWiz"},"description":"Move a working copy across drives or filesystems with content verification and a transfer report.","headline":"CopyWiz: Copy and verify files","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"DocWiz","url":"https://batchrouter.github.io/DocWiz/"},"mainEntityOfPage":"https://batchrouter.github.io/DocWiz/copywiz/","publisher":{"@type":"Organization","name":"BatchRouter","url":"https://batchrouter.com"},"url":"https://batchrouter.github.io/DocWiz/copywiz/"}</script>
   <link rel="stylesheet" href="../assets/wiz-shell.css">
   <link rel="stylesheet" href="../assets/docwiz.css">
   <script src="../assets/docwiz.js" defer></script>
@@ -95,7 +95,7 @@
 <pre><code class="language-sh">cwz media ./Photos
 cwz copy --verify --json ./Photos ./Photos-report &gt; copy-report.json
 </code></pre>
-<p><code>media</code> reports best-effort storage detection. CopyWiz chooses an available copy path based on the source, destination and options. Content verification compares regular-file BLAKE3 hashes. Keep the report to inspect errors and metadata notices.</p>
+<p><code>media</code> reports best-effort storage detection. CopyWiz chooses an available copy path based on the source, destination and options. Content verification compares regular-file BLAKE3 hashes. Keep the report to inspect errors and metadata notices. To recheck the files later, <a href="../hashwiz/#backup-manifest">save a HashWiz checksum manifest</a> while the tree is stable.</p>
 <h3 id="sync-preview">Preview an additive sync · development <a class="permalink" href="#sync-preview" aria-label="Link to Preview an additive sync · development">#</a></h3>
 <p>The development CLI adds <code>sync</code> for directory trees. A dry run calculates the copy plan without modifying either tree. <code>--verify</code> compares contents before skipping files and verifies completed writes. Destination-only entries are kept.</p>
 <pre><code class="language-sh">cwz sync --dry-run --verify --json ./Photos ./Photos-verified
@@ -141,6 +141,7 @@ cwz sync --verify ./Photos ./Photos-verified
             <li><a href="https://github.com/BatchRouter/CopyWiz">Source</a></li>
             <li><a href="https://github.com/BatchRouter/CopyWiz/issues">Report an issue</a></li>
             <li><a href="https://github.com/BatchRouter/CopyWiz/blob/main/LICENSE">License</a></li>
+            <li><a href="../privacy/">Privacy notice</a></li>
             <li><a href="../sitemap.xml">Sitemap</a></li>
           </ul>
         </nav>

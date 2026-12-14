@@ -25,14 +25,18 @@ Choose your operating system and a product. Check the processor label against **
 
 In PowerShell with Scoop already available, install CopyWiz from the published catalog manifest.
 
+<div data-install-command data-wiz-product="copywiz" data-wiz-os="windows" data-wiz-method="scoop">
+
 ```powershell
 scoop install https://raw.githubusercontent.com/BatchRouter/StartWiz/main/bucket/copywiz.json
 cwz --help
 ```
 
-### Verify a Linux or macOS app download {#verify-app}
+</div>
 
-These examples use pinned SearchWiz filenames. Compare the output for your OS with the [SearchWiz v0.4.0 manifest](https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.0/SHA256SUMS).
+### Verify an app download with SHA-256 {#verify-app}
+
+These examples use pinned SearchWiz filenames. Compare the output for your OS with the [SearchWiz v0.4.0 manifest](https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.0/SHA256SUMS). On Windows, use `Get-FileHash -Algorithm SHA256 .\searchwiz-windows-x64-setup.exe`.
 
 ```sh
 # Apple Silicon Mac

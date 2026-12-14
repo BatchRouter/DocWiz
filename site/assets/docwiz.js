@@ -154,6 +154,7 @@ document.addEventListener("keydown", (event) => {
 
 for (const code of document.querySelectorAll(".doc-content pre > code")) {
   const pre = code.parentElement;
+  const installCommand = pre.closest("[data-install-command]");
   const wrapper = document.createElement("div");
   const button = document.createElement("button");
   let reset;
@@ -162,12 +163,21 @@ for (const code of document.querySelectorAll(".doc-content pre > code")) {
   button.type = "button";
   button.textContent = "Copy";
   button.setAttribute("aria-label", "Copy code");
+  if (installCommand) {
+    button.dataset.wizInstallCopy = "";
+    button.dataset.wizProduct = installCommand.dataset.wizProduct;
+    button.dataset.wizOs = installCommand.dataset.wizOs;
+    button.dataset.wizMethod = installCommand.dataset.wizMethod;
+  }
   button.addEventListener("click", async () => {
     clearTimeout(reset);
     try {
       await navigator.clipboard.writeText(code.textContent.trimEnd());
       button.textContent = "Copied";
       button.setAttribute("aria-label", "Code copied");
+      if (installCommand) {
+        button.dispatchEvent(new Event("wiz:install-copy", { bubbles: true }));
+      }
     } catch {
       const selection = window.getSelection();
       selection.selectAllChildren(code);
