@@ -126,12 +126,14 @@ codex mcp list
 <h2 id="mcp">MCP development tools <a class="permalink" href="#mcp" aria-label="Link to MCP development tools">#</a></h2>
 <p>These additional read-only calls require a development build of McpWiz. Native tools appear when a compatible backend is configured. <code>benchwiz_read_report</code> reads a file directly. Launch with the same <code>mcpwiz --root PATH</code> interface and consult <code>mcpwiz --help</code> for local overrides such as <code>--grepwiz</code>, <code>--hashwiz</code> or <code>--watchwiz</code>.</p>
 <table><thead><tr><th>Tool</th><th>Example arguments</th></tr></thead><tbody>
+<tr><td><a href="../searchwiz/#mcp"><code>searchwiz_search</code> with kind</a></td><td><code>{"query":"notes","kind":"folder","limit":5}</code></td></tr>
 <tr><td><a href="../grepwiz/#mcp"><code>grepwiz_search</code></a></td><td><code>{"pattern":"TODO","path":"src","literal":true,"limit":20}</code></td></tr>
 <tr><td><a href="../hashwiz/#mcp"><code>hashwiz_hash</code></a></td><td><code>{"paths":["notes/meeting-notes.txt"],"algorithm":"sha256"}</code></td></tr>
 <tr><td><a href="../watchwiz/#mcp"><code>watchwiz_watch</code></a></td><td><code>{"path":"notes","duration_ms":1000,"limit":10}</code></td></tr>
 <tr><td><a href="../benchwiz/#mcp"><code>benchwiz_read_report</code></a></td><td><code>{"path":"benchmark.json"}</code></td></tr>
 <tr><td><a href="../copywiz/#mcp"><code>copywiz_sync_preview</code></a></td><td><code>{"source":"notes","destination":"notes-copy","verify":true}</code></td></tr>
 </tbody></table>
+<p>The <code>kind</code> filter needs a SearchWiz backend with <code>--kind</code> support. A backend without that option still handles queries that omit <code>kind</code>. Returned folder matches use <code>"kind":"directory"</code>.</p>
 <p>Grep and watch output are bounded by the tool arguments and server policy. Watch covers one directory and its direct children. Sync preview requires separate existing directories and a CopyWiz backend that supports dry-run sync.</p>
 <h2 id="troubleshooting">Troubleshooting <a class="permalink" href="#troubleshooting" aria-label="Link to Troubleshooting">#</a></h2>
 <ul>

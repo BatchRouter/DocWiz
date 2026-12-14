@@ -71,11 +71,14 @@ These additional read-only calls require a development build of McpWiz. Native t
 
 | Tool | Example arguments |
 | --- | --- |
+| [`searchwiz_search` with kind](../searchwiz/#mcp) | `{"query":"notes","kind":"folder","limit":5}` |
 | [`grepwiz_search`](../grepwiz/#mcp) | `{"pattern":"TODO","path":"src","literal":true,"limit":20}` |
 | [`hashwiz_hash`](../hashwiz/#mcp) | `{"paths":["notes/meeting-notes.txt"],"algorithm":"sha256"}` |
 | [`watchwiz_watch`](../watchwiz/#mcp) | `{"path":"notes","duration_ms":1000,"limit":10}` |
 | [`benchwiz_read_report`](../benchwiz/#mcp) | `{"path":"benchmark.json"}` |
 | [`copywiz_sync_preview`](../copywiz/#mcp) | `{"source":"notes","destination":"notes-copy","verify":true}` |
+
+The `kind` filter needs a SearchWiz backend with `--kind` support. A backend without that option still handles queries that omit `kind`. Returned folder matches use `"kind":"directory"`.
 
 Grep and watch output are bounded by the tool arguments and server policy. Watch covers one directory and its direct children. Sync preview requires separate existing directories and a CopyWiz backend that supports dry-run sync.
 

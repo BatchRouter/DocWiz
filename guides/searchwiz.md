@@ -87,6 +87,8 @@ srw --json rebuild --progress
 
 Configure [McpWiz](../mcpwiz/#quick-start) with the SearchWiz CLI installed. Call `searchwiz_search` with `{"query":"invoice","path":"Documents","limit":10}`. It builds a temporary index for the requested workspace subtree and returns relative paths.
 
+With development builds of McpWiz and SearchWiz, add `"kind":"file"` or `"kind":"folder"` to filter before applying `limit`. Omit `kind` when using the released SearchWiz backend.
+
 ## Troubleshooting {#troubleshooting}
 
 - **Results are missing.** Confirm `srw roots` includes the folder, run `srw status` and reconnect any offline drives. Consult the desktop footer for paths skipped during indexing.

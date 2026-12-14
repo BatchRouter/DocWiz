@@ -129,6 +129,7 @@ srw --json search "report" --kind folder --limit 25
 <p><a href="https://batchrouter.github.io/SearchWiz/#demo">Official site and demo</a> · <a href="https://github.com/BatchRouter/SearchWiz/blob/main/docs/windows-search.md">Windows quick search</a> · <a href="https://github.com/BatchRouter/SearchWiz/blob/main/docs/performance.md">Performance methodology</a></p>
 <h2 id="mcp">MCP <a class="permalink" href="#mcp" aria-label="Link to MCP">#</a></h2>
 <p>Configure <a href="../mcpwiz/#quick-start">McpWiz</a> with the SearchWiz CLI installed. Call <code>searchwiz_search</code> with <code>{"query":"invoice","path":"Documents","limit":10}</code>. It builds a temporary index for the requested workspace subtree and returns relative paths.</p>
+<p>With development builds of McpWiz and SearchWiz, add <code>"kind":"file"</code> or <code>"kind":"folder"</code> to filter before applying <code>limit</code>. Omit <code>kind</code> when using the released SearchWiz backend.</p>
 <h2 id="troubleshooting">Troubleshooting <a class="permalink" href="#troubleshooting" aria-label="Link to Troubleshooting">#</a></h2>
 <ul>
 <li><strong>Results are missing.</strong> Confirm <code>srw roots</code> includes the folder, run <code>srw status</code> and reconnect any offline drives. Consult the desktop footer for paths skipped during indexing.</li>
