@@ -19,6 +19,45 @@ impl Tool {
     }
 }
 
+pub const TASKS: &[(&str, &str, &str)] = &[
+    (
+        "spacewiz",
+        "quick-start",
+        "Find what is taking up disk space",
+    ),
+    ("searchwiz", "quick-start", "Find a file by name"),
+    ("grepwiz", "context", "Search files for text or a regex"),
+    (
+        "copywiz",
+        "quick-start",
+        "Copy files and verify their contents",
+    ),
+    ("startwiz", "verify-app", "Verify a download with SHA-256"),
+    (
+        "zipwiz",
+        "extract-members",
+        "Extract one file from an archive",
+    ),
+    (
+        "hashwiz",
+        "duplicate-files",
+        "Find duplicate files by content",
+    ),
+    (
+        "watchwiz",
+        "polling",
+        "Watch file changes on a network drive",
+    ),
+    ("benchwiz", "compare", "Compare command runtimes"),
+    ("diskwiz", "gpt-image", "Create a GPT disk image"),
+    (
+        "apiwiz",
+        "quick-start",
+        "Send an HTTP request from the terminal",
+    ),
+    ("mcpwiz", "quick-start", "Connect a local MCP server"),
+];
+
 pub const TOOLS: &[Tool] = &[
     Tool {
         slug: "spacewiz",

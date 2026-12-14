@@ -26,7 +26,7 @@ swz "$HOME"
 
 ### Review space before cleaning {#review-caches}
 
-Open **Cleaner**, preview the recognized cache and temporary-file groups, and select what to clear. Review the paths and byte counts first. Browser profiles appear separately, and shader or download caches can be rebuilt by their applications. Use **Installed apps** to compare known sizes and review how the OS would uninstall each app. [Cache locations and app removal details](https://github.com/BatchRouter/SpaceWiz#features)
+Open **Cleaner**, preview the recognized cache and temporary-file groups, and select what to clear. Review the paths and byte counts first. Browser profiles appear separately, and shader or download caches can be rebuilt by their applications. You can also [find byte-identical duplicates with HashWiz](../hashwiz/#duplicate-files) and review any matches before taking action. Use **Installed apps** to compare known sizes and review how the OS would uninstall each app. [Cache locations and app removal details](https://github.com/BatchRouter/SpaceWiz#features)
 
 ### Find a setting · development {#settings-search}
 
