@@ -3,6 +3,7 @@ name: DocWiz Pages
 on:
   push:
     branches: [dev, main]
+    tags: ['v*']
   pull_request:
     branches: [dev, main]
   workflow_dispatch:
@@ -18,10 +19,11 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          components: rustfmt, clippy
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Install Rust
+        run: |
+          rustup toolchain install stable --profile minimal --component rustfmt --component clippy
+          rustup override set stable
       - run: cargo fmt --all -- --check
       - run: cargo clippy --locked --all-targets -- -D warnings
       - run: cargo run --locked -- --check
@@ -38,10 +40,60 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+      - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         with:
           path: site
-      - uses: actions/deploy-pages@v4
+      - uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
         id: deployment
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v') && github.event_name == 'push'
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+      - name: Package the reviewed site
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="$GITHUB_REF_NAME"
+          version="$(awk -F '"' '$1 == "version = " { print $2; exit }' Cargo.toml)"
+          if [[ ! "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ || "$tag" != "v$version" ]]; then
+            echo "Tag $tag does not match the Cargo.toml version $version."
+            exit 1
+          fi
+          git merge-base --is-ancestor HEAD origin/main
+          mkdir -p "$RUNNER_TEMP/docwiz-release"
+          release_dir="$RUNNER_TEMP/docwiz-release"
+          archive="docwiz-$tag.zip"
+          git archive --format=zip --output="$release_dir/$archive" HEAD LICENSE site
+          cd "$release_dir"
+          unzip -tq "$archive"
+          sha256sum "$archive" > SHA256SUMS
+          sha256sum --check SHA256SUMS
+      - name: Publish or verify the release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="$GITHUB_REF_NAME"
+          archive="docwiz-$tag.zip"
+          release_dir="$RUNNER_TEMP/docwiz-release"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            existing_dir="$RUNNER_TEMP/docwiz-existing"
+            mkdir -p "$existing_dir"
+            gh release download "$tag" --dir "$existing_dir" --pattern "$archive" --pattern SHA256SUMS
+            cmp "$release_dir/SHA256SUMS" "$existing_dir/SHA256SUMS"
+            (cd "$existing_dir" && sha256sum --check SHA256SUMS)
+          else
+            gh release create "$tag" "$release_dir/$archive" "$release_dir/SHA256SUMS" \
+              --verify-tag --title "DocWiz $tag" \
+              --notes 'Extract the verified ZIP and open site/index.html to read and search the Wiz guides offline.'
+          fi

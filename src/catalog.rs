@@ -6,7 +6,7 @@ pub struct Tool {
     pub title: &'static str,
     pub summary: &'static str,
     pub command: &'static str,
-    pub release: Option<&'static str>,
+    pub release: &'static str,
 }
 
 impl Tool {
@@ -14,9 +14,8 @@ impl Tool {
         format!("https://github.com/BatchRouter/{}", self.name)
     }
 
-    pub fn status(&self) -> String {
-        self.release
-            .map_or_else(|| "Development".to_owned(), |tag| format!("Released {tag}"))
+    pub fn website(&self) -> String {
+        format!("https://batchrouter.github.io/{}/", self.name)
     }
 }
 
@@ -29,7 +28,7 @@ pub const TOOLS: &[Tool] = &[
         title: "See what fills your drive",
         summary: "Explore a live disk map, review caches and installed apps, or scan a folder from your terminal.",
         command: "swz",
-        release: Some("v0.6.0"),
+        release: "v0.6.0",
     },
     Tool {
         slug: "searchwiz",
@@ -39,7 +38,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Find files by name",
         summary: "Index folders you choose and find files from the desktop or a terminal, even while the index is building.",
         command: "srw",
-        release: Some("v0.4.0"),
+        release: "v0.4.0",
     },
     Tool {
         slug: "copywiz",
@@ -49,7 +48,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Copy and verify files",
         summary: "Move a working copy across drives or filesystems with content verification and a transfer report.",
         command: "cwz",
-        release: Some("v0.4.0"),
+        release: "v0.4.0",
     },
     Tool {
         slug: "zipwiz",
@@ -59,7 +58,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Create and check archives",
         summary: "Browse members, compress files, test integrity and extract what you need from an archive.",
         command: "zwz",
-        release: Some("v0.3.3"),
+        release: "v0.3.3",
     },
     Tool {
         slug: "grepwiz",
@@ -69,7 +68,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Search inside files",
         summary: "Search text or regular expressions across a tree, print surrounding lines and preview substitutions.",
         command: "grepwiz",
-        release: None,
+        release: "v0.1.0",
     },
     Tool {
         slug: "hashwiz",
@@ -79,7 +78,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Verify files and find duplicates",
         summary: "Compute BLAKE3 or SHA-256, check a portable manifest and report identical file contents.",
         command: "hashwiz",
-        release: None,
+        release: "v0.1.0",
     },
     Tool {
         slug: "watchwiz",
@@ -89,7 +88,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Watch files change",
         summary: "Stream filtered filesystem events from native notifications or poll an unreliable mount.",
         command: "watchwiz",
-        release: None,
+        release: "v0.1.0",
     },
     Tool {
         slug: "benchwiz",
@@ -99,7 +98,27 @@ pub const TOOLS: &[Tool] = &[
         title: "Time commands and storage",
         summary: "Run repeatable process timings, compare samples and measure sequential writes and reads.",
         command: "benchwiz",
-        release: None,
+        release: "v0.1.0",
+    },
+    Tool {
+        slug: "diskwiz",
+        name: "DiskWiz",
+        mark: "DK",
+        color: "#6ed3f0",
+        title: "Inspect disks and plan partitions",
+        summary: "Read inventory and partition geometry, rehearse a change, and write a fresh GPT image to inspect.",
+        command: "diskwiz",
+        release: "v0.1.0",
+    },
+    Tool {
+        slug: "apiwiz",
+        name: "ApiWiz",
+        mark: "AP",
+        color: "#73e3ec",
+        title: "Send and inspect HTTP requests",
+        summary: "Use a desktop request editor or a terminal, reuse saved requests, and inspect bounded response bodies.",
+        command: "apiwiz",
+        release: "v0.1.0",
     },
     Tool {
         slug: "mcpwiz",
@@ -109,7 +128,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Connect a local MCP client",
         summary: "Expose Wiz commands to an MCP client within a workspace you choose, with read-only defaults.",
         command: "mcpwiz",
-        release: Some("v0.1.1"),
+        release: "v0.1.1",
     },
     Tool {
         slug: "startwiz",
@@ -119,7 +138,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Download the Wiz tools",
         summary: "Choose an operating system, find the right installer and verify it against the release checksum.",
         command: "Installer catalog",
-        release: Some("v0.1.0"),
+        release: "v0.1.0",
     },
     Tool {
         slug: "corewiz",
@@ -129,6 +148,6 @@ pub const TOOLS: &[Tool] = &[
         title: "Build with the shared Rust crates",
         summary: "Set up the development workspace and use shared UI controls, mount handling and reproducible research.",
         command: "Rust workspace",
-        release: Some("v0.1.0"),
+        release: "v0.1.0",
     },
 ];

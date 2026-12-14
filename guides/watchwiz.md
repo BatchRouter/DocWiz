@@ -1,6 +1,6 @@
 ## Install {#install}
 
-{{source-install}}
+{{packages}}
 
 ## Quick start {#quick-start}
 

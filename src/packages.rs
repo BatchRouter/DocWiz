@@ -194,9 +194,19 @@ pub fn released(tool: &Tool) -> String {
         "copywiz" => (COPY, COPY[2].1[0].1, COPY[3].1[0].1),
         "zipwiz" => (ZIP, ZIP[2].1[0].1, ZIP[4].1[0].1),
         "mcpwiz" => (MCP, MCP[2].1[0].1, MCP[4].1[0].1),
-        _ => return String::new(),
+        "corewiz" | "startwiz" => return String::new(),
+        _ => return portable(tool),
     };
-    let tag = tool.release.expect("release assets require a tag");
+    download_table(tool, rows, mac_file, linux_file)
+}
+
+fn download_table(
+    tool: &Tool,
+    rows: &[(&str, &[(&str, &str)])],
+    mac_file: &str,
+    linux_file: &str,
+) -> String {
+    let tag = tool.release;
     let source = tool.source();
     let base = format!("{source}/releases/download/{tag}");
     let windows_file = rows[0].1[0].1;
@@ -228,25 +238,44 @@ pub fn released(tool: &Tool) -> String {
     markdown
 }
 
-pub fn development(tool: &Tool) -> String {
-    if tool.release.is_some() {
-        return String::new();
-    }
-    let source = tool.source();
+fn portable(tool: &Tool) -> String {
     let command = tool.command;
-    let rust_version = match tool.slug {
-        "hashwiz" => "1.88",
-        "watchwiz" => "1.91",
-        _ => "1.85",
-    };
-    format!(
-        "**Development build.** Build from the [source repository]({source}) or use its checkout under CoreWiz's `projects/` folder. Published binary downloads and a release checksum manifest are pending.\n\n\
-         Install Rust and Cargo {rust_version} or newer with your platform's native linker. Run these commands from the tool's checkout in PowerShell, Terminal or a Linux shell.\n\n\
-         | Platform | Toolchain |\n| --- | --- |\n\
-         | Windows x64 | Stable Rust using MSVC, plus Visual Studio C++ Build Tools and a Windows SDK. |\n\
-         | macOS Apple Silicon or Intel | Stable Rust and Xcode Command Line Tools (`xcode-select --install`). |\n\
-         | Linux x64 | Stable Rust and your distribution's C toolchain, such as `build-essential` on Debian or Ubuntu. |\n\n\
-         ```sh\ncargo install --locked --path .\n{command} --version\n{command} --help\n```\n\n\
-         Cargo installs in `~/.cargo/bin` or `%USERPROFILE%\\.cargo\\bin` by default. Run `cargo test --locked` from the same checkout to verify the source build.\n"
-    )
+    let name = tool.name;
+    let tag = tool.release;
+    let version = tag.trim_start_matches('v');
+    let source = tool.source();
+    let base = format!("{source}/releases/download/{tag}");
+    let desktop = matches!(tool.slug, "diskwiz" | "apiwiz");
+    let windows = format!("{command}-{version}-x86_64-pc-windows-msvc.zip");
+    let linux = format!("{command}-{version}-x86_64-unknown-linux-gnu.tar.gz");
+    let apple = format!("{command}-{version}-aarch64-apple-darwin.tar.gz");
+    let intel = format!("{command}-{version}-x86_64-apple-darwin.tar.gz");
+    let mac_label = if desktop { "App archive" } else { "Archive" };
+    let rows: &[(&str, &[(&str, &str)])] = &[
+        ("Windows x64", &[("Portable ZIP", &windows)]),
+        ("macOS Apple Silicon", &[(mac_label, &apple)]),
+        ("macOS Intel", &[(mac_label, &intel)]),
+        ("Linux x64", &[("Portable archive", &linux)]),
+    ];
+    let mut markdown = format!(
+        "The install scripts select a package for your system and verify its SHA-256. \
+         Download [install.ps1]({base}/install.ps1) for Windows or [install.sh]({base}/install.sh) \
+         for macOS and Linux. Compare the script's checksum with the release manifest before running it.\n\n\
+         **Windows x64 (PowerShell)**\n\n\
+         ```powershell\n.\\install.ps1 {tag}\n& \"$env:LOCALAPPDATA\\{name}\\{command}.exe\" --version\n$env:PATH = \"$env:LOCALAPPDATA\\{name};$env:PATH\"\n```\n\n\
+         **macOS or Linux (terminal)**\n\n\
+         ```sh\nsh ./install.sh {tag}\n\"${{XDG_BIN_HOME:-$HOME/.local/bin}}/{command}\" --version\nexport PATH=\"${{XDG_BIN_HOME:-$HOME/.local/bin}}:$PATH\"\n```\n\n\
+         The last line adds the installation directory to PATH for the current terminal. \
+         You can also use the verified portable downloads below.\n\n"
+    );
+    if desktop {
+        writeln!(
+            markdown,
+            "On macOS, extract the app archive for your processor and open `{name}.app` in Finder. \
+             On Windows or Linux, launch `{command}` without arguments for the desktop app.\n"
+        )
+        .expect("write to string");
+    }
+    markdown.push_str(&download_table(tool, rows, &apple, &linux));
+    markdown
 }

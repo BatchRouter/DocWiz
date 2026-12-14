@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#101820">
+  <title>ApiWiz | Send and inspect HTTP requests | DocWiz</title>
+  <meta name="description" content="Use a desktop request editor or a terminal, reuse saved requests, and inspect bounded response bodies.">
+  <link rel="canonical" href="https://batchrouter.github.io/DocWiz/apiwiz/">
+  <link rel="icon" href="../assets/docwiz.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DocWiz">
+  <meta property="og:title" content="ApiWiz | Send and inspect HTTP requests | DocWiz">
+  <meta property="og:description" content="Use a desktop request editor or a terminal, reuse saved requests, and inspect bounded response bodies.">
+  <meta property="og:url" content="https://batchrouter.github.io/DocWiz/apiwiz/">
+  <meta property="og:image" content="https://batchrouter.github.io/DocWiz/assets/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="DocWiz documentation for the Wiz file tools">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","about":{"@type":"SoftwareApplication","name":"ApiWiz"},"description":"Use a desktop request editor or a terminal, reuse saved requests, and inspect bounded response bodies.","headline":"ApiWiz: Send and inspect HTTP requests","isPartOf":{"@type":"WebSite","name":"DocWiz","url":"https://batchrouter.github.io/DocWiz/"},"publisher":{"@type":"Organization","name":"BatchRouter","url":"https://batchrouter.com"},"url":"https://batchrouter.github.io/DocWiz/apiwiz/"}</script>
+  <link rel="stylesheet" href="../assets/wiz-shell.css">
+  <link rel="stylesheet" href="../assets/docwiz.css">
+  <script src="../assets/docwiz.js" defer></script>
+</head>
+<body data-search-index="../assets/search-index.js" style="--accent: #73e3ec">
+  <header class="wiz-chrome wiz-header" data-wiz-product="docwiz">
+    <a class="wiz-skip" href="#main">Skip to content</a>
+    <nav class="wiz-frame wiz-nav" aria-label="Main navigation">
+      <a class="wiz-brand" href="../">
+        <img src="../assets/docwiz.svg" width="32" height="32" alt="">
+        <span>DocWiz</span>
+      </a>
+      <div class="wiz-nav-links">
+        <a href="../#tools">Wiz tools</a>
+        <a href="https://batchrouter.github.io/StartWiz/">Downloads</a>
+        <a href="https://github.com/BatchRouter/ApiWiz">GitHub</a>
+        <button class="search-launch" type="button" data-search-open hidden>Search <kbd aria-hidden="true">/</kbd></button>
+      </div>
+    </nav>
+  </header>
+  <div class="frame guide-layout">
+  <nav class="tool-sidebar" aria-label="Tool guides">
+    <a class="all-guides" href="../#tools"><span aria-hidden="true">←</span> All tools</a>
+    <ul><li style="--tool: #78e7bb"><a href="../spacewiz/"><span class="tool-dot" aria-hidden="true"></span>SpaceWiz</a></li><li style="--tool: #6fe2bd"><a href="../searchwiz/"><span class="tool-dot" aria-hidden="true"></span>SearchWiz</a></li><li style="--tool: #ffc46b"><a href="../copywiz/"><span class="tool-dot" aria-hidden="true"></span>CopyWiz</a></li><li style="--tool: #57dcca"><a href="../zipwiz/"><span class="tool-dot" aria-hidden="true"></span>ZipWiz</a></li><li style="--tool: #ffa97e"><a href="../grepwiz/"><span class="tool-dot" aria-hidden="true"></span>GrepWiz</a></li><li style="--tool: #f7d56f"><a href="../hashwiz/"><span class="tool-dot" aria-hidden="true"></span>HashWiz</a></li><li style="--tool: #f79a9a"><a href="../watchwiz/"><span class="tool-dot" aria-hidden="true"></span>WatchWiz</a></li><li style="--tool: #9bdc91"><a href="../benchwiz/"><span class="tool-dot" aria-hidden="true"></span>BenchWiz</a></li><li style="--tool: #6ed3f0"><a href="../diskwiz/"><span class="tool-dot" aria-hidden="true"></span>DiskWiz</a></li><li style="--tool: #73e3ec"><a href="../apiwiz/" aria-current="page"><span class="tool-dot" aria-hidden="true"></span>ApiWiz</a></li><li style="--tool: #8ab8ff"><a href="../mcpwiz/"><span class="tool-dot" aria-hidden="true"></span>McpWiz</a></li><li style="--tool: #f7d56f"><a href="../startwiz/"><span class="tool-dot" aria-hidden="true"></span>StartWiz</a></li><li style="--tool: #82c9ff"><a href="../corewiz/"><span class="tool-dot" aria-hidden="true"></span>CoreWiz</a></li></ul>
+  </nav>
+  <main id="main" class="guide">
+    <p class="breadcrumb"><a href="../">Docs</a><span aria-hidden="true">/</span>ApiWiz</p>
+    <div class="guide-heading">
+      <p class="product-line"><span class="product-mark" aria-hidden="true"><img src="../assets/apiwiz.svg" width="28" height="28" alt=""></span>ApiWiz</p>
+      <h1>Send and inspect HTTP requests</h1>
+      <p class="lede">Use a desktop request editor or a terminal, reuse saved requests, and inspect bounded response bodies.</p>
+      <div class="actions">
+        <a class="primary" href="#install">Install</a>
+        <a class="quiet-action" href="#quick-start">Quick start</a>
+        <a class="quiet-action" href="https://batchrouter.github.io/ApiWiz/">Product website <span aria-hidden="true">↗</span></a>
+        <span class="release-label">v0.1.0</span>
+      </div>
+    </div>
+    <nav class="mobile-sections" aria-label="On this page">
+      <p>On this page</p>
+      <ul><li><a href="#install">Install</a></li><li><a href="#quick-start">Quick start</a></li><li><a href="#recipes">Recipes</a></li><li><a href="#reference">Reference</a></li><li><a href="#troubleshooting">Troubleshooting</a></li></ul>
+    </nav>
+    <div class="doc-content"><h2 id="install">Install <a class="permalink" href="#install" aria-label="Link to Install">#</a></h2>
+<p>The install scripts select a package for your system and verify its SHA-256. Download <a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.1.0/install.ps1">install.ps1</a> for Windows or <a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.1.0/install.sh">install.sh</a> for macOS and Linux. Compare the script's checksum with the release manifest before running it.</p>
+<p><strong>Windows x64 (PowerShell)</strong></p>
+<pre><code class="language-powershell">.\install.ps1 v0.1.0
+&amp; "$env:LOCALAPPDATA\ApiWiz\apiwiz.exe" --version
+$env:PATH = "$env:LOCALAPPDATA\ApiWiz;$env:PATH"
+</code></pre>
+<p><strong>macOS or Linux (terminal)</strong></p>
+<pre><code class="language-sh">sh ./install.sh v0.1.0
+"${XDG_BIN_HOME:-$HOME/.local/bin}/apiwiz" --version
+export PATH="${XDG_BIN_HOME:-$HOME/.local/bin}:$PATH"
+</code></pre>
+<p>The last line adds the installation directory to PATH for the current terminal. You can also use the verified portable downloads below.</p>
+<p>On macOS, extract the app archive for your processor and open <code>ApiWiz.app</code> in Finder. On Windows or Linux, launch <code>apiwiz</code> without arguments for the desktop app.</p>
+<p><a href="https://github.com/BatchRouter/ApiWiz/releases/tag/v0.1.0">Release v0.1.0</a> · <a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.1.0/SHA256SUMS">SHA-256 manifest</a></p>
+<table><thead><tr><th>Platform</th><th>Downloads</th></tr></thead><tbody>
+<tr><td>Windows x64</td><td><a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.1.0/apiwiz-0.1.0-x86_64-pc-windows-msvc.zip">Portable ZIP</a></td></tr>
+<tr><td>macOS Apple Silicon</td><td><a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.1.0/apiwiz-0.1.0-aarch64-apple-darwin.tar.gz">App archive</a></td></tr>
+<tr><td>macOS Intel</td><td><a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.1.0/apiwiz-0.1.0-x86_64-apple-darwin.tar.gz">App archive</a></td></tr>
+<tr><td>Linux x64</td><td><a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.1.0/apiwiz-0.1.0-x86_64-unknown-linux-gnu.tar.gz">Portable archive</a></td></tr>
+</tbody></table>
+<h3 id="verify-download">Verify a download <a class="permalink" href="#verify-download" aria-label="Link to Verify a download">#</a></h3>
+<p>Run the line for your OS in the download folder, using the filename you actually downloaded. Compare the full result with the entry for that filename in the manifest. Re-download any file whose checksum differs.</p>
+<p><strong>Windows (PowerShell)</strong></p>
+<pre><code class="language-powershell">Get-FileHash -Algorithm SHA256 .\apiwiz-0.1.0-x86_64-pc-windows-msvc.zip
+</code></pre>
+<p><strong>macOS</strong></p>
+<pre><code class="language-sh">shasum -a 256 ./apiwiz-0.1.0-aarch64-apple-darwin.tar.gz
+</code></pre>
+<p><strong>Linux</strong></p>
+<pre><code class="language-sh">sha256sum ./apiwiz-0.1.0-x86_64-unknown-linux-gnu.tar.gz
+</code></pre>
+<h2 id="quick-start">Quick start <a class="permalink" href="#quick-start" aria-label="Link to Quick start">#</a></h2>
+<p>Use a scratch directory with a file named <code>status.json</code> containing <code>{"ok":true}</code>. From that directory, start Python's file server bound to the local computer.</p>
+<pre><code class="language-sh">python -m http.server 8000 --bind 127.0.0.1
+</code></pre>
+<p>Use <code>python3</code> if your system exposes Python under that name. In another terminal, send a GET request and read the reported status, headers and body. Stop the test server with Ctrl+C when finished.</p>
+<pre><code class="language-sh">apiwiz GET http://127.0.0.1:8000/status.json --json
+</code></pre>
+<p>Launch <code>apiwiz</code> without arguments for the desktop app. Enter the same method and URL, then use <strong>Send</strong> to inspect the response. A 404 or 500 is a received HTTP response and includes its status and body.</p>
+<h2 id="recipes">Recipes <a class="permalink" href="#recipes" aria-label="Link to Recipes">#</a></h2>
+<h3 id="request-fields">Send query parameters and headers <a class="permalink" href="#request-fields" aria-label="Link to Send query parameters and headers">#</a></h3>
+<p>Quote each key and value pair so the shell passes it as one argument. This command uses the same local test server.</p>
+<pre><code class="language-sh">apiwiz GET http://127.0.0.1:8000/status.json --query 'page=1' --header 'Accept:application/json' --json
+</code></pre>
+<p>For an API that accepts JSON, use <code>--json-body</code> with valid JSON, <code>--data</code> for ordinary text, or <code>--body-file</code> to read a request body from a file. Choose one body option per request.</p>
+<h3 id="collection">Run a named collection request <a class="permalink" href="#collection" aria-label="Link to Run a named collection request">#</a></h3>
+<p>Save this as <code>collection.json</code>. The <strong>status</strong> request reads the test file and uses <code>{{BASE_URL}}</code> as a placeholder.</p>
+<pre><code class="language-json">{
+  "requests": [
+    {
+      "name": "status",
+      "request": {
+        "method": "GET",
+        "url": "{{BASE_URL}}/status.json"
+      }
+    }
+  ]
+}
+</code></pre>
+<p>Save the environment below as <code>environment.json</code>.</p>
+<pre><code class="language-json">{
+  "variables": {
+    "BASE_URL": "http://127.0.0.1:8000"
+  }
+}
+</code></pre>
+<pre><code class="language-sh">apiwiz run collection.json status --env environment.json --json
+</code></pre>
+<p>Use collection environment files for shareable values such as service URLs. Configure credentials in your process environment and refer to variable names with <code>--bearer-env</code>, or with <code>--basic-user-env</code> and <code>--basic-password-env</code> together.</p>
+<h2 id="reference">Reference <a class="permalink" href="#reference" aria-label="Link to Reference">#</a></h2>
+<table><thead><tr><th>Form or option</th><th>Effect</th></tr></thead><tbody>
+<tr><td><code>apiwiz METHOD URL [OPTIONS]</code></td><td>Send a request. <code>apiwiz request METHOD URL</code> is equivalent.</td></tr>
+<tr><td><code>apiwiz run COLLECTION NAME [OPTIONS]</code></td><td>Send a named request from a JSON collection.</td></tr>
+<tr><td><code>--query NAME=VALUE</code> / <code>--header NAME:VALUE</code></td><td>Add repeatable query or header fields.</td></tr>
+<tr><td><code>--data TEXT</code> / <code>--json-body JSON</code> / <code>--body-file PATH</code></td><td>Choose the request body.</td></tr>
+<tr><td><code>--env PATH</code></td><td>Load a JSON environment for placeholder resolution.</td></tr>
+<tr><td><code>--timeout SECONDS</code> / <code>--max-body-bytes N</code></td><td>Bound time and captured response bytes. Defaults are 30 seconds and 4 MiB.</td></tr>
+<tr><td><code>--json</code></td><td>Print a structured response with the request URL template, status, headers, body text, captured byte count, elapsed milliseconds and truncation flag.</td></tr>
+</tbody></table>
+<p>For response bodies containing invalid UTF-8, structured output also includes <code>body_base64</code> with the captured bytes. The response shows redirects to the caller. HTTPS verifies certificates. A received HTTP response returns exit status 0 including 4xx or 5xx. Status 1 reports a transport, request or file error, and status 2 reports incorrect CLI usage. <a href="https://github.com/BatchRouter/ApiWiz">Source and verification</a></p>
+<h2 id="troubleshooting">Troubleshooting <a class="permalink" href="#troubleshooting" aria-label="Link to Troubleshooting">#</a></h2>
+<ul>
+<li><strong>No response is received.</strong> Check the URL, whether the server is listening, and whether the request timed out. Raise <code>--timeout</code> only if the expected operation needs longer.</li>
+<li><strong>A redirect or HTTP error appears.</strong> Inspect the status and headers. Confirm the URL and method, and review the service's response before sending another request.</li>
+<li><strong>A placeholder has no value.</strong> Match its name exactly in the environment file or process environment. Keep real credentials out of shared collection files.</li>
+<li><strong>The response says it is truncated.</strong> The server returned more bytes than you chose to capture. Raise <code>--max-body-bytes</code> if the full response fits your workflow.</li>
+</ul>
+</div>
+  </main>
+  <nav class="section-sidebar" aria-label="On this page">
+    <p>On this page</p>
+    <ul><li><a href="#install">Install</a></li><li><a href="#quick-start">Quick start</a></li><li><a href="#recipes">Recipes</a></li><li><a href="#reference">Reference</a></li><li><a href="#troubleshooting">Troubleshooting</a></li></ul>
+  </nav>
+</div>
+
+  <footer class="wiz-chrome wiz-footer" data-wiz-product="docwiz">
+    <div class="wiz-frame wiz-footer-inner">
+      <div class="wiz-footer-identity">
+        <a class="wiz-footer-home" href="../">DocWiz</a>
+        <p>Made by <a href="https://batchrouter.com">BatchRouter</a></p>
+      </div>
+      <div class="wiz-footer-nav">
+        <nav aria-label="Wiz projects">
+          <ul class="wiz-footer-list" role="list"><li><a href="../spacewiz/">SpaceWiz</a></li><li><a href="../searchwiz/">SearchWiz</a></li><li><a href="../copywiz/">CopyWiz</a></li><li><a href="../zipwiz/">ZipWiz</a></li><li><a href="../grepwiz/">GrepWiz</a></li><li><a href="../hashwiz/">HashWiz</a></li><li><a href="../watchwiz/">WatchWiz</a></li><li><a href="../benchwiz/">BenchWiz</a></li><li><a href="../diskwiz/">DiskWiz</a></li><li><a href="../apiwiz/">ApiWiz</a></li><li><a href="../mcpwiz/">McpWiz</a></li><li><a href="../startwiz/">StartWiz</a></li><li><a href="../corewiz/">CoreWiz</a></li></ul>
+        </nav>
+        <nav class="wiz-project-links" aria-label="Site links">
+          <ul class="wiz-footer-list" role="list">
+            <li><a href="https://github.com/BatchRouter/ApiWiz">Source</a></li>
+            <li><a href="https://github.com/BatchRouter/ApiWiz/issues">Report an issue</a></li>
+            <li><a href="https://github.com/BatchRouter/ApiWiz/blob/main/LICENSE">License</a></li>
+            <li><a href="../sitemap.xml">Sitemap</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </footer>
+  <dialog class="search-dialog" aria-label="Search the documentation">
+    <label for="doc-search">Search guides</label>
+    <div class="search-entry">
+      <input id="doc-search" type="search" autocomplete="off" placeholder="Try ‘SHA-256’ or ‘archive’" aria-describedby="search-keys" autofocus>
+      <button class="search-close" type="button">Close</button>
+    </div>
+    <p id="search-summary" role="status"></p>
+    <ol class="search-results"></ol>
+    <p id="search-keys"><kbd>↑</kbd> <kbd>↓</kbd> Navigate <kbd>Enter</kbd> Open <kbd>Esc</kbd> Close</p>
+  </dialog>
+</body>
+</html>
