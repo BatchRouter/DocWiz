@@ -1,0 +1,28 @@
+<div class="frame guide-layout">
+  <nav class="tool-sidebar" aria-label="Tool guides">
+    <a class="all-guides" href="../#tools"><span aria-hidden="true">←</span> All tools</a>
+    <ul>$side_tools</ul>
+  </nav>
+  <main id="main" class="guide">
+    <p class="breadcrumb"><a href="../">Docs</a><span aria-hidden="true">/</span>$name</p>
+    <div class="guide-heading">
+      <p class="product-line"><span class="product-mark" aria-hidden="true">$mark</span>$name</p>
+      <h1>$heading</h1>
+      <p class="lede">$summary</p>
+      <div class="actions">
+        <a class="primary" href="#install">Install</a>
+        <a class="quiet-action" href="#quick-start">Quick start</a>
+        <span class="release-label">$status</span>
+      </div>
+    </div>
+    <nav class="mobile-sections" aria-label="On this page">
+      <p>On this page</p>
+      <ul>$sections</ul>
+    </nav>
+    <div class="doc-content">$content</div>
+  </main>
+  <nav class="section-sidebar" aria-label="On this page">
+    <p>On this page</p>
+    <ul>$sections</ul>
+  </nav>
+</div>

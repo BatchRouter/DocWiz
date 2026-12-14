@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#101820">
+  <title>ZipWiz | Create and check archives | DocWiz</title>
+  <meta name="description" content="Browse members, compress files, test integrity and extract what you need from an archive.">
+  <link rel="canonical" href="https://batchrouter.github.io/DocWiz/zipwiz/">
+  <link rel="icon" href="../assets/mark.png" type="image/png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DocWiz">
+  <meta property="og:title" content="ZipWiz | Create and check archives | DocWiz">
+  <meta property="og:description" content="Browse members, compress files, test integrity and extract what you need from an archive.">
+  <meta property="og:url" content="https://batchrouter.github.io/DocWiz/zipwiz/">
+  <meta property="og:image" content="https://batchrouter.github.io/DocWiz/assets/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="DocWiz documentation for the Wiz file tools">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","about":{"@type":"SoftwareApplication","name":"ZipWiz"},"description":"Browse members, compress files, test integrity and extract what you need from an archive.","headline":"ZipWiz: Create and check archives","isPartOf":{"@type":"WebSite","name":"DocWiz","url":"https://batchrouter.github.io/DocWiz/"},"publisher":{"@type":"Organization","name":"BatchRouter","url":"https://batchrouter.com"},"url":"https://batchrouter.github.io/DocWiz/zipwiz/"}</script>
+  <link rel="stylesheet" href="../assets/wiz-shell.css">
+  <link rel="stylesheet" href="../assets/docwiz.css">
+  <script src="../assets/docwiz.js" defer></script>
+</head>
+<body data-search-index="../assets/search-index.js" style="--accent: #57dcca">
+  <header class="wiz-chrome wiz-header" data-wiz-product="docwiz">
+    <a class="wiz-skip" href="#main">Skip to content</a>
+    <nav class="wiz-frame wiz-nav" aria-label="Main navigation">
+      <a class="wiz-brand" href="../">
+        <img src="../assets/mark.png" width="32" height="32" alt="">
+        <span>DocWiz</span>
+      </a>
+      <div class="wiz-nav-links">
+        <a href="../#tools">Wiz tools</a>
+        <a href="https://batchrouter.github.io/StartWiz/">Downloads</a>
+        <a href="https://github.com/BatchRouter/ZipWiz">GitHub</a>
+        <button class="search-launch" type="button" data-search-open hidden>Search <kbd aria-hidden="true">/</kbd></button>
+      </div>
+    </nav>
+  </header>
+  <div class="frame guide-layout">
+  <nav class="tool-sidebar" aria-label="Tool guides">
+    <a class="all-guides" href="../#tools"><span aria-hidden="true">←</span> All tools</a>
+    <ul><li style="--tool: #78e7bb"><a href="../spacewiz/"><span class="tool-dot" aria-hidden="true"></span>SpaceWiz</a></li><li style="--tool: #6fe2bd"><a href="../searchwiz/"><span class="tool-dot" aria-hidden="true"></span>SearchWiz</a></li><li style="--tool: #ffc46b"><a href="../copywiz/"><span class="tool-dot" aria-hidden="true"></span>CopyWiz</a></li><li style="--tool: #57dcca"><a href="../zipwiz/" aria-current="page"><span class="tool-dot" aria-hidden="true"></span>ZipWiz</a></li><li style="--tool: #ffa97e"><a href="../grepwiz/"><span class="tool-dot" aria-hidden="true"></span>GrepWiz</a></li><li style="--tool: #f7d56f"><a href="../hashwiz/"><span class="tool-dot" aria-hidden="true"></span>HashWiz</a></li><li style="--tool: #f79a9a"><a href="../watchwiz/"><span class="tool-dot" aria-hidden="true"></span>WatchWiz</a></li><li style="--tool: #9bdc91"><a href="../benchwiz/"><span class="tool-dot" aria-hidden="true"></span>BenchWiz</a></li><li style="--tool: #8ab8ff"><a href="../mcpwiz/"><span class="tool-dot" aria-hidden="true"></span>McpWiz</a></li><li style="--tool: #f7d56f"><a href="../startwiz/"><span class="tool-dot" aria-hidden="true"></span>StartWiz</a></li><li style="--tool: #82c9ff"><a href="../corewiz/"><span class="tool-dot" aria-hidden="true"></span>CoreWiz</a></li></ul>
+  </nav>
+  <main id="main" class="guide">
+    <p class="breadcrumb"><a href="../">Docs</a><span aria-hidden="true">/</span>ZipWiz</p>
+    <div class="guide-heading">
+      <p class="product-line"><span class="product-mark" aria-hidden="true">ZW</span>ZipWiz</p>
+      <h1>Create and check archives</h1>
+      <p class="lede">Browse members, compress files, test integrity and extract what you need from an archive.</p>
+      <div class="actions">
+        <a class="primary" href="#install">Install</a>
+        <a class="quiet-action" href="#quick-start">Quick start</a>
+        <span class="release-label">Released v0.3.3</span>
+      </div>
+    </div>
+    <nav class="mobile-sections" aria-label="On this page">
+      <p>On this page</p>
+      <ul><li><a href="#install">Install</a></li><li><a href="#quick-start">Quick start</a></li><li><a href="#recipes">Recipes</a></li><li><a href="#reference">Reference</a></li><li><a href="#mcp">MCP</a></li><li><a href="#troubleshooting">Troubleshooting</a></li></ul>
+    </nav>
+    <div class="doc-content"><h2 id="install">Install <a class="permalink" href="#install" aria-label="Link to Install">#</a></h2>
+<p><strong>Windows.</strong> Run Setup for the desktop app, Explorer actions and <code>zwz</code> on PATH, or extract the CLI ZIP and run <code>.\zwz.exe --version</code> from it.</p>
+<p><strong>macOS 12+.</strong> Open the DMG and drag ZipWiz into Applications. The bundled CLI is at <code>/Applications/ZipWiz.app/Contents/MacOS/zwz</code>. The CLI archive can also be extracted into a directory on PATH.</p>
+<p><strong>Linux.</strong> Use <code>sudo apt install ./zipwiz-linux-x64.deb</code> or <code>sudo dnf install ./zipwiz-linux-x64.rpm</code>, substituting the ARM64 filename as needed. The standalone CLI archives contain <code>zwz</code> and the notices.</p>
+<p>On macOS and Linux, the verified <a href="https://github.com/BatchRouter/ZipWiz/releases/download/v0.3.3/install.sh">user installer</a> supports <code>sh ./install.sh --version v0.3.3</code> or <code>sh ./install.sh --cli --version v0.3.3</code>. See the <a href="https://github.com/BatchRouter/ZipWiz/blob/main/docs/install.md">complete platform requirements</a>.</p>
+<p><a href="https://github.com/BatchRouter/ZipWiz/releases/tag/v0.3.3">Release v0.3.3</a> · <a href="https://github.com/BatchRouter/ZipWiz/releases/download/v0.3.3/SHA256SUMS">SHA-256 manifest</a></p>
+<table><thead><tr><th>Platform</th><th>Downloads</th></tr></thead><tbody>
+<tr><td>Windows x64</td><td><a href="https://github.com/BatchRouter/ZipWiz/releases/download/v0.3.3/zipwiz-windows-x64-setup.exe">Setup</a> · <a href="https://github.com/BatchRouter/ZipWiz/releases/download/v0.3.3/zipwiz-windows-x64-portable.zip">Portable</a> · <a href="https://github.com/BatchRouter/ZipWiz/releases/download/v0.3.3/zipwiz-windows-x64-cli.zip">CLI ZIP</a></td></tr>
+<tr><td>Windows ARM64</td><td><a href="https://github.com/BatchRouter/ZipWiz/releases/download/v0.3.3/zipwiz-windows-arm64-setup.exe">Setup</a> · <a href="https://github.com/BatchRouter/ZipWiz/releases/download/v0.3.3/zipwiz-windows-arm64-portable.zip">Portable</a> · <a href="https://github.com/BatchRouter/ZipWiz/releases/download/v0.3.3/zipwiz-windows-arm64-cli.zip">CLI ZIP</a></td></tr>
+<tr><td>macOS Apple Silicon</td><td><a href="https://github.com/BatchRouter/ZipWiz/releases/download/v0.3.3/zipwiz-macos-apple-silicon.dmg">DMG</a> · <a href="https://github.com/BatchRouter/ZipWiz/releases/download/v0.3.3/zipwiz-macos-apple-silicon.tar.gz">Full archive</a> · <a href="https://github.com/BatchRouter/ZipWiz/releases/download/v0.3.3/zipwiz-macos-apple-silicon-cli.tar.gz">CLI archive</a></td></tr>
+<tr><td>macOS Intel</td><td><a href="https://github.com/BatchRouter/ZipWiz/releases/download/v0.3.3/zipwiz-macos-intel.dmg">DMG</a> · <a href="https://github.com/BatchRouter/ZipWiz/releases/download/v0.3.3/zipwiz-macos-intel.tar.gz">Full archive</a> · <a href="https://github.com/BatchRouter/ZipWiz/releases/download/v0.3.3/zipwiz-macos-intel-cli.tar.gz">CLI archive</a></td></tr>
+<tr><td>Linux x64</td><td><a href="https://github.com/BatchRouter/ZipWiz/releases/download/v0.3.3/zipwiz-linux-x64.deb">DEB</a> · <a href="https://github.com/BatchRouter/ZipWiz/releases/download/v0.3.3/zipwiz-linux-x64.rpm">RPM</a> · <a href="https://github.com/BatchRouter/ZipWiz/releases/download/v0.3.3/zipwiz-linux-x64.tar.gz">Full archive</a> · <a href="https://github.com/BatchRouter/ZipWiz/releases/download/v0.3.3/zipwiz-linux-x64-cli.tar.gz">CLI archive</a></td></tr>
+<tr><td>Linux ARM64</td><td><a href="https://github.com/BatchRouter/ZipWiz/releases/download/v0.3.3/zipwiz-linux-arm64.deb">DEB</a> · <a href="https://github.com/BatchRouter/ZipWiz/releases/download/v0.3.3/zipwiz-linux-arm64.rpm">RPM</a> · <a href="https://github.com/BatchRouter/ZipWiz/releases/download/v0.3.3/zipwiz-linux-arm64.tar.gz">Full archive</a> · <a href="https://github.com/BatchRouter/ZipWiz/releases/download/v0.3.3/zipwiz-linux-arm64-cli.tar.gz">CLI archive</a></td></tr>
+</tbody></table>
+<h3 id="verify-download">Verify a download <a class="permalink" href="#verify-download" aria-label="Link to Verify a download">#</a></h3>
+<p>Run the line for your OS in the download folder, using the filename you actually downloaded. Compare the full result with the entry for that filename in the manifest. Re-download any file whose checksum differs.</p>
+<p><strong>Windows (PowerShell)</strong></p>
+<pre><code class="language-powershell">Get-FileHash -Algorithm SHA256 .\zipwiz-windows-x64-setup.exe
+</code></pre>
+<p><strong>macOS</strong></p>
+<pre><code class="language-sh">shasum -a 256 ./zipwiz-macos-apple-silicon.dmg
+</code></pre>
+<p><strong>Linux</strong></p>
+<pre><code class="language-sh">sha256sum ./zipwiz-linux-x64.deb
+</code></pre>
+<h2 id="quick-start">Quick start <a class="permalink" href="#quick-start" aria-label="Link to Quick start">#</a></h2>
+<p>Run from the parent of an existing <code>Reports</code> directory. Keep <code>reports.zwz</code> and <code>restored</code> as new paths for the example.</p>
+<pre><code class="language-sh">zwz create reports.zwz Reports --preset standard
+zwz list reports.zwz
+zwz test reports.zwz
+zwz extract reports.zwz restored
+</code></pre>
+<p>In the desktop app, open an archive to browse its contents or choose <strong>Compress</strong> for a new one. The installed File Manager actions depend on your platform and package.</p>
+<h2 id="recipes">Recipes <a class="permalink" href="#recipes" aria-label="Link to Recipes">#</a></h2>
+<h3 id="settings-search">Find a setting · development <a class="permalink" href="#settings-search" aria-label="Link to Find a setting · development">#</a></h3>
+<p>Press Ctrl+, (Cmd+, on macOS) to open Settings. With Settings open, press Ctrl+F (Cmd+F on macOS) and type a term to find a matching setting.</p>
+<h3 id="extract-members">Extract a single member or folder <a class="permalink" href="#extract-members" aria-label="Link to Extract a single member or folder">#</a></h3>
+<p>Get the target path with <code>zwz list</code>. Member names use forward slashes even on Windows, and selecting a folder includes its descendants.</p>
+<pre><code class="language-sh">zwz find reports.zwz invoice
+zwz extract reports.zwz restored-2025 --member Reports/2025
+</code></pre>
+<h3 id="format-capabilities">Check format capabilities <a class="permalink" href="#format-capabilities" aria-label="Link to Check format capabilities">#</a></h3>
+<pre><code class="language-sh">zwz formats --json
+zwz list reports.zwz --json
+zwz estimate Reports --preset maximum --json
+</code></pre>
+<p><code>formats</code> shows what this installation can read or write. Full packages include a backend for extra formats. A standalone CLI package can use a compatible <code>7z</code> or <code>7zz</code>. Writing RAR requires separate RAR tooling.</p>
+<h3 id="split-recovery">Split a large archive <a class="permalink" href="#split-recovery" aria-label="Link to Split a large archive">#</a></h3>
+<pre><code class="language-sh">zwz split reports.zwz reports.parts.json --part-size 64MiB --parity
+zwz join reports.parts.json rejoined.zwz
+zwz test rejoined.zwz
+</code></pre>
+<p>Keep the manifest and associated parts together. Parity recovers one missing or damaged part per group of eight. <a href="https://github.com/BatchRouter/ZipWiz/blob/main/docs/recovery.md">Recovery and volumes</a></p>
+<h2 id="reference">Reference <a class="permalink" href="#reference" aria-label="Link to Reference">#</a></h2>
+<ul>
+<li><code>zwz COMMAND --help</code> lists options. <code>create</code> accepts <code>--preset quick|standard|maximum</code> and <code>--format</code>. <code>list</code>, <code>find</code> and <code>extract</code> accept repeatable <code>--member</code>.</li>
+<li><code>--password</code> prompts for hidden input. For automation, <code>--password-stdin</code> reads one UTF-8 line from a secret manager.</li>
+<li>With <code>--json</code>, supported commands emit a single JSON value on stdout. Exit codes are 0 for success, 1 for operation errors and 2 for invalid syntax.</li>
+<li><a href="https://github.com/BatchRouter/ZipWiz/blob/main/docs/cli.md">CLI reference</a> · <a href="https://github.com/BatchRouter/ZipWiz/blob/main/docs/formats.md">Formats</a> · <a href="https://github.com/BatchRouter/ZipWiz/blob/main/docs/desktop.md">Desktop</a> · <a href="https://batchrouter.github.io/ZipWiz/research/">Compression research</a></li>
+</ul>
+<h2 id="mcp">MCP <a class="permalink" href="#mcp" aria-label="Link to MCP">#</a></h2>
+<p>Configure <a href="../mcpwiz/#quick-start">McpWiz</a> with <code>zwz</code> installed. Use <code>zipwiz_list</code> or <code>zipwiz_test</code> with <code>{"archive":"reports.zwz"}</code>. With <code>--allow-write</code>, <code>zipwiz_create</code> and <code>zipwiz_extract</code> can write new paths. MCP supports built-in unencrypted formats.</p>
+<h2 id="troubleshooting">Troubleshooting <a class="permalink" href="#troubleshooting" aria-label="Link to Troubleshooting">#</a></h2>
+<ul>
+<li><strong>Extraction blocks an overwrite.</strong> Pick an empty output directory or choose a more specific member. Extraction checks conflicts with files already in the destination.</li>
+<li><strong>Format unavailable.</strong> Compare <code>zwz formats</code> with the format guide. A standalone CLI can have fewer available formats than a full package.</li>
+<li><strong>A volume is missing.</strong> Check the manifest, available parts and parity limits. Run <code>zwz test</code> on the reconstructed archive before reusing it.</li>
+</ul>
+</div>
+  </main>
+  <nav class="section-sidebar" aria-label="On this page">
+    <p>On this page</p>
+    <ul><li><a href="#install">Install</a></li><li><a href="#quick-start">Quick start</a></li><li><a href="#recipes">Recipes</a></li><li><a href="#reference">Reference</a></li><li><a href="#mcp">MCP</a></li><li><a href="#troubleshooting">Troubleshooting</a></li></ul>
+  </nav>
+</div>
+
+  <footer class="wiz-chrome wiz-footer" data-wiz-product="docwiz">
+    <div class="wiz-frame wiz-footer-inner">
+      <div class="wiz-footer-identity">
+        <a class="wiz-footer-home" href="../">DocWiz</a>
+        <p>Made by <a href="https://batchrouter.com">BatchRouter</a></p>
+      </div>
+      <div class="wiz-footer-nav">
+        <nav aria-label="Wiz projects">
+          <ul class="wiz-footer-list" role="list"><li><a href="../spacewiz/">SpaceWiz</a></li><li><a href="../searchwiz/">SearchWiz</a></li><li><a href="../copywiz/">CopyWiz</a></li><li><a href="../zipwiz/">ZipWiz</a></li><li><a href="../grepwiz/">GrepWiz</a></li><li><a href="../hashwiz/">HashWiz</a></li><li><a href="../watchwiz/">WatchWiz</a></li><li><a href="../benchwiz/">BenchWiz</a></li><li><a href="../mcpwiz/">McpWiz</a></li><li><a href="../startwiz/">StartWiz</a></li><li><a href="../corewiz/">CoreWiz</a></li></ul>
+        </nav>
+        <nav class="wiz-project-links" aria-label="Site links">
+          <ul class="wiz-footer-list" role="list">
+            <li><a href="https://github.com/BatchRouter/ZipWiz">Source</a></li>
+            <li><a href="https://github.com/BatchRouter/ZipWiz/issues">Report an issue</a></li>
+            <li><a href="https://github.com/BatchRouter/ZipWiz/blob/main/LICENSE">License</a></li>
+            <li><a href="../sitemap.xml">Sitemap</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </footer>
+  <dialog class="search-dialog" aria-label="Search the documentation">
+    <label for="doc-search">Search guides</label>
+    <div class="search-entry">
+      <input id="doc-search" type="search" autocomplete="off" placeholder="Try ‘SHA-256’ or ‘archive’" aria-describedby="search-keys" autofocus>
+      <button class="search-close" type="button">Close</button>
+    </div>
+    <p id="search-summary" role="status"></p>
+    <ol class="search-results"></ol>
+    <p id="search-keys"><kbd>↑</kbd> <kbd>↓</kbd> Navigate <kbd>Enter</kbd> Open <kbd>Esc</kbd> Close</p>
+  </dialog>
+</body>
+</html>

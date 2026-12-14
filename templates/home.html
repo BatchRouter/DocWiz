@@ -1,0 +1,24 @@
+<main class="frame home" id="main">
+  <section class="home-hero" aria-labelledby="home-title">
+    <div class="home-heading">
+      <h1 id="home-title">Wiz tools<br>documentation</h1>
+      <p class="lede">Install a tool, follow a working example or look up a command. Includes Windows, macOS and Linux instructions.</p>
+      <div class="actions">
+        <a class="primary" href="#tools">Browse guides</a>
+        <button class="quiet-action" type="button" data-search-open hidden>Search docs <kbd aria-hidden="true">/</kbd></button>
+      </div>
+    </div>
+    <div class="hero-terminal">
+      <div class="terminal-bar"><span class="terminal-lights" aria-hidden="true"><i></i><i></i><i></i></span><span>Verify a copy</span></div>
+      <div class="terminal-body">
+        <p><span class="prompt" aria-hidden="true">$ </span><code>cwz copy --verify ./Photos ./Backup</code></p>
+        <p class="terminal-result">BLAKE3 compares the source and copied file contents.</p>
+        <a href="./copywiz/#quick-start">Try it with CopyWiz <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+  <section class="directory" id="tools" aria-labelledby="tools-title">
+    <div class="section-header"><h2 id="tools-title">Find your tool</h2><a href="https://batchrouter.github.io/StartWiz/">Download released tools <span aria-hidden="true">↗</span></a></div>
+    <div class="tool-grid">$cards</div>
+  </section>
+</main>

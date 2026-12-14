@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#101820">
+  <title>McpWiz | Connect a local MCP client | DocWiz</title>
+  <meta name="description" content="Expose Wiz commands to an MCP client within a workspace you choose, with read-only defaults.">
+  <link rel="canonical" href="https://batchrouter.github.io/DocWiz/mcpwiz/">
+  <link rel="icon" href="../assets/mark.png" type="image/png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DocWiz">
+  <meta property="og:title" content="McpWiz | Connect a local MCP client | DocWiz">
+  <meta property="og:description" content="Expose Wiz commands to an MCP client within a workspace you choose, with read-only defaults.">
+  <meta property="og:url" content="https://batchrouter.github.io/DocWiz/mcpwiz/">
+  <meta property="og:image" content="https://batchrouter.github.io/DocWiz/assets/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="DocWiz documentation for the Wiz file tools">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","about":{"@type":"SoftwareApplication","name":"McpWiz"},"description":"Expose Wiz commands to an MCP client within a workspace you choose, with read-only defaults.","headline":"McpWiz: Connect a local MCP client","isPartOf":{"@type":"WebSite","name":"DocWiz","url":"https://batchrouter.github.io/DocWiz/"},"publisher":{"@type":"Organization","name":"BatchRouter","url":"https://batchrouter.com"},"url":"https://batchrouter.github.io/DocWiz/mcpwiz/"}</script>
+  <link rel="stylesheet" href="../assets/wiz-shell.css">
+  <link rel="stylesheet" href="../assets/docwiz.css">
+  <script src="../assets/docwiz.js" defer></script>
+</head>
+<body data-search-index="../assets/search-index.js" style="--accent: #8ab8ff">
+  <header class="wiz-chrome wiz-header" data-wiz-product="docwiz">
+    <a class="wiz-skip" href="#main">Skip to content</a>
+    <nav class="wiz-frame wiz-nav" aria-label="Main navigation">
+      <a class="wiz-brand" href="../">
+        <img src="../assets/mark.png" width="32" height="32" alt="">
+        <span>DocWiz</span>
+      </a>
+      <div class="wiz-nav-links">
+        <a href="../#tools">Wiz tools</a>
+        <a href="https://batchrouter.github.io/StartWiz/">Downloads</a>
+        <a href="https://github.com/BatchRouter/McpWiz">GitHub</a>
+        <button class="search-launch" type="button" data-search-open hidden>Search <kbd aria-hidden="true">/</kbd></button>
+      </div>
+    </nav>
+  </header>
+  <div class="frame guide-layout">
+  <nav class="tool-sidebar" aria-label="Tool guides">
+    <a class="all-guides" href="../#tools"><span aria-hidden="true">←</span> All tools</a>
+    <ul><li style="--tool: #78e7bb"><a href="../spacewiz/"><span class="tool-dot" aria-hidden="true"></span>SpaceWiz</a></li><li style="--tool: #6fe2bd"><a href="../searchwiz/"><span class="tool-dot" aria-hidden="true"></span>SearchWiz</a></li><li style="--tool: #ffc46b"><a href="../copywiz/"><span class="tool-dot" aria-hidden="true"></span>CopyWiz</a></li><li style="--tool: #57dcca"><a href="../zipwiz/"><span class="tool-dot" aria-hidden="true"></span>ZipWiz</a></li><li style="--tool: #ffa97e"><a href="../grepwiz/"><span class="tool-dot" aria-hidden="true"></span>GrepWiz</a></li><li style="--tool: #f7d56f"><a href="../hashwiz/"><span class="tool-dot" aria-hidden="true"></span>HashWiz</a></li><li style="--tool: #f79a9a"><a href="../watchwiz/"><span class="tool-dot" aria-hidden="true"></span>WatchWiz</a></li><li style="--tool: #9bdc91"><a href="../benchwiz/"><span class="tool-dot" aria-hidden="true"></span>BenchWiz</a></li><li style="--tool: #8ab8ff"><a href="../mcpwiz/" aria-current="page"><span class="tool-dot" aria-hidden="true"></span>McpWiz</a></li><li style="--tool: #f7d56f"><a href="../startwiz/"><span class="tool-dot" aria-hidden="true"></span>StartWiz</a></li><li style="--tool: #82c9ff"><a href="../corewiz/"><span class="tool-dot" aria-hidden="true"></span>CoreWiz</a></li></ul>
+  </nav>
+  <main id="main" class="guide">
+    <p class="breadcrumb"><a href="../">Docs</a><span aria-hidden="true">/</span>McpWiz</p>
+    <div class="guide-heading">
+      <p class="product-line"><span class="product-mark" aria-hidden="true">MC</span>McpWiz</p>
+      <h1>Connect a local MCP client</h1>
+      <p class="lede">Expose Wiz commands to an MCP client within a workspace you choose, with read-only defaults.</p>
+      <div class="actions">
+        <a class="primary" href="#install">Install</a>
+        <a class="quiet-action" href="#quick-start">Quick start</a>
+        <span class="release-label">Released v0.1.1</span>
+      </div>
+    </div>
+    <nav class="mobile-sections" aria-label="On this page">
+      <p>On this page</p>
+      <ul><li><a href="#install">Install</a></li><li><a href="#quick-start">Quick start</a></li><li><a href="#recipes">Recipes</a></li><li><a href="#reference">Reference</a></li><li><a href="#mcp">MCP development tools</a></li><li><a href="#troubleshooting">Troubleshooting</a></li></ul>
+    </nav>
+    <div class="doc-content"><h2 id="install">Install <a class="permalink" href="#install" aria-label="Link to Install">#</a></h2>
+<p>Install McpWiz and the command-line backends you intend to use. For the first query below, install <a href="../searchwiz/#install">SearchWiz</a>.</p>
+<p><strong>Windows x64 and ARM64.</strong> If Scoop is installed, run <code>scoop install https://raw.githubusercontent.com/BatchRouter/StartWiz/main/bucket/mcpwiz.json</code>. Or extract the verified ZIP and use the absolute path to <code>mcpwiz.exe</code> in your client.</p>
+<p><strong>macOS 12+ and glibc Linux.</strong> Download <a href="https://github.com/BatchRouter/McpWiz/releases/download/v0.1.1/install.sh">install.sh</a> and verify it against the release manifest. Run <code>sh ./install.sh v0.1.1</code> and ensure <code>${XDG_BIN_HOME:-$HOME/.local/bin}</code> is on PATH. The Linux releases require glibc 2.35 or later.</p>
+<p>Run <code>mcpwiz --version</code> after installation. For Claude Desktop, double-click the MCP Bundle from the release and choose the workspace folder.</p>
+<p><a href="https://github.com/BatchRouter/McpWiz/releases/tag/v0.1.1">Release v0.1.1</a> · <a href="https://github.com/BatchRouter/McpWiz/releases/download/v0.1.1/SHA256SUMS">SHA-256 manifest</a></p>
+<table><thead><tr><th>Platform</th><th>Downloads</th></tr></thead><tbody>
+<tr><td>Windows x64</td><td><a href="https://github.com/BatchRouter/McpWiz/releases/download/v0.1.1/mcpwiz-0.1.1-x86_64-pc-windows-msvc.zip">ZIP</a></td></tr>
+<tr><td>Windows ARM64</td><td><a href="https://github.com/BatchRouter/McpWiz/releases/download/v0.1.1/mcpwiz-0.1.1-aarch64-pc-windows-msvc.zip">ZIP</a></td></tr>
+<tr><td>macOS Apple Silicon</td><td><a href="https://github.com/BatchRouter/McpWiz/releases/download/v0.1.1/mcpwiz-0.1.1-aarch64-apple-darwin.tar.gz">Archive</a></td></tr>
+<tr><td>macOS Intel</td><td><a href="https://github.com/BatchRouter/McpWiz/releases/download/v0.1.1/mcpwiz-0.1.1-x86_64-apple-darwin.tar.gz">Archive</a></td></tr>
+<tr><td>Linux x64</td><td><a href="https://github.com/BatchRouter/McpWiz/releases/download/v0.1.1/mcpwiz-0.1.1-x86_64-unknown-linux-gnu.tar.gz">Archive</a></td></tr>
+<tr><td>Linux ARM64</td><td><a href="https://github.com/BatchRouter/McpWiz/releases/download/v0.1.1/mcpwiz-0.1.1-aarch64-unknown-linux-gnu.tar.gz">Archive</a></td></tr>
+<tr><td>Claude Desktop</td><td><a href="https://github.com/BatchRouter/McpWiz/releases/download/v0.1.1/mcpwiz-0.1.1.mcpb">MCP Bundle</a></td></tr>
+</tbody></table>
+<h3 id="verify-download">Verify a download <a class="permalink" href="#verify-download" aria-label="Link to Verify a download">#</a></h3>
+<p>Run the line for your OS in the download folder, using the filename you actually downloaded. Compare the full result with the entry for that filename in the manifest. Re-download any file whose checksum differs.</p>
+<p><strong>Windows (PowerShell)</strong></p>
+<pre><code class="language-powershell">Get-FileHash -Algorithm SHA256 .\mcpwiz-0.1.1-x86_64-pc-windows-msvc.zip
+</code></pre>
+<p><strong>macOS</strong></p>
+<pre><code class="language-sh">shasum -a 256 ./mcpwiz-0.1.1-aarch64-apple-darwin.tar.gz
+</code></pre>
+<p><strong>Linux</strong></p>
+<pre><code class="language-sh">sha256sum ./mcpwiz-0.1.1-x86_64-unknown-linux-gnu.tar.gz
+</code></pre>
+<h2 id="quick-start">Quick start <a class="permalink" href="#quick-start" aria-label="Link to Quick start">#</a></h2>
+<p>With Codex CLI, run these commands to create a demo workspace and configure a local MCP server. Make sure the SearchWiz CLI is available to the client.</p>
+<p><strong>PowerShell</strong></p>
+<pre><code class="language-powershell">$demo = Join-Path $env:USERPROFILE 'mcpwiz-demo'
+$notes = New-Item -ItemType Directory -Force (Join-Path $demo 'notes')
+Set-Content -Path (Join-Path $notes.FullName 'meeting-notes.txt') -Value 'Review project scope'
+codex mcp add mcpwiz -- (Get-Command mcpwiz).Source --root $demo
+codex mcp list
+</code></pre>
+<p><strong>macOS and Linux</strong></p>
+<pre><code class="language-sh">mkdir -p "$HOME/mcpwiz-demo/notes"
+printf '%s\n' 'Review project scope' &gt; "$HOME/mcpwiz-demo/notes/meeting-notes.txt"
+codex mcp add mcpwiz -- "$(command -v mcpwiz)" --root "$HOME/mcpwiz-demo"
+codex mcp list
+</code></pre>
+<p>Open a new client session and ask it to find filenames containing <code>meeting-notes</code>. A read-only <code>searchwiz_search</code> call returns <code>notes/meeting-notes.txt</code>. <a href="https://github.com/BatchRouter/McpWiz/blob/main/docs/clients.md">Client setup and manual configuration</a></p>
+<h2 id="recipes">Recipes <a class="permalink" href="#recipes" aria-label="Link to Recipes">#</a></h2>
+<h3 id="backend-status">Check which backends are available <a class="permalink" href="#backend-status" aria-label="Link to Check which backends are available">#</a></h3>
+<p>Call <code>wiz_status</code> with <code>{}</code> in your client. It shows available native executables plus whether writes are enabled. If a tool is installed outside the client process's PATH, use an executable override found in <code>mcpwiz --help</code>.</p>
+<h3 id="workspace-copy-archive">Copy and archive a workspace folder <a class="permalink" href="#workspace-copy-archive" aria-label="Link to Copy and archive a workspace folder">#</a></h3>
+<p>To allow workspace writes, register with <code>--allow-write</code> after <code>--root PATH</code> and restart the client. With <code>notes</code> present and output paths fresh, make these calls.</p>
+<table><thead><tr><th>Call</th><th>Arguments</th></tr></thead><tbody>
+<tr><td><code>copywiz_copy</code></td><td><code>{"source":"notes","destination":"notes-copy","verify":true}</code></td></tr>
+<tr><td><code>zipwiz_create</code></td><td><code>{"archive":"notes.zip","inputs":["notes-copy"]}</code></td></tr>
+<tr><td><code>zipwiz_test</code></td><td><code>{"archive":"notes.zip"}</code></td></tr>
+<tr><td><code>zipwiz_extract</code></td><td><code>{"archive":"notes.zip","destination":"restored"}</code></td></tr>
+</tbody></table>
+<p>Use an existing parent directory for new destinations. Copy and archive creation destinations must stay outside the source tree.</p>
+<h2 id="reference">Reference <a class="permalink" href="#reference" aria-label="Link to Reference">#</a></h2>
+<table><thead><tr><th>Released read-only tool</th><th>Main arguments</th></tr></thead><tbody>
+<tr><td><code>wiz_status</code></td><td>Empty object.</td></tr>
+<tr><td><code>spacewiz_scan</code></td><td>Optional <code>path</code> and <code>threads</code>.</td></tr>
+<tr><td><code>searchwiz_search</code></td><td><code>query</code>, optional <code>path</code> and <code>limit</code>.</td></tr>
+<tr><td><code>zipwiz_list</code> / <code>zipwiz_test</code></td><td><code>archive</code>.</td></tr>
+</tbody></table>
+<p>Tool paths must be relative to your configured workspace. McpWiz validates path components and rejects unsafe filesystem entries. Search builds a temporary index for the requested subfolder. Archive calls use supported built-in unencrypted formats. <a href="https://github.com/BatchRouter/McpWiz/blob/main/docs/tools.md">Full tool reference</a> · <a href="https://github.com/BatchRouter/McpWiz/blob/main/docs/design.md">Path model and operation bounds</a></p>
+<h2 id="mcp">MCP development tools <a class="permalink" href="#mcp" aria-label="Link to MCP development tools">#</a></h2>
+<p>These additional read-only calls require a development build of McpWiz. Native tools appear when a compatible backend is configured. <code>benchwiz_read_report</code> reads a file directly. Launch with the same <code>mcpwiz --root PATH</code> interface and consult <code>mcpwiz --help</code> for local overrides such as <code>--grepwiz</code>, <code>--hashwiz</code> or <code>--watchwiz</code>.</p>
+<table><thead><tr><th>Tool</th><th>Example arguments</th></tr></thead><tbody>
+<tr><td><a href="../grepwiz/#mcp"><code>grepwiz_search</code></a></td><td><code>{"pattern":"TODO","path":"src","literal":true,"limit":20}</code></td></tr>
+<tr><td><a href="../hashwiz/#mcp"><code>hashwiz_hash</code></a></td><td><code>{"paths":["notes/meeting-notes.txt"],"algorithm":"sha256"}</code></td></tr>
+<tr><td><a href="../watchwiz/#mcp"><code>watchwiz_watch</code></a></td><td><code>{"path":"notes","duration_ms":1000,"limit":10}</code></td></tr>
+<tr><td><a href="../benchwiz/#mcp"><code>benchwiz_read_report</code></a></td><td><code>{"path":"benchmark.json"}</code></td></tr>
+<tr><td><a href="../copywiz/#mcp"><code>copywiz_sync_preview</code></a></td><td><code>{"source":"notes","destination":"notes-copy","verify":true}</code></td></tr>
+</tbody></table>
+<p>Grep and watch output are bounded by the tool arguments and server policy. Watch covers one directory and its direct children. Sync preview requires separate existing directories and a CopyWiz backend that supports dry-run sync.</p>
+<h2 id="troubleshooting">Troubleshooting <a class="permalink" href="#troubleshooting" aria-label="Link to Troubleshooting">#</a></h2>
+<ul>
+<li><strong>A tool fails with backend unavailable.</strong> Run <code>wiz_status</code>. Install the matching CLI and ensure it is available on an absolute PATH or configure an absolute executable override. Restart your MCP client.</li>
+<li><strong>The server fails to start.</strong> Run <code>mcpwiz --version</code> using the same executable path. Check that <code>--root</code> names an existing directory and that the client launches the server over stdio.</li>
+<li><strong>A tool rejects an input path.</strong> Supply a path relative to the configured workspace. Write tools require fresh destinations and explicit <code>--allow-write</code>.</li>
+</ul>
+</div>
+  </main>
+  <nav class="section-sidebar" aria-label="On this page">
+    <p>On this page</p>
+    <ul><li><a href="#install">Install</a></li><li><a href="#quick-start">Quick start</a></li><li><a href="#recipes">Recipes</a></li><li><a href="#reference">Reference</a></li><li><a href="#mcp">MCP development tools</a></li><li><a href="#troubleshooting">Troubleshooting</a></li></ul>
+  </nav>
+</div>
+
+  <footer class="wiz-chrome wiz-footer" data-wiz-product="docwiz">
+    <div class="wiz-frame wiz-footer-inner">
+      <div class="wiz-footer-identity">
+        <a class="wiz-footer-home" href="../">DocWiz</a>
+        <p>Made by <a href="https://batchrouter.com">BatchRouter</a></p>
+      </div>
+      <div class="wiz-footer-nav">
+        <nav aria-label="Wiz projects">
+          <ul class="wiz-footer-list" role="list"><li><a href="../spacewiz/">SpaceWiz</a></li><li><a href="../searchwiz/">SearchWiz</a></li><li><a href="../copywiz/">CopyWiz</a></li><li><a href="../zipwiz/">ZipWiz</a></li><li><a href="../grepwiz/">GrepWiz</a></li><li><a href="../hashwiz/">HashWiz</a></li><li><a href="../watchwiz/">WatchWiz</a></li><li><a href="../benchwiz/">BenchWiz</a></li><li><a href="../mcpwiz/">McpWiz</a></li><li><a href="../startwiz/">StartWiz</a></li><li><a href="../corewiz/">CoreWiz</a></li></ul>
+        </nav>
+        <nav class="wiz-project-links" aria-label="Site links">
+          <ul class="wiz-footer-list" role="list">
+            <li><a href="https://github.com/BatchRouter/McpWiz">Source</a></li>
+            <li><a href="https://github.com/BatchRouter/McpWiz/issues">Report an issue</a></li>
+            <li><a href="https://github.com/BatchRouter/McpWiz/blob/main/LICENSE">License</a></li>
+            <li><a href="../sitemap.xml">Sitemap</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </footer>
+  <dialog class="search-dialog" aria-label="Search the documentation">
+    <label for="doc-search">Search guides</label>
+    <div class="search-entry">
+      <input id="doc-search" type="search" autocomplete="off" placeholder="Try ‘SHA-256’ or ‘archive’" aria-describedby="search-keys" autofocus>
+      <button class="search-close" type="button">Close</button>
+    </div>
+    <p id="search-summary" role="status"></p>
+    <ol class="search-results"></ol>
+    <p id="search-keys"><kbd>↑</kbd> <kbd>↓</kbd> Navigate <kbd>Enter</kbd> Open <kbd>Esc</kbd> Close</p>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#101820">
+  <title>SearchWiz | Find files by name | DocWiz</title>
+  <meta name="description" content="Index folders you choose and find files from the desktop or a terminal, even while the index is building.">
+  <link rel="canonical" href="https://batchrouter.github.io/DocWiz/searchwiz/">
+  <link rel="icon" href="../assets/mark.png" type="image/png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DocWiz">
+  <meta property="og:title" content="SearchWiz | Find files by name | DocWiz">
+  <meta property="og:description" content="Index folders you choose and find files from the desktop or a terminal, even while the index is building.">
+  <meta property="og:url" content="https://batchrouter.github.io/DocWiz/searchwiz/">
+  <meta property="og:image" content="https://batchrouter.github.io/DocWiz/assets/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="DocWiz documentation for the Wiz file tools">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","about":{"@type":"SoftwareApplication","name":"SearchWiz"},"description":"Index folders you choose and find files from the desktop or a terminal, even while the index is building.","headline":"SearchWiz: Find files by name","isPartOf":{"@type":"WebSite","name":"DocWiz","url":"https://batchrouter.github.io/DocWiz/"},"publisher":{"@type":"Organization","name":"BatchRouter","url":"https://batchrouter.com"},"url":"https://batchrouter.github.io/DocWiz/searchwiz/"}</script>
+  <link rel="stylesheet" href="../assets/wiz-shell.css">
+  <link rel="stylesheet" href="../assets/docwiz.css">
+  <script src="../assets/docwiz.js" defer></script>
+</head>
+<body data-search-index="../assets/search-index.js" style="--accent: #6fe2bd">
+  <header class="wiz-chrome wiz-header" data-wiz-product="docwiz">
+    <a class="wiz-skip" href="#main">Skip to content</a>
+    <nav class="wiz-frame wiz-nav" aria-label="Main navigation">
+      <a class="wiz-brand" href="../">
+        <img src="../assets/mark.png" width="32" height="32" alt="">
+        <span>DocWiz</span>
+      </a>
+      <div class="wiz-nav-links">
+        <a href="../#tools">Wiz tools</a>
+        <a href="https://batchrouter.github.io/StartWiz/">Downloads</a>
+        <a href="https://github.com/BatchRouter/SearchWiz">GitHub</a>
+        <button class="search-launch" type="button" data-search-open hidden>Search <kbd aria-hidden="true">/</kbd></button>
+      </div>
+    </nav>
+  </header>
+  <div class="frame guide-layout">
+  <nav class="tool-sidebar" aria-label="Tool guides">
+    <a class="all-guides" href="../#tools"><span aria-hidden="true">←</span> All tools</a>
+    <ul><li style="--tool: #78e7bb"><a href="../spacewiz/"><span class="tool-dot" aria-hidden="true"></span>SpaceWiz</a></li><li style="--tool: #6fe2bd"><a href="../searchwiz/" aria-current="page"><span class="tool-dot" aria-hidden="true"></span>SearchWiz</a></li><li style="--tool: #ffc46b"><a href="../copywiz/"><span class="tool-dot" aria-hidden="true"></span>CopyWiz</a></li><li style="--tool: #57dcca"><a href="../zipwiz/"><span class="tool-dot" aria-hidden="true"></span>ZipWiz</a></li><li style="--tool: #ffa97e"><a href="../grepwiz/"><span class="tool-dot" aria-hidden="true"></span>GrepWiz</a></li><li style="--tool: #f7d56f"><a href="../hashwiz/"><span class="tool-dot" aria-hidden="true"></span>HashWiz</a></li><li style="--tool: #f79a9a"><a href="../watchwiz/"><span class="tool-dot" aria-hidden="true"></span>WatchWiz</a></li><li style="--tool: #9bdc91"><a href="../benchwiz/"><span class="tool-dot" aria-hidden="true"></span>BenchWiz</a></li><li style="--tool: #8ab8ff"><a href="../mcpwiz/"><span class="tool-dot" aria-hidden="true"></span>McpWiz</a></li><li style="--tool: #f7d56f"><a href="../startwiz/"><span class="tool-dot" aria-hidden="true"></span>StartWiz</a></li><li style="--tool: #82c9ff"><a href="../corewiz/"><span class="tool-dot" aria-hidden="true"></span>CoreWiz</a></li></ul>
+  </nav>
+  <main id="main" class="guide">
+    <p class="breadcrumb"><a href="../">Docs</a><span aria-hidden="true">/</span>SearchWiz</p>
+    <div class="guide-heading">
+      <p class="product-line"><span class="product-mark" aria-hidden="true">SR</span>SearchWiz</p>
+      <h1>Find files by name</h1>
+      <p class="lede">Index folders you choose and find files from the desktop or a terminal, even while the index is building.</p>
+      <div class="actions">
+        <a class="primary" href="#install">Install</a>
+        <a class="quiet-action" href="#quick-start">Quick start</a>
+        <span class="release-label">Released v0.4.0</span>
+      </div>
+    </div>
+    <nav class="mobile-sections" aria-label="On this page">
+      <p>On this page</p>
+      <ul><li><a href="#install">Install</a></li><li><a href="#quick-start">Quick start</a></li><li><a href="#recipes">Recipes</a></li><li><a href="#reference">Reference</a></li><li><a href="#mcp">MCP</a></li><li><a href="#troubleshooting">Troubleshooting</a></li></ul>
+    </nav>
+    <div class="doc-content"><h2 id="install">Install <a class="permalink" href="#install" aria-label="Link to Install">#</a></h2>
+<p><strong>Windows x64.</strong> Run the Setup EXE for Start menu and PATH integration. Open a new PowerShell window afterward. The portable ZIP can run from its extracted folder.</p>
+<p><strong>macOS 12+.</strong> Drag the appropriate DMG app into Applications. The CLI lives in <code>SearchWiz.app/Contents/MacOS/</code>. The <a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.0/install.sh">shell installer</a> also installs the command in <code>~/.local/bin</code>. Verify the script against the release manifest, then run <code>sh ./install.sh --version v0.4.0</code>.</p>
+<p><strong>Linux x64.</strong> Use <code>sudo apt install ./searchwiz-linux-x64.deb</code> or <code>sudo dnf install ./searchwiz-linux-x64.rpm</code>. The native packages include the GNOME search provider.</p>
+<p><a href="https://github.com/BatchRouter/SearchWiz/releases/tag/v0.4.0">Release v0.4.0</a> · <a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.0/SHA256SUMS">SHA-256 manifest</a></p>
+<table><thead><tr><th>Platform</th><th>Downloads</th></tr></thead><tbody>
+<tr><td>Windows x64</td><td><a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.0/searchwiz-windows-x64-setup.exe">Setup</a> · <a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.0/searchwiz-windows-x64-portable.zip">ZIP</a></td></tr>
+<tr><td>macOS Apple Silicon</td><td><a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.0/searchwiz-macos-apple-silicon.dmg">DMG</a> · <a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.0/searchwiz-macos-apple-silicon.tar.gz">Archive</a></td></tr>
+<tr><td>macOS Intel</td><td><a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.0/searchwiz-macos-intel.dmg">DMG</a> · <a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.0/searchwiz-macos-intel.tar.gz">Archive</a></td></tr>
+<tr><td>Linux x64</td><td><a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.0/searchwiz-linux-x64.deb">DEB</a> · <a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.0/searchwiz-linux-x64.rpm">RPM</a> · <a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.0/searchwiz-linux-x64.tar.gz">Archive</a></td></tr>
+</tbody></table>
+<h3 id="verify-download">Verify a download <a class="permalink" href="#verify-download" aria-label="Link to Verify a download">#</a></h3>
+<p>Run the line for your OS in the download folder, using the filename you actually downloaded. Compare the full result with the entry for that filename in the manifest. Re-download any file whose checksum differs.</p>
+<p><strong>Windows (PowerShell)</strong></p>
+<pre><code class="language-powershell">Get-FileHash -Algorithm SHA256 .\searchwiz-windows-x64-setup.exe
+</code></pre>
+<p><strong>macOS</strong></p>
+<pre><code class="language-sh">shasum -a 256 ./searchwiz-macos-apple-silicon.dmg
+</code></pre>
+<p><strong>Linux</strong></p>
+<pre><code class="language-sh">sha256sum ./searchwiz-linux-x64.deb
+</code></pre>
+<h2 id="quick-start">Quick start <a class="permalink" href="#quick-start" aria-label="Link to Quick start">#</a></h2>
+<p>In the desktop app, pick the folders to index, choose <strong>Start indexing</strong>, and type part of a filename or folder name. The desktop and terminal share the same per-user index. The index records names and paths, with <a href="../grepwiz/">GrepWiz</a> available for content searches.</p>
+<p>In a terminal, index a source first. <code>index</code> sets the saved roots, so pass every folder you want to keep searching.</p>
+<pre><code class="language-powershell">srw index (Join-Path $env:USERPROFILE 'Documents')
+srw search "report" --limit 10
+srw status
+</code></pre>
+<pre><code class="language-sh">srw index "$HOME/Documents"
+srw search "report" --limit 10
+srw status
+</code></pre>
+<h2 id="recipes">Recipes <a class="permalink" href="#recipes" aria-label="Link to Recipes">#</a></h2>
+<h3 id="json-results">Consume the matching paths <a class="permalink" href="#json-results" aria-label="Link to Consume the matching paths">#</a></h3>
+<pre><code class="language-sh">srw --json search "invoice" --limit 25
+</code></pre>
+<p>Use JSON for scripts that need to distinguish a filename from output formatting. Quote search text containing spaces. Run <code>srw roots</code> to check which folders are represented.</p>
+<h3 id="index-storage">Move or compact the local index <a class="permalink" href="#index-storage" aria-label="Link to Move or compact the local index">#</a></h3>
+<p>From a directory where you want to keep the index, run these commands or select <strong>Settings → Index storage</strong>. Keep the index on a local disk even if a search source is on a share.</p>
+<pre><code class="language-sh">srw storage show
+srw storage move ./search-index
+srw storage compact
+</code></pre>
+<p><code>srw storage move --default</code> returns the index to the default location. Compaction may need temporary free space on the index drive.</p>
+<h3 id="result-kinds">Filter by file or folder · development <a class="permalink" href="#result-kinds" aria-label="Link to Filter by file or folder · development">#</a></h3>
+<p>Choose <strong>All</strong>, <strong>Files</strong> or <strong>Folders</strong> in the desktop results to narrow the current filename query. In the development terminal command, use <code>--kind file</code> or <code>--kind folder</code>.</p>
+<pre><code class="language-sh">srw search "report" --kind file
+srw --json search "report" --kind folder --limit 25
+</code></pre>
+<p>Omit the option for all result kinds. JSON continues to use <code>"directory"</code> as the kind value for folders.</p>
+<h3 id="settings-search">Find a setting · development <a class="permalink" href="#settings-search" aria-label="Link to Find a setting · development">#</a></h3>
+<p>Press Ctrl+, (Cmd+, on macOS) to open Settings. With Settings open, press Ctrl+F (Cmd+F on macOS) and type a term to find a matching setting.</p>
+<h3 id="index-progress">Watch indexing progress · development <a class="permalink" href="#index-progress" aria-label="Link to Watch indexing progress · development">#</a></h3>
+<p>The development CLI adds opt-in progress on standard error for <code>index</code> and <code>rebuild</code>. A JSON command still writes a single value on standard output.</p>
+<pre><code class="language-sh">srw --json rebuild --progress
+</code></pre>
+<h2 id="reference">Reference <a class="permalink" href="#reference" aria-label="Link to Reference">#</a></h2>
+<table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>srw roots</code> / <code>srw roots suggested</code></td><td>List saved or suggested roots.</td></tr>
+<tr><td><code>srw rebuild</code></td><td>Refresh the index using saved roots.</td></tr>
+<tr><td><code>srw background</code></td><td>Update the index as folders change while this command runs.</td></tr>
+<tr><td><code>srw startup status</code> / <code>srw startup enable</code> / <code>srw startup disable</code></td><td>Inspect or change the indexer's sign-in startup.</td></tr>
+<tr><td><code>searchwiz-cli</code> / <code>srw</code></td><td>Equivalent commands. The packages keep the old FindWiz aliases <code>findwiz-cli</code> and <code>fwz</code>.</td></tr>
+</tbody></table>
+<p><a href="https://batchrouter.github.io/SearchWiz/#demo">Official site and demo</a> · <a href="https://github.com/BatchRouter/SearchWiz/blob/main/docs/windows-search.md">Windows quick search</a> · <a href="https://github.com/BatchRouter/SearchWiz/blob/main/docs/performance.md">Performance methodology</a></p>
+<h2 id="mcp">MCP <a class="permalink" href="#mcp" aria-label="Link to MCP">#</a></h2>
+<p>Configure <a href="../mcpwiz/#quick-start">McpWiz</a> with the SearchWiz CLI installed. Call <code>searchwiz_search</code> with <code>{"query":"invoice","path":"Documents","limit":10}</code>. It builds a temporary index for the requested workspace subtree and returns relative paths.</p>
+<h2 id="troubleshooting">Troubleshooting <a class="permalink" href="#troubleshooting" aria-label="Link to Troubleshooting">#</a></h2>
+<ul>
+<li><strong>Results are missing.</strong> Confirm <code>srw roots</code> includes the folder, run <code>srw status</code> and reconnect any offline drives. Consult the desktop footer for paths skipped during indexing.</li>
+<li><strong><code>srw</code> cannot be found.</strong> Restart the shell after setup. For an extracted archive, run the CLI directly from the extracted location. A shell install typically links it into <code>~/.local/bin</code>.</li>
+<li><strong>Upgrading from FindWiz.</strong> Quit the legacy desktop and stop old <code>fwz background</code> jobs first. SearchWiz reopens legacy settings and custom index locations. Use the same install route to preserve integration. <a href="https://github.com/BatchRouter/SearchWiz#upgrade-from-findwiz">Upgrade instructions</a></li>
+</ul>
+</div>
+  </main>
+  <nav class="section-sidebar" aria-label="On this page">
+    <p>On this page</p>
+    <ul><li><a href="#install">Install</a></li><li><a href="#quick-start">Quick start</a></li><li><a href="#recipes">Recipes</a></li><li><a href="#reference">Reference</a></li><li><a href="#mcp">MCP</a></li><li><a href="#troubleshooting">Troubleshooting</a></li></ul>
+  </nav>
+</div>
+
+  <footer class="wiz-chrome wiz-footer" data-wiz-product="docwiz">
+    <div class="wiz-frame wiz-footer-inner">
+      <div class="wiz-footer-identity">
+        <a class="wiz-footer-home" href="../">DocWiz</a>
+        <p>Made by <a href="https://batchrouter.com">BatchRouter</a></p>
+      </div>
+      <div class="wiz-footer-nav">
+        <nav aria-label="Wiz projects">
+          <ul class="wiz-footer-list" role="list"><li><a href="../spacewiz/">SpaceWiz</a></li><li><a href="../searchwiz/">SearchWiz</a></li><li><a href="../copywiz/">CopyWiz</a></li><li><a href="../zipwiz/">ZipWiz</a></li><li><a href="../grepwiz/">GrepWiz</a></li><li><a href="../hashwiz/">HashWiz</a></li><li><a href="../watchwiz/">WatchWiz</a></li><li><a href="../benchwiz/">BenchWiz</a></li><li><a href="../mcpwiz/">McpWiz</a></li><li><a href="../startwiz/">StartWiz</a></li><li><a href="../corewiz/">CoreWiz</a></li></ul>
+        </nav>
+        <nav class="wiz-project-links" aria-label="Site links">
+          <ul class="wiz-footer-list" role="list">
+            <li><a href="https://github.com/BatchRouter/SearchWiz">Source</a></li>
+            <li><a href="https://github.com/BatchRouter/SearchWiz/issues">Report an issue</a></li>
+            <li><a href="https://github.com/BatchRouter/SearchWiz/blob/main/LICENSE">License</a></li>
+            <li><a href="../sitemap.xml">Sitemap</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </footer>
+  <dialog class="search-dialog" aria-label="Search the documentation">
+    <label for="doc-search">Search guides</label>
+    <div class="search-entry">
+      <input id="doc-search" type="search" autocomplete="off" placeholder="Try ‘SHA-256’ or ‘archive’" aria-describedby="search-keys" autofocus>
+      <button class="search-close" type="button">Close</button>
+    </div>
+    <p id="search-summary" role="status"></p>
+    <ol class="search-results"></ol>
+    <p id="search-keys"><kbd>↑</kbd> <kbd>↓</kbd> Navigate <kbd>Enter</kbd> Open <kbd>Esc</kbd> Close</p>
+  </dialog>
+</body>
+</html>

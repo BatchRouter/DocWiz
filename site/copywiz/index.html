@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#101820">
+  <title>CopyWiz | Copy and verify files | DocWiz</title>
+  <meta name="description" content="Move a working copy across drives or filesystems with content verification and a transfer report.">
+  <link rel="canonical" href="https://batchrouter.github.io/DocWiz/copywiz/">
+  <link rel="icon" href="../assets/mark.png" type="image/png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DocWiz">
+  <meta property="og:title" content="CopyWiz | Copy and verify files | DocWiz">
+  <meta property="og:description" content="Move a working copy across drives or filesystems with content verification and a transfer report.">
+  <meta property="og:url" content="https://batchrouter.github.io/DocWiz/copywiz/">
+  <meta property="og:image" content="https://batchrouter.github.io/DocWiz/assets/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="DocWiz documentation for the Wiz file tools">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","about":{"@type":"SoftwareApplication","name":"CopyWiz"},"description":"Move a working copy across drives or filesystems with content verification and a transfer report.","headline":"CopyWiz: Copy and verify files","isPartOf":{"@type":"WebSite","name":"DocWiz","url":"https://batchrouter.github.io/DocWiz/"},"publisher":{"@type":"Organization","name":"BatchRouter","url":"https://batchrouter.com"},"url":"https://batchrouter.github.io/DocWiz/copywiz/"}</script>
+  <link rel="stylesheet" href="../assets/wiz-shell.css">
+  <link rel="stylesheet" href="../assets/docwiz.css">
+  <script src="../assets/docwiz.js" defer></script>
+</head>
+<body data-search-index="../assets/search-index.js" style="--accent: #ffc46b">
+  <header class="wiz-chrome wiz-header" data-wiz-product="docwiz">
+    <a class="wiz-skip" href="#main">Skip to content</a>
+    <nav class="wiz-frame wiz-nav" aria-label="Main navigation">
+      <a class="wiz-brand" href="../">
+        <img src="../assets/mark.png" width="32" height="32" alt="">
+        <span>DocWiz</span>
+      </a>
+      <div class="wiz-nav-links">
+        <a href="../#tools">Wiz tools</a>
+        <a href="https://batchrouter.github.io/StartWiz/">Downloads</a>
+        <a href="https://github.com/BatchRouter/CopyWiz">GitHub</a>
+        <button class="search-launch" type="button" data-search-open hidden>Search <kbd aria-hidden="true">/</kbd></button>
+      </div>
+    </nav>
+  </header>
+  <div class="frame guide-layout">
+  <nav class="tool-sidebar" aria-label="Tool guides">
+    <a class="all-guides" href="../#tools"><span aria-hidden="true">←</span> All tools</a>
+    <ul><li style="--tool: #78e7bb"><a href="../spacewiz/"><span class="tool-dot" aria-hidden="true"></span>SpaceWiz</a></li><li style="--tool: #6fe2bd"><a href="../searchwiz/"><span class="tool-dot" aria-hidden="true"></span>SearchWiz</a></li><li style="--tool: #ffc46b"><a href="../copywiz/" aria-current="page"><span class="tool-dot" aria-hidden="true"></span>CopyWiz</a></li><li style="--tool: #57dcca"><a href="../zipwiz/"><span class="tool-dot" aria-hidden="true"></span>ZipWiz</a></li><li style="--tool: #ffa97e"><a href="../grepwiz/"><span class="tool-dot" aria-hidden="true"></span>GrepWiz</a></li><li style="--tool: #f7d56f"><a href="../hashwiz/"><span class="tool-dot" aria-hidden="true"></span>HashWiz</a></li><li style="--tool: #f79a9a"><a href="../watchwiz/"><span class="tool-dot" aria-hidden="true"></span>WatchWiz</a></li><li style="--tool: #9bdc91"><a href="../benchwiz/"><span class="tool-dot" aria-hidden="true"></span>BenchWiz</a></li><li style="--tool: #8ab8ff"><a href="../mcpwiz/"><span class="tool-dot" aria-hidden="true"></span>McpWiz</a></li><li style="--tool: #f7d56f"><a href="../startwiz/"><span class="tool-dot" aria-hidden="true"></span>StartWiz</a></li><li style="--tool: #82c9ff"><a href="../corewiz/"><span class="tool-dot" aria-hidden="true"></span>CoreWiz</a></li></ul>
+  </nav>
+  <main id="main" class="guide">
+    <p class="breadcrumb"><a href="../">Docs</a><span aria-hidden="true">/</span>CopyWiz</p>
+    <div class="guide-heading">
+      <p class="product-line"><span class="product-mark" aria-hidden="true">CW</span>CopyWiz</p>
+      <h1>Copy and verify files</h1>
+      <p class="lede">Move a working copy across drives or filesystems with content verification and a transfer report.</p>
+      <div class="actions">
+        <a class="primary" href="#install">Install</a>
+        <a class="quiet-action" href="#quick-start">Quick start</a>
+        <span class="release-label">Released v0.4.0</span>
+      </div>
+    </div>
+    <nav class="mobile-sections" aria-label="On this page">
+      <p>On this page</p>
+      <ul><li><a href="#install">Install</a></li><li><a href="#quick-start">Quick start</a></li><li><a href="#recipes">Recipes</a></li><li><a href="#reference">Reference</a></li><li><a href="#mcp">MCP</a></li><li><a href="#troubleshooting">Troubleshooting</a></li></ul>
+    </nav>
+    <div class="doc-content"><h2 id="install">Install <a class="permalink" href="#install" aria-label="Link to Install">#</a></h2>
+<p><strong>Windows.</strong> Run the Setup EXE for a per-user install, or use the ZIP and run <code>.\cwz.exe --help</code> from the extracted directory. Open a fresh PowerShell window after Setup updates PATH.</p>
+<p><strong>macOS 11+.</strong> Open the Universal DMG and run the enclosed package, or install the PKG directly. The package installs in <code>/usr/local</code> and can request administrator authorization.</p>
+<p><strong>Linux.</strong> Use <code>sudo apt install ./copywiz-linux-x64.deb</code> or <code>sudo dnf install ./copywiz-linux-x64.rpm</code>. On ARM64 use the package with <code>arm64</code> in its name.</p>
+<p><a href="https://github.com/BatchRouter/CopyWiz/releases/tag/v0.4.0">Release v0.4.0</a> · <a href="https://github.com/BatchRouter/CopyWiz/releases/download/v0.4.0/SHA256SUMS">SHA-256 manifest</a></p>
+<table><thead><tr><th>Platform</th><th>Downloads</th></tr></thead><tbody>
+<tr><td>Windows x64</td><td><a href="https://github.com/BatchRouter/CopyWiz/releases/download/v0.4.0/copywiz-windows-x64-setup.exe">Setup</a> · <a href="https://github.com/BatchRouter/CopyWiz/releases/download/v0.4.0/copywiz-windows-x64.zip">ZIP</a></td></tr>
+<tr><td>Windows ARM64</td><td><a href="https://github.com/BatchRouter/CopyWiz/releases/download/v0.4.0/copywiz-windows-arm64-setup.exe">Setup</a> · <a href="https://github.com/BatchRouter/CopyWiz/releases/download/v0.4.0/copywiz-windows-arm64.zip">ZIP</a></td></tr>
+<tr><td>macOS Universal</td><td><a href="https://github.com/BatchRouter/CopyWiz/releases/download/v0.4.0/copywiz-macos-universal.dmg">DMG</a> · <a href="https://github.com/BatchRouter/CopyWiz/releases/download/v0.4.0/copywiz-macos-universal.pkg">PKG</a> · <a href="https://github.com/BatchRouter/CopyWiz/releases/download/v0.4.0/copywiz-macos-universal.tar.gz">Archive</a></td></tr>
+<tr><td>Linux x64</td><td><a href="https://github.com/BatchRouter/CopyWiz/releases/download/v0.4.0/copywiz-linux-x64.deb">DEB</a> · <a href="https://github.com/BatchRouter/CopyWiz/releases/download/v0.4.0/copywiz-linux-x64.rpm">RPM</a> · <a href="https://github.com/BatchRouter/CopyWiz/releases/download/v0.4.0/copywiz-linux-x64.tar.gz">Archive</a></td></tr>
+<tr><td>Linux ARM64</td><td><a href="https://github.com/BatchRouter/CopyWiz/releases/download/v0.4.0/copywiz-linux-arm64.deb">DEB</a> · <a href="https://github.com/BatchRouter/CopyWiz/releases/download/v0.4.0/copywiz-linux-arm64.rpm">RPM</a> · <a href="https://github.com/BatchRouter/CopyWiz/releases/download/v0.4.0/copywiz-linux-arm64.tar.gz">Archive</a></td></tr>
+</tbody></table>
+<h3 id="verify-download">Verify a download <a class="permalink" href="#verify-download" aria-label="Link to Verify a download">#</a></h3>
+<p>Run the line for your OS in the download folder, using the filename you actually downloaded. Compare the full result with the entry for that filename in the manifest. Re-download any file whose checksum differs.</p>
+<p><strong>Windows (PowerShell)</strong></p>
+<pre><code class="language-powershell">Get-FileHash -Algorithm SHA256 .\copywiz-windows-x64-setup.exe
+</code></pre>
+<p><strong>macOS</strong></p>
+<pre><code class="language-sh">shasum -a 256 ./copywiz-macos-universal.dmg
+</code></pre>
+<p><strong>Linux</strong></p>
+<pre><code class="language-sh">sha256sum ./copywiz-linux-x64.deb
+</code></pre>
+<h2 id="quick-start">Quick start <a class="permalink" href="#quick-start" aria-label="Link to Quick start">#</a></h2>
+<p>In the directory containing an existing <code>Photos</code> folder, choose a fresh destination. The source folder contents go directly into the destination. The final report counts verified files and mismatches.</p>
+<pre><code class="language-sh">cwz copy --verify ./Photos ./Photos-verified
+</code></pre>
+<p>PowerShell accepts the same relative paths. The executable names <code>cwz</code> and <code>copywiz</code> are equivalent.</p>
+<h2 id="recipes">Recipes <a class="permalink" href="#recipes" aria-label="Link to Recipes">#</a></h2>
+<h3 id="copy-report">Check the storage and keep a report <a class="permalink" href="#copy-report" aria-label="Link to Check the storage and keep a report">#</a></h3>
+<pre><code class="language-sh">cwz media ./Photos
+cwz copy --verify --json ./Photos ./Photos-report &gt; copy-report.json
+</code></pre>
+<p><code>media</code> reports best-effort storage detection. CopyWiz chooses an available copy path based on the source, destination and options. Content verification compares regular-file BLAKE3 hashes. Keep the report to inspect errors and metadata notices.</p>
+<h3 id="sync-preview">Preview an additive sync · development <a class="permalink" href="#sync-preview" aria-label="Link to Preview an additive sync · development">#</a></h3>
+<p>The development CLI adds <code>sync</code> for directory trees. A dry run calculates the copy plan without modifying either tree. <code>--verify</code> compares contents before skipping files and verifies completed writes. Destination-only entries are kept.</p>
+<pre><code class="language-sh">cwz sync --dry-run --verify --json ./Photos ./Photos-verified
+cwz sync --verify ./Photos ./Photos-verified
+</code></pre>
+<p>By default, sync skips files with the same size and modification time. Check <code>files_to_copy</code>, <code>files_unchanged</code> and <code>errors_total</code> in the dry-run JSON before applying a sync.</p>
+<h2 id="reference">Reference <a class="permalink" href="#reference" aria-label="Link to Reference">#</a></h2>
+<table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>cwz copy SRC DST</code></td><td>Copy a file or directory. Use <code>--verify</code> for content verification or <code>--json</code> for a machine-readable summary.</td></tr>
+<tr><td><code>cwz media PATH</code></td><td>Show best-effort storage characteristics.</td></tr>
+<tr><td><code>cwz copy --progress SRC DST</code></td><td>Development. Request progress on standard error. JSON output remains on standard output.</td></tr>
+<tr><td><code>cwz copy --help</code></td><td>Development. Show help for the copy subcommand.</td></tr>
+</tbody></table>
+<p>Copies preserve supported timestamps and permissions. Review the report for differences involving owners, Windows ACLs, hard links and extended attributes. <a href="https://github.com/BatchRouter/CopyWiz#features">Metadata support and Rust/C integration</a> · <a href="https://batchrouter.github.io/CopyWiz/research.html">Benchmarks and reproducible workloads</a></p>
+<h2 id="mcp">MCP <a class="permalink" href="#mcp" aria-label="Link to MCP">#</a></h2>
+<p>With <a href="../mcpwiz/#quick-start">McpWiz</a> started using <code>--allow-write</code>, call <code>copywiz_copy</code> with <code>{"source":"Photos","destination":"Photos-verified","verify":true}</code>. Use a new destination outside the source tree with an existing parent. Development McpWiz can also expose a read-only <code>copywiz_sync_preview</code> when its CopyWiz backend supports sync.</p>
+<h2 id="troubleshooting">Troubleshooting <a class="permalink" href="#troubleshooting" aria-label="Link to Troubleshooting">#</a></h2>
+<ul>
+<li><strong>Verification reports a mismatch.</strong> Review the error path, check for a changing source or storage errors, then retry with a stable source and fresh target.</li>
+<li><strong>Metadata differs.</strong> Check the target filesystem's capabilities. The report can contain metadata notices even when the file bytes verify.</li>
+<li><strong>An operand starts with a dash.</strong> The development parser accepts <code>cwz copy -- -source.txt -destination.txt</code>. For older shells or releases, an explicit path like <code>./-source.txt</code> avoids interpreting the name as an option.</li>
+</ul>
+</div>
+  </main>
+  <nav class="section-sidebar" aria-label="On this page">
+    <p>On this page</p>
+    <ul><li><a href="#install">Install</a></li><li><a href="#quick-start">Quick start</a></li><li><a href="#recipes">Recipes</a></li><li><a href="#reference">Reference</a></li><li><a href="#mcp">MCP</a></li><li><a href="#troubleshooting">Troubleshooting</a></li></ul>
+  </nav>
+</div>
+
+  <footer class="wiz-chrome wiz-footer" data-wiz-product="docwiz">
+    <div class="wiz-frame wiz-footer-inner">
+      <div class="wiz-footer-identity">
+        <a class="wiz-footer-home" href="../">DocWiz</a>
+        <p>Made by <a href="https://batchrouter.com">BatchRouter</a></p>
+      </div>
+      <div class="wiz-footer-nav">
+        <nav aria-label="Wiz projects">
+          <ul class="wiz-footer-list" role="list"><li><a href="../spacewiz/">SpaceWiz</a></li><li><a href="../searchwiz/">SearchWiz</a></li><li><a href="../copywiz/">CopyWiz</a></li><li><a href="../zipwiz/">ZipWiz</a></li><li><a href="../grepwiz/">GrepWiz</a></li><li><a href="../hashwiz/">HashWiz</a></li><li><a href="../watchwiz/">WatchWiz</a></li><li><a href="../benchwiz/">BenchWiz</a></li><li><a href="../mcpwiz/">McpWiz</a></li><li><a href="../startwiz/">StartWiz</a></li><li><a href="../corewiz/">CoreWiz</a></li></ul>
+        </nav>
+        <nav class="wiz-project-links" aria-label="Site links">
+          <ul class="wiz-footer-list" role="list">
+            <li><a href="https://github.com/BatchRouter/CopyWiz">Source</a></li>
+            <li><a href="https://github.com/BatchRouter/CopyWiz/issues">Report an issue</a></li>
+            <li><a href="https://github.com/BatchRouter/CopyWiz/blob/main/LICENSE">License</a></li>
+            <li><a href="../sitemap.xml">Sitemap</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </footer>
+  <dialog class="search-dialog" aria-label="Search the documentation">
+    <label for="doc-search">Search guides</label>
+    <div class="search-entry">
+      <input id="doc-search" type="search" autocomplete="off" placeholder="Try ‘SHA-256’ or ‘archive’" aria-describedby="search-keys" autofocus>
+      <button class="search-close" type="button">Close</button>
+    </div>
+    <p id="search-summary" role="status"></p>
+    <ol class="search-results"></ol>
+    <p id="search-keys"><kbd>↑</kbd> <kbd>↓</kbd> Navigate <kbd>Enter</kbd> Open <kbd>Esc</kbd> Close</p>
+  </dialog>
+</body>
+</html>

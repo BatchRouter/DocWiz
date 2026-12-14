@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#101820">
+  <title>SpaceWiz | See what fills your drive | DocWiz</title>
+  <meta name="description" content="Explore a live disk map, review caches and installed apps, or scan a folder from your terminal.">
+  <link rel="canonical" href="https://batchrouter.github.io/DocWiz/spacewiz/">
+  <link rel="icon" href="../assets/mark.png" type="image/png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DocWiz">
+  <meta property="og:title" content="SpaceWiz | See what fills your drive | DocWiz">
+  <meta property="og:description" content="Explore a live disk map, review caches and installed apps, or scan a folder from your terminal.">
+  <meta property="og:url" content="https://batchrouter.github.io/DocWiz/spacewiz/">
+  <meta property="og:image" content="https://batchrouter.github.io/DocWiz/assets/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="DocWiz documentation for the Wiz file tools">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","about":{"@type":"SoftwareApplication","name":"SpaceWiz"},"description":"Explore a live disk map, review caches and installed apps, or scan a folder from your terminal.","headline":"SpaceWiz: See what fills your drive","isPartOf":{"@type":"WebSite","name":"DocWiz","url":"https://batchrouter.github.io/DocWiz/"},"publisher":{"@type":"Organization","name":"BatchRouter","url":"https://batchrouter.com"},"url":"https://batchrouter.github.io/DocWiz/spacewiz/"}</script>
+  <link rel="stylesheet" href="../assets/wiz-shell.css">
+  <link rel="stylesheet" href="../assets/docwiz.css">
+  <script src="../assets/docwiz.js" defer></script>
+</head>
+<body data-search-index="../assets/search-index.js" style="--accent: #78e7bb">
+  <header class="wiz-chrome wiz-header" data-wiz-product="docwiz">
+    <a class="wiz-skip" href="#main">Skip to content</a>
+    <nav class="wiz-frame wiz-nav" aria-label="Main navigation">
+      <a class="wiz-brand" href="../">
+        <img src="../assets/mark.png" width="32" height="32" alt="">
+        <span>DocWiz</span>
+      </a>
+      <div class="wiz-nav-links">
+        <a href="../#tools">Wiz tools</a>
+        <a href="https://batchrouter.github.io/StartWiz/">Downloads</a>
+        <a href="https://github.com/BatchRouter/SpaceWiz">GitHub</a>
+        <button class="search-launch" type="button" data-search-open hidden>Search <kbd aria-hidden="true">/</kbd></button>
+      </div>
+    </nav>
+  </header>
+  <div class="frame guide-layout">
+  <nav class="tool-sidebar" aria-label="Tool guides">
+    <a class="all-guides" href="../#tools"><span aria-hidden="true">←</span> All tools</a>
+    <ul><li style="--tool: #78e7bb"><a href="../spacewiz/" aria-current="page"><span class="tool-dot" aria-hidden="true"></span>SpaceWiz</a></li><li style="--tool: #6fe2bd"><a href="../searchwiz/"><span class="tool-dot" aria-hidden="true"></span>SearchWiz</a></li><li style="--tool: #ffc46b"><a href="../copywiz/"><span class="tool-dot" aria-hidden="true"></span>CopyWiz</a></li><li style="--tool: #57dcca"><a href="../zipwiz/"><span class="tool-dot" aria-hidden="true"></span>ZipWiz</a></li><li style="--tool: #ffa97e"><a href="../grepwiz/"><span class="tool-dot" aria-hidden="true"></span>GrepWiz</a></li><li style="--tool: #f7d56f"><a href="../hashwiz/"><span class="tool-dot" aria-hidden="true"></span>HashWiz</a></li><li style="--tool: #f79a9a"><a href="../watchwiz/"><span class="tool-dot" aria-hidden="true"></span>WatchWiz</a></li><li style="--tool: #9bdc91"><a href="../benchwiz/"><span class="tool-dot" aria-hidden="true"></span>BenchWiz</a></li><li style="--tool: #8ab8ff"><a href="../mcpwiz/"><span class="tool-dot" aria-hidden="true"></span>McpWiz</a></li><li style="--tool: #f7d56f"><a href="../startwiz/"><span class="tool-dot" aria-hidden="true"></span>StartWiz</a></li><li style="--tool: #82c9ff"><a href="../corewiz/"><span class="tool-dot" aria-hidden="true"></span>CoreWiz</a></li></ul>
+  </nav>
+  <main id="main" class="guide">
+    <p class="breadcrumb"><a href="../">Docs</a><span aria-hidden="true">/</span>SpaceWiz</p>
+    <div class="guide-heading">
+      <p class="product-line"><span class="product-mark" aria-hidden="true">SZ</span>SpaceWiz</p>
+      <h1>See what fills your drive</h1>
+      <p class="lede">Explore a live disk map, review caches and installed apps, or scan a folder from your terminal.</p>
+      <div class="actions">
+        <a class="primary" href="#install">Install</a>
+        <a class="quiet-action" href="#quick-start">Quick start</a>
+        <span class="release-label">Released v0.6.0</span>
+      </div>
+    </div>
+    <nav class="mobile-sections" aria-label="On this page">
+      <p>On this page</p>
+      <ul><li><a href="#install">Install</a></li><li><a href="#quick-start">Quick start</a></li><li><a href="#recipes">Recipes</a></li><li><a href="#reference">Reference</a></li><li><a href="#mcp">MCP</a></li><li><a href="#troubleshooting">Troubleshooting</a></li></ul>
+    </nav>
+    <div class="doc-content"><h2 id="install">Install <a class="permalink" href="#install" aria-label="Link to Install">#</a></h2>
+<p><strong>Windows x64.</strong> Run Setup for the app, Start menu shortcut and terminal scanner on your user PATH. The portable ZIP runs from its extracted folder.</p>
+<p><strong>macOS.</strong> Open the DMG for your processor and drag SpaceWiz into Applications. For the desktop app and terminal links together, download and verify the <a href="https://github.com/BatchRouter/SpaceWiz/releases/download/v0.6.0/install.sh">shell installer</a>, then run <code>sh ./install.sh --version v0.6.0</code>.</p>
+<p><strong>Linux x64.</strong> Use <code>sudo apt install ./spacewiz-linux-x64.deb</code> on Debian or Ubuntu or <code>sudo dnf install ./spacewiz-linux-x64.rpm</code> on Fedora. The portable archive includes the desktop executable and scanner. The published Linux archive uses Ubuntu 24.04 as its build baseline.</p>
+<p><a href="https://github.com/BatchRouter/SpaceWiz/releases/tag/v0.6.0">Release v0.6.0</a> · <a href="https://github.com/BatchRouter/SpaceWiz/releases/download/v0.6.0/SHA256SUMS.txt">SHA-256 manifest</a></p>
+<table><thead><tr><th>Platform</th><th>Downloads</th></tr></thead><tbody>
+<tr><td>Windows x64</td><td><a href="https://github.com/BatchRouter/SpaceWiz/releases/download/v0.6.0/spacewiz-windows-x64-setup.exe">Setup</a> · <a href="https://github.com/BatchRouter/SpaceWiz/releases/download/v0.6.0/spacewiz-x86_64-pc-windows-msvc.zip">ZIP</a></td></tr>
+<tr><td>macOS Apple Silicon</td><td><a href="https://github.com/BatchRouter/SpaceWiz/releases/download/v0.6.0/spacewiz-macos-apple-silicon.dmg">DMG</a> · <a href="https://github.com/BatchRouter/SpaceWiz/releases/download/v0.6.0/spacewiz-aarch64-apple-darwin.tar.gz">Archive</a></td></tr>
+<tr><td>macOS Intel</td><td><a href="https://github.com/BatchRouter/SpaceWiz/releases/download/v0.6.0/spacewiz-macos-intel.dmg">DMG</a> · <a href="https://github.com/BatchRouter/SpaceWiz/releases/download/v0.6.0/spacewiz-x86_64-apple-darwin.tar.gz">Archive</a></td></tr>
+<tr><td>Linux x64</td><td><a href="https://github.com/BatchRouter/SpaceWiz/releases/download/v0.6.0/spacewiz-linux-x64.deb">DEB</a> · <a href="https://github.com/BatchRouter/SpaceWiz/releases/download/v0.6.0/spacewiz-linux-x64.rpm">RPM</a> · <a href="https://github.com/BatchRouter/SpaceWiz/releases/download/v0.6.0/spacewiz-x86_64-unknown-linux-gnu.tar.gz">Archive</a></td></tr>
+</tbody></table>
+<h3 id="verify-download">Verify a download <a class="permalink" href="#verify-download" aria-label="Link to Verify a download">#</a></h3>
+<p>Run the line for your OS in the download folder, using the filename you actually downloaded. Compare the full result with the entry for that filename in the manifest. Re-download any file whose checksum differs.</p>
+<p><strong>Windows (PowerShell)</strong></p>
+<pre><code class="language-powershell">Get-FileHash -Algorithm SHA256 .\spacewiz-windows-x64-setup.exe
+</code></pre>
+<p><strong>macOS</strong></p>
+<pre><code class="language-sh">shasum -a 256 ./spacewiz-macos-apple-silicon.dmg
+</code></pre>
+<p><strong>Linux</strong></p>
+<pre><code class="language-sh">sha256sum ./spacewiz-linux-x64.deb
+</code></pre>
+<h2 id="quick-start">Quick start <a class="permalink" href="#quick-start" aria-label="Link to Quick start">#</a></h2>
+<p>Open <strong>SpaceWiz</strong>, then choose a drive card or <strong>New scan</strong> and pick a folder. Click the largest tile in <strong>Map</strong> to open that folder. Switch to <strong>List</strong> for entries that take up little or no visible space, including empty files and skipped links. <strong>Find</strong> searches the scan and <strong>Filter this folder</strong> narrows the current folder.</p>
+<p>Scan a home folder from a new terminal. In v0.6.0 the scanner emits a line-based summary including apparent bytes, counts and scan errors.</p>
+<pre><code class="language-powershell">swz $env:USERPROFILE
+</code></pre>
+<pre><code class="language-sh">swz "$HOME"
+</code></pre>
+<h2 id="recipes">Recipes <a class="permalink" href="#recipes" aria-label="Link to Recipes">#</a></h2>
+<h3 id="review-caches">Review space before cleaning <a class="permalink" href="#review-caches" aria-label="Link to Review space before cleaning">#</a></h3>
+<p>Open <strong>Cleaner</strong>, preview the recognized cache and temporary-file groups, and select what to clear. Review the paths and byte counts first. Browser profiles appear separately, and shader or download caches can be rebuilt by their applications. Use <strong>Installed apps</strong> to compare known sizes and review how the OS would uninstall each app. <a href="https://github.com/BatchRouter/SpaceWiz#features">Cache locations and app removal details</a></p>
+<h3 id="settings-search">Find a setting · development <a class="permalink" href="#settings-search" aria-label="Link to Find a setting · development">#</a></h3>
+<p>Press Ctrl+, (Cmd+, on macOS) to open Settings. With Settings open, press Ctrl+F (Cmd+F on macOS) and type a term to find a matching setting. In the main Explorer, Ctrl+F still focuses the current folder's filter.</p>
+<h3 id="scan-network">Scan mounted folders <a class="permalink" href="#scan-network" aria-label="Link to Scan mounted folders">#</a></h3>
+<p>On Windows, enter a UNC location such as <code>\\NAS\Media</code>. On macOS or Linux, mount the share through your operating system and choose its mount directory. The scanner normally skips nested filesystem boundaries in summary mode. Include them explicitly only when you want those files in the result.</p>
+<pre><code class="language-sh">swz --cross-filesystems /mnt
+</code></pre>
+<h3 id="terminal-modes">Explore from a terminal · development <a class="permalink" href="#terminal-modes" aria-label="Link to Explore from a terminal · development">#</a></h3>
+<p>Build the updated local scanner with <code>cargo build --locked --release --no-default-features --bin swz</code>. These options require the development scanner beyond v0.6.0. Use the resulting <code>target/release/swz</code> executable, or <code>target\release\swz.exe</code> on Windows.</p>
+<pre><code class="language-sh">swz -sh ./Downloads
+swz -h --max-depth=1 ./Downloads
+swz --json --max-depth=1 -- ./Downloads
+swz --tui ./Downloads
+</code></pre>
+<p>Usage modes measure allocated storage by default. Add <code>--apparent-size</code> for logical file lengths, <code>--one-file-system</code> to stop at mount boundaries, or <code>--exclude='*.tmp'</code> to skip matching paths. JSON gives <code>size_kind</code>, <code>entries</code>, <code>errors</code> and <code>error_count</code>. In the interactive terminal browser, navigate with arrows, Enter and Backspace. Use <code>s</code> to sort, <code>/</code> to filter, <code>?</code> for help and <code>q</code> to exit.</p>
+<h2 id="reference">Reference <a class="permalink" href="#reference" aria-label="Link to Reference">#</a></h2>
+<ul>
+<li><strong>Desktop shortcuts.</strong> Ctrl+O / Cmd+O opens a location, Ctrl+K / Cmd+K finds across the scan, Ctrl+F / Cmd+F focuses the folder filter, and F5 rescans the starting location.</li>
+<li><strong>Scanner.</strong> <code>spacewiz-scan</code> and <code>swz</code> run the same scanner. The released summary accepts <code>--threads N</code> and <code>--cross-filesystems</code>. The development scanner retains the existing plain single-path summary.</li>
+<li><a href="https://batchrouter.github.io/SpaceWiz/#demo">Official SpaceWiz website and disk-map demo</a></li>
+<li><a href="https://github.com/BatchRouter/SpaceWiz/tree/main/docs">Scanner, cache sources and supported uninstall routes</a></li>
+</ul>
+<h2 id="mcp">MCP <a class="permalink" href="#mcp" aria-label="Link to MCP">#</a></h2>
+<p>Install the SpaceWiz scanner alongside <a href="../mcpwiz/#quick-start">McpWiz</a>. In your client call <code>spacewiz_scan</code> with <code>{"path":"Downloads"}</code>, using a path relative to the configured workspace. Check the returned <code>complete</code> flag and diagnostics before using totals.</p>
+<h2 id="troubleshooting">Troubleshooting <a class="permalink" href="#troubleshooting" aria-label="Link to Troubleshooting">#</a></h2>
+<ul>
+<li><strong>Scan totals differ from the filesystem's Used figure.</strong> The desktop map uses logical file lengths. Sparse files, compression, filesystem metadata, mount boundaries and permissions affect the comparison.</li>
+<li><strong>A folder or share did not open.</strong> Check that the OS can open it with your account, then rescan. Look for errors and skipped boundaries in the scan report.</li>
+<li><strong>Linux picker or desktop launch fails.</strong> Enter the path in <strong>New scan</strong> if the picker is unavailable. Consult the release prerequisites for the X11/OpenGL backend and your distribution.</li>
+</ul>
+</div>
+  </main>
+  <nav class="section-sidebar" aria-label="On this page">
+    <p>On this page</p>
+    <ul><li><a href="#install">Install</a></li><li><a href="#quick-start">Quick start</a></li><li><a href="#recipes">Recipes</a></li><li><a href="#reference">Reference</a></li><li><a href="#mcp">MCP</a></li><li><a href="#troubleshooting">Troubleshooting</a></li></ul>
+  </nav>
+</div>
+
+  <footer class="wiz-chrome wiz-footer" data-wiz-product="docwiz">
+    <div class="wiz-frame wiz-footer-inner">
+      <div class="wiz-footer-identity">
+        <a class="wiz-footer-home" href="../">DocWiz</a>
+        <p>Made by <a href="https://batchrouter.com">BatchRouter</a></p>
+      </div>
+      <div class="wiz-footer-nav">
+        <nav aria-label="Wiz projects">
+          <ul class="wiz-footer-list" role="list"><li><a href="../spacewiz/">SpaceWiz</a></li><li><a href="../searchwiz/">SearchWiz</a></li><li><a href="../copywiz/">CopyWiz</a></li><li><a href="../zipwiz/">ZipWiz</a></li><li><a href="../grepwiz/">GrepWiz</a></li><li><a href="../hashwiz/">HashWiz</a></li><li><a href="../watchwiz/">WatchWiz</a></li><li><a href="../benchwiz/">BenchWiz</a></li><li><a href="../mcpwiz/">McpWiz</a></li><li><a href="../startwiz/">StartWiz</a></li><li><a href="../corewiz/">CoreWiz</a></li></ul>
+        </nav>
+        <nav class="wiz-project-links" aria-label="Site links">
+          <ul class="wiz-footer-list" role="list">
+            <li><a href="https://github.com/BatchRouter/SpaceWiz">Source</a></li>
+            <li><a href="https://github.com/BatchRouter/SpaceWiz/issues">Report an issue</a></li>
+            <li><a href="https://github.com/BatchRouter/SpaceWiz/blob/main/LICENSE">License</a></li>
+            <li><a href="../sitemap.xml">Sitemap</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </footer>
+  <dialog class="search-dialog" aria-label="Search the documentation">
+    <label for="doc-search">Search guides</label>
+    <div class="search-entry">
+      <input id="doc-search" type="search" autocomplete="off" placeholder="Try ‘SHA-256’ or ‘archive’" aria-describedby="search-keys" autofocus>
+      <button class="search-close" type="button">Close</button>
+    </div>
+    <p id="search-summary" role="status"></p>
+    <ol class="search-results"></ol>
+    <p id="search-keys"><kbd>↑</kbd> <kbd>↓</kbd> Navigate <kbd>Enter</kbd> Open <kbd>Esc</kbd> Close</p>
+  </dialog>
+</body>
+</html>

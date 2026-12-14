@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#101820">
+  <title>WatchWiz | Watch files change | DocWiz</title>
+  <meta name="description" content="Stream filtered filesystem events from native notifications or poll an unreliable mount.">
+  <link rel="canonical" href="https://batchrouter.github.io/DocWiz/watchwiz/">
+  <link rel="icon" href="../assets/mark.png" type="image/png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DocWiz">
+  <meta property="og:title" content="WatchWiz | Watch files change | DocWiz">
+  <meta property="og:description" content="Stream filtered filesystem events from native notifications or poll an unreliable mount.">
+  <meta property="og:url" content="https://batchrouter.github.io/DocWiz/watchwiz/">
+  <meta property="og:image" content="https://batchrouter.github.io/DocWiz/assets/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="DocWiz documentation for the Wiz file tools">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","about":{"@type":"SoftwareApplication","name":"WatchWiz"},"description":"Stream filtered filesystem events from native notifications or poll an unreliable mount.","headline":"WatchWiz: Watch files change","isPartOf":{"@type":"WebSite","name":"DocWiz","url":"https://batchrouter.github.io/DocWiz/"},"publisher":{"@type":"Organization","name":"BatchRouter","url":"https://batchrouter.com"},"url":"https://batchrouter.github.io/DocWiz/watchwiz/"}</script>
+  <link rel="stylesheet" href="../assets/wiz-shell.css">
+  <link rel="stylesheet" href="../assets/docwiz.css">
+  <script src="../assets/docwiz.js" defer></script>
+</head>
+<body data-search-index="../assets/search-index.js" style="--accent: #f79a9a">
+  <header class="wiz-chrome wiz-header" data-wiz-product="docwiz">
+    <a class="wiz-skip" href="#main">Skip to content</a>
+    <nav class="wiz-frame wiz-nav" aria-label="Main navigation">
+      <a class="wiz-brand" href="../">
+        <img src="../assets/mark.png" width="32" height="32" alt="">
+        <span>DocWiz</span>
+      </a>
+      <div class="wiz-nav-links">
+        <a href="../#tools">Wiz tools</a>
+        <a href="https://batchrouter.github.io/StartWiz/">Downloads</a>
+        <a href="https://github.com/BatchRouter/WatchWiz">GitHub</a>
+        <button class="search-launch" type="button" data-search-open hidden>Search <kbd aria-hidden="true">/</kbd></button>
+      </div>
+    </nav>
+  </header>
+  <div class="frame guide-layout">
+  <nav class="tool-sidebar" aria-label="Tool guides">
+    <a class="all-guides" href="../#tools"><span aria-hidden="true">←</span> All tools</a>
+    <ul><li style="--tool: #78e7bb"><a href="../spacewiz/"><span class="tool-dot" aria-hidden="true"></span>SpaceWiz</a></li><li style="--tool: #6fe2bd"><a href="../searchwiz/"><span class="tool-dot" aria-hidden="true"></span>SearchWiz</a></li><li style="--tool: #ffc46b"><a href="../copywiz/"><span class="tool-dot" aria-hidden="true"></span>CopyWiz</a></li><li style="--tool: #57dcca"><a href="../zipwiz/"><span class="tool-dot" aria-hidden="true"></span>ZipWiz</a></li><li style="--tool: #ffa97e"><a href="../grepwiz/"><span class="tool-dot" aria-hidden="true"></span>GrepWiz</a></li><li style="--tool: #f7d56f"><a href="../hashwiz/"><span class="tool-dot" aria-hidden="true"></span>HashWiz</a></li><li style="--tool: #f79a9a"><a href="../watchwiz/" aria-current="page"><span class="tool-dot" aria-hidden="true"></span>WatchWiz</a></li><li style="--tool: #9bdc91"><a href="../benchwiz/"><span class="tool-dot" aria-hidden="true"></span>BenchWiz</a></li><li style="--tool: #8ab8ff"><a href="../mcpwiz/"><span class="tool-dot" aria-hidden="true"></span>McpWiz</a></li><li style="--tool: #f7d56f"><a href="../startwiz/"><span class="tool-dot" aria-hidden="true"></span>StartWiz</a></li><li style="--tool: #82c9ff"><a href="../corewiz/"><span class="tool-dot" aria-hidden="true"></span>CoreWiz</a></li></ul>
+  </nav>
+  <main id="main" class="guide">
+    <p class="breadcrumb"><a href="../">Docs</a><span aria-hidden="true">/</span>WatchWiz</p>
+    <div class="guide-heading">
+      <p class="product-line"><span class="product-mark" aria-hidden="true">WW</span>WatchWiz</p>
+      <h1>Watch files change</h1>
+      <p class="lede">Stream filtered filesystem events from native notifications or poll an unreliable mount.</p>
+      <div class="actions">
+        <a class="primary" href="#install">Install</a>
+        <a class="quiet-action" href="#quick-start">Quick start</a>
+        <span class="release-label">Development</span>
+      </div>
+    </div>
+    <nav class="mobile-sections" aria-label="On this page">
+      <p>On this page</p>
+      <ul><li><a href="#install">Install</a></li><li><a href="#quick-start">Quick start</a></li><li><a href="#recipes">Recipes</a></li><li><a href="#reference">Reference</a></li><li><a href="#mcp">MCP</a></li><li><a href="#troubleshooting">Troubleshooting</a></li></ul>
+    </nav>
+    <div class="doc-content"><h2 id="install">Install <a class="permalink" href="#install" aria-label="Link to Install">#</a></h2>
+<p><strong>Development build.</strong> Build from the <a href="https://github.com/BatchRouter/WatchWiz">source repository</a> or use its checkout under CoreWiz's <code>projects/</code> folder. Published binary downloads and a release checksum manifest are pending.</p>
+<p>Install Rust and Cargo 1.91 or newer with your platform's native linker. Run these commands from the tool's checkout in PowerShell, Terminal or a Linux shell.</p>
+<table><thead><tr><th>Platform</th><th>Toolchain</th></tr></thead><tbody>
+<tr><td>Windows x64</td><td>Stable Rust using MSVC, plus Visual Studio C++ Build Tools and a Windows SDK.</td></tr>
+<tr><td>macOS Apple Silicon or Intel</td><td>Stable Rust and Xcode Command Line Tools (<code>xcode-select --install</code>).</td></tr>
+<tr><td>Linux x64</td><td>Stable Rust and your distribution's C toolchain, such as <code>build-essential</code> on Debian or Ubuntu.</td></tr>
+</tbody></table>
+<pre><code class="language-sh">cargo install --locked --path .
+watchwiz --version
+watchwiz --help
+</code></pre>
+<p>Cargo installs in <code>~/.cargo/bin</code> or <code>%USERPROFILE%\.cargo\bin</code> by default. Run <code>cargo test --locked</code> from the same checkout to verify the source build.</p>
+<h2 id="quick-start">Quick start <a class="permalink" href="#quick-start" aria-label="Link to Quick start">#</a></h2>
+<p>From a directory containing <code>src</code>, watch it in one terminal. Edit or create a file under <code>src</code> from a second terminal or your editor. The first terminal prints up to three events and exits after 15 seconds if it has received fewer.</p>
+<pre><code class="language-sh">watchwiz --max-events 3 --timeout-ms 15000 ./src
+</code></pre>
+<p>Without an event limit or timeout, press Ctrl+C when finished.</p>
+<h2 id="recipes">Recipes <a class="permalink" href="#recipes" aria-label="Link to Recipes">#</a></h2>
+<h3 id="filter-events">Keep only relevant project changes <a class="permalink" href="#filter-events" aria-label="Link to Keep only relevant project changes">#</a></h3>
+<p>Globs are root-relative and use forward slashes on every OS. Quote them to keep the shell from expanding them first.</p>
+<pre><code class="language-sh">watchwiz --json --include '**/*.rs' --exclude 'target/**' \
+  --kind create --kind modify --debounce-ms 150 .
+</code></pre>
+<p>This POSIX shell example uses a backslash for continuation. In PowerShell, paste the command on one line without the backslash. Each stdout line contains a JSON event with <code>kind</code>, <code>paths</code> and <code>observed_at_ms</code>. A rename endpoint may include <code>rename_side</code>. Status and errors go to stderr.</p>
+<h3 id="polling">Watch a network mount or WSL path <a class="permalink" href="#polling" aria-label="Link to Watch a network mount or WSL path">#</a></h3>
+<p>When native notifications are silent or inconsistent on a mounted filesystem, poll at a suitable interval. This command checks a mounted directory every 500 ms for up to 30 seconds.</p>
+<pre><code class="language-sh">watchwiz --poll --poll-interval-ms 500 --timeout-ms 30000 /mnt/share
+</code></pre>
+<p>Polling observes create, modify and remove. A move can appear as a remove and a create. Short-lived changes between snapshots can be missed.</p>
+<h2 id="reference">Reference <a class="permalink" href="#reference" aria-label="Link to Reference">#</a></h2>
+<table><thead><tr><th>Option</th><th>Effect</th></tr></thead><tbody>
+<tr><td><code>--include GLOB</code> / <code>--exclude GLOB</code></td><td>Filter root-relative paths, repeatable.</td></tr>
+<tr><td><code>--kind KIND</code></td><td>Filter to create, modify, remove, rename or other, repeatable.</td></tr>
+<tr><td><code>--no-recursive</code></td><td>Watch without recursing into subdirectories.</td></tr>
+<tr><td><code>--debounce-ms MS</code></td><td>Suppress repeat events with the same kind and paths, 100 ms by default.</td></tr>
+<tr><td><code>--max-events COUNT</code> / <code>--timeout-ms MS</code></td><td>Stop at the event count or after the time limit. A timeout without events succeeds.</td></tr>
+<tr><td><code>--poll</code> / <code>--poll-interval-ms MS</code></td><td>Force polling or set its interval, 250 ms by default.</td></tr>
+</tbody></table>
+<p>Native notifications are preferred, with startup fallback if native watching cannot be set up. Native backends can deliver rename endpoints separately. Paths are absolute and can carry the Windows verbatim prefix. <a href="https://github.com/BatchRouter/WatchWiz">Source and command reference</a></p>
+<h3 id="benchmark">Event latency benchmark <a class="permalink" href="#benchmark" aria-label="Link to Event latency benchmark">#</a></h3>
+<p>For 30 measured file creations on Windows 11 and NTFS with a Ryzen 5 3600, the median create-to-JSON latency was 1.52 ms using native notifications and 107.67 ms with 250 ms polling. The p95s were 53.28 ms and 262.73 ms. <a href="https://github.com/BatchRouter/WatchWiz/blob/dev/bench/windows-ntfs.json">Raw measurements</a></p>
+<h2 id="mcp">MCP <a class="permalink" href="#mcp" aria-label="Link to MCP">#</a></h2>
+<p>Development <a href="../mcpwiz/#mcp">McpWiz</a> can expose <code>watchwiz_watch</code> with WatchWiz installed. Call <code>{"path":"src","duration_ms":1000,"limit":10}</code> to observe one workspace directory and its direct children for a bounded interval.</p>
+<h2 id="troubleshooting">Troubleshooting <a class="permalink" href="#troubleshooting" aria-label="Link to Troubleshooting">#</a></h2>
+<ul>
+<li><strong>No output arrives.</strong> First watch without a filter. Wait for readiness before editing a file. If the mount does not publish native events, use <code>--poll</code>.</li>
+<li><strong>Several records follow one save.</strong> Some editors save via a temporary file and rename. Review the paths and kinds and adjust debounce or filtering.</li>
+<li><strong>The watch stops before any change.</strong> The timeout starts after the watcher is installed. Extend <code>--timeout-ms</code> or omit it during interactive use.</li>
+</ul>
+</div>
+  </main>
+  <nav class="section-sidebar" aria-label="On this page">
+    <p>On this page</p>
+    <ul><li><a href="#install">Install</a></li><li><a href="#quick-start">Quick start</a></li><li><a href="#recipes">Recipes</a></li><li><a href="#reference">Reference</a></li><li><a href="#mcp">MCP</a></li><li><a href="#troubleshooting">Troubleshooting</a></li></ul>
+  </nav>
+</div>
+
+  <footer class="wiz-chrome wiz-footer" data-wiz-product="docwiz">
+    <div class="wiz-frame wiz-footer-inner">
+      <div class="wiz-footer-identity">
+        <a class="wiz-footer-home" href="../">DocWiz</a>
+        <p>Made by <a href="https://batchrouter.com">BatchRouter</a></p>
+      </div>
+      <div class="wiz-footer-nav">
+        <nav aria-label="Wiz projects">
+          <ul class="wiz-footer-list" role="list"><li><a href="../spacewiz/">SpaceWiz</a></li><li><a href="../searchwiz/">SearchWiz</a></li><li><a href="../copywiz/">CopyWiz</a></li><li><a href="../zipwiz/">ZipWiz</a></li><li><a href="../grepwiz/">GrepWiz</a></li><li><a href="../hashwiz/">HashWiz</a></li><li><a href="../watchwiz/">WatchWiz</a></li><li><a href="../benchwiz/">BenchWiz</a></li><li><a href="../mcpwiz/">McpWiz</a></li><li><a href="../startwiz/">StartWiz</a></li><li><a href="../corewiz/">CoreWiz</a></li></ul>
+        </nav>
+        <nav class="wiz-project-links" aria-label="Site links">
+          <ul class="wiz-footer-list" role="list">
+            <li><a href="https://github.com/BatchRouter/WatchWiz">Source</a></li>
+            <li><a href="https://github.com/BatchRouter/WatchWiz/issues">Report an issue</a></li>
+            <li><a href="https://github.com/BatchRouter/WatchWiz/blob/main/LICENSE">License</a></li>
+            <li><a href="../sitemap.xml">Sitemap</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </footer>
+  <dialog class="search-dialog" aria-label="Search the documentation">
+    <label for="doc-search">Search guides</label>
+    <div class="search-entry">
+      <input id="doc-search" type="search" autocomplete="off" placeholder="Try ‘SHA-256’ or ‘archive’" aria-describedby="search-keys" autofocus>
+      <button class="search-close" type="button">Close</button>
+    </div>
+    <p id="search-summary" role="status"></p>
+    <ol class="search-results"></ol>
+    <p id="search-keys"><kbd>↑</kbd> <kbd>↓</kbd> Navigate <kbd>Enter</kbd> Open <kbd>Esc</kbd> Close</p>
+  </dialog>
+</body>
+</html>

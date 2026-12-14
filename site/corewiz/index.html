@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#101820">
+  <title>CoreWiz | Build with the shared Rust crates | DocWiz</title>
+  <meta name="description" content="Set up the development workspace and use shared UI controls, mount handling and reproducible research.">
+  <link rel="canonical" href="https://batchrouter.github.io/DocWiz/corewiz/">
+  <link rel="icon" href="../assets/mark.png" type="image/png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DocWiz">
+  <meta property="og:title" content="CoreWiz | Build with the shared Rust crates | DocWiz">
+  <meta property="og:description" content="Set up the development workspace and use shared UI controls, mount handling and reproducible research.">
+  <meta property="og:url" content="https://batchrouter.github.io/DocWiz/corewiz/">
+  <meta property="og:image" content="https://batchrouter.github.io/DocWiz/assets/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="DocWiz documentation for the Wiz file tools">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","about":{"@type":"SoftwareApplication","name":"CoreWiz"},"description":"Set up the development workspace and use shared UI controls, mount handling and reproducible research.","headline":"CoreWiz: Build with the shared Rust crates","isPartOf":{"@type":"WebSite","name":"DocWiz","url":"https://batchrouter.github.io/DocWiz/"},"publisher":{"@type":"Organization","name":"BatchRouter","url":"https://batchrouter.com"},"url":"https://batchrouter.github.io/DocWiz/corewiz/"}</script>
+  <link rel="stylesheet" href="../assets/wiz-shell.css">
+  <link rel="stylesheet" href="../assets/docwiz.css">
+  <script src="../assets/docwiz.js" defer></script>
+</head>
+<body data-search-index="../assets/search-index.js" style="--accent: #82c9ff">
+  <header class="wiz-chrome wiz-header" data-wiz-product="docwiz">
+    <a class="wiz-skip" href="#main">Skip to content</a>
+    <nav class="wiz-frame wiz-nav" aria-label="Main navigation">
+      <a class="wiz-brand" href="../">
+        <img src="../assets/mark.png" width="32" height="32" alt="">
+        <span>DocWiz</span>
+      </a>
+      <div class="wiz-nav-links">
+        <a href="../#tools">Wiz tools</a>
+        <a href="https://batchrouter.github.io/StartWiz/">Downloads</a>
+        <a href="https://github.com/BatchRouter/CoreWiz">GitHub</a>
+        <button class="search-launch" type="button" data-search-open hidden>Search <kbd aria-hidden="true">/</kbd></button>
+      </div>
+    </nav>
+  </header>
+  <div class="frame guide-layout">
+  <nav class="tool-sidebar" aria-label="Tool guides">
+    <a class="all-guides" href="../#tools"><span aria-hidden="true">←</span> All tools</a>
+    <ul><li style="--tool: #78e7bb"><a href="../spacewiz/"><span class="tool-dot" aria-hidden="true"></span>SpaceWiz</a></li><li style="--tool: #6fe2bd"><a href="../searchwiz/"><span class="tool-dot" aria-hidden="true"></span>SearchWiz</a></li><li style="--tool: #ffc46b"><a href="../copywiz/"><span class="tool-dot" aria-hidden="true"></span>CopyWiz</a></li><li style="--tool: #57dcca"><a href="../zipwiz/"><span class="tool-dot" aria-hidden="true"></span>ZipWiz</a></li><li style="--tool: #ffa97e"><a href="../grepwiz/"><span class="tool-dot" aria-hidden="true"></span>GrepWiz</a></li><li style="--tool: #f7d56f"><a href="../hashwiz/"><span class="tool-dot" aria-hidden="true"></span>HashWiz</a></li><li style="--tool: #f79a9a"><a href="../watchwiz/"><span class="tool-dot" aria-hidden="true"></span>WatchWiz</a></li><li style="--tool: #9bdc91"><a href="../benchwiz/"><span class="tool-dot" aria-hidden="true"></span>BenchWiz</a></li><li style="--tool: #8ab8ff"><a href="../mcpwiz/"><span class="tool-dot" aria-hidden="true"></span>McpWiz</a></li><li style="--tool: #f7d56f"><a href="../startwiz/"><span class="tool-dot" aria-hidden="true"></span>StartWiz</a></li><li style="--tool: #82c9ff"><a href="../corewiz/" aria-current="page"><span class="tool-dot" aria-hidden="true"></span>CoreWiz</a></li></ul>
+  </nav>
+  <main id="main" class="guide">
+    <p class="breadcrumb"><a href="../">Docs</a><span aria-hidden="true">/</span>CoreWiz</p>
+    <div class="guide-heading">
+      <p class="product-line"><span class="product-mark" aria-hidden="true">CO</span>CoreWiz</p>
+      <h1>Build with the shared Rust crates</h1>
+      <p class="lede">Set up the development workspace and use shared UI controls, mount handling and reproducible research.</p>
+      <div class="actions">
+        <a class="primary" href="#install">Install</a>
+        <a class="quiet-action" href="#quick-start">Quick start</a>
+        <span class="release-label">Released v0.1.0</span>
+      </div>
+    </div>
+    <nav class="mobile-sections" aria-label="On this page">
+      <p>On this page</p>
+      <ul><li><a href="#install">Install</a></li><li><a href="#quick-start">Quick start</a></li><li><a href="#recipes">Recipes</a></li><li><a href="#reference">Reference</a></li><li><a href="#troubleshooting">Troubleshooting</a></li></ul>
+    </nav>
+    <div class="doc-content"><h2 id="install">Install <a class="permalink" href="#install" aria-label="Link to Install">#</a></h2>
+<p>Install Git and Node.js 22+ on Windows, macOS or Linux. Run these commands in PowerShell, Bash or zsh from the parent directory where you want the workspace.</p>
+<pre><code class="language-sh">git clone https://github.com/BatchRouter/CoreWiz.git
+cd CoreWiz
+node scripts/bootstrap.mjs
+</code></pre>
+<p>CoreWiz holds the shared Rust crates. Bootstrap clones tools into <code>projects/</code>, each with its own Git history. For the crates, download the source packages from <a href="https://github.com/BatchRouter/CoreWiz/releases/tag/v0.1.0">v0.1.0</a> and compare the results with <a href="https://github.com/BatchRouter/CoreWiz/releases/download/v0.1.0/SHA256SUMS">SHA256SUMS</a>.</p>
+<pre><code class="language-powershell">Get-FileHash -Algorithm SHA256 .\wiz-ui-0.1.0.crate
+</code></pre>
+<pre><code class="language-sh"># macOS
+shasum -a 256 ./wiz-ui-0.1.0.crate
+# Linux
+sha256sum ./wiz-ui-0.1.0.crate
+</code></pre>
+<h2 id="quick-start">Quick start <a class="permalink" href="#quick-start" aria-label="Link to Quick start">#</a></h2>
+<p>Use Rust 1.92+ and the native C toolchain for your platform. From the CoreWiz root, run the shared crate tests and bootstrap checks.</p>
+<pre><code class="language-sh">cargo test --locked --workspace
+node --test scripts/bootstrap.test.mjs
+</code></pre>
+<h2 id="recipes">Recipes <a class="permalink" href="#recipes" aria-label="Link to Recipes">#</a></h2>
+<h3 id="bootstrap-subset">Clone or refresh a subset <a class="permalink" href="#bootstrap-subset" aria-label="Link to Clone or refresh a subset">#</a></h3>
+<pre><code class="language-sh">node scripts/bootstrap.mjs CopyWiz ZipWiz
+node scripts/bootstrap.mjs --update
+</code></pre>
+<p>Update mode fast-forwards clean <code>dev</code> checkouts tracking <code>origin/dev</code> and reports projects that require attention.</p>
+<h3 id="shared-crates">Use the shared Rust crates <a class="permalink" href="#shared-crates" aria-label="Link to Use the shared Rust crates">#</a></h3>
+<p>Add either of these entries to your <code>Cargo.toml</code> at a reviewed CoreWiz revision.</p>
+<pre><code class="language-toml">[dependencies]
+wiz-ui = { git = "https://github.com/BatchRouter/CoreWiz.git", rev = "e28436fcc2e226fb1561e2c6e492fb004a4aa8f3" }
+wiz-mounts = { git = "https://github.com/BatchRouter/CoreWiz.git", rev = "e28436fcc2e226fb1561e2c6e492fb004a4aa8f3" }
+</code></pre>
+<p>Initialize egui with <code>wiz_ui::configure</code>, and use <code>wiz_mounts::decode_mount_field</code> when parsing raw Linux mountinfo paths. Keep each product's Cargo lockfile and branch separate.</p>
+<h2 id="reference">Reference <a class="permalink" href="#reference" aria-label="Link to Reference">#</a></h2>
+<p><a href="https://batchrouter.github.io/CoreWiz/">Developer website</a> · <a href="https://github.com/BatchRouter/CoreWiz/blob/main/repositories.json">Workspace inventory</a> · <a href="https://github.com/BatchRouter/CoreWiz/tree/main/AI/instructions">Shared development and release instructions</a> · <a href="https://github.com/BatchRouter/CoreWiz/tree/main/research/copywiz">File copy research</a> · <a href="https://github.com/BatchRouter/CoreWiz/tree/main/research/zipwiz">Compression research</a></p>
+<h2 id="troubleshooting">Troubleshooting <a class="permalink" href="#troubleshooting" aria-label="Link to Troubleshooting">#</a></h2>
+<ul>
+<li><strong>Bootstrap skips a checkout.</strong> Check its branch, upstream and local changes using <code>git status --short --branch</code> from that checkout. Preserve work before manually updating it.</li>
+<li><strong>A product is missing from <code>projects/</code>.</strong> Rerun bootstrap with the product name. Check the inventory and the Git error if the clone fails.</li>
+<li><strong>The Rust build cannot find a linker.</strong> Install Visual Studio C++ Build Tools on Windows, Xcode Command Line Tools on macOS, or the distribution's C toolchain on Linux.</li>
+</ul>
+</div>
+  </main>
+  <nav class="section-sidebar" aria-label="On this page">
+    <p>On this page</p>
+    <ul><li><a href="#install">Install</a></li><li><a href="#quick-start">Quick start</a></li><li><a href="#recipes">Recipes</a></li><li><a href="#reference">Reference</a></li><li><a href="#troubleshooting">Troubleshooting</a></li></ul>
+  </nav>
+</div>
+
+  <footer class="wiz-chrome wiz-footer" data-wiz-product="docwiz">
+    <div class="wiz-frame wiz-footer-inner">
+      <div class="wiz-footer-identity">
+        <a class="wiz-footer-home" href="../">DocWiz</a>
+        <p>Made by <a href="https://batchrouter.com">BatchRouter</a></p>
+      </div>
+      <div class="wiz-footer-nav">
+        <nav aria-label="Wiz projects">
+          <ul class="wiz-footer-list" role="list"><li><a href="../spacewiz/">SpaceWiz</a></li><li><a href="../searchwiz/">SearchWiz</a></li><li><a href="../copywiz/">CopyWiz</a></li><li><a href="../zipwiz/">ZipWiz</a></li><li><a href="../grepwiz/">GrepWiz</a></li><li><a href="../hashwiz/">HashWiz</a></li><li><a href="../watchwiz/">WatchWiz</a></li><li><a href="../benchwiz/">BenchWiz</a></li><li><a href="../mcpwiz/">McpWiz</a></li><li><a href="../startwiz/">StartWiz</a></li><li><a href="../corewiz/">CoreWiz</a></li></ul>
+        </nav>
+        <nav class="wiz-project-links" aria-label="Site links">
+          <ul class="wiz-footer-list" role="list">
+            <li><a href="https://github.com/BatchRouter/CoreWiz">Source</a></li>
+            <li><a href="https://github.com/BatchRouter/CoreWiz/issues">Report an issue</a></li>
+            <li><a href="https://github.com/BatchRouter/CoreWiz/blob/main/LICENSE">License</a></li>
+            <li><a href="../sitemap.xml">Sitemap</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </footer>
+  <dialog class="search-dialog" aria-label="Search the documentation">
+    <label for="doc-search">Search guides</label>
+    <div class="search-entry">
+      <input id="doc-search" type="search" autocomplete="off" placeholder="Try ‘SHA-256’ or ‘archive’" aria-describedby="search-keys" autofocus>
+      <button class="search-close" type="button">Close</button>
+    </div>
+    <p id="search-summary" role="status"></p>
+    <ol class="search-results"></ol>
+    <p id="search-keys"><kbd>↑</kbd> <kbd>↓</kbd> Navigate <kbd>Enter</kbd> Open <kbd>Esc</kbd> Close</p>
+  </dialog>
+</body>
+</html>
