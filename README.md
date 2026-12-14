@@ -26,11 +26,19 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory site
 
 Open `http://127.0.0.1:8000/`. You can also open `site/index.html` directly. If the browser restricts clipboard access, the Copy button selects the command for manual copying.
 
+For an offline copy, download the [v0.1.0 site ZIP](https://github.com/BatchRouter/DocWiz/releases/download/v0.1.0/docwiz-v0.1.0.zip) and its [SHA-256 manifest](https://github.com/BatchRouter/DocWiz/releases/download/v0.1.0/SHA256SUMS). Compare the hash of the ZIP with the manifest, then extract the archive and open `site/index.html`.
+
+| Platform | Verify the ZIP |
+| --- | --- |
+| Windows PowerShell | `Get-FileHash -Algorithm SHA256 .\docwiz-v0.1.0.zip` |
+| macOS | `shasum -a 256 ./docwiz-v0.1.0.zip` |
+| Linux | `sha256sum ./docwiz-v0.1.0.zip` |
+
 ## Quick start
 
 Select a tool or press `/` to search. Try `verify archive` or `SHA-256`. Use the arrow keys to select a result, Enter to open it and Escape to close the search. Use **Copy** beside a command block to copy it.
 
-The **Install** section shows supported platforms and package checksums for released tools. Development sections use local source builds. GrepWiz, HashWiz, WatchWiz and BenchWiz currently build from development checkouts.
+The **Install** section shows supported platforms and package checksums for released tools. Sections labeled **development** describe features that still require local builds.
 
 ## Features
 
@@ -44,6 +52,8 @@ The **Install** section shows supported platforms and package checksums for rele
 | [HashWiz](https://batchrouter.github.io/DocWiz/hashwiz/) | Verify files against checksums and identify byte-identical files. |
 | [WatchWiz](https://batchrouter.github.io/DocWiz/watchwiz/) | Stream and filter filesystem events. |
 | [BenchWiz](https://batchrouter.github.io/DocWiz/benchwiz/) | Time commands and sequential I/O, and compare reproducible samples. |
+| [DiskWiz](https://batchrouter.github.io/DocWiz/diskwiz/) | Inspect disks, check partition geometry and create a fresh GPT image. |
+| [ApiWiz](https://batchrouter.github.io/DocWiz/apiwiz/) | Send HTTP requests, replay a collection and inspect responses. |
 | [McpWiz](https://batchrouter.github.io/DocWiz/mcpwiz/) | Connect a local MCP client to the Wiz tools. |
 | [StartWiz](https://batchrouter.github.io/DocWiz/startwiz/) | Choose the correct download and compare its checksum. |
 | [CoreWiz](https://batchrouter.github.io/DocWiz/corewiz/) | Build the workspace and reuse shared Rust crates. |
@@ -64,6 +74,8 @@ cargo clippy --locked --all-targets -- -D warnings
 ```
 
 Keep the explicit `{#anchor}` on each heading to preserve inbound links. Release tables and status labels live in [the Rust catalog](src/). Commit the resulting `site/` output alongside any source change. GitHub Pages serves `site/` with relative links under `/DocWiz/`. Select **GitHub Actions** as the Pages source, then promote the reviewed changes to `main` to trigger deployment.
+
+The same workflow publishes `docwiz-v0.1.0.zip` and `SHA256SUMS` when the `v0.1.0` tag points to a verified commit on `main`. Site publication follows `main` and does not depend on creating a tag.
 
 ## The Wiz family
 

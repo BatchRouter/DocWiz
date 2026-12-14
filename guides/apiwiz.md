@@ -1,0 +1,86 @@
+## Install {#install}
+
+{{packages}}
+
+## Quick start {#quick-start}
+
+Use a scratch directory with a file named `status.json` containing `{"ok":true}`. From that directory, start Python's file server bound to the local computer.
+
+```sh
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+Use `python3` if your system exposes Python under that name. In another terminal, send a GET request and read the reported status, headers and body. Stop the test server with Ctrl+C when finished.
+
+```sh
+apiwiz GET http://127.0.0.1:8000/status.json --json
+```
+
+Launch `apiwiz` without arguments for the desktop app. Enter the same method and URL, then use **Send** to inspect the response. A 404 or 500 is a received HTTP response and includes its status and body.
+
+## Recipes {#recipes}
+
+### Send query parameters and headers {#request-fields}
+
+Quote each key and value pair so the shell passes it as one argument. This command uses the same local test server.
+
+```sh
+apiwiz GET http://127.0.0.1:8000/status.json --query 'page=1' --header 'Accept:application/json' --json
+```
+
+For an API that accepts JSON, use `--json-body` with valid JSON, `--data` for ordinary text, or `--body-file` to read a request body from a file. Choose one body option per request.
+
+### Run a named collection request {#collection}
+
+Save this as `collection.json`. The **status** request reads the test file and uses `{{BASE_URL}}` as a placeholder.
+
+```json
+{
+  "requests": [
+    {
+      "name": "status",
+      "request": {
+        "method": "GET",
+        "url": "{{BASE_URL}}/status.json"
+      }
+    }
+  ]
+}
+```
+
+Save the environment below as `environment.json`.
+
+```json
+{
+  "variables": {
+    "BASE_URL": "http://127.0.0.1:8000"
+  }
+}
+```
+
+```sh
+apiwiz run collection.json status --env environment.json --json
+```
+
+Use collection environment files for shareable values such as service URLs. Configure credentials in your process environment and refer to variable names with `--bearer-env`, or with `--basic-user-env` and `--basic-password-env` together.
+
+## Reference {#reference}
+
+| Form or option | Effect |
+| --- | --- |
+| `apiwiz METHOD URL [OPTIONS]` | Send a request. `apiwiz request METHOD URL` is equivalent. |
+| `apiwiz run COLLECTION NAME [OPTIONS]` | Send a named request from a JSON collection. |
+| `--query NAME=VALUE` / `--header NAME:VALUE` | Add repeatable query or header fields. |
+| `--data TEXT` / `--json-body JSON` / `--body-file PATH` | Choose the request body. |
+| `--env PATH` | Load a JSON environment for placeholder resolution. |
+| `--timeout SECONDS` / `--max-body-bytes N` | Bound time and captured response bytes. Defaults are 30 seconds and 4 MiB. |
+| `--json` | Print a structured response with the request URL template, status, headers, body text, captured byte count, elapsed milliseconds and truncation flag. |
+
+For response bodies containing invalid UTF-8, structured output also includes `body_base64` with the captured bytes. The response shows redirects to the caller. HTTPS verifies certificates. A received HTTP response returns exit status 0 including 4xx or 5xx. Status 1 reports a transport, request or file error, and status 2 reports incorrect CLI usage. [Source and verification](https://github.com/BatchRouter/ApiWiz)
+
+## Troubleshooting {#troubleshooting}
+
+- **No response is received.** Check the URL, whether the server is listening, and whether the request timed out. Raise `--timeout` only if the expected operation needs longer.
+- **A redirect or HTTP error appears.** Inspect the status and headers. Confirm the URL and method, and review the service's response before sending another request.
+- **A placeholder has no value.** Match its name exactly in the environment file or process environment. Keep real credentials out of shared collection files.
+- **The response says it is truncated.** The server returned more bytes than you chose to capture. Raise `--max-body-bytes` if the full response fits your workflow.

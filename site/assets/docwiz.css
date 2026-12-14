@@ -28,13 +28,6 @@ button { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 code, kbd { font-family: var(--wiz-mono); }
 
-.wiz-chrome[data-wiz-product="docwiz"] {
-  --wiz-chrome-bg: var(--background);
-  --wiz-chrome-raised: var(--surface);
-  --wiz-chrome-line: var(--line);
-  --wiz-chrome-muted: var(--muted);
-  --wiz-chrome-accent: #82c9ff;
-}
 .wiz-chrome .wiz-nav { min-height: 4rem; }
 .search-launch, .quiet-action {
   display: inline-flex;
@@ -174,12 +167,17 @@ kbd {
   color: var(--tool, var(--accent));
   font: 750 .8rem var(--wiz-mono);
 }
+.product-mark:has(img) {
+  border-color: transparent;
+  background: transparent;
+}
+.product-mark img { width: 100%; height: 100%; object-fit: contain; }
 .card-arrow { color: var(--tool); font-size: 1.2rem; line-height: 1; }
 .tool-card h3 { font-size: 1.24rem; }
 .tool-card p { margin: .25rem 0 .8rem; color: var(--muted); font-size: .9rem; }
 .card-detail { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .3rem .6rem; margin-top: auto; }
 .card-detail code { color: var(--tool); font-size: .77rem; }
-.card-status { color: var(--subtle); font-size: .76rem; }
+
 
 .guide-layout {
   display: grid;
