@@ -54,9 +54,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     for tool in TOOLS {
         let path = format!("guides/{}.md", tool.slug);
         let source = fs::read_to_string(path)?.replace("\r\n", "\n");
-        let markdown = source
-            .replace("{{packages}}", &packages::released(tool))
-            .replace("{{source-install}}", &packages::development(tool));
+        let markdown = source.replace("{{packages}}", &packages::released(tool));
         let guide = guide(&markdown)?;
         let ids = guide
             .headings
@@ -94,10 +92,11 @@ fn main() -> Result<(), Box<dyn Error>> {
             include_str!("../templates/tool.html"),
             &[
                 ("name", tool.name),
-                ("mark", tool.mark),
+                ("mark", &product_mark(tool, "../")),
                 ("heading", &escape(tool.title)),
                 ("summary", &escape(tool.summary)),
-                ("status", &tool.status()),
+                ("status", tool.release),
+                ("website", &tool.website()),
                 ("side_tools", &nav),
                 ("sections", &sections),
                 ("content", &guide.html),
@@ -288,20 +287,27 @@ fn page(tool: Option<&Tool>, title: &str, description: &str, body: &str, footer:
 }
 
 fn card(tool: &Tool) -> String {
-    let status = if tool.release.is_none() {
-        r#"<span class="card-status">Development</span>"#
-    } else {
-        ""
-    };
     format!(
-        r#"<a class="tool-card" href="./{slug}/" style="--tool: {color}"><div class="card-top"><span class="product-mark" aria-hidden="true">{mark}</span><span class="card-arrow" aria-hidden="true">↗</span></div><h3>{name}</h3><p>{summary}</p><div class="card-detail"><code>{command}</code>{status}</div></a>"#,
+        r#"<a class="tool-card" href="./{slug}/" style="--tool: {color}"><div class="card-top"><span class="product-mark" aria-hidden="true">{mark}</span><span class="card-arrow" aria-hidden="true">↗</span></div><h3>{name}</h3><p>{summary}</p><div class="card-detail"><code>{command}</code></div></a>"#,
         slug = tool.slug,
         color = tool.color,
-        mark = tool.mark,
+        mark = product_mark(tool, "./"),
         name = tool.name,
         summary = escape(tool.title),
         command = tool.command,
     )
+}
+
+fn product_mark(tool: &Tool, root: &str) -> String {
+    match tool.slug {
+        "grepwiz" | "hashwiz" | "watchwiz" | "benchwiz" | "diskwiz" | "apiwiz" => {
+            format!(
+                r#"<img src="{root}assets/{}.svg" width="28" height="28" alt="">"#,
+                tool.slug
+            )
+        }
+        _ => tool.mark.to_owned(),
+    }
 }
 
 fn tool_link(tool: &Tool, current: &str) -> String {
