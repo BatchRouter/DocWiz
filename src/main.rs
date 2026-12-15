@@ -378,15 +378,10 @@ fn card(tool: &Tool) -> String {
 }
 
 fn product_mark(tool: &Tool, root: &str) -> String {
-    match tool.slug {
-        "grepwiz" | "hashwiz" | "watchwiz" | "benchwiz" | "diskwiz" | "apiwiz" => {
-            format!(
-                r#"<img src="{root}assets/{}.svg" width="28" height="28" alt="">"#,
-                tool.slug
-            )
-        }
-        _ => tool.mark.to_owned(),
-    }
+    format!(
+        r#"<img src="{root}assets/{}.svg" width="28" height="28" alt="">"#,
+        tool.slug
+    )
 }
 
 fn tool_link(tool: &Tool, current: &str) -> String {
