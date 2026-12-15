@@ -1,7 +1,6 @@
 pub struct Tool {
     pub slug: &'static str,
     pub name: &'static str,
-    pub mark: &'static str,
     pub color: &'static str,
     pub title: &'static str,
     pub summary: &'static str,
@@ -62,7 +61,6 @@ pub const TOOLS: &[Tool] = &[
     Tool {
         slug: "spacewiz",
         name: "SpaceWiz",
-        mark: "SZ",
         color: "#78e7bb",
         title: "See what fills your drive",
         summary: "Explore a live disk map, review caches and installed apps, or scan a folder from your terminal.",
@@ -72,7 +70,6 @@ pub const TOOLS: &[Tool] = &[
     Tool {
         slug: "searchwiz",
         name: "SearchWiz",
-        mark: "SR",
         color: "#6fe2bd",
         title: "Find files by name",
         summary: "Index folders you choose and find files from the desktop or a terminal, even while the index is building.",
@@ -82,7 +79,6 @@ pub const TOOLS: &[Tool] = &[
     Tool {
         slug: "copywiz",
         name: "CopyWiz",
-        mark: "CW",
         color: "#ffc46b",
         title: "Copy and verify files",
         summary: "Move a working copy across drives or filesystems with content verification and a transfer report.",
@@ -92,7 +88,6 @@ pub const TOOLS: &[Tool] = &[
     Tool {
         slug: "zipwiz",
         name: "ZipWiz",
-        mark: "ZW",
         color: "#57dcca",
         title: "Create and check archives",
         summary: "Browse members, compress files, test integrity and extract what you need from an archive.",
@@ -102,7 +97,6 @@ pub const TOOLS: &[Tool] = &[
     Tool {
         slug: "grepwiz",
         name: "GrepWiz",
-        mark: "GW",
         color: "#ffa97e",
         title: "Search inside files",
         summary: "Search text or regular expressions across a tree, print surrounding lines and preview substitutions.",
@@ -112,7 +106,6 @@ pub const TOOLS: &[Tool] = &[
     Tool {
         slug: "hashwiz",
         name: "HashWiz",
-        mark: "HW",
         color: "#f7d56f",
         title: "Verify files and find duplicates",
         summary: "Compute BLAKE3 or SHA-256, check a portable manifest and report identical file contents.",
@@ -122,7 +115,6 @@ pub const TOOLS: &[Tool] = &[
     Tool {
         slug: "watchwiz",
         name: "WatchWiz",
-        mark: "WW",
         color: "#f79a9a",
         title: "Watch files change",
         summary: "Stream filtered filesystem events from native notifications or poll an unreliable mount.",
@@ -132,7 +124,6 @@ pub const TOOLS: &[Tool] = &[
     Tool {
         slug: "benchwiz",
         name: "BenchWiz",
-        mark: "BW",
         color: "#9bdc91",
         title: "Time commands and storage",
         summary: "Run repeatable process timings, compare samples and measure sequential writes and reads.",
@@ -142,7 +133,6 @@ pub const TOOLS: &[Tool] = &[
     Tool {
         slug: "diskwiz",
         name: "DiskWiz",
-        mark: "DK",
         color: "#6ed3f0",
         title: "Inspect disks and plan partitions",
         summary: "Read inventory and partition geometry, rehearse a change, and write a fresh GPT image to inspect.",
@@ -152,7 +142,6 @@ pub const TOOLS: &[Tool] = &[
     Tool {
         slug: "apiwiz",
         name: "ApiWiz",
-        mark: "AP",
         color: "#73e3ec",
         title: "Send and inspect HTTP requests",
         summary: "Use a desktop request editor or a terminal, reuse saved requests, and inspect bounded response bodies.",
@@ -162,7 +151,6 @@ pub const TOOLS: &[Tool] = &[
     Tool {
         slug: "mcpwiz",
         name: "McpWiz",
-        mark: "MC",
         color: "#8ab8ff",
         title: "Connect a local MCP client",
         summary: "Expose Wiz commands to an MCP client within a workspace you choose, with read-only defaults.",
@@ -172,7 +160,6 @@ pub const TOOLS: &[Tool] = &[
     Tool {
         slug: "startwiz",
         name: "StartWiz",
-        mark: "ST",
         color: "#f7d56f",
         title: "Download the Wiz tools",
         summary: "Choose an operating system, find the right installer and verify it against the release checksum.",
@@ -182,7 +169,6 @@ pub const TOOLS: &[Tool] = &[
     Tool {
         slug: "corewiz",
         name: "CoreWiz",
-        mark: "CO",
         color: "#82c9ff",
         title: "Build with the shared Rust crates",
         summary: "Set up the development workspace and use shared UI controls, mount handling and reproducible research.",
