@@ -20,7 +20,12 @@ KeyWiz edits shortcuts independently. ShellWiz registers them and performs their
 
 ### Keep shortcuts available with the taskbar closed {#background}
 
-With ShellWiz installed or beside KeyWiz, choose **Keep shortcuts available when ShellWiz is closed**, then save. This runs the ShellWiz shortcut process for your current session. Turn the option off and save to stop it.
+Open **Behavior**. With ShellWiz installed or beside KeyWiz, choose **Keep shortcuts available when ShellWiz is closed**, then save. This runs the ShellWiz shortcut process for your current session. Turn the option off and save to stop it.
+
+### Find a shortcut or its status {#settings-search}
+
+Press Ctrl+, or choose **Settings** to return to **Shortcuts**. Use Ctrl+F to search by action or key. Open **Behavior** for background options and registration status. Choose **Save shortcuts** after editing a binding.
+
 
 ### Resolve a shortcut conflict {#conflicts}
 

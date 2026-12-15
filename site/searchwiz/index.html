@@ -55,7 +55,7 @@
         <a class="primary" href="#install">Install</a>
         <a class="quiet-action" href="#quick-start">Quick start</a>
         <a class="quiet-action" href="https://batchrouter.github.io/SearchWiz/">Product website <span aria-hidden="true">↗</span></a>
-        <span class="release-label">v0.4.2</span>
+        <span class="release-label">v0.4.3</span>
       </div>
     </div>
     <nav class="mobile-sections" aria-label="On this page">
@@ -64,14 +64,14 @@
     </nav>
     <div class="doc-content"><h2 id="install">Install <a class="permalink" href="#install" aria-label="Link to Install">#</a></h2>
 <p><strong>Windows x64.</strong> Run the Setup EXE for Start menu and PATH integration. Open a new PowerShell window afterward. The portable ZIP can run from its extracted folder.</p>
-<p><strong>macOS 12+.</strong> Drag the appropriate DMG app into Applications. The CLI lives in <code>SearchWiz.app/Contents/MacOS/</code>. The <a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.2/install.sh">shell installer</a> also installs the command in <code>~/.local/bin</code>. Verify the script against the release manifest, then run <code>sh ./install.sh --version v0.4.2</code>.</p>
+<p><strong>macOS 12+.</strong> Drag the appropriate DMG app into Applications. The CLI lives in <code>SearchWiz.app/Contents/MacOS/</code>. The <a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.3/install.sh">shell installer</a> also installs the command in <code>~/.local/bin</code>. Verify the script against the release manifest, then run <code>sh ./install.sh --version v0.4.3</code>.</p>
 <p><strong>Linux x64.</strong> Use <code>sudo apt install ./searchwiz-linux-x64.deb</code> or <code>sudo dnf install ./searchwiz-linux-x64.rpm</code>. The native packages include the GNOME search provider.</p>
-<p><a href="https://github.com/BatchRouter/SearchWiz/releases/tag/v0.4.2">Release v0.4.2</a> · <a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.2/SHA256SUMS">SHA-256 manifest</a></p>
+<p><a href="https://github.com/BatchRouter/SearchWiz/releases/tag/v0.4.3">Release v0.4.3</a> · <a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.3/SHA256SUMS">SHA-256 manifest</a></p>
 <table><thead><tr><th>Platform</th><th>Downloads</th></tr></thead><tbody>
-<tr><td>Windows x64</td><td><a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.2/searchwiz-windows-x64-setup.exe">Setup</a> · <a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.2/searchwiz-windows-x64-portable.zip">ZIP</a></td></tr>
-<tr><td>macOS Apple Silicon</td><td><a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.2/searchwiz-macos-apple-silicon.dmg">DMG</a> · <a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.2/searchwiz-macos-apple-silicon.tar.gz">Archive</a></td></tr>
-<tr><td>macOS Intel</td><td><a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.2/searchwiz-macos-intel.dmg">DMG</a> · <a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.2/searchwiz-macos-intel.tar.gz">Archive</a></td></tr>
-<tr><td>Linux x64</td><td><a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.2/searchwiz-linux-x64.deb">DEB</a> · <a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.2/searchwiz-linux-x64.rpm">RPM</a> · <a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.2/searchwiz-linux-x64.tar.gz">Archive</a></td></tr>
+<tr><td>Windows x64</td><td><a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.3/searchwiz-windows-x64-setup.exe">Setup</a> · <a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.3/searchwiz-windows-x64-portable.zip">ZIP</a></td></tr>
+<tr><td>macOS Apple Silicon</td><td><a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.3/searchwiz-macos-apple-silicon.dmg">DMG</a> · <a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.3/searchwiz-macos-apple-silicon.tar.gz">Archive</a></td></tr>
+<tr><td>macOS Intel</td><td><a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.3/searchwiz-macos-intel.dmg">DMG</a> · <a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.3/searchwiz-macos-intel.tar.gz">Archive</a></td></tr>
+<tr><td>Linux x64</td><td><a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.3/searchwiz-linux-x64.deb">DEB</a> · <a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.3/searchwiz-linux-x64.rpm">RPM</a> · <a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.3/searchwiz-linux-x64.tar.gz">Archive</a></td></tr>
 </tbody></table>
 <h3 id="verify-download">Verify a download <a class="permalink" href="#verify-download" aria-label="Link to Verify a download">#</a></h3>
 <p>Run the line for your OS in the download folder, using the filename you actually downloaded. Compare the full result with the entry for that filename in the manifest. Re-download any file whose checksum differs.</p>
@@ -113,8 +113,8 @@ srw storage compact
 srw --json search "report" --kind folder --limit 25
 </code></pre>
 <p>Omit the option for all result kinds. JSON continues to use <code>"directory"</code> as the kind value for folders.</p>
-<h3 id="settings-search">Find a setting · development <a class="permalink" href="#settings-search" aria-label="Link to Find a setting · development">#</a></h3>
-<p>Press Ctrl+, (Cmd+, on macOS) to open Settings. With Settings open, press Ctrl+F (Cmd+F on macOS) and type a term to find a matching setting.</p>
+<h3 id="settings-search">Find a setting <a class="permalink" href="#settings-search" aria-label="Link to Find a setting">#</a></h3>
+<p>Open <strong>Settings</strong> or press Ctrl+, (Cmd+, on macOS). Press Ctrl+F (Cmd+F on macOS) and search for <code>folder</code>, <code>shortcut</code> or <code>palette</code>. Use <strong>Search sources</strong> to manage indexed folders, <strong>Index storage</strong> to choose where they are stored, or <strong>Appearance → Shared palette</strong> to change colors across compatible Wiz apps. Save source or storage changes in the corresponding section.</p>
 <h3 id="index-progress">Watch indexing progress · development <a class="permalink" href="#index-progress" aria-label="Link to Watch indexing progress · development">#</a></h3>
 <p>The development CLI adds opt-in progress on standard error for <code>index</code> and <code>rebuild</code>. A JSON command still writes a single value on standard output.</p>
 <pre><code class="language-sh">srw --json rebuild --progress

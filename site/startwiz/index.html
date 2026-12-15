@@ -55,7 +55,7 @@
         <a class="primary" href="#install">Install</a>
         <a class="quiet-action" href="#quick-start">Quick start</a>
         <a class="quiet-action" href="https://batchrouter.github.io/StartWiz/">Product website <span aria-hidden="true">↗</span></a>
-        <span class="release-label">v0.2.1</span>
+        <span class="release-label">v0.2.3</span>
       </div>
     </div>
     <nav class="mobile-sections" aria-label="On this page">
@@ -72,13 +72,13 @@
 </code></pre>
 <p>Use the arrow keys to move and <strong>Space</strong> to select tools. Press <strong>Enter</strong> to review and <strong>Y</strong> to install. <strong>Esc</strong> returns from review or exits the picker. <strong>Ctrl+C</strong> cancels from either view. The picker shows compatible builds for your system and labels Windows 11 x64 previews.</p>
 <p><a href="https://batchrouter.github.io/StartWiz/install.ps1">Read the PowerShell launcher</a> · <a href="https://batchrouter.github.io/StartWiz/install.sh">Read the shell launcher</a> · <a href="https://batchrouter.github.io/StartWiz/#downloads">Browse individual downloads</a></p>
-<p>To run the portal offline, download the <a href="https://github.com/BatchRouter/StartWiz/releases/download/v0.2.1/startwiz-v0.2.1.tar.gz">v0.2.1 site archive</a> and its <a href="https://github.com/BatchRouter/StartWiz/releases/download/v0.2.1/SHA256SUMS">SHA-256 manifest</a>. Compare the output for your platform with the manifest, then extract the archive and open its <code>index.html</code>.</p>
-<pre><code class="language-powershell">Get-FileHash -Algorithm SHA256 .\startwiz-v0.2.1.tar.gz
+<p>To run the portal offline, download the <a href="https://github.com/BatchRouter/StartWiz/releases/download/v0.2.3/startwiz-v0.2.3.tar.gz">v0.2.3 site archive</a> and its <a href="https://github.com/BatchRouter/StartWiz/releases/download/v0.2.3/SHA256SUMS">SHA-256 manifest</a>. Compare the output for your platform with the manifest, then extract the archive and open its <code>index.html</code>.</p>
+<pre><code class="language-powershell">Get-FileHash -Algorithm SHA256 .\startwiz-v0.2.3.tar.gz
 </code></pre>
 <pre><code class="language-sh"># macOS
-shasum -a 256 ./startwiz-v0.2.1.tar.gz
+shasum -a 256 ./startwiz-v0.2.3.tar.gz
 # Linux
-sha256sum ./startwiz-v0.2.1.tar.gz
+sha256sum ./startwiz-v0.2.3.tar.gz
 </code></pre>
 <h2 id="quick-start">Quick start <a class="permalink" href="#quick-start" aria-label="Link to Quick start">#</a></h2>
 <p>Try selecting CopyWiz and ZipWiz in the picker. Check both versions and actions in the review screen before confirming. Open a new terminal and run <code>cwz --version</code> and <code>zwz --version</code> after the installers finish. If a standalone installer prints a binary folder outside PATH, run the command from that folder.</p>
@@ -88,7 +88,7 @@ sha256sum ./startwiz-v0.2.1.tar.gz
 <p>When StartWiz extracts a Windows portable ZIP, it prints the executable path under <code>%LOCALAPPDATA%\StartWiz\Portable\&lt;Product&gt;\&lt;version&gt;\</code>. The folder name uses the version printed by the picker. Keep the executable beside its companion files.</p>
 <p>For McpWiz, use the printed absolute <code>mcpwiz.exe</code> path as the executable in your MCP client. For a backend outside the client’s PATH, pass its absolute path with the matching option, such as <code>--searchwiz</code> or <code>--grepwiz</code>. <a href="../mcpwiz/#backend-paths">McpWiz client setup and backend paths</a></p>
 <h3 id="dry-run">Review a plan without installing <a class="permalink" href="#dry-run" aria-label="Link to Review a plan without installing">#</a></h3>
-<p>Download and verify the <a href="https://github.com/BatchRouter/StartWiz/releases/tag/v0.2.1">standalone picker</a> for your system. On Linux and macOS, mark it executable with <code>chmod +x</code>. With the binary on PATH as <code>startwiz</code>, run:</p>
+<p>Download and verify the <a href="https://github.com/BatchRouter/StartWiz/releases/tag/v0.2.3">standalone picker</a> for your system. On Linux and macOS, mark it executable with <code>chmod +x</code>. With the binary on PATH as <code>startwiz</code>, run:</p>
 <pre><code class="language-sh">startwiz --list
 startwiz --dry-run CopyWiz ZipWiz
 </code></pre>
@@ -101,7 +101,7 @@ cwz --help
 </code></pre>
 </div>
 <h3 id="verify-app">Verify an app download with SHA-256 <a class="permalink" href="#verify-app" aria-label="Link to Verify an app download with SHA-256">#</a></h3>
-<p>These examples use pinned SearchWiz filenames. Compare the output for your OS with the <a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.2/SHA256SUMS">SearchWiz v0.4.2 manifest</a>. On Windows, use <code>Get-FileHash -Algorithm SHA256 .\searchwiz-windows-x64-setup.exe</code>.</p>
+<p>These examples use pinned SearchWiz filenames. Compare the output for your OS with the <a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.3/SHA256SUMS">SearchWiz v0.4.3 manifest</a>. On Windows, use <code>Get-FileHash -Algorithm SHA256 .\searchwiz-windows-x64-setup.exe</code>.</p>
 <pre><code class="language-sh"># Apple Silicon Mac
 shasum -a 256 ./searchwiz-macos-apple-silicon.dmg
 # Linux x64
