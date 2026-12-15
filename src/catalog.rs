@@ -239,7 +239,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Build with the shared Rust crates",
         summary: "Set up the development workspace and use shared UI controls, mount handling and reproducible research.",
         command: "Rust workspace",
-        release: "v0.2.1",
+        release: "v0.2.2",
     },
     Tool {
         slug: "docwiz",

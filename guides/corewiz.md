@@ -8,17 +8,17 @@ cd CoreWiz
 node scripts/bootstrap.mjs
 ```
 
-CoreWiz holds the shared Rust crates. Bootstrap clones tools into `projects/`, each with its own Git history. For the crates, download the source packages from [v0.2.1](https://github.com/BatchRouter/CoreWiz/releases/tag/v0.2.1) and compare the results with [SHA256SUMS](https://github.com/BatchRouter/CoreWiz/releases/download/v0.2.1/SHA256SUMS).
+CoreWiz holds the shared Rust crates. Bootstrap clones tools into `projects/`, each with its own Git history. For the crates, download the source packages from [v0.2.2](https://github.com/BatchRouter/CoreWiz/releases/tag/v0.2.2) and compare the results with [SHA256SUMS](https://github.com/BatchRouter/CoreWiz/releases/download/v0.2.2/SHA256SUMS).
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\wiz-ui-0.2.1.crate
+Get-FileHash -Algorithm SHA256 .\wiz-ui-0.2.2.crate
 ```
 
 ```sh
 # macOS
-shasum -a 256 ./wiz-ui-0.2.1.crate
+shasum -a 256 ./wiz-ui-0.2.2.crate
 # Linux
-sha256sum ./wiz-ui-0.2.1.crate
+sha256sum ./wiz-ui-0.2.2.crate
 ```
 
 ## Quick start {#quick-start}
@@ -47,8 +47,8 @@ Add either of these entries to your `Cargo.toml` at a reviewed CoreWiz revision.
 
 ```toml
 [dependencies]
-wiz-ui = { git = "https://github.com/BatchRouter/CoreWiz.git", rev = "e28436fcc2e226fb1561e2c6e492fb004a4aa8f3" }
-wiz-mounts = { git = "https://github.com/BatchRouter/CoreWiz.git", rev = "e28436fcc2e226fb1561e2c6e492fb004a4aa8f3" }
+wiz-ui = { git = "https://github.com/BatchRouter/CoreWiz.git", rev = "f0d560a65992b2117b7525a9a88bfa2523e6e41b" }
+wiz-mounts = { git = "https://github.com/BatchRouter/CoreWiz.git", rev = "f0d560a65992b2117b7525a9a88bfa2523e6e41b" }
 ```
 
 Initialize egui with `wiz_ui::configure`, and use `wiz_mounts::decode_mount_field` when parsing raw Linux mountinfo paths. Keep each product's Cargo lockfile and branch separate.
