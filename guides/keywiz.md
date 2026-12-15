@@ -39,6 +39,10 @@ cargo build --release --locked --bin keywiz
 .\target\release\keywiz.exe
 ```
 
+### Open the shortcut editor from a client {#mcp}
+
+On Windows, start [McpWiz](../mcpwiz/#windows-desktop) with `--allow-desktop` and configure `--keywiz` if needed. Call `keywiz_open` with `{}`. Set and save the shortcut yourself in the editor.
+
 ## Troubleshooting {#troubleshooting}
 
 - **The action does not start.** Run ShellWiz or enable the background option, then check the registration status in KeyWiz.

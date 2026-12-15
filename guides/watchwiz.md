@@ -54,7 +54,7 @@ For 30 measured file creations on Windows 11 and NTFS with a Ryzen 5 3600, the m
 
 ## MCP {#mcp}
 
-Development [McpWiz](../mcpwiz/#mcp) can expose `watchwiz_watch` with WatchWiz installed. Call `{"path":"src","duration_ms":1000,"limit":10}` to observe one workspace directory and its direct children for a bounded interval.
+[McpWiz](../mcpwiz/#mcp) can expose `watchwiz_watch` with WatchWiz installed. Call `{"path":"src","timeout_ms":200,"max_events":10}` to observe one workspace directory and its direct children for a short interval.
 
 ## Troubleshooting {#troubleshooting}
 

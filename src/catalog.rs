@@ -33,6 +33,16 @@ pub const TASKS: &[(&str, &str, &str)] = &[
         "Find what is taking up disk space",
     ),
     ("searchwiz", "quick-start", "Find a file by name"),
+    (
+        "startwiz",
+        "install",
+        "Pick and install Wiz tools from the terminal",
+    ),
+    (
+        "docwiz",
+        "quick-start",
+        "Search the Wiz guides and commands",
+    ),
     ("grepwiz", "context", "Search files for text or a regex"),
     (
         "copywiz",
@@ -175,7 +185,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Connect a local MCP client",
         summary: "Expose Wiz commands to an MCP client within a workspace you choose, with read-only defaults.",
         command: "mcpwiz",
-        release: "v0.1.1",
+        release: "v0.2.0",
     },
     Tool {
         slug: "shellwiz",
@@ -220,7 +230,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Download the Wiz tools",
         summary: "Choose an operating system, find the right installer and verify it against the release checksum.",
         command: "Installer catalog",
-        release: "v0.1.2",
+        release: "v0.2.1",
     },
     Tool {
         slug: "corewiz",
@@ -230,5 +240,14 @@ pub const TOOLS: &[Tool] = &[
         summary: "Set up the development workspace and use shared UI controls, mount handling and reproducible research.",
         command: "Rust workspace",
         release: "v0.2.1",
+    },
+    Tool {
+        slug: "docwiz",
+        name: "DocWiz",
+        color: "#82c9ff",
+        title: "Search the Wiz manuals online or offline",
+        summary: "Find a working example, check a command or download the guides for a computer without internet access.",
+        command: "Documentation",
+        release: "v0.1.2",
     },
 ];

@@ -51,7 +51,7 @@ Across nine warm Windows 11 runs on a Ryzen 5 3600 with an NVMe drive, hashing a
 
 ## MCP {#mcp}
 
-Development [McpWiz](../mcpwiz/#mcp) can expose `hashwiz_hash` when it finds HashWiz. For example, call it with `{"paths":["Exports/report.zip"],"algorithm":"sha256"}` to get the digest for an existing file in the workspace.
+[McpWiz](../mcpwiz/#mcp) can expose `hashwiz_hash` when it finds HashWiz. For example, call it with `{"paths":["Exports/report.zip"],"algorithm":"sha256"}` to get the digest for an existing file in the workspace.
 
 ## Troubleshooting {#troubleshooting}
 

@@ -1,25 +1,60 @@
 ## Install {#install}
 
-Open the [StartWiz installer catalog](https://batchrouter.github.io/StartWiz/) on Windows, macOS or Linux. Its browser interface identifies the available packages and shows the release tag for each tool.
+Run the StartWiz launcher in an interactive terminal. It downloads the temporary picker, verifies its SHA-256, then removes it when you exit. You choose which tools the picker installs.
 
-To run the portal offline, download the [v0.1.2 site archive](https://github.com/BatchRouter/StartWiz/releases/download/v0.1.2/startwiz-v0.1.2.tar.gz) and its [SHA-256 manifest](https://github.com/BatchRouter/StartWiz/releases/download/v0.1.2/SHA256SUMS). Compare the output for your platform with the manifest, then extract the archive and open its `index.html`.
+**Windows PowerShell**
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\startwiz-v0.1.2.tar.gz
+irm https://batchrouter.github.io/StartWiz/install.ps1 | iex
+```
+
+**Linux and macOS**
+
+```sh
+curl -fsSL https://batchrouter.github.io/StartWiz/install.sh | sh
+```
+
+Use the arrow keys to move and **Space** to select tools. Press **Enter** to review and **Y** to install. **Esc** returns from review or exits the picker. **Ctrl+C** cancels from either view. The picker shows compatible builds for your system and labels Windows 11 x64 previews.
+
+[Read the PowerShell launcher](https://batchrouter.github.io/StartWiz/install.ps1) · [Read the shell launcher](https://batchrouter.github.io/StartWiz/install.sh) · [Browse individual downloads](https://batchrouter.github.io/StartWiz/#downloads)
+
+To run the portal offline, download the [v0.2.1 site archive](https://github.com/BatchRouter/StartWiz/releases/download/v0.2.1/startwiz-v0.2.1.tar.gz) and its [SHA-256 manifest](https://github.com/BatchRouter/StartWiz/releases/download/v0.2.1/SHA256SUMS). Compare the output for your platform with the manifest, then extract the archive and open its `index.html`.
+
+```powershell
+Get-FileHash -Algorithm SHA256 .\startwiz-v0.2.1.tar.gz
 ```
 
 ```sh
 # macOS
-shasum -a 256 ./startwiz-v0.1.2.tar.gz
+shasum -a 256 ./startwiz-v0.2.1.tar.gz
 # Linux
-sha256sum ./startwiz-v0.1.2.tar.gz
+sha256sum ./startwiz-v0.2.1.tar.gz
 ```
 
 ## Quick start {#quick-start}
 
-Choose your operating system and a product. Check the processor label against **Settings → System → About** on Windows, **About This Mac** on macOS, or `uname -m` on Linux. Download the installer or portable package and its release checksum manifest. Verify the file before running the installer or opening the extracted binary.
+Try selecting CopyWiz and ZipWiz in the picker. Check both versions and actions in the review screen before confirming. Open a new terminal and run `cwz --version` and `zwz --version` after the installers finish. If a standalone installer prints a binary folder outside PATH, run the command from that folder.
+
+If you prefer individual downloads, choose your operating system in the [web catalog](https://batchrouter.github.io/StartWiz/#downloads). Check the processor label against **Settings → System → About** on Windows, **About This Mac** on macOS, or `uname -m` on Linux. Verify the package against the checksum manifest before opening it.
 
 ## Recipes {#recipes}
+
+### Open a Windows portable app {#windows-portable}
+
+When StartWiz extracts a Windows portable ZIP, it prints the executable path under `%LOCALAPPDATA%\StartWiz\Portable\<Product>\<version>\`. The folder name uses the version printed by the picker. Keep the executable beside its companion files.
+
+For McpWiz, use the printed absolute `mcpwiz.exe` path as the executable in your MCP client. For a backend outside the client’s PATH, pass its absolute path with the matching option, such as `--searchwiz` or `--grepwiz`. [McpWiz client setup and backend paths](../mcpwiz/#backend-paths)
+
+### Review a plan without installing {#dry-run}
+
+Download and verify the [standalone picker](https://github.com/BatchRouter/StartWiz/releases/tag/v0.2.1) for your system. On Linux and macOS, mark it executable with `chmod +x`. With the binary on PATH as `startwiz`, run:
+
+```sh
+startwiz --list
+startwiz --dry-run CopyWiz ZipWiz
+```
+
+Use `startwiz --plain` for the numbered interactive menu.
 
 ### Install a Windows tool with Scoop {#scoop}
 

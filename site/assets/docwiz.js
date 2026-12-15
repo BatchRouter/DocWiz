@@ -57,7 +57,7 @@ function rank(entry, terms, phrase) {
   const product = entry.tool.toLowerCase();
   const body = entry.text.toLowerCase();
   let score = title.includes(phrase) ? 24 : 0;
-  if (product === phrase) score += entry.url.includes("#") ? 8 : 32;
+  if (product === phrase) score += entry.url === product + "/" ? 36 : 8;
 
   for (const term of terms) {
     if (title.includes(term)) score += 12;
