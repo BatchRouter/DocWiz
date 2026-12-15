@@ -9,6 +9,14 @@ pub struct Tool {
 }
 
 impl Tool {
+    pub fn status(&self) -> String {
+        if matches!(self.slug, "shellwiz" | "filewiz" | "keywiz") {
+            format!("Windows preview {}", self.release)
+        } else {
+            self.release.to_owned()
+        }
+    }
+
     pub fn source(&self) -> String {
         format!("https://github.com/BatchRouter/{}", self.name)
     }
@@ -55,6 +63,18 @@ pub const TASKS: &[(&str, &str, &str)] = &[
         "Send an HTTP request from the terminal",
     ),
     ("mcpwiz", "quick-start", "Connect a local MCP server"),
+    ("shellwiz", "quick-start", "Customize the Windows taskbar"),
+    (
+        "filewiz",
+        "preview",
+        "Browse folders in tabs and preview a file",
+    ),
+    (
+        "keywiz",
+        "quick-start",
+        "Assign a keyboard shortcut to a Wiz action",
+    ),
+    ("designwiz", "stylesheet", "Use the shared Wiz web styles"),
 ];
 
 pub const TOOLS: &[Tool] = &[
@@ -65,7 +85,7 @@ pub const TOOLS: &[Tool] = &[
         title: "See what fills your drive",
         summary: "Explore a live disk map, review caches and installed apps, or scan a folder from your terminal.",
         command: "swz",
-        release: "v0.6.0",
+        release: "v0.6.2",
     },
     Tool {
         slug: "searchwiz",
@@ -74,7 +94,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Find files by name",
         summary: "Index folders you choose and find files from the desktop or a terminal, even while the index is building.",
         command: "srw",
-        release: "v0.4.0",
+        release: "v0.4.2",
     },
     Tool {
         slug: "copywiz",
@@ -92,7 +112,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Create and check archives",
         summary: "Browse members, compress files, test integrity and extract what you need from an archive.",
         command: "zwz",
-        release: "v0.3.3",
+        release: "v0.3.5",
     },
     Tool {
         slug: "grepwiz",
@@ -137,7 +157,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Inspect disks and plan partitions",
         summary: "Read inventory and partition geometry, rehearse a change, and write a fresh GPT image to inspect.",
         command: "diskwiz",
-        release: "v0.1.0",
+        release: "v0.1.2",
     },
     Tool {
         slug: "apiwiz",
@@ -146,7 +166,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Send and inspect HTTP requests",
         summary: "Use a desktop request editor or a terminal, reuse saved requests, and inspect bounded response bodies.",
         command: "apiwiz",
-        release: "v0.1.0",
+        release: "v0.1.2",
     },
     Tool {
         slug: "mcpwiz",
@@ -158,13 +178,49 @@ pub const TOOLS: &[Tool] = &[
         release: "v0.1.1",
     },
     Tool {
+        slug: "shellwiz",
+        name: "ShellWiz",
+        color: "#82c9ff",
+        title: "Personalize the Windows taskbar",
+        summary: "Find and pin apps, change the taskbar layout, and choose a shared theme for compatible Wiz apps.",
+        command: "Windows preview",
+        release: "v0.1.1",
+    },
+    Tool {
+        slug: "filewiz",
+        name: "FileWiz",
+        color: "#78e7bb",
+        title: "Browse and preview files in tabs",
+        summary: "Use a tabbed Windows file manager with local folder filters, familiar shortcuts and a preview pane.",
+        command: "Windows preview",
+        release: "v0.1.1",
+    },
+    Tool {
+        slug: "keywiz",
+        name: "KeyWiz",
+        color: "#f7d56f",
+        title: "Set shortcuts for Wiz actions",
+        summary: "Edit the keys ShellWiz uses to open the launcher, folders and desktop controls.",
+        command: "Windows preview",
+        release: "v0.1.1",
+    },
+    Tool {
+        slug: "designwiz",
+        name: "DesignWiz",
+        color: "#a6eee4",
+        title: "Reuse the Wiz web styles",
+        summary: "Try the shared colors, icons, controls and settings patterns in an interactive gallery.",
+        command: "Design gallery",
+        release: "v0.3.0",
+    },
+    Tool {
         slug: "startwiz",
         name: "StartWiz",
         color: "#f7d56f",
         title: "Download the Wiz tools",
         summary: "Choose an operating system, find the right installer and verify it against the release checksum.",
         command: "Installer catalog",
-        release: "v0.1.0",
+        release: "v0.1.2",
     },
     Tool {
         slug: "corewiz",
@@ -173,6 +229,6 @@ pub const TOOLS: &[Tool] = &[
         title: "Build with the shared Rust crates",
         summary: "Set up the development workspace and use shared UI controls, mount handling and reproducible research.",
         command: "Rust workspace",
-        release: "v0.1.0",
+        release: "v0.2.1",
     },
 ];

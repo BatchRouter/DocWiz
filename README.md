@@ -55,6 +55,10 @@ The **Install** section shows supported platforms and package checksums for rele
 | [DiskWiz](https://batchrouter.github.io/DocWiz/diskwiz/) | Inspect disks, check partition geometry and create a fresh GPT image. |
 | [ApiWiz](https://batchrouter.github.io/DocWiz/apiwiz/) | Send HTTP requests, replay a collection and inspect responses. |
 | [McpWiz](https://batchrouter.github.io/DocWiz/mcpwiz/) | Connect a local MCP client to the Wiz tools. |
+| [ShellWiz](https://batchrouter.github.io/DocWiz/shellwiz/) | Customize the taskbar and theme in the Windows preview. |
+| [FileWiz](https://batchrouter.github.io/DocWiz/filewiz/) | Browse folders and preview files in the Windows preview. |
+| [KeyWiz](https://batchrouter.github.io/DocWiz/keywiz/) | Edit ShellWiz shortcuts in the Windows preview. |
+| [DesignWiz](https://batchrouter.github.io/DocWiz/designwiz/) | Try the web gallery and reuse the published CSS package. |
 | [StartWiz](https://batchrouter.github.io/DocWiz/startwiz/) | Choose the correct download and compare its checksum. |
 | [CoreWiz](https://batchrouter.github.io/DocWiz/corewiz/) | Build the workspace and reuse shared Rust crates. |
 
@@ -75,7 +79,7 @@ cargo clippy --locked --all-targets -- -D warnings
 
 Keep the explicit `{#anchor}` on each heading to preserve inbound links. Release tables and status labels live in [the Rust catalog](src/). Commit the resulting `site/` output alongside any source change. GitHub Pages serves `site/` with relative links under `/DocWiz/`. Select **GitHub Actions** as the Pages source, then promote the reviewed changes to `main` to trigger deployment.
 
-The same workflow publishes `docwiz-v0.1.0.zip` and `SHA256SUMS` when the `v0.1.0` tag points to a verified commit on `main`. Site publication follows `main` and does not depend on creating a tag.
+The same workflow publishes `docwiz-v<version>.zip` and `SHA256SUMS` when a tag matching the Cargo version points to a verified commit on `main`. Site publication follows `main` independently of the release tag.
 
 ## The Wiz family
 
