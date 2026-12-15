@@ -1,0 +1,45 @@
+## Install {#install}
+
+KeyWiz is a portable preview for Windows 11 x64. Download and verify the ZIP, then extract it and open the unsigned executable. The [ShellWiz bundle](../shellwiz/#install) also includes KeyWiz.
+
+{{packages}}
+
+```powershell
+.\KeyWiz.exe
+```
+
+KeyWiz edits shortcuts independently. ShellWiz registers them and performs their actions.
+
+## Quick start {#quick-start}
+
+1. Find an action using the search field. Try **Open FileWiz**.
+2. Set a Ctrl+Alt key combination. Add Shift if the action needs another binding.
+3. Choose **Save shortcuts**, then test the binding with ShellWiz running.
+
+## Recipes {#recipes}
+
+### Keep shortcuts available with the taskbar closed {#background}
+
+With ShellWiz installed or beside KeyWiz, choose **Keep shortcuts available when ShellWiz is closed**, then save. This runs the ShellWiz shortcut process for your current session. Turn the option off and save to stop it.
+
+### Resolve a shortcut conflict {#conflicts}
+
+Filter by the key combination or action name. Change the duplicate binding or choose **Unassigned** and save. Check the registration status when another app may already own the shortcut.
+
+## Reference {#reference}
+
+- Settings are stored in `%LOCALAPPDATA%\KeyWiz\shortcuts.json` and shared with ShellWiz.
+- Windows retains its own shortcuts. [KeyWiz’s current commands and options](https://github.com/BatchRouter/KeyWiz#features).
+- For a source build, use stable Rust, Visual Studio C++ Build Tools, and the Windows SDK.
+
+```powershell
+git clone https://github.com/BatchRouter/KeyWiz.git
+Set-Location KeyWiz
+cargo build --release --locked --bin keywiz
+.\target\release\keywiz.exe
+```
+
+## Troubleshooting {#troubleshooting}
+
+- **The action does not start.** Run ShellWiz or enable the background option, then check the registration status in KeyWiz.
+- **The action selects the wrong app.** Check the saved binding and test the corresponding action from ShellWiz before changing more shortcuts.

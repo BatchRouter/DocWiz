@@ -2,7 +2,7 @@
 
 **Windows x64.** Run Setup for the app, Start menu shortcut and terminal scanner on your user PATH. The portable ZIP runs from its extracted folder.
 
-**macOS.** Open the DMG for your processor and drag SpaceWiz into Applications. For the desktop app and terminal links together, download and verify the [shell installer](https://github.com/BatchRouter/SpaceWiz/releases/download/v0.6.0/install.sh), then run `sh ./install.sh --version v0.6.0`.
+**macOS.** Open the DMG for your processor and drag SpaceWiz into Applications. For the desktop app and terminal links together, download and verify the [shell installer](https://github.com/BatchRouter/SpaceWiz/releases/download/v0.6.2/install.sh), then run `sh ./install.sh --version v0.6.2`.
 
 **Linux x64.** Use `sudo apt install ./spacewiz-linux-x64.deb` on Debian or Ubuntu or `sudo dnf install ./spacewiz-linux-x64.rpm` on Fedora. The portable archive includes the desktop executable and scanner. The published Linux archive uses Ubuntu 24.04 as its build baseline.
 
@@ -12,7 +12,7 @@
 
 Open **SpaceWiz**, then choose a drive card or **New scan** and pick a folder. Click the largest tile in **Map** to open that folder. Switch to **List** for entries that take up little or no visible space, including empty files and skipped links. **Find** searches the scan and **Filter this folder** narrows the current folder.
 
-Scan a home folder from a new terminal. In v0.6.0 the scanner emits a line-based summary including apparent bytes, counts and scan errors.
+Scan a home folder from a new terminal. The scanner emits a line-based summary including apparent bytes, counts and scan errors.
 
 ```powershell
 swz $env:USERPROFILE
@@ -42,7 +42,7 @@ swz --cross-filesystems /mnt
 
 ### Explore from a terminal · development {#terminal-modes}
 
-Build the updated local scanner with `cargo build --locked --release --no-default-features --bin swz`. These options require the development scanner beyond v0.6.0. Use the resulting `target/release/swz` executable, or `target\release\swz.exe` on Windows.
+Build the updated local scanner with `cargo build --locked --release --no-default-features --bin swz`. These options require the development scanner beyond the released version. Use the resulting `target/release/swz` executable, or `target\release\swz.exe` on Windows.
 
 ```sh
 swz -sh ./Downloads
