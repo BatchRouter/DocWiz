@@ -38,7 +38,7 @@ For an offline copy, download the [v0.1.4 site ZIP](https://github.com/BatchRout
 
 Start with a [common task](https://batchrouter.github.io/DocWiz/#tasks), select a tool or press `/` to search. Try `verify archive` or `SHA-256`. Use the arrow keys to select a result, Enter to open it and Escape to close the search. Use **Copy** beside a command block to copy it.
 
-The **Install** section starts with the online `.ewz` installer for native Wiz tools. Open it with [ExeWiz](https://github.com/BatchRouter/ExeWiz) to review and confirm the selection in the StartWiz desktop picker. Guides also list supported platforms, standalone packages and checksums. Sections labeled **development** describe features that still require local builds.
+The **Install** section starts with the online `.ewz` installer for native Wiz tools. Use the [ExeWiz launcher kit](https://batchrouter.github.io/DocWiz/exewiz/#install) for your operating system and processor to open it. Review and confirm the selection in the StartWiz desktop picker. Guides list each tool's supported platforms, standalone packages and checksums. Sections labeled **development** describe features that still require local builds.
 
 ## Features
 
