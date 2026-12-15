@@ -194,10 +194,37 @@ pub fn released(tool: &Tool) -> String {
         "copywiz" => (COPY, COPY[2].1[0].1, COPY[3].1[0].1),
         "zipwiz" => (ZIP, ZIP[2].1[0].1, ZIP[4].1[0].1),
         "mcpwiz" => (MCP, MCP[2].1[0].1, MCP[4].1[0].1),
+        "shellwiz" | "filewiz" | "keywiz" => return windows_preview(tool),
+        "designwiz" => return design_downloads(tool),
         "corewiz" | "startwiz" => return String::new(),
         _ => return portable(tool),
     };
     download_table(tool, rows, mac_file, linux_file)
+}
+
+fn windows_preview(tool: &Tool) -> String {
+    let tag = tool.release;
+    let source = tool.source();
+    let base = format!("{source}/releases/download/{tag}");
+    let archive = format!("{}-windows-x64.zip", tool.name);
+    format!(
+        "[Windows 11 x64 ZIP]({base}/{archive}) · [SHA-256 manifest]({base}/SHA256SUMS) · \
+         [Preview notes]({source}/releases/tag/{tag})\n\n\
+         In PowerShell, compare the result with the ZIP entry in the manifest, then extract the entire archive.\n\n\
+         ```powershell\nGet-FileHash -Algorithm SHA256 -LiteralPath .\\{archive}\n```\n"
+    )
+}
+
+fn design_downloads(tool: &Tool) -> String {
+    let tag = tool.release;
+    let version = tag.trim_start_matches('v');
+    let source = tool.source();
+    let base = format!("{source}/releases/download/{tag}");
+    format!(
+        "[Offline gallery ZIP]({base}/DesignWiz-gallery-{version}.zip) · \
+         [CSS package]({base}/batchrouter-designwiz-{version}.tgz) · \
+         [SHA-256 manifest]({base}/SHA256SUMS) · [Release notes]({source}/releases/tag/{tag})\n"
+    )
 }
 
 fn download_table(

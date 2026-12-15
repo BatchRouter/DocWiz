@@ -151,7 +151,7 @@ fn main() -> Result<(), Box<dyn Error>> {
                 ("mark", &product_mark(tool, "../")),
                 ("heading", &escape(tool.title)),
                 ("summary", &escape(tool.summary)),
-                ("status", tool.release),
+                ("status", &tool.status()),
                 ("website", &tool.website()),
                 ("side_tools", &nav),
                 ("sections", &sections),
