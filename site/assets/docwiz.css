@@ -101,6 +101,18 @@ kbd {
 }
 .primary:hover { background: color-mix(in srgb, var(--accent) 83%, white); }
 
+.online-installer {
+  margin: 0 0 1.4rem;
+  padding: .85rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  background: var(--surface);
+}
+.online-installer > p:first-child { margin-top: 0; }
+.online-installer > p:last-child { margin-bottom: 0; }
+.online-installer .actions { gap: .55rem 1rem; }
+.online-installer .actions > a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+
 .hero-terminal {
   border: 1px solid #3c5264;
   border-radius: .8rem;

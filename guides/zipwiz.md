@@ -1,5 +1,7 @@
 ## Install {#install}
 
+{{online-installer}}
+
 **Windows.** Run Setup for the desktop app, Explorer actions and `zwz` on PATH, or extract the CLI ZIP and run `.\zwz.exe --version` from it.
 
 **macOS 12+.** Open the DMG and drag ZipWiz into Applications. The bundled CLI is at `/Applications/ZipWiz.app/Contents/MacOS/zwz`. The CLI archive can also be extracted into a directory on PATH.

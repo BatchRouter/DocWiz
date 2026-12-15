@@ -17,7 +17,7 @@ Choose a product palette, try the form controls and search for a preference in *
 In an existing Node.js project, install the published package and import its CSS through your bundler.
 
 ```sh
-npm install https://github.com/BatchRouter/DesignWiz/releases/download/v0.5.0/batchrouter-designwiz-0.5.0.tgz
+npm install https://github.com/BatchRouter/DesignWiz/releases/download/v0.5.1/batchrouter-designwiz-0.5.1.tgz
 ```
 
 ```js

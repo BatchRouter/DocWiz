@@ -1,5 +1,7 @@
 ## Install {#install}
 
+{{online-installer}}
+
 **Windows.** Run the Setup EXE for a per-user install, or use the ZIP and run `.\cwz.exe --help` from the extracted directory. Open a fresh PowerShell window after Setup updates PATH.
 
 **macOS 11+.** Open the Universal DMG and run the enclosed package, or install the PKG directly. The package installs in `/usr/local` and can request administrator authorization.

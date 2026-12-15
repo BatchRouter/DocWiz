@@ -1,5 +1,7 @@
 ## Install {#install}
 
+{{online-installer}}
+
 ShellWiz is a preview for Windows 11 x64. Keep Explorer running and extract the entire ZIP into its own folder. The bundle includes FileWiz and KeyWiz. The preview executables are unsigned.
 
 {{packages}}
