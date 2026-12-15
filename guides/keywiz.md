@@ -20,6 +20,12 @@ KeyWiz edits shortcuts independently. ShellWiz registers them and performs their
 
 ## Recipes {#recipes}
 
+### Test a shortcut without changing an existing assignment {#test-binding}
+
+With the ShellWiz bundle installed, open KeyWiz and filter for **Open FileWiz**. Record its current key before editing. Choose an available combination such as Ctrl+Alt+Shift+F, save, then switch away from KeyWiz and press the combination. FileWiz should open through ShellWiz. Restore the earlier binding if you were only testing.
+
+For a conflict, choose a different key and save again. Inspect the registration status after saving. Close the background shortcut process through the **Behavior** setting if you only wanted shortcuts while ShellWiz is open.
+
 ### Keep shortcuts available with the taskbar closed {#background}
 
 Open **Behavior**. With ShellWiz installed or beside KeyWiz, choose **Keep shortcuts available when ShellWiz is closed**, then save. This runs the ShellWiz shortcut process for your current session. Turn the option off and save to stop it.

@@ -9,19 +9,35 @@
 From a directory containing `src`, watch it in one terminal. Edit or create a file under `src` from a second terminal or your editor. The first terminal prints up to three events and exits after 15 seconds if it has received fewer.
 
 ```sh
-watchwiz --max-events 3 --timeout-ms 15000 ./src
+wwz --max-events 3 --timeout-ms 15000 ./src
 ```
 
 Without an event limit or timeout, press Ctrl+C when finished.
 
 ## Recipes {#recipes}
 
+### Observe a save in the desktop app {#desktop}
+
+Run `wwz desktop`, add a scratch folder under **Watch paths** and start watching. Save a file there from another window and inspect the event kind and path. A single save can produce several events when the editor replaces the file through a temporary path. The current view keeps up to 4,096 recent records. Use **Pause view** to hold the display while the watch continues. Filter the view by path or event kind and use **Export view** to save those visible records as JSON Lines. Choose Stop when you have the events you need.
+
+An interactive `wwz` with no arguments also opens the desktop app. For scripts and pipelines, supply the watch path and options explicitly. The long name `watchwiz` remains available for command-line watching. Use `wwz -- desktop` to watch a folder literally named `desktop`.
+
+### Capture one matching file creation {#capture-one}
+
+Create an empty folder called `watch-demo` and run this from its parent. Wait for the ready message.
+
+```sh
+wwz --kind create --include '*.txt' --max-events 1 --timeout-ms 30000 --json ./watch-demo
+```
+
+In a second terminal, save a new `hello.txt` at the top level of `watch-demo`. The first terminal writes one create event and exits. Use the same example without `--kind create` to see the other events your editor emits.
+
 ### Keep only relevant project changes {#filter-events}
 
 Globs are root-relative and use forward slashes on every OS. Quote them to keep the shell from expanding them first.
 
 ```sh
-watchwiz --json --include '**/*.rs' --exclude 'target/**' \
+wwz --json --include '**/*.rs' --exclude 'target/**' \
   --kind create --kind modify --debounce-ms 150 .
 ```
 
@@ -32,7 +48,7 @@ This POSIX shell example uses a backslash for continuation. In PowerShell, paste
 When native notifications are silent or inconsistent on a mounted filesystem, poll at a suitable interval. This command checks a mounted directory every 500 ms for up to 30 seconds.
 
 ```sh
-watchwiz --poll --poll-interval-ms 500 --timeout-ms 30000 /mnt/share
+wwz --poll --poll-interval-ms 500 --timeout-ms 30000 /mnt/share
 ```
 
 Polling observes create, modify and remove. A move can appear as a remove and a create. Short-lived changes between snapshots can be missed.

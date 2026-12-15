@@ -20,17 +20,17 @@ Use the arrow keys to move and **Space** to select tools. Press **Enter** to rev
 
 [Read the PowerShell launcher](https://batchrouter.github.io/StartWiz/install.ps1) · [Read the shell launcher](https://batchrouter.github.io/StartWiz/install.sh) · [Browse individual downloads](https://batchrouter.github.io/StartWiz/#downloads)
 
-To run the portal offline, download the [v0.2.11 site archive](https://github.com/BatchRouter/StartWiz/releases/download/v0.2.11/startwiz-v0.2.11.tar.gz) and its [SHA-256 manifest](https://github.com/BatchRouter/StartWiz/releases/download/v0.2.11/SHA256SUMS). Compare the output for your platform with the manifest, then extract the archive and open its `index.html`.
+To run the portal offline, download the [v0.3.0 site archive](https://github.com/BatchRouter/StartWiz/releases/download/v0.3.0/startwiz-v0.3.0.tar.gz) and its [SHA-256 manifest](https://github.com/BatchRouter/StartWiz/releases/download/v0.3.0/SHA256SUMS). Compare the output for your platform with the manifest, then extract the archive and open its `index.html`.
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\startwiz-v0.2.11.tar.gz
+Get-FileHash -Algorithm SHA256 .\startwiz-v0.3.0.tar.gz
 ```
 
 ```sh
 # macOS
-shasum -a 256 ./startwiz-v0.2.11.tar.gz
+shasum -a 256 ./startwiz-v0.3.0.tar.gz
 # Linux
-sha256sum ./startwiz-v0.2.11.tar.gz
+sha256sum ./startwiz-v0.3.0.tar.gz
 ```
 
 ## Quick start {#quick-start}
@@ -41,15 +41,28 @@ If you prefer individual downloads, choose your operating system in the [web cat
 
 ## Recipes {#recipes}
 
+### Choose online setup or an offline app package {#ewz-packages}
+
+Download **StartWiz-Setup.ewz** when you want to browse and choose several tools. A **Tool-Setup.ewz** file, for example **GrepWiz-Setup.ewz**, opens StartWiz at that tool's install review. Both setup paths need a connection to download the selected native release after you confirm.
+
+For a computer without internet access, download a tool's plain **Tool.ewz** file, such as **GrepWiz.ewz**, and a compatible [ExeWiz 0.5.0 launcher kit](../exewiz/#install) in advance. Verify both downloads against their publishers' matching manifests. Transfer the launcher and package together, then open the package in ExeWiz. An offline package runs the app using the builds it already contains. Check the product guide for supported systems and processor types.
+
+### Set up GrepWiz on Windows with ExeWiz {#ewz-windows}
+
+1. Download the Windows launcher kit that matches your processor in the [ExeWiz guide](../exewiz/#install), verify it, and extract the ZIP.
+2. On the [GrepWiz install page](../grepwiz/#install), download **GrepWiz-Setup.ewz** and check its SHA-256 against the listed StartWiz manifest.
+3. Run **ExeWiz.exe**, choose **Open package**, select the setup file and approve the launch. StartWiz opens the review for GrepWiz.
+4. Confirm the displayed version and package. After installation, use the path shown by StartWiz or open a fresh terminal if the package adds itself to PATH. Run `gwz --version`; use `gwz desktop` for the desktop app.
+
 ### Open a Windows portable app {#windows-portable}
 
 When StartWiz extracts a Windows portable ZIP, it prints the executable path under `%LOCALAPPDATA%\StartWiz\Portable\<Product>\<version>\`. The folder name uses the version printed by the picker. Keep the executable beside its companion files.
 
-For McpWiz, use the printed absolute `mcpwiz.exe` path as the executable in your MCP client. For a backend outside the client’s PATH, pass its absolute path with the matching option, such as `--searchwiz` or `--grepwiz`. [McpWiz client setup and backend paths](../mcpwiz/#backend-paths)
+For McpWiz, use the printed absolute `mwz.exe` path as the executable in your MCP client. For a backend outside the client’s PATH, pass its absolute path with the matching option, such as `--searchwiz` or `--grepwiz`. [McpWiz client setup and backend paths](../mcpwiz/#backend-paths)
 
 ### Review a plan without installing {#dry-run}
 
-Download and verify the [standalone picker](https://github.com/BatchRouter/StartWiz/releases/tag/v0.2.11) for your system. On Linux and macOS, mark it executable with `chmod +x`. With the binary on PATH as `startwiz`, run:
+Download and verify the [standalone picker](https://github.com/BatchRouter/StartWiz/releases/tag/v0.3.0) for your system. On Linux and macOS, mark it executable with `chmod +x`. With the binary on PATH as `startwiz`, run:
 
 ```sh
 startwiz --list

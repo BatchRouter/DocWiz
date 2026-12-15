@@ -23,6 +23,16 @@ From the extracted folder, open the portable shell or run Setup for a per-user i
 
 ## Recipes {#recipes}
 
+### Try the taskbar in an ordinary window {#preview-window}
+
+Open PowerShell in the extracted ZIP and run `.\ShellWiz.exe --preview`. Open the Start menu, search for FileWiz and find the Desktop shortcuts chevron. Open **Personalization** to compare the layout styles. Close the window or choose the exit action when finished. On the shared desktop, the normal launch places ShellWiz on your current Windows desktop.
+
+### Switch windows and inspect the tray {#taskbar-controls}
+
+On the shared desktop, open two windows of a supported app. Click its grouped taskbar button and use the arrow keys and Enter to choose by title. Hover for previews where Windows can supply them. Ctrl+click the group to cycle directly. Use a single-window button to minimize or restore that window.
+
+Open the chevron next to Network and choose **Tray apps** for icons exposed by Windows or **Services** to search active services by name or process ID. Click the clock for the calendar, or the bell for Windows Notification Center. Windows automation availability and the current desktop determine which tray icons and previews can appear.
+
 ### Give compatible Wiz apps one palette {#theme}
 
 Open **Personalization → Themes** and select a palette. Compatible Wiz apps follow it as they run. Choose **Use each app’s original colors** to restore each product’s default. [Try the web palettes in DesignWiz](../designwiz/#quick-start).

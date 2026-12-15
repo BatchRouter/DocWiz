@@ -9,24 +9,41 @@
 Run from a project with a `src` folder. GrepWiz prints each matched line with its path and line number. To find a filename you remember, [search indexed filenames with SearchWiz](../searchwiz/#quick-start).
 
 ```sh
-grepwiz --literal TODO ./src
+gwz --literal TODO ./src
 ```
 
 Pipe text as standard input with `-`, or omit paths when stdin is piped.
 
 ```powershell
-'INFO startup', 'ERROR device offline' | grepwiz --ignore-case error -
+'INFO startup', 'ERROR device offline' | gwz --ignore-case error -
 ```
 
 ## Recipes {#recipes}
+
+### Search a project in the desktop app {#desktop}
+
+Run `gwz desktop .` from the project directory or open `gwz desktop` and choose **Locations** to add files or folders. Enter `error|warning` in **Find in files**, then choose **Search**. Choose a result to inspect **Line detail**. Open the filters to set context or globs, or choose literal mode to search for the characters themselves. Use **Export JSONL** to save the results. If the desktop reports partial results, narrow the search before treating the match count as complete.
+
+`gwz PATTERN [PATH...]` keeps the terminal workflow. The long name `grepwiz` still takes a pattern and optional paths. Use `gwz -- desktop .` when the word `desktop` is the pattern itself.
+
+### Search a small log from scratch {#sample-log}
+
+From an empty directory in PowerShell, create a local log with three lines and find the one error with one line of context on each side.
+
+```powershell
+'INFO startup', 'ERROR device offline', 'INFO retry' | Set-Content -Encoding ascii ./demo.log
+gwz -F -C 1 'ERROR' ./demo.log
+```
+
+On macOS or Linux, use `printf '%s\n' 'INFO startup' 'ERROR device offline' 'INFO retry' > demo.log`, then run the same `gwz` command. The matching line is line 2. Context lines remain distinct in JSON output.
 
 ### Search code with context {#context}
 
 Use quotes so your shell passes the pattern rather than expanding it. GrepWiz follows ignore rules by default. Repeat `--glob` to add path filters.
 
 ```sh
-grepwiz -C 2 'error|warning' ./logs
-grepwiz -g '*.rs' 'fn\s+main' .
+gwz -C 2 'error|warning' ./logs
+gwz -g '*.rs' 'fn\s+main' .
 ```
 
 ### Preview replacements {#replace-preview}
@@ -34,13 +51,13 @@ grepwiz -g '*.rs' 'fn\s+main' .
 The pattern captures `widget` as group 1 and previews `widget_new` on matching lines. Single quotes preserve the dollar sign in POSIX shells and PowerShell. GrepWiz leaves the files intact.
 
 ```sh
-grepwiz --replace '${1}_new' '(widget)_old' ./src
+gwz --replace '${1}_new' '(widget)_old' ./src
 ```
 
 ### Stream structured matches {#json-lines}
 
 ```sh
-grepwiz --json --max-matches 20 -g '*.rs' 'fn\s+main' .
+gwz --json --max-matches 20 -g '*.rs' 'fn\s+main' .
 ```
 
 Each line is independent JSON. Match and context records include `type`, `path`, `line_number` and `text`. Match records include half-open byte ranges in `submatches` and include `replacement` when requested. Error records contain `path` and `message`. A global matching-line cap ends output at the last matched line.

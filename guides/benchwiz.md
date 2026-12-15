@@ -9,19 +9,27 @@
 Run two warmups followed by ten timed samples of a native executable. This command includes process startup and exit in its timing.
 
 ```sh
-benchwiz run --warmup 2 --repeat 10 -- benchwiz --version
+bwiz run --warmup 2 --repeat 10 -- benchwiz --version
 ```
 
 For meaningful comparisons, substitute a representative program and its real arguments. Use a fixed input and repeat the same environment and working directory.
 
 ## Recipes {#recipes}
 
+### Establish a desktop I/O baseline {#desktop}
+
+Open the benchmark workspace with `bwiz desktop`. Choose **File I/O** and browse to an existing scratch folder on the drive you want to measure. Set the size to 16 MiB, **Trials** to 5 and **Warmups** to 2. Choose **Run benchmark**. Review synced write and immediate read separately, then choose **Export JSON** and keep the result with your machine and filesystem details. Ctrl+Enter starts a benchmark (Cmd+Enter on macOS), Escape cancels it, and Ctrl+E or Cmd+E exports the report.
+
+In the terminal, `bwiz` also opens the workspace when stdin and stdout are both interactive. `benchwiz` remains available for scripts. Use `bwiz run` or its `command` alias for a single program, `compare` for several, and `io` for storage.
+
+The allowed ranges are 0–10,000 warmups, 1–10,000 recorded samples and 1–256 MiB per I/O round. With no directory specified, I/O uses your operating system's temporary directory. If you mean to test a specific drive, pass that drive's directory explicitly.
+
 ### Compare two command lines {#compare}
 
 Separate command vectors with `:::`. Each round rotates the order to reduce ordering bias. Each child inherits the working directory and environment and runs with stdin, stdout and stderr connected to null.
 
 ```sh
-benchwiz compare --repeat 20 --json -- benchwiz --version ::: benchwiz --help > benchmark.json
+bwiz compare --repeat 20 --json -- benchwiz --version ::: benchwiz --help > benchmark.json
 ```
 
 Keep the raw samples with the command arguments, program versions, operating system and machine details. Compare the median alongside the median absolute deviation and p95.
@@ -31,16 +39,16 @@ Keep the raw samples with the command arguments, program versions, operating sys
 Run from the target volume or replace `.` with an existing directory on it. BenchWiz uses an exclusive temporary file and reports a synced write followed by an immediate read. That read can reflect the OS filesystem cache.
 
 ```sh
-benchwiz io --directory . --size-mib 16 --repeat 5 --json
+bwiz io --directory . --size-mib 16 --repeat 5 --json
 ```
 
 ## Reference {#reference}
 
 | Command | Purpose |
 | --- | --- |
-| `benchwiz run [OPTIONS] -- PROGRAM [ARGS...]` | Time one process. |
-| `benchwiz compare [OPTIONS] -- A [ARGS...] ::: B [ARGS...]` | Compare two or more processes. |
-| `benchwiz io [OPTIONS]` | Time a sequential write and read. |
+| `bwiz run [OPTIONS] -- PROGRAM [ARGS...]` | Time one process. |
+| `bwiz compare [OPTIONS] -- A [ARGS...] ::: B [ARGS...]` | Compare two or more processes. |
+| `bwiz io [OPTIONS]` | Time a sequential write and read. |
 
 Warmup defaults to 2, sample count to 10 and I/O size to 16 MiB. JSON schema version 1 includes `mode`, `warmup`, `repeat` and `benchmarks`. Each benchmark contains `label`, `samples_ns` and `statistics` with median, MAD, p95, min and max in nanoseconds. Comparisons may add `relative_to_first` and I/O adds `bytes_per_sample`. Bad syntax exits with 2. A failed operation or child exits with 1 and produces no report. [Source and benchmark notes](https://github.com/BatchRouter/BenchWiz)
 

@@ -9,28 +9,46 @@
 In the directory containing a downloaded file, compute its SHA-256 and compare it with the value from the publisher. Use the actual filename instead of `download.zip`.
 
 ```sh
-hashwiz --algorithm sha256 hash ./download.zip
+hwz --algorithm sha256 hash ./download.zip
 ```
 
 BLAKE3 is the default for new local inventories. Choose SHA-256 when comparing checksums from a publisher.
 
 ## Recipes {#recipes}
 
+### Compare a copied file in the desktop app {#desktop}
+
+Open `hwz desktop`, choose **Hash**, and use **Add files** to select the original and its copy. Choose the algorithm and select **Calculate**. Identical digest strings are the expected result for an unchanged copy. Use the manifest check workflow when you need to repeat verification after moving a tree, or the duplicates workflow to group matching files by content.
+
+The long command `hashwiz` remains available. Use `hwz --help` to see the available commands. For routine scripting, specify `hash`, `create`, `check` or `duplicates` explicitly.
+
+### Create and verify a one-file fixture {#sample-manifest}
+
+In an empty PowerShell working directory, run the following. Keeping the manifest next to the file lets the check use its default root.
+
+```powershell
+Set-Content -Encoding ascii ./note.txt 'Wiz verification example'
+hwz --algorithm sha256 create ./note.txt -o ./checksums.json
+hwz check ./checksums.json
+```
+
+On macOS or Linux, create the input with `printf '%s\n' 'Wiz verification example' > note.txt`. The first check reports `ok` for the file. Change `note.txt` and rerun the check to see a reported mismatch and status 1. The check reads the digest algorithm saved in the manifest.
+
 ### Make a portable backup manifest {#backup-manifest}
 
 Start with an existing `Photos` directory and a fresh manifest path. Paths in the JSON file are relative to the scanned tree. When the manifest is stored outside that tree, supply `--root` for verification.
 
 ```sh
-hashwiz create ./Photos -o ./photos.checksums.json
-hashwiz check ./photos.checksums.json --root ./Photos
+hwz create ./Photos -o ./photos.checksums.json
+hwz check ./photos.checksums.json --root ./Photos
 ```
 
-To keep a manifest alongside the files, create `./Photos/checksums.json` inside the tree and run `hashwiz check ./Photos/checksums.json`. The default verification root is the manifest's parent directory.
+To keep a manifest alongside the files, create `./Photos/checksums.json` inside the tree and run `hwz check ./Photos/checksums.json`. The default verification root is the manifest's parent directory.
 
 ### Review identical files {#duplicate-files}
 
 ```sh
-hashwiz --json duplicates ./Photos ./Exports
+hwz --json duplicates ./Photos ./Exports
 ```
 
 Duplicate detection groups by file size and digest, then compares candidate files byte for byte. Hard links to the same physical file do not add savings. JSON estimates logical duplicate bytes. Free space gained by later cleanup depends on the filesystem and links. Review the report before taking action. `duplicates` only reads files.
