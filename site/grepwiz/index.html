@@ -55,7 +55,7 @@
         <a class="primary" href="#install">Install</a>
         <a class="quiet-action" href="#quick-start">Quick start</a>
         <a class="quiet-action" href="https://batchrouter.github.io/GrepWiz/">Product website <span aria-hidden="true">↗</span></a>
-        <span class="release-label">v0.1.0</span>
+        <span class="release-label">v0.1.1</span>
       </div>
     </div>
     <nav class="mobile-sections" aria-label="On this page">
@@ -63,39 +63,39 @@
       <ul><li><a href="#install">Install</a></li><li><a href="#quick-start">Quick start</a></li><li><a href="#recipes">Recipes</a></li><li><a href="#reference">Reference</a></li><li><a href="#mcp">MCP</a></li><li><a href="#troubleshooting">Troubleshooting</a></li></ul>
     </nav>
     <div class="doc-content"><h2 id="install">Install <a class="permalink" href="#install" aria-label="Link to Install">#</a></h2>
-<p>The install scripts select a package for your system and verify its SHA-256. Download <a href="https://github.com/BatchRouter/GrepWiz/releases/download/v0.1.0/install.ps1">install.ps1</a> for Windows or <a href="https://github.com/BatchRouter/GrepWiz/releases/download/v0.1.0/install.sh">install.sh</a> for macOS and Linux. Compare the script's checksum with the release manifest before running it.</p>
+<p>The install scripts select a package for your system and verify its SHA-256. Download <a href="https://github.com/BatchRouter/GrepWiz/releases/download/v0.1.1/install.ps1">install.ps1</a> for Windows or <a href="https://github.com/BatchRouter/GrepWiz/releases/download/v0.1.1/install.sh">install.sh</a> for macOS and Linux. Compare the script's checksum with the release manifest before running it.</p>
 <p><strong>Windows x64 (PowerShell)</strong></p>
 <div data-install-command data-wiz-product="grepwiz" data-wiz-os="windows" data-wiz-method="script">
-<pre><code class="language-powershell">.\install.ps1 v0.1.0
+<pre><code class="language-powershell">.\install.ps1 v0.1.1
 &amp; "$env:LOCALAPPDATA\GrepWiz\grepwiz.exe" --version
 $env:PATH = "$env:LOCALAPPDATA\GrepWiz;$env:PATH"
 </code></pre>
 </div>
 <p><strong>macOS or Linux (terminal)</strong></p>
 <div data-install-command data-wiz-product="grepwiz" data-wiz-os="cross-platform" data-wiz-method="script">
-<pre><code class="language-sh">sh ./install.sh v0.1.0
+<pre><code class="language-sh">sh ./install.sh v0.1.1
 "${XDG_BIN_HOME:-$HOME/.local/bin}/grepwiz" --version
 export PATH="${XDG_BIN_HOME:-$HOME/.local/bin}:$PATH"
 </code></pre>
 </div>
 <p>The last line adds the installation directory to PATH for the current terminal. You can also use the verified portable downloads below.</p>
-<p><a href="https://github.com/BatchRouter/GrepWiz/releases/tag/v0.1.0">Release v0.1.0</a> · <a href="https://github.com/BatchRouter/GrepWiz/releases/download/v0.1.0/SHA256SUMS">SHA-256 manifest</a></p>
+<p><a href="https://github.com/BatchRouter/GrepWiz/releases/tag/v0.1.1">Release v0.1.1</a> · <a href="https://github.com/BatchRouter/GrepWiz/releases/download/v0.1.1/SHA256SUMS">SHA-256 manifest</a></p>
 <table><thead><tr><th>Platform</th><th>Downloads</th></tr></thead><tbody>
-<tr><td>Windows x64</td><td><a href="https://github.com/BatchRouter/GrepWiz/releases/download/v0.1.0/grepwiz-0.1.0-x86_64-pc-windows-msvc.zip">Portable ZIP</a></td></tr>
-<tr><td>macOS Apple Silicon</td><td><a href="https://github.com/BatchRouter/GrepWiz/releases/download/v0.1.0/grepwiz-0.1.0-aarch64-apple-darwin.tar.gz">Archive</a></td></tr>
-<tr><td>macOS Intel</td><td><a href="https://github.com/BatchRouter/GrepWiz/releases/download/v0.1.0/grepwiz-0.1.0-x86_64-apple-darwin.tar.gz">Archive</a></td></tr>
-<tr><td>Linux x64</td><td><a href="https://github.com/BatchRouter/GrepWiz/releases/download/v0.1.0/grepwiz-0.1.0-x86_64-unknown-linux-gnu.tar.gz">Portable archive</a></td></tr>
+<tr><td>Windows x64</td><td><a href="https://github.com/BatchRouter/GrepWiz/releases/download/v0.1.1/grepwiz-0.1.1-x86_64-pc-windows-msvc.zip">Portable ZIP</a></td></tr>
+<tr><td>macOS Apple Silicon</td><td><a href="https://github.com/BatchRouter/GrepWiz/releases/download/v0.1.1/grepwiz-0.1.1-aarch64-apple-darwin.tar.gz">Archive</a></td></tr>
+<tr><td>macOS Intel</td><td><a href="https://github.com/BatchRouter/GrepWiz/releases/download/v0.1.1/grepwiz-0.1.1-x86_64-apple-darwin.tar.gz">Archive</a></td></tr>
+<tr><td>Linux x64</td><td><a href="https://github.com/BatchRouter/GrepWiz/releases/download/v0.1.1/grepwiz-0.1.1-x86_64-unknown-linux-gnu.tar.gz">Portable archive</a></td></tr>
 </tbody></table>
 <h3 id="verify-download">Verify a download <a class="permalink" href="#verify-download" aria-label="Link to Verify a download">#</a></h3>
 <p>Run the line for your OS in the download folder, using the filename you actually downloaded. Compare the full result with the entry for that filename in the manifest. Re-download any file whose checksum differs.</p>
 <p><strong>Windows (PowerShell)</strong></p>
-<pre><code class="language-powershell">Get-FileHash -Algorithm SHA256 .\grepwiz-0.1.0-x86_64-pc-windows-msvc.zip
+<pre><code class="language-powershell">Get-FileHash -Algorithm SHA256 .\grepwiz-0.1.1-x86_64-pc-windows-msvc.zip
 </code></pre>
 <p><strong>macOS</strong></p>
-<pre><code class="language-sh">shasum -a 256 ./grepwiz-0.1.0-aarch64-apple-darwin.tar.gz
+<pre><code class="language-sh">shasum -a 256 ./grepwiz-0.1.1-aarch64-apple-darwin.tar.gz
 </code></pre>
 <p><strong>Linux</strong></p>
-<pre><code class="language-sh">sha256sum ./grepwiz-0.1.0-x86_64-unknown-linux-gnu.tar.gz
+<pre><code class="language-sh">sha256sum ./grepwiz-0.1.1-x86_64-unknown-linux-gnu.tar.gz
 </code></pre>
 <h2 id="quick-start">Quick start <a class="permalink" href="#quick-start" aria-label="Link to Quick start">#</a></h2>
 <p>Run from a project with a <code>src</code> folder. GrepWiz prints each matched line with its path and line number. To find a filename you remember, <a href="../searchwiz/#quick-start">search indexed filenames with SearchWiz</a>.</p>

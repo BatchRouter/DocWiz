@@ -85,6 +85,11 @@ pub const TASKS: &[(&str, &str, &str)] = &[
         "Assign a keyboard shortcut to a Wiz action",
     ),
     ("designwiz", "stylesheet", "Use the shared Wiz web styles"),
+    (
+        "designwiz",
+        "wiz-sunset",
+        "Find and use the Wiz Sunset icons",
+    ),
 ];
 
 pub const TOOLS: &[Tool] = &[
@@ -95,7 +100,7 @@ pub const TOOLS: &[Tool] = &[
         title: "See what fills your drive",
         summary: "Explore a live disk map, review caches and installed apps, or scan a folder from your terminal.",
         command: "swz",
-        release: "v0.6.3",
+        release: "v0.6.4",
     },
     Tool {
         slug: "searchwiz",
@@ -104,7 +109,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Find files by name",
         summary: "Index folders you choose and find files from the desktop or a terminal, even while the index is building.",
         command: "srw",
-        release: "v0.4.3",
+        release: "v0.4.4",
     },
     Tool {
         slug: "copywiz",
@@ -113,7 +118,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Copy and verify files",
         summary: "Move a working copy across drives or filesystems with content verification and a transfer report.",
         command: "cwz",
-        release: "v0.4.0",
+        release: "v0.4.1",
     },
     Tool {
         slug: "zipwiz",
@@ -122,7 +127,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Create and check archives",
         summary: "Browse members, compress files, test integrity and extract what you need from an archive.",
         command: "zwz",
-        release: "v0.3.6",
+        release: "v0.3.7",
     },
     Tool {
         slug: "grepwiz",
@@ -131,7 +136,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Search inside files",
         summary: "Search text or regular expressions across a tree, print surrounding lines and preview substitutions.",
         command: "grepwiz",
-        release: "v0.1.0",
+        release: "v0.1.1",
     },
     Tool {
         slug: "hashwiz",
@@ -140,7 +145,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Verify files and find duplicates",
         summary: "Compute BLAKE3 or SHA-256, check a portable manifest and report identical file contents.",
         command: "hashwiz",
-        release: "v0.1.0",
+        release: "v0.1.1",
     },
     Tool {
         slug: "watchwiz",
@@ -149,7 +154,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Watch files change",
         summary: "Stream filtered filesystem events from native notifications or poll an unreliable mount.",
         command: "watchwiz",
-        release: "v0.1.0",
+        release: "v0.1.1",
     },
     Tool {
         slug: "benchwiz",
@@ -158,7 +163,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Time commands and storage",
         summary: "Run repeatable process timings, compare samples and measure sequential writes and reads.",
         command: "benchwiz",
-        release: "v0.1.0",
+        release: "v0.1.1",
     },
     Tool {
         slug: "diskwiz",
@@ -167,7 +172,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Inspect disks and plan partitions",
         summary: "Read inventory and partition geometry, rehearse a change, and write a fresh GPT image to inspect.",
         command: "diskwiz",
-        release: "v0.1.3",
+        release: "v0.1.4",
     },
     Tool {
         slug: "apiwiz",
@@ -176,7 +181,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Send and inspect HTTP requests",
         summary: "Use a desktop request editor or a terminal, reuse saved requests, and inspect bounded response bodies.",
         command: "apiwiz",
-        release: "v0.1.3",
+        release: "v0.1.4",
     },
     Tool {
         slug: "mcpwiz",
@@ -185,7 +190,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Connect a local MCP client",
         summary: "Expose Wiz commands to an MCP client within a workspace you choose, with read-only defaults.",
         command: "mcpwiz",
-        release: "v0.2.0",
+        release: "v0.2.1",
     },
     Tool {
         slug: "shellwiz",
@@ -194,7 +199,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Personalize the Windows taskbar",
         summary: "Find and pin apps, change the taskbar layout, and choose a shared theme for compatible Wiz apps.",
         command: "Windows preview",
-        release: "v0.1.4",
+        release: "v0.1.11",
     },
     Tool {
         slug: "filewiz",
@@ -203,7 +208,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Browse and preview files in tabs",
         summary: "Use a tabbed Windows file manager with local folder filters, familiar shortcuts and a preview pane.",
         command: "Windows preview",
-        release: "v0.1.2",
+        release: "v0.1.3",
     },
     Tool {
         slug: "keywiz",
@@ -212,16 +217,16 @@ pub const TOOLS: &[Tool] = &[
         title: "Set shortcuts for Wiz actions",
         summary: "Edit the keys ShellWiz uses to open the launcher, folders and desktop controls.",
         command: "Windows preview",
-        release: "v0.1.2",
+        release: "v0.1.3",
     },
     Tool {
         slug: "designwiz",
         name: "DesignWiz",
         color: "#a6eee4",
         title: "Reuse the Wiz web styles",
-        summary: "Try the shared colors, icons, controls and settings patterns in an interactive gallery.",
+        summary: "Download Wiz Sunset icons and try shared palettes, controls and settings in the gallery.",
         command: "Design gallery",
-        release: "v0.3.1",
+        release: "v0.5.0",
     },
     Tool {
         slug: "startwiz",
@@ -230,7 +235,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Download the Wiz tools",
         summary: "Choose an operating system, find the right installer and verify it against the release checksum.",
         command: "Installer catalog",
-        release: "v0.2.4",
+        release: "v0.2.11",
     },
     Tool {
         slug: "corewiz",
@@ -239,7 +244,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Build with the shared Rust crates",
         summary: "Set up the development workspace and use shared UI controls, mount handling and reproducible research.",
         command: "Rust workspace",
-        release: "v0.2.2",
+        release: "v0.2.3",
     },
     Tool {
         slug: "docwiz",
@@ -248,6 +253,6 @@ pub const TOOLS: &[Tool] = &[
         title: "Search the Wiz manuals online or offline",
         summary: "Find a working example, check a command or download the guides for a computer without internet access.",
         command: "Documentation",
-        release: "v0.1.3",
+        release: "v0.1.4",
     },
 ];

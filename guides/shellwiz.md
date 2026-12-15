@@ -25,6 +25,10 @@ From the extracted folder, open the portable shell or run Setup for a per-user i
 
 Open **Personalization → Themes** and select a palette. Compatible Wiz apps follow it as they run. Choose **Use each app’s original colors** to restore each product’s default. [Try the web palettes in DesignWiz](../designwiz/#quick-start).
 
+### Choose the icons ShellWiz displays {#icons}
+
+Open **Personalization → Icons** to switch between Wiz Sunset and Windows defaults. Wiz Sunset is the default and applies to recognized apps, files and folders in Start, taskbar groups, search and Wiz desktop shortcuts. Other apps use their native icons where available. To use an ICO on a Windows shortcut, see [Wiz Sunset icons in DesignWiz](../designwiz/#wiz-sunset).
+
 ### Search personalization settings {#settings-search}
 
 Right-click Start and choose **Personalization**, or press Ctrl+, when ShellWiz has focus. Press Ctrl+F and search for `clock`, `wallpaper` or `shortcut`. Use the arrow keys to navigate matches. **More settings** opens KeyWiz for shortcut editing.
