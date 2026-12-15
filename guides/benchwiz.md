@@ -48,7 +48,7 @@ In one Windows 11 run on a Ryzen 5 3600 with a Kingston A2000 NVMe SSD, the medi
 
 ## MCP {#mcp}
 
-Development [McpWiz](../mcpwiz/#mcp) exposes `benchwiz_read_report` to read a saved schema-1 report under 2 MiB. Pass `{"path":"benchmark.json"}`. McpWiz reads the report within the configured workspace without running a benchmark command.
+[McpWiz](../mcpwiz/#mcp) exposes `benchwiz_read_report` to read a saved schema-1 report under 2 MiB. Pass `{"path":"benchmark.json"}`. To run a small temporary-file measurement, enable `--allow-write`, install the BenchWiz CLI and call `benchwiz_io` with `{"size_mib":1,"repeat":1,"warmup":0}`.
 
 ## Troubleshooting {#troubleshooting}
 

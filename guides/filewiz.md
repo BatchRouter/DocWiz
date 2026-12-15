@@ -40,6 +40,10 @@ cargo build --release --locked
 .\target\release\filewiz.exe
 ```
 
+### Open a workspace folder for review {#mcp}
+
+On Windows, start [McpWiz](../mcpwiz/#windows-desktop) with `--allow-desktop` and configure `--filewiz` if the executable is outside PATH. Call `filewiz_open` with `{"path":"notes"}` for an existing workspace folder. This opens a FileWiz window for you to use.
+
 ## Troubleshooting {#troubleshooting}
 
 - **The filter misses a file in a subfolder.** The filter searches only the current folder. For indexed name search across folders, use [SearchWiz](../searchwiz/).
