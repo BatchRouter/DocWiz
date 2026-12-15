@@ -6,18 +6,36 @@
 
 ## Quick start {#quick-start}
 
-Open **DiskWiz** or run `diskwiz` with no arguments. Choose a drive to see its partitions and unallocated ranges. Inspect a region to read its start offset and size. Physical drives are read-only. You can queue changes to their geometry and export a plan for review.
+Open **DiskWiz** with `dwz desktop`, or run `dwz` in an interactive terminal for the terminal editor. Choose a drive to see its partitions and unallocated ranges. Inspect a region to read its start offset and size. Physical drives are read-only. You can queue changes to their geometry and export a plan for review.
 
-To inspect the same inventory from a terminal, run:
+For a plain inventory listing or JSON suitable for a script, run these commands.
 
 ```sh
-diskwiz list
-diskwiz list --json
+dwz list
+dwz list --json
 ```
 
 On Linux, DiskWiz reads `lsblk` inventory. On Windows it uses Storage PowerShell cmdlets. On macOS, it reads `diskutil` property-list output.
 
 ## Recipes {#recipes}
+
+### Choose terminal, desktop or scripted output {#launch-modes}
+
+| Command | Opens |
+| --- | --- |
+| `dwz` | Terminal editor with interactive input and output, help when redirected. |
+| `dwz tui` | Terminal editor explicitly. |
+| `dwz desktop` | Desktop editor in a graphical session. |
+| `diskwiz` | Desktop editor for existing shortcuts and installations. |
+| `dwz list --json` | Read-only inventory on standard output. |
+
+Use the terminal and desktop editors to inspect region sizes and start offsets. Stage changes against the proposed geometry and review the plan before exporting it. Physical-disk operations stop at planning and export. To practice writing, create a fresh image file using the disposable-image example below.
+
+### Stage a terminal image draft {#terminal-draft}
+
+Open `dwz tui` and press **n** to add a draft. Enter a capacity such as `32 MiB` and confirm. Use **2** to view **Regions**, select a free range with the arrow keys, then press **c**. Enter a partition name such as `Data` and a size such as `8 MiB`. Use Tab to move between fields and Enter to stage the operation.
+
+Press **4** to review **Queue**. Press **u** to undo the last change or **e** to export the projected layout and operation list to a new JSON file. When the draft matches the intended geometry, press **w**, give it a fresh `.img` filename and confirm. Use **?** for shortcuts and **q** to quit. Use **s** for settings or **f** to refresh the physical inventory.
 
 ### Change map labels or the starting image size {#settings-search}
 
@@ -41,18 +59,18 @@ In an empty working directory, save this array as `operations.json`. It describe
 Plan a 32 MiB image, then create it at a fresh filename. `--image-size` and the operation fields use bytes.
 
 ```sh
-diskwiz plan --image-size 33554432 --operations operations.json
-diskwiz create-image --output demo.img --image-size 33554432 --operations operations.json
+dwz plan --image-size 33554432 --operations operations.json
+dwz create-image --output demo.img --image-size 33554432 --operations operations.json
 ```
 
 The result is a raw GPT image with partition entries. It contains no filesystem. In the GUI, **New disk image** starts an image draft so you can stage partitions before choosing **Write new image**.
 
 ### Export a physical plan without changing the disk {#physical-plan}
 
-Obtain a disk ID with `diskwiz list --json`. Review that disk and any affected partitions before staging operations. Substitute the exact ID returned on your machine for `DISK_ID`. Use an unused output filename.
+Obtain a disk ID with `dwz list --json`. Review that disk and any affected partitions before staging operations. Substitute the exact ID returned on your machine for `DISK_ID`. Use an unused output filename.
 
 ```sh
-diskwiz plan --disk "DISK_ID" --operations operations.json --output reviewed-plan.json
+dwz plan --disk "DISK_ID" --operations operations.json --output reviewed-plan.json
 ```
 
 Choose a start offset and size aligned to the disk's reported logical sector size, within the usable disk range and outside existing partitions. A plan describes geometry. Copying, formatting, and filesystem changes take separate tools.
@@ -61,15 +79,15 @@ Choose a start offset and size aligned to the disk's reported logical sector siz
 
 | Command or operation | Purpose |
 | --- | --- |
-| `diskwiz list [--json]` | Read physical disk and partition inventory. |
-| `diskwiz plan --disk ID --operations FILE [--output FILE]` | Validate a plan against a physical disk's current layout. |
-| `diskwiz plan --image-size BYTES --operations FILE [--output FILE]` | Validate proposed operations for a new GPT image. |
-| `diskwiz create-image --output FILE.img --image-size BYTES --operations FILE` | Write a new GPT image with the planned geometry. |
+| `dwz list [--json]` | Read physical disk and partition inventory. |
+| `dwz plan --disk ID --operations FILE [--output FILE]` | Validate a plan against a physical disk's current layout. |
+| `dwz plan --image-size BYTES --operations FILE [--output FILE]` | Validate proposed operations for a new GPT image. |
+| `dwz create-image --output FILE.img --image-size BYTES --operations FILE` | Write a new GPT image with the planned geometry. |
 | `create` | Set `start_bytes`, `size_bytes` and `name`. |
 | `delete` | Provide the `partition_id` to remove from the plan. |
 | `resize` | Provide `partition_id` and the new `size_bytes`. |
 
-Run `diskwiz --help` or `diskwiz plan --help` for details. Keep plan and output filenames separate. [Source and verification](https://github.com/BatchRouter/DiskWiz)
+Run `dwz --help` or `dwz plan --help` for details. Keep plan and output filenames separate. [Source and verification](https://github.com/BatchRouter/DiskWiz)
 
 ### Plan geometry from an agent {#mcp}
 

@@ -24,21 +24,21 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory site
 
 Open `http://127.0.0.1:8000/`. You can also open `site/index.html` directly. If the browser restricts clipboard access, the Copy button selects the command for manual copying.
 
-For an offline copy, download the [v0.1.4 site ZIP](https://github.com/BatchRouter/DocWiz/releases/download/v0.1.4/docwiz-v0.1.4.zip) and its [SHA-256 manifest](https://github.com/BatchRouter/DocWiz/releases/download/v0.1.4/SHA256SUMS). Compare the hash of the ZIP with the manifest, then extract the archive and open `site/index.html`.
+For an offline copy, download the [v0.2.0 site ZIP](https://github.com/BatchRouter/DocWiz/releases/download/v0.2.0/docwiz-v0.2.0.zip) and its [SHA-256 manifest](https://github.com/BatchRouter/DocWiz/releases/download/v0.2.0/SHA256SUMS). Compare the hash of the ZIP with the manifest, then extract the archive and open `site/index.html`.
 
 | Platform | Verify the ZIP |
 | --- | --- |
-| Windows PowerShell | `Get-FileHash -Algorithm SHA256 .\docwiz-v0.1.4.zip` |
-| macOS | `shasum -a 256 ./docwiz-v0.1.4.zip` |
-| Linux | `sha256sum ./docwiz-v0.1.4.zip` |
+| Windows PowerShell | `Get-FileHash -Algorithm SHA256 .\docwiz-v0.2.0.zip` |
+| macOS | `shasum -a 256 ./docwiz-v0.2.0.zip` |
+| Linux | `sha256sum ./docwiz-v0.2.0.zip` |
 
 [Website](https://batchrouter.github.io/DocWiz/) · [Downloads](https://github.com/BatchRouter/DocWiz/releases) · [Docs](https://batchrouter.github.io/DocWiz/) · [Contribute](CONTRIBUTING.md)
 
 ## Quick start
 
-Start with a [common task](https://batchrouter.github.io/DocWiz/#tasks), select a tool or press `/` to search. Try `verify archive` or `SHA-256`. Use the arrow keys to select a result, Enter to open it and Escape to close the search. Use **Copy** beside a command block to copy it.
+Choose from the [Wiz tools directory](https://batchrouter.github.io/DocWiz/#tools), browse [common tasks](https://batchrouter.github.io/DocWiz/#tasks), or press `/` to search. Try `verify archive` or `SHA-256`. Use the arrow keys to select a result, Enter to open it and Escape to close the search. Use **Copy** beside a command block to copy it.
 
-The **Install** section starts with the online `.ewz` installer for native Wiz tools. Use the [ExeWiz launcher kit](https://batchrouter.github.io/DocWiz/exewiz/#install) for your operating system and processor to open it. Review and confirm the selection in the StartWiz desktop picker. Guides list each tool's supported platforms, standalone packages and checksums. Sections labeled **development** describe features that still require local builds.
+The **Install** section starts with the online `Tool-Setup.ewz` installer and the offline `Tool.ewz` download for native Wiz tools. Use the [ExeWiz launcher kit](https://batchrouter.github.io/DocWiz/exewiz/#install) for your operating system and processor to open it. Online setup opens the StartWiz review. The offline download carries the app and opens directly through ExeWiz 0.5.0 or newer. Guides list each tool's supported platforms, standalone packages and checksums.
 
 ## Features
 
@@ -46,7 +46,7 @@ The **Install** section starts with the online `.ewz` installer for native Wiz t
 | --- | --- |
 | [SpaceWiz](https://batchrouter.github.io/DocWiz/spacewiz/) | Inspect disk usage, review caches and scan from a terminal. |
 | [SearchWiz](https://batchrouter.github.io/DocWiz/searchwiz/) | Index folder and file names and find matching paths. |
-| [CopyWiz](https://batchrouter.github.io/DocWiz/copywiz/) | Copy files with optional byte verification and preview additive sync in development. |
+| [CopyWiz](https://batchrouter.github.io/DocWiz/copywiz/) | Copy files with optional byte verification or open the desktop transfer window. |
 | [ZipWiz](https://batchrouter.github.io/DocWiz/zipwiz/) | Create, list, test and extract archives. |
 | [GrepWiz](https://batchrouter.github.io/DocWiz/grepwiz/) | Search contents with regex, context and replacement previews. |
 | [HashWiz](https://batchrouter.github.io/DocWiz/hashwiz/) | Verify files against checksums and identify byte-identical files. |

@@ -1,18 +1,24 @@
 ## Install {#install}
 
-[Open the guide directory](../) or keep a verified copy for offline use. Download the [v0.1.4 site ZIP](https://github.com/BatchRouter/DocWiz/releases/download/v0.1.4/docwiz-v0.1.4.zip) and its [SHA-256 manifest](https://github.com/BatchRouter/DocWiz/releases/download/v0.1.4/SHA256SUMS). Compare the ZIP checksum and extract the archive. Open `site/index.html` in your browser.
+[Open the guide directory](../) or keep a verified copy for offline use. Download the [v0.2.0 site ZIP](https://github.com/BatchRouter/DocWiz/releases/download/v0.2.0/docwiz-v0.2.0.zip) and its [SHA-256 manifest](https://github.com/BatchRouter/DocWiz/releases/download/v0.2.0/SHA256SUMS). Compare the ZIP checksum and extract the archive. Open `site/index.html` in your browser.
 
 | System | Check the ZIP from the download folder |
 | --- | --- |
-| Windows PowerShell | `Get-FileHash -Algorithm SHA256 .\docwiz-v0.1.4.zip` |
-| macOS | `shasum -a 256 ./docwiz-v0.1.4.zip` |
-| Linux | `sha256sum ./docwiz-v0.1.4.zip` |
+| Windows PowerShell | `Get-FileHash -Algorithm SHA256 .\docwiz-v0.2.0.zip` |
+| macOS | `shasum -a 256 ./docwiz-v0.2.0.zip` |
+| Linux | `sha256sum ./docwiz-v0.2.0.zip` |
 
 ## Quick start {#quick-start}
 
 Press **/** to open search or choose **Search docs**. Try `verify download`, `preview files` or `McpWiz`. Use the arrow keys to select a result, Enter to open it and Escape to close search. The same index works in the offline archive.
 
 ## Recipes {#recipes}
+
+### Browse all tools offline {#offline-navigation}
+
+Extract the whole ZIP and start with `site/index.html`. The **Wiz tools** grid is the first section. Open **DiskWiz** and choose **Recipes** under **On this page**. Use **All tools** to return to the directory. To jump straight to a recipe, search for `GPT image`, press ↓ to focus the first match and press Enter. Press Esc to close search and return focus to the control that opened it.
+
+Copy a command using **Copy** beside the block. When browser permissions prevent direct copying, DocWiz selects the command for you to copy manually. Package downloads need an internet connection. If you're setting up an offline computer, transfer the launcher kit, applicable offline app package and checksum manifest together.
 
 ### Find a command you can run now {#find-command}
 

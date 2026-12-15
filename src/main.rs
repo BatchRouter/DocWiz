@@ -11,6 +11,7 @@ use std::fs;
 use std::path::Path;
 
 const BASE: &str = "https://batchrouter.github.io/DocWiz/";
+const ASSET_VERSION: &str = env!("CARGO_PKG_VERSION");
 const SOURCE: &str = "https://github.com/BatchRouter/DocWiz";
 const DESCRIPTION: &str = "Find files by name or content, check disk space, verify copies and archives, and connect an MCP client. Wiz guides for Windows, macOS and Linux.";
 const PRIVACY_TITLE: &str = "Wiz website privacy and analytics | DocWiz";
@@ -155,6 +156,7 @@ fn main() -> Result<(), Box<dyn Error>> {
                 ("summary", &escape(tool.summary)),
                 ("status", &tool.status()),
                 ("website", &tool.website()),
+                ("tool_source", &tool.source()),
                 ("side_tools", &nav),
                 ("sections", &sections),
                 ("content", &guide.html),
@@ -362,6 +364,18 @@ fn page(
             ("source", &source),
             ("body", body),
             ("tools", footer),
+            ("asset_version", ASSET_VERSION),
+            (
+                "header_search",
+                if route.is_empty() {
+                    ""
+                } else {
+                    concat!(
+                        r##"        <button class="search-launch" type="button" data-search-open hidden><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" data-wiz-nav-icon="search" aria-hidden="true" focusable="false" style="flex:none;margin-inline-end:.375rem;vertical-align:middle" viewBox="0 0 32 32"><path d="M21 21L28 28" fill="none" stroke="#427AED" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13.5" cy="13.5" r="11.5" fill="#427AED"/><circle cx="13.5" cy="13.5" r="8" fill="#D7F2FF"/><path d="M9 14Q9 9 14 9" fill="none" stroke="#73C6FF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Search <kbd aria-hidden="true">/</kbd></button>"##,
+                        "\n"
+                    )
+                },
+            ),
             ("root", root),
         ],
     )
@@ -369,7 +383,7 @@ fn page(
 
 fn card(tool: &Tool) -> String {
     format!(
-        r#"<a class="tool-card" href="./{slug}/" style="--tool: {color}"><div class="card-top"><span class="product-mark" aria-hidden="true">{mark}</span><span class="card-arrow" aria-hidden="true">↗</span></div><h3>{name}</h3><p>{summary}</p><div class="card-detail"><code>{command}</code></div></a>"#,
+        r#"<li><a class="tool-card" href="./{slug}/" style="--tool: {color}">{mark}<span class="card-text"><span class="card-name">{name}</span><span class="card-summary">{summary}</span><span class="card-detail">{command}</span></span><span class="card-arrow" aria-hidden="true">→</span></a></li>"#,
         slug = tool.slug,
         color = tool.color,
         mark = product_mark(tool, "./"),
@@ -381,7 +395,7 @@ fn card(tool: &Tool) -> String {
 
 fn product_mark(tool: &Tool, root: &str) -> String {
     format!(
-        r#"<img src="{root}assets/{}.svg" width="28" height="28" alt="">"#,
+        r#"<img class="tool-mark" src="{root}assets/{}.svg?v={ASSET_VERSION}" width="48" height="48" alt="">"#,
         tool.slug
     )
 }

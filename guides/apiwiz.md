@@ -15,12 +15,24 @@ python -m http.server 8000 --bind 127.0.0.1
 Use `python3` if your system exposes Python under that name. In another terminal, send a GET request and read the reported status, headers and body. Stop the test server with Ctrl+C when finished.
 
 ```sh
-apiwiz GET http://127.0.0.1:8000/status.json --json
+awz GET http://127.0.0.1:8000/status.json --json
 ```
 
-Launch `apiwiz` without arguments for the desktop app. Enter the same method and URL, then use **Send** to inspect the response. A 404 or 500 is a received HTTP response and includes its status and body.
+Launch `awz` without arguments for the desktop app. Enter the same method and URL, then use **Send** to inspect the response. A 404 or 500 is a received HTTP response and includes its status and body.
 
 ## Recipes {#recipes}
+
+### Distinguish an HTTP response from a connection failure {#status-codes}
+
+With the example server running, request a filename that does not exist.
+
+```sh
+awz GET http://127.0.0.1:8000/missing.json --json
+```
+
+The JSON shows status 404 and the process exits 0 because the server returned a response. Stop the file server and repeat the same command. ApiWiz now reports a transport error and exits 1. Check the report's HTTP status in scripts that treat only successful HTTP responses as success.
+
+Use `awz desktop` to send either request from the desktop app. `awz` and the existing `apiwiz` launcher also open the desktop without arguments. Keep `awz GET …` or `awz run …` explicit in scripts.
 
 ### Set response limits before sending {#settings-search}
 
@@ -31,7 +43,7 @@ In the desktop app, open **Settings** or press Ctrl+, (Cmd+, on macOS). Press Ct
 Quote each key and value pair so the shell passes it as one argument. This command uses the same local test server.
 
 ```sh
-apiwiz GET http://127.0.0.1:8000/status.json --query 'page=1' --header 'Accept:application/json' --json
+awz GET http://127.0.0.1:8000/status.json --query 'page=1' --header 'Accept:application/json' --json
 ```
 
 For an API that accepts JSON, use `--json-body` with valid JSON, `--data` for ordinary text, or `--body-file` to read a request body from a file. Choose one body option per request.
@@ -65,7 +77,7 @@ Save the environment below as `environment.json`.
 ```
 
 ```sh
-apiwiz run collection.json status --env environment.json --json
+awz run collection.json status --env environment.json --json
 ```
 
 Use collection environment files for shareable values such as service URLs. To use a process environment variable in a collection, explicitly allow its name with `--allow-env VAR`. For a direct request, `--bearer-env VAR` or the paired `--basic-user-env VAR` and `--basic-password-env VAR` flags allow the named credentials. Keep credential values out of the collection.
@@ -74,8 +86,8 @@ Use collection environment files for shareable values such as service URLs. To u
 
 | Form or option | Effect |
 | --- | --- |
-| `apiwiz METHOD URL [OPTIONS]` | Send a request. `apiwiz request METHOD URL` is equivalent. |
-| `apiwiz run COLLECTION NAME [OPTIONS]` | Send a named request from a JSON collection. |
+| `awz METHOD URL [OPTIONS]` | Send a request. `awz request METHOD URL` is equivalent. |
+| `awz run COLLECTION NAME [OPTIONS]` | Send a named request from a JSON collection. |
 | `--query NAME=VALUE` / `--header NAME:VALUE` | Add repeatable query or header fields. |
 | `--data TEXT` / `--json-body JSON` / `--body-file PATH` | Choose the request body. |
 | `--env PATH` | Load a JSON environment for placeholder resolution. |
