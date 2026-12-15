@@ -162,29 +162,29 @@ const ZIP: &[(&str, &[(&str, &str)])] = &[
 const MCP: &[(&str, &[(&str, &str)])] = &[
     (
         "Windows x64",
-        &[("ZIP", "mcpwiz-0.1.1-x86_64-pc-windows-msvc.zip")],
+        &[("ZIP", "mcpwiz-0.2.0-x86_64-pc-windows-msvc.zip")],
     ),
     (
         "Windows ARM64",
-        &[("ZIP", "mcpwiz-0.1.1-aarch64-pc-windows-msvc.zip")],
+        &[("ZIP", "mcpwiz-0.2.0-aarch64-pc-windows-msvc.zip")],
     ),
     (
         "macOS Apple Silicon",
-        &[("Archive", "mcpwiz-0.1.1-aarch64-apple-darwin.tar.gz")],
+        &[("Archive", "mcpwiz-0.2.0-aarch64-apple-darwin.tar.gz")],
     ),
     (
         "macOS Intel",
-        &[("Archive", "mcpwiz-0.1.1-x86_64-apple-darwin.tar.gz")],
+        &[("Archive", "mcpwiz-0.2.0-x86_64-apple-darwin.tar.gz")],
     ),
     (
         "Linux x64",
-        &[("Archive", "mcpwiz-0.1.1-x86_64-unknown-linux-gnu.tar.gz")],
+        &[("Archive", "mcpwiz-0.2.0-x86_64-unknown-linux-gnu.tar.gz")],
     ),
     (
         "Linux ARM64",
-        &[("Archive", "mcpwiz-0.1.1-aarch64-unknown-linux-gnu.tar.gz")],
+        &[("Archive", "mcpwiz-0.2.0-aarch64-unknown-linux-gnu.tar.gz")],
     ),
-    ("Claude Desktop", &[("MCP Bundle", "mcpwiz-0.1.1.mcpb")]),
+    ("Claude Desktop", &[("MCP Bundle", "mcpwiz-0.2.0.mcpb")]),
 ];
 
 pub fn released(tool: &Tool) -> String {
@@ -196,7 +196,7 @@ pub fn released(tool: &Tool) -> String {
         "mcpwiz" => (MCP, MCP[2].1[0].1, MCP[4].1[0].1),
         "shellwiz" | "filewiz" | "keywiz" => return windows_preview(tool),
         "designwiz" => return design_downloads(tool),
-        "corewiz" | "startwiz" => return String::new(),
+        "corewiz" | "startwiz" | "docwiz" => return String::new(),
         _ => return portable(tool),
     };
     download_table(tool, rows, mac_file, linux_file)

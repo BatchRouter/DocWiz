@@ -43,6 +43,10 @@ cargo build --release --locked --bins
 .\target\release\shellwiz.exe --preview
 ```
 
+### Open a normal preview window from a client {#mcp}
+
+On Windows, start [McpWiz](../mcpwiz/#windows-desktop) with `--allow-desktop` and configure `--shellwiz` if needed. Call `shellwiz_preview` with `{}`. The preview opens as a normal window with the existing Windows desktop available.
+
 ## Troubleshooting {#troubleshooting}
 
 - **The main taskbar is covered.** Open Desktop shortcuts and choose **Exit ShellWiz**. Moving to the primary display’s bottom edge can reveal the bar.

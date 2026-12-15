@@ -24,13 +24,13 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory site
 
 Open `http://127.0.0.1:8000/`. You can also open `site/index.html` directly. If the browser restricts clipboard access, the Copy button selects the command for manual copying.
 
-For an offline copy, download the [v0.1.1 site ZIP](https://github.com/BatchRouter/DocWiz/releases/download/v0.1.1/docwiz-v0.1.1.zip) and its [SHA-256 manifest](https://github.com/BatchRouter/DocWiz/releases/download/v0.1.1/SHA256SUMS). Compare the hash of the ZIP with the manifest, then extract the archive and open `site/index.html`.
+For an offline copy, download the [v0.1.2 site ZIP](https://github.com/BatchRouter/DocWiz/releases/download/v0.1.2/docwiz-v0.1.2.zip) and its [SHA-256 manifest](https://github.com/BatchRouter/DocWiz/releases/download/v0.1.2/SHA256SUMS). Compare the hash of the ZIP with the manifest, then extract the archive and open `site/index.html`.
 
 | Platform | Verify the ZIP |
 | --- | --- |
-| Windows PowerShell | `Get-FileHash -Algorithm SHA256 .\docwiz-v0.1.1.zip` |
-| macOS | `shasum -a 256 ./docwiz-v0.1.1.zip` |
-| Linux | `sha256sum ./docwiz-v0.1.1.zip` |
+| Windows PowerShell | `Get-FileHash -Algorithm SHA256 .\docwiz-v0.1.2.zip` |
+| macOS | `shasum -a 256 ./docwiz-v0.1.2.zip` |
+| Linux | `sha256sum ./docwiz-v0.1.2.zip` |
 
 [Website](https://batchrouter.github.io/DocWiz/) · [Downloads](https://github.com/BatchRouter/DocWiz/releases) · [Docs](https://batchrouter.github.io/DocWiz/) · [Contribute](CONTRIBUTING.md)
 
@@ -61,6 +61,7 @@ The **Install** section shows supported platforms and package checksums for rele
 | [DesignWiz](https://batchrouter.github.io/DocWiz/designwiz/) | Try the web gallery and reuse the published CSS package. |
 | [StartWiz](https://batchrouter.github.io/DocWiz/startwiz/) | Choose the correct download and compare its checksum. |
 | [CoreWiz](https://batchrouter.github.io/DocWiz/corewiz/) | Build the workspace and reuse shared Rust crates. |
+| [DocWiz](https://batchrouter.github.io/DocWiz/docwiz/) | Search the manuals or open the offline guide archive. |
 
 ## Research and benchmarks
 

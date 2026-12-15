@@ -79,6 +79,10 @@ Use collection environment files for shareable values such as service URLs. To u
 
 For response bodies containing invalid UTF-8, structured output also includes `body_base64` with the captured bytes. The response shows redirects to the caller. HTTPS verifies certificates. A received HTTP response returns exit status 0 including 4xx or 5xx. Status 1 reports a transport, request or file error, and status 2 reports incorrect CLI usage. [Source and verification](https://github.com/BatchRouter/ApiWiz)
 
+### Allow a GET from an MCP client {#mcp}
+
+For a verified service, configure [McpWiz](../mcpwiz/#api-get) with the exact nonsecret URL. Send `apiwiz_get` with `{"url":"http://127.0.0.1:8000/status.json"}` to read the response from the local example above. Redirects are disabled.
+
 ## Troubleshooting {#troubleshooting}
 
 - **No response is received.** Check the URL, whether the server is listening, and whether the request timed out. Raise `--timeout` only if the expected operation needs longer.

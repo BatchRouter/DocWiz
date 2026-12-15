@@ -62,7 +62,7 @@ On a Ryzen 5 3600 running Windows 11 with an NVMe SSD, the 128 MiB log workload 
 
 ## MCP {#mcp}
 
-Development [McpWiz](../mcpwiz/#mcp) discovers the GrepWiz executable and can expose `grepwiz_search`. An example tool call is `{"pattern":"TODO","path":"src","literal":true,"limit":20}`. The client receives bounded read-only search records.
+[McpWiz](../mcpwiz/#mcp) can expose `grepwiz_search` when it finds the GrepWiz executable. Try `{"pattern":"TODO","path":"src"}` to return a bounded set of read-only search records.
 
 ## Troubleshooting {#troubleshooting}
 

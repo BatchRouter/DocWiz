@@ -65,6 +65,10 @@ Choose a start offset and size aligned to the disk's reported logical sector siz
 
 Run `diskwiz --help` or `diskwiz plan --help` for details. Keep plan and output filenames separate. [Source and verification](https://github.com/BatchRouter/DiskWiz)
 
+### Plan geometry from an agent {#mcp}
+
+With [McpWiz](../mcpwiz/#mcp) and the DiskWiz CLI, use `diskwiz_plan` to preview a hypothetical GPT image. For the 32 MiB example above, send `{"image_size_bytes":33554432,"operations":[{"kind":"create","start_bytes":1048576,"size_bytes":8388608,"name":"Data"}]}`. The call neither writes an image nor touches a physical disk.
+
 ## Troubleshooting {#troubleshooting}
 
 - **A drive is missing or has incomplete geometry.** Refresh the inventory, verify that the operating system reports the drive and partitions, and review inventory warnings. Use a new image draft for a self-contained practice case.

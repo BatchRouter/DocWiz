@@ -53,7 +53,7 @@ Copies preserve supported timestamps and permissions. Review the report for diff
 
 ## MCP {#mcp}
 
-With [McpWiz](../mcpwiz/#quick-start) started using `--allow-write`, call `copywiz_copy` with `{"source":"Photos","destination":"Photos-verified","verify":true}`. Use a new destination outside the source tree with an existing parent. Development McpWiz can also expose a read-only `copywiz_sync_preview` when its CopyWiz backend supports sync.
+With [McpWiz](../mcpwiz/#quick-start) started using `--allow-write`, call `copywiz_copy` with `{"source":"Photos","destination":"Photos-verified","verify":true}`. Use a new destination outside the source tree with an existing parent. For two existing directories, McpWiz also offers a read-only `copywiz_sync_preview`. The server compares the trees and reports planned additions and updates. It keeps entries that exist only in the destination.
 
 ## Troubleshooting {#troubleshooting}
 
