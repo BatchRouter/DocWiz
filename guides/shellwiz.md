@@ -15,8 +15,8 @@ From the extracted folder, open the portable shell or run Setup for a per-user i
 ## Quick start {#quick-start}
 
 1. Launch ShellWiz while Explorer is running. Your existing apps stay open.
-2. Click the Start icon or press **Ctrl+Alt+Space**. Search for an app and press Enter to launch it. Press Ctrl+Enter to pin a result.
-3. Right-click Start or empty space on the taskbar and choose **Personalization**. Change the Start layout, alignment or theme.
+2. Tap the **Windows key**, click Start or press **Ctrl+Alt+Space**. Tap the Windows key again to close Wiz Start. Search for an app and press Enter to launch it. Press Ctrl+Enter to pin a result.
+3. Right-click Start or empty space on the taskbar and choose **Personalization**. Choose Tiles, Spark or Wiz, then set the alignment and theme. Wallpaper and desktop widgets apply to the optional separate desktop.
 4. Open Desktop shortcuts using the chevron and choose **Exit ShellWiz** to reveal the regular taskbar.
 
 ## Recipes {#recipes}

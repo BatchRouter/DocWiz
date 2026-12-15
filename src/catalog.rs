@@ -194,7 +194,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Personalize the Windows taskbar",
         summary: "Find and pin apps, change the taskbar layout, and choose a shared theme for compatible Wiz apps.",
         command: "Windows preview",
-        release: "v0.1.3",
+        release: "v0.1.4",
     },
     Tool {
         slug: "filewiz",
@@ -230,7 +230,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Download the Wiz tools",
         summary: "Choose an operating system, find the right installer and verify it against the release checksum.",
         command: "Installer catalog",
-        release: "v0.2.3",
+        release: "v0.2.4",
     },
     Tool {
         slug: "corewiz",
