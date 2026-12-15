@@ -55,7 +55,7 @@
         <a class="primary" href="#install">Install</a>
         <a class="quiet-action" href="#quick-start">Quick start</a>
         <a class="quiet-action" href="https://batchrouter.github.io/DiskWiz/">Product website <span aria-hidden="true">↗</span></a>
-        <span class="release-label">v0.1.3</span>
+        <span class="release-label">v0.1.4</span>
       </div>
     </div>
     <nav class="mobile-sections" aria-label="On this page">
@@ -63,40 +63,40 @@
       <ul><li><a href="#install">Install</a></li><li><a href="#quick-start">Quick start</a></li><li><a href="#recipes">Recipes</a></li><li><a href="#reference">Reference</a></li><li><a href="#troubleshooting">Troubleshooting</a></li></ul>
     </nav>
     <div class="doc-content"><h2 id="install">Install <a class="permalink" href="#install" aria-label="Link to Install">#</a></h2>
-<p>The install scripts select a package for your system and verify its SHA-256. Download <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.1.3/install.ps1">install.ps1</a> for Windows or <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.1.3/install.sh">install.sh</a> for macOS and Linux. Compare the script's checksum with the release manifest before running it.</p>
+<p>The install scripts select a package for your system and verify its SHA-256. Download <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.1.4/install.ps1">install.ps1</a> for Windows or <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.1.4/install.sh">install.sh</a> for macOS and Linux. Compare the script's checksum with the release manifest before running it.</p>
 <p><strong>Windows x64 (PowerShell)</strong></p>
 <div data-install-command data-wiz-product="diskwiz" data-wiz-os="windows" data-wiz-method="script">
-<pre><code class="language-powershell">.\install.ps1 v0.1.3
+<pre><code class="language-powershell">.\install.ps1 v0.1.4
 &amp; "$env:LOCALAPPDATA\DiskWiz\diskwiz.exe" --version
 $env:PATH = "$env:LOCALAPPDATA\DiskWiz;$env:PATH"
 </code></pre>
 </div>
 <p><strong>macOS or Linux (terminal)</strong></p>
 <div data-install-command data-wiz-product="diskwiz" data-wiz-os="cross-platform" data-wiz-method="script">
-<pre><code class="language-sh">sh ./install.sh v0.1.3
+<pre><code class="language-sh">sh ./install.sh v0.1.4
 "${XDG_BIN_HOME:-$HOME/.local/bin}/diskwiz" --version
 export PATH="${XDG_BIN_HOME:-$HOME/.local/bin}:$PATH"
 </code></pre>
 </div>
 <p>The last line adds the installation directory to PATH for the current terminal. You can also use the verified portable downloads below.</p>
 <p>On macOS, extract the app archive for your processor and open <code>DiskWiz.app</code> in Finder. On Windows or Linux, launch <code>diskwiz</code> without arguments for the desktop app.</p>
-<p><a href="https://github.com/BatchRouter/DiskWiz/releases/tag/v0.1.3">Release v0.1.3</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.1.3/SHA256SUMS">SHA-256 manifest</a></p>
+<p><a href="https://github.com/BatchRouter/DiskWiz/releases/tag/v0.1.4">Release v0.1.4</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.1.4/SHA256SUMS">SHA-256 manifest</a></p>
 <table><thead><tr><th>Platform</th><th>Downloads</th></tr></thead><tbody>
-<tr><td>Windows x64</td><td><a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.1.3/diskwiz-0.1.3-x86_64-pc-windows-msvc.zip">Portable ZIP</a></td></tr>
-<tr><td>macOS Apple Silicon</td><td><a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.1.3/diskwiz-0.1.3-aarch64-apple-darwin.tar.gz">App archive</a></td></tr>
-<tr><td>macOS Intel</td><td><a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.1.3/diskwiz-0.1.3-x86_64-apple-darwin.tar.gz">App archive</a></td></tr>
-<tr><td>Linux x64</td><td><a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.1.3/diskwiz-0.1.3-x86_64-unknown-linux-gnu.tar.gz">Portable archive</a></td></tr>
+<tr><td>Windows x64</td><td><a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.1.4/diskwiz-0.1.4-x86_64-pc-windows-msvc.zip">Portable ZIP</a></td></tr>
+<tr><td>macOS Apple Silicon</td><td><a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.1.4/diskwiz-0.1.4-aarch64-apple-darwin.tar.gz">App archive</a></td></tr>
+<tr><td>macOS Intel</td><td><a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.1.4/diskwiz-0.1.4-x86_64-apple-darwin.tar.gz">App archive</a></td></tr>
+<tr><td>Linux x64</td><td><a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.1.4/diskwiz-0.1.4-x86_64-unknown-linux-gnu.tar.gz">Portable archive</a></td></tr>
 </tbody></table>
 <h3 id="verify-download">Verify a download <a class="permalink" href="#verify-download" aria-label="Link to Verify a download">#</a></h3>
 <p>Run the line for your OS in the download folder, using the filename you actually downloaded. Compare the full result with the entry for that filename in the manifest. Re-download any file whose checksum differs.</p>
 <p><strong>Windows (PowerShell)</strong></p>
-<pre><code class="language-powershell">Get-FileHash -Algorithm SHA256 .\diskwiz-0.1.3-x86_64-pc-windows-msvc.zip
+<pre><code class="language-powershell">Get-FileHash -Algorithm SHA256 .\diskwiz-0.1.4-x86_64-pc-windows-msvc.zip
 </code></pre>
 <p><strong>macOS</strong></p>
-<pre><code class="language-sh">shasum -a 256 ./diskwiz-0.1.3-aarch64-apple-darwin.tar.gz
+<pre><code class="language-sh">shasum -a 256 ./diskwiz-0.1.4-aarch64-apple-darwin.tar.gz
 </code></pre>
 <p><strong>Linux</strong></p>
-<pre><code class="language-sh">sha256sum ./diskwiz-0.1.3-x86_64-unknown-linux-gnu.tar.gz
+<pre><code class="language-sh">sha256sum ./diskwiz-0.1.4-x86_64-unknown-linux-gnu.tar.gz
 </code></pre>
 <h2 id="quick-start">Quick start <a class="permalink" href="#quick-start" aria-label="Link to Quick start">#</a></h2>
 <p>Open <strong>DiskWiz</strong> or run <code>diskwiz</code> with no arguments. Choose a drive to see its partitions and unallocated ranges. Inspect a region to read its start offset and size. Physical drives are read-only. You can queue changes to their geometry and export a plan for review.</p>

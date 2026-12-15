@@ -2,7 +2,7 @@
 
 **Windows x64.** Run the Setup EXE for Start menu and PATH integration. Open a new PowerShell window afterward. The portable ZIP can run from its extracted folder.
 
-**macOS 12+.** Drag the appropriate DMG app into Applications. The CLI lives in `SearchWiz.app/Contents/MacOS/`. The [shell installer](https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.3/install.sh) also installs the command in `~/.local/bin`. Verify the script against the release manifest, then run `sh ./install.sh --version v0.4.3`.
+**macOS 12+.** Drag the appropriate DMG app into Applications. The CLI lives in `SearchWiz.app/Contents/MacOS/`. The [shell installer](https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.4/install.sh) also installs the command in `~/.local/bin`. Verify the script against the release manifest, then run `sh ./install.sh --version v0.4.4`.
 
 **Linux x64.** Use `sudo apt install ./searchwiz-linux-x64.deb` or `sudo dnf install ./searchwiz-linux-x64.rpm`. The native packages include the GNOME search provider.
 

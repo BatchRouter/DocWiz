@@ -1,6 +1,6 @@
-<h1><img src=".github/wiz-mark.svg" width="42" height="42" alt=""> DocWiz</h1>
-
-Find the right Wiz command for the job, from installing a tool to verifying a backup.
+<p align="center"><img src=".github/wiz-mark.svg" width="96" height="96" alt=""></p>
+<h1 align="center">DocWiz</h1>
+<p align="center">Find the right Wiz command for the job, from installing a tool to verifying a backup.</p>
 
 ## Install
 
@@ -24,13 +24,13 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory site
 
 Open `http://127.0.0.1:8000/`. You can also open `site/index.html` directly. If the browser restricts clipboard access, the Copy button selects the command for manual copying.
 
-For an offline copy, download the [v0.1.3 site ZIP](https://github.com/BatchRouter/DocWiz/releases/download/v0.1.3/docwiz-v0.1.3.zip) and its [SHA-256 manifest](https://github.com/BatchRouter/DocWiz/releases/download/v0.1.3/SHA256SUMS). Compare the hash of the ZIP with the manifest, then extract the archive and open `site/index.html`.
+For an offline copy, download the [v0.1.4 site ZIP](https://github.com/BatchRouter/DocWiz/releases/download/v0.1.4/docwiz-v0.1.4.zip) and its [SHA-256 manifest](https://github.com/BatchRouter/DocWiz/releases/download/v0.1.4/SHA256SUMS). Compare the hash of the ZIP with the manifest, then extract the archive and open `site/index.html`.
 
 | Platform | Verify the ZIP |
 | --- | --- |
-| Windows PowerShell | `Get-FileHash -Algorithm SHA256 .\docwiz-v0.1.3.zip` |
-| macOS | `shasum -a 256 ./docwiz-v0.1.3.zip` |
-| Linux | `sha256sum ./docwiz-v0.1.3.zip` |
+| Windows PowerShell | `Get-FileHash -Algorithm SHA256 .\docwiz-v0.1.4.zip` |
+| macOS | `shasum -a 256 ./docwiz-v0.1.4.zip` |
+| Linux | `sha256sum ./docwiz-v0.1.4.zip` |
 
 [Website](https://batchrouter.github.io/DocWiz/) · [Downloads](https://github.com/BatchRouter/DocWiz/releases) · [Docs](https://batchrouter.github.io/DocWiz/) · [Contribute](CONTRIBUTING.md)
 
@@ -58,7 +58,7 @@ The **Install** section shows supported platforms and package checksums for rele
 | [ShellWiz](https://batchrouter.github.io/DocWiz/shellwiz/) | Customize the taskbar and theme in the Windows preview. |
 | [FileWiz](https://batchrouter.github.io/DocWiz/filewiz/) | Browse folders and preview files in the Windows preview. |
 | [KeyWiz](https://batchrouter.github.io/DocWiz/keywiz/) | Edit ShellWiz shortcuts in the Windows preview. |
-| [DesignWiz](https://batchrouter.github.io/DocWiz/designwiz/) | Try the web gallery and reuse the published CSS package. |
+| [DesignWiz](https://batchrouter.github.io/DocWiz/designwiz/) | Browse Wiz Sunset icons and reuse the published web styles. |
 | [StartWiz](https://batchrouter.github.io/DocWiz/startwiz/) | Choose the correct download and compare its checksum. |
 | [CoreWiz](https://batchrouter.github.io/DocWiz/corewiz/) | Build the workspace and reuse shared Rust crates. |
 | [DocWiz](https://batchrouter.github.io/DocWiz/docwiz/) | Search the manuals or open the offline guide archive. |
@@ -78,9 +78,9 @@ cargo fmt --all -- --check
 cargo clippy --locked --all-targets -- -D warnings
 ```
 
-Keep the explicit `{#anchor}` on each heading to preserve inbound links. Release tables and status labels live in [the Rust catalog](src/). Commit the resulting `site/` output alongside any source change. GitHub Pages serves `site/` with relative links under `/DocWiz/`. Select **GitHub Actions** as the Pages source, then promote the reviewed changes to `main` to trigger deployment.
+Keep the explicit `{#anchor}` on each heading to preserve inbound links. Release tables and status labels live in [the Rust catalog](src/). Commit the resulting `site/` output alongside any source change. Select **GitHub Actions** as the Pages source. The workflow serves `site/` with relative links under `/DocWiz/`.
 
-The same workflow publishes `docwiz-v<version>.zip` and `SHA256SUMS` when a tag matching the Cargo version points to a verified commit on `main`. Site publication follows `main` independently of the release tag.
+The same workflow publishes `docwiz-v<version>.zip` and `SHA256SUMS` when a tag matching the Cargo version points to a verified commit on `main`. After the linked release assets are public, run the workflow on `main` to deploy the site.
 
 ## The Wiz family
 

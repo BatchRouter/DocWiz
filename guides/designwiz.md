@@ -1,12 +1,14 @@
 ## Install {#install}
 
-Open the [DesignWiz gallery](https://batchrouter.github.io/DesignWiz/) on any supported browser. For local use, download the offline gallery ZIP and compare its SHA-256 with the manifest, then extract it and open its `index.html`.
+Open the [DesignWiz gallery](https://batchrouter.github.io/DesignWiz/) in your browser. To use the gallery offline, download the gallery ZIP, compare its SHA-256 with the manifest, then extract it and open its `index.html`.
 
 {{packages}}
 
 ## Quick start {#quick-start}
 
-Choose from 17 product palettes, try the form controls and search for a preference in **Settings**. With focus inside Settings, press **Ctrl+F** or **Cmd+F** to focus settings search. Use the arrow keys to navigate matches or Escape to clear the filter. The gallery applies palette changes to its own preview and shares neither preference files nor settings with desktop apps.
+Open [Product icons](https://batchrouter.github.io/DesignWiz/#marks) to preview the marks at 16, 32 or 48 pixels and download their SVGs. Open [Wiz Sunset](https://batchrouter.github.io/DesignWiz/#wiz-sunset) to search the full collection of 221 icons, including 19 Wiz product and suite marks.
+
+Choose a product palette, try the form controls and search for a preference in **Settings**. With focus inside Settings, press **Ctrl+F** or **Cmd+F** to focus settings search. Use the arrow keys to navigate matches or Escape to clear the filter. The gallery applies palette changes to its own preview.
 
 ## Recipes {#recipes}
 
@@ -15,7 +17,7 @@ Choose from 17 product palettes, try the form controls and search for a preferen
 In an existing Node.js project, install the published package and import its CSS through your bundler.
 
 ```sh
-npm install https://github.com/BatchRouter/DesignWiz/releases/download/v0.3.1/batchrouter-designwiz-0.3.1.tgz
+npm install https://github.com/BatchRouter/DesignWiz/releases/download/v0.5.0/batchrouter-designwiz-0.5.0.tgz
 ```
 
 ```js
@@ -30,6 +32,20 @@ Give the component container the `wiz-chrome` class and set `data-wiz-product` t
 </section>
 ```
 
+### Use Wiz Sunset icons {#wiz-sunset}
+
+Download an SVG from the gallery or import it from the npm package installed above.
+
+```js
+import spaceWizIcon from '@batchrouter/designwiz/icons/svg/spacewiz.svg';
+```
+
+Give a standalone icon an accessible name. Use empty alternative text when the adjacent product name already identifies it.
+
+For Windows shortcuts, download the Wiz Sunset icon pack, compare its SHA-256 with the release manifest and extract it to a permanent folder. Each ICO includes ten sizes from 16 to 256 pixels. Choose the extracted ICO from the shortcut’s **Properties → Change Icon** dialog.
+
+For Rust apps, see the [`wiz-icons` crate and identity catalog](https://github.com/BatchRouter/DesignWiz/tree/main/icons). The [product mark guide](https://github.com/BatchRouter/DesignWiz/tree/main/marks) explains how to export the artwork for desktop packages.
+
 ### Open the source gallery locally {#local-gallery}
 
 Use Git to clone the gallery, then open its `index.html` from disk. Node.js 20 or newer runs the local test suite.
@@ -42,8 +58,7 @@ npm test
 
 ## Reference {#reference}
 
-- The gallery shows product colors, typography, spacing, native form controls, settings, and [product marks at common sizes](https://batchrouter.github.io/DesignWiz/#marks).
-- [CSS usage and class reference](https://github.com/BatchRouter/DesignWiz#use-the-stylesheet) · [Canonical icon sources](https://github.com/BatchRouter/DesignWiz/tree/main/marks)
+- [CSS usage and class reference](https://github.com/BatchRouter/DesignWiz#use-the-stylesheet) · [Wiz product artwork source](https://github.com/BatchRouter/DesignWiz/blob/main/icons/products.mjs)
 - The native apps use the shared Rust controls in [CoreWiz](../corewiz/#install).
 
 ## Troubleshooting {#troubleshooting}
