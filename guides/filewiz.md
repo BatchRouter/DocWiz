@@ -1,5 +1,7 @@
 ## Install {#install}
 
+{{online-installer}}
+
 FileWiz is a portable preview for Windows 11 x64. Download and verify the ZIP, then extract it. It also comes in the [ShellWiz bundle](../shellwiz/#install).
 
 {{packages}}

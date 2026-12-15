@@ -187,6 +187,36 @@ const MCP: &[(&str, &[(&str, &str)])] = &[
     ("Claude Desktop", &[("MCP Bundle", "mcpwiz-0.2.1.mcpb")]),
 ];
 
+pub fn online_installer(tool: &Tool) -> String {
+    let details = match tool.slug {
+        "startwiz" => {
+            "StartWiz opens a desktop picker for Windows, Linux and macOS (x64 and ARM64). Choose compatible tools and confirm the install. The ExeWiz preview is available for Windows and Linux x64. On macOS or ARM64, use the native downloads."
+        }
+        "filewiz" | "keywiz" | "shellwiz" => {
+            "StartWiz opens with this Windows 11 x64 preview selected for confirmation."
+        }
+        _ => {
+            "StartWiz opens with this tool selected for confirmation on supported systems. Get the ExeWiz preview on Windows or Linux x64. Use the native packages below on macOS or ARM64."
+        }
+    };
+    let name = tool.name;
+    let base = format!("{}/releases/latest/download", tool.source());
+    format!(
+        r#"<div class="online-installer">
+
+<strong>Install with ExeWiz</strong>
+
+This online installer requires [ExeWiz](https://github.com/BatchRouter/ExeWiz). [Get the native launcher kit](../exewiz/#install). {details}
+
+<p class="actions">
+  <a class="primary" href="{base}/{name}-Setup.ewz">Download {name} .ewz</a>
+  <a href="{base}/SHA256SUMS">SHA-256 checksums</a>
+</p>
+
+</div>"#
+    )
+}
+
 pub fn released(tool: &Tool) -> String {
     let (rows, mac_file, linux_file) = match tool.slug {
         "spacewiz" => (SPACE, SPACE[1].1[0].1, SPACE[3].1[0].1),
@@ -196,7 +226,7 @@ pub fn released(tool: &Tool) -> String {
         "mcpwiz" => (MCP, MCP[2].1[0].1, MCP[4].1[0].1),
         "shellwiz" | "filewiz" | "keywiz" => return windows_preview(tool),
         "designwiz" => return design_downloads(tool),
-        "corewiz" | "startwiz" | "docwiz" => return String::new(),
+        "corewiz" | "startwiz" | "docwiz" | "exewiz" => return String::new(),
         _ => return portable(tool),
     };
     download_table(tool, rows, mac_file, linux_file)

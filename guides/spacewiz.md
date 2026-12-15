@@ -1,5 +1,7 @@
 ## Install {#install}
 
+{{online-installer}}
+
 **Windows x64.** Run Setup for the app, Start menu shortcut and terminal scanner on your user PATH. The portable ZIP runs from its extracted folder.
 
 **macOS.** Open the DMG for your processor and drag SpaceWiz into Applications. For the desktop app and terminal links together, download and verify the [shell installer](https://github.com/BatchRouter/SpaceWiz/releases/download/v0.6.4/install.sh), then run `sh ./install.sh --version v0.6.4`.

@@ -105,7 +105,9 @@ fn main() -> Result<(), Box<dyn Error>> {
     for tool in TOOLS {
         let path = format!("guides/{}.md", tool.slug);
         let source = fs::read_to_string(path)?.replace("\r\n", "\n");
-        let markdown = source.replace("{{packages}}", &packages::released(tool));
+        let markdown = source
+            .replace("{{online-installer}}", &packages::online_installer(tool))
+            .replace("{{packages}}", &packages::released(tool));
         let guide = guide(&markdown)?;
         let ids = guide
             .headings

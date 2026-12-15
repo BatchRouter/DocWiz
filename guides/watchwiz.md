@@ -1,5 +1,7 @@
 ## Install {#install}
 
+{{online-installer}}
+
 {{packages}}
 
 ## Quick start {#quick-start}
