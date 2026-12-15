@@ -18,6 +18,10 @@ Use **Ctrl+T** to open a tab or **Ctrl+L** to enter a folder path. Browse with i
 
 ## Recipes {#recipes}
 
+### Set up your folder view {#settings-search}
+
+Choose **Settings** or press Ctrl+,. Press Ctrl+F while Settings is open and search for `compact rows` or `hidden items`. **Appearance** controls the preview pane and row density. **Folders** has hidden items and the new-window action. Outside Settings, Ctrl+F filters filenames in the current folder.
+
 ### Preview a file while browsing {#preview}
 
 Open the folder in a tab. Select a supported text or image file and press **Alt+P** to show the preview pane. Sort by name, type, modified date or size by clicking its column. Use the **View** menu to adjust row density and visibility of hidden items.

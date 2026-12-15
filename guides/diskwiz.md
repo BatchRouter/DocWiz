@@ -17,6 +17,10 @@ On Linux, DiskWiz reads `lsblk` inventory. On Windows it uses Storage PowerShell
 
 ## Recipes {#recipes}
 
+### Change map labels or the starting image size {#settings-search}
+
+In the desktop app, open **Settings** or press Ctrl+, (Cmd+, on macOS). Press Ctrl+F (Cmd+F on macOS) and search for `labels` or `capacity`. Use **Partition map** to show or hide labels on regions large enough to fit them. Use **Disk images** to set the initial capacity of new drafts during the current session.
+
 ### Plan and create a disposable GPT image {#gpt-image}
 
 In an empty working directory, save this array as `operations.json`. It describes one 8 MiB data partition starting 1 MiB from the start of the image.

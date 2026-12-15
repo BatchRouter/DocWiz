@@ -95,7 +95,7 @@ pub const TOOLS: &[Tool] = &[
         title: "See what fills your drive",
         summary: "Explore a live disk map, review caches and installed apps, or scan a folder from your terminal.",
         command: "swz",
-        release: "v0.6.2",
+        release: "v0.6.3",
     },
     Tool {
         slug: "searchwiz",
@@ -104,7 +104,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Find files by name",
         summary: "Index folders you choose and find files from the desktop or a terminal, even while the index is building.",
         command: "srw",
-        release: "v0.4.2",
+        release: "v0.4.3",
     },
     Tool {
         slug: "copywiz",
@@ -122,7 +122,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Create and check archives",
         summary: "Browse members, compress files, test integrity and extract what you need from an archive.",
         command: "zwz",
-        release: "v0.3.5",
+        release: "v0.3.6",
     },
     Tool {
         slug: "grepwiz",
@@ -167,7 +167,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Inspect disks and plan partitions",
         summary: "Read inventory and partition geometry, rehearse a change, and write a fresh GPT image to inspect.",
         command: "diskwiz",
-        release: "v0.1.2",
+        release: "v0.1.3",
     },
     Tool {
         slug: "apiwiz",
@@ -176,7 +176,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Send and inspect HTTP requests",
         summary: "Use a desktop request editor or a terminal, reuse saved requests, and inspect bounded response bodies.",
         command: "apiwiz",
-        release: "v0.1.2",
+        release: "v0.1.3",
     },
     Tool {
         slug: "mcpwiz",
@@ -194,7 +194,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Personalize the Windows taskbar",
         summary: "Find and pin apps, change the taskbar layout, and choose a shared theme for compatible Wiz apps.",
         command: "Windows preview",
-        release: "v0.1.1",
+        release: "v0.1.3",
     },
     Tool {
         slug: "filewiz",
@@ -203,7 +203,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Browse and preview files in tabs",
         summary: "Use a tabbed Windows file manager with local folder filters, familiar shortcuts and a preview pane.",
         command: "Windows preview",
-        release: "v0.1.1",
+        release: "v0.1.2",
     },
     Tool {
         slug: "keywiz",
@@ -212,7 +212,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Set shortcuts for Wiz actions",
         summary: "Edit the keys ShellWiz uses to open the launcher, folders and desktop controls.",
         command: "Windows preview",
-        release: "v0.1.1",
+        release: "v0.1.2",
     },
     Tool {
         slug: "designwiz",
@@ -221,7 +221,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Reuse the Wiz web styles",
         summary: "Try the shared colors, icons, controls and settings patterns in an interactive gallery.",
         command: "Design gallery",
-        release: "v0.3.0",
+        release: "v0.3.1",
     },
     Tool {
         slug: "startwiz",
@@ -230,7 +230,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Download the Wiz tools",
         summary: "Choose an operating system, find the right installer and verify it against the release checksum.",
         command: "Installer catalog",
-        release: "v0.2.1",
+        release: "v0.2.3",
     },
     Tool {
         slug: "corewiz",
@@ -248,6 +248,6 @@ pub const TOOLS: &[Tool] = &[
         title: "Search the Wiz manuals online or offline",
         summary: "Find a working example, check a command or download the guides for a computer without internet access.",
         command: "Documentation",
-        release: "v0.1.2",
+        release: "v0.1.3",
     },
 ];

@@ -20,6 +20,10 @@ Launch `apiwiz` without arguments for the desktop app. Enter the same method and
 
 ## Recipes {#recipes}
 
+### Set response limits before sending {#settings-search}
+
+In the desktop app, open **Settings** or press Ctrl+, (Cmd+, on macOS). Press Ctrl+F (Cmd+F on macOS) and search for `timeout` or `maximum body`. **Requests** controls how long ApiWiz waits, and **Response** controls how much of the body it retains and whether it prefers formatted JSON. The new options apply to the next request.
+
 ### Send query parameters and headers {#request-fields}
 
 Quote each key and value pair so the shell passes it as one argument. This command uses the same local test server.

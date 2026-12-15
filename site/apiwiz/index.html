@@ -55,7 +55,7 @@
         <a class="primary" href="#install">Install</a>
         <a class="quiet-action" href="#quick-start">Quick start</a>
         <a class="quiet-action" href="https://batchrouter.github.io/ApiWiz/">Product website <span aria-hidden="true">↗</span></a>
-        <span class="release-label">v0.1.2</span>
+        <span class="release-label">v0.1.3</span>
       </div>
     </div>
     <nav class="mobile-sections" aria-label="On this page">
@@ -63,40 +63,40 @@
       <ul><li><a href="#install">Install</a></li><li><a href="#quick-start">Quick start</a></li><li><a href="#recipes">Recipes</a></li><li><a href="#reference">Reference</a></li><li><a href="#troubleshooting">Troubleshooting</a></li></ul>
     </nav>
     <div class="doc-content"><h2 id="install">Install <a class="permalink" href="#install" aria-label="Link to Install">#</a></h2>
-<p>The install scripts select a package for your system and verify its SHA-256. Download <a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.1.2/install.ps1">install.ps1</a> for Windows or <a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.1.2/install.sh">install.sh</a> for macOS and Linux. Compare the script's checksum with the release manifest before running it.</p>
+<p>The install scripts select a package for your system and verify its SHA-256. Download <a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.1.3/install.ps1">install.ps1</a> for Windows or <a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.1.3/install.sh">install.sh</a> for macOS and Linux. Compare the script's checksum with the release manifest before running it.</p>
 <p><strong>Windows x64 (PowerShell)</strong></p>
 <div data-install-command data-wiz-product="apiwiz" data-wiz-os="windows" data-wiz-method="script">
-<pre><code class="language-powershell">.\install.ps1 v0.1.2
+<pre><code class="language-powershell">.\install.ps1 v0.1.3
 &amp; "$env:LOCALAPPDATA\ApiWiz\apiwiz.exe" --version
 $env:PATH = "$env:LOCALAPPDATA\ApiWiz;$env:PATH"
 </code></pre>
 </div>
 <p><strong>macOS or Linux (terminal)</strong></p>
 <div data-install-command data-wiz-product="apiwiz" data-wiz-os="cross-platform" data-wiz-method="script">
-<pre><code class="language-sh">sh ./install.sh v0.1.2
+<pre><code class="language-sh">sh ./install.sh v0.1.3
 "${XDG_BIN_HOME:-$HOME/.local/bin}/apiwiz" --version
 export PATH="${XDG_BIN_HOME:-$HOME/.local/bin}:$PATH"
 </code></pre>
 </div>
 <p>The last line adds the installation directory to PATH for the current terminal. You can also use the verified portable downloads below.</p>
 <p>On macOS, extract the app archive for your processor and open <code>ApiWiz.app</code> in Finder. On Windows or Linux, launch <code>apiwiz</code> without arguments for the desktop app.</p>
-<p><a href="https://github.com/BatchRouter/ApiWiz/releases/tag/v0.1.2">Release v0.1.2</a> · <a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.1.2/SHA256SUMS">SHA-256 manifest</a></p>
+<p><a href="https://github.com/BatchRouter/ApiWiz/releases/tag/v0.1.3">Release v0.1.3</a> · <a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.1.3/SHA256SUMS">SHA-256 manifest</a></p>
 <table><thead><tr><th>Platform</th><th>Downloads</th></tr></thead><tbody>
-<tr><td>Windows x64</td><td><a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.1.2/apiwiz-0.1.2-x86_64-pc-windows-msvc.zip">Portable ZIP</a></td></tr>
-<tr><td>macOS Apple Silicon</td><td><a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.1.2/apiwiz-0.1.2-aarch64-apple-darwin.tar.gz">App archive</a></td></tr>
-<tr><td>macOS Intel</td><td><a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.1.2/apiwiz-0.1.2-x86_64-apple-darwin.tar.gz">App archive</a></td></tr>
-<tr><td>Linux x64</td><td><a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.1.2/apiwiz-0.1.2-x86_64-unknown-linux-gnu.tar.gz">Portable archive</a></td></tr>
+<tr><td>Windows x64</td><td><a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.1.3/apiwiz-0.1.3-x86_64-pc-windows-msvc.zip">Portable ZIP</a></td></tr>
+<tr><td>macOS Apple Silicon</td><td><a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.1.3/apiwiz-0.1.3-aarch64-apple-darwin.tar.gz">App archive</a></td></tr>
+<tr><td>macOS Intel</td><td><a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.1.3/apiwiz-0.1.3-x86_64-apple-darwin.tar.gz">App archive</a></td></tr>
+<tr><td>Linux x64</td><td><a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.1.3/apiwiz-0.1.3-x86_64-unknown-linux-gnu.tar.gz">Portable archive</a></td></tr>
 </tbody></table>
 <h3 id="verify-download">Verify a download <a class="permalink" href="#verify-download" aria-label="Link to Verify a download">#</a></h3>
 <p>Run the line for your OS in the download folder, using the filename you actually downloaded. Compare the full result with the entry for that filename in the manifest. Re-download any file whose checksum differs.</p>
 <p><strong>Windows (PowerShell)</strong></p>
-<pre><code class="language-powershell">Get-FileHash -Algorithm SHA256 .\apiwiz-0.1.2-x86_64-pc-windows-msvc.zip
+<pre><code class="language-powershell">Get-FileHash -Algorithm SHA256 .\apiwiz-0.1.3-x86_64-pc-windows-msvc.zip
 </code></pre>
 <p><strong>macOS</strong></p>
-<pre><code class="language-sh">shasum -a 256 ./apiwiz-0.1.2-aarch64-apple-darwin.tar.gz
+<pre><code class="language-sh">shasum -a 256 ./apiwiz-0.1.3-aarch64-apple-darwin.tar.gz
 </code></pre>
 <p><strong>Linux</strong></p>
-<pre><code class="language-sh">sha256sum ./apiwiz-0.1.2-x86_64-unknown-linux-gnu.tar.gz
+<pre><code class="language-sh">sha256sum ./apiwiz-0.1.3-x86_64-unknown-linux-gnu.tar.gz
 </code></pre>
 <h2 id="quick-start">Quick start <a class="permalink" href="#quick-start" aria-label="Link to Quick start">#</a></h2>
 <p>Use a scratch directory with a file named <code>status.json</code> containing <code>{"ok":true}</code>. From that directory, start Python's file server bound to the local computer.</p>
@@ -107,6 +107,8 @@ export PATH="${XDG_BIN_HOME:-$HOME/.local/bin}:$PATH"
 </code></pre>
 <p>Launch <code>apiwiz</code> without arguments for the desktop app. Enter the same method and URL, then use <strong>Send</strong> to inspect the response. A 404 or 500 is a received HTTP response and includes its status and body.</p>
 <h2 id="recipes">Recipes <a class="permalink" href="#recipes" aria-label="Link to Recipes">#</a></h2>
+<h3 id="settings-search">Set response limits before sending <a class="permalink" href="#settings-search" aria-label="Link to Set response limits before sending">#</a></h3>
+<p>In the desktop app, open <strong>Settings</strong> or press Ctrl+, (Cmd+, on macOS). Press Ctrl+F (Cmd+F on macOS) and search for <code>timeout</code> or <code>maximum body</code>. <strong>Requests</strong> controls how long ApiWiz waits, and <strong>Response</strong> controls how much of the body it retains and whether it prefers formatted JSON. The new options apply to the next request.</p>
 <h3 id="request-fields">Send query parameters and headers <a class="permalink" href="#request-fields" aria-label="Link to Send query parameters and headers">#</a></h3>
 <p>Quote each key and value pair so the shell passes it as one argument. This command uses the same local test server.</p>
 <pre><code class="language-sh">apiwiz GET http://127.0.0.1:8000/status.json --query 'page=1' --header 'Accept:application/json' --json

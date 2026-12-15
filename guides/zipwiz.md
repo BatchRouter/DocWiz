@@ -6,7 +6,7 @@
 
 **Linux.** Use `sudo apt install ./zipwiz-linux-x64.deb` or `sudo dnf install ./zipwiz-linux-x64.rpm`, substituting the ARM64 filename as needed. The standalone CLI archives contain `zwz` and the notices.
 
-On macOS and Linux, the verified [user installer](https://github.com/BatchRouter/ZipWiz/releases/download/v0.3.5/install.sh) supports `sh ./install.sh --version v0.3.5` or `sh ./install.sh --cli --version v0.3.5`. See the [complete platform requirements](https://github.com/BatchRouter/ZipWiz/blob/main/docs/install.md).
+On macOS and Linux, the verified [user installer](https://github.com/BatchRouter/ZipWiz/releases/download/v0.3.6/install.sh) supports `sh ./install.sh --version v0.3.6` or `sh ./install.sh --cli --version v0.3.6`. See the [complete platform requirements](https://github.com/BatchRouter/ZipWiz/blob/main/docs/install.md).
 
 {{packages}}
 
@@ -25,9 +25,9 @@ In the desktop app, open an archive to browse its contents or choose **Compress*
 
 ## Recipes {#recipes}
 
-### Find a setting · development {#settings-search}
+### Find a setting {#settings-search}
 
-Press Ctrl+, (Cmd+, on macOS) to open Settings. With Settings open, press Ctrl+F (Cmd+F on macOS) and type a term to find a matching setting.
+Open **Settings** or press Ctrl+, (Cmd+, on macOS). Press Ctrl+F (Cmd+F on macOS) and search for `palette` or `file types`. **Appearance** explains the shared colors that ZipWiz follows while running. Use **File associations → Set as default** to choose ZipWiz for supported archives where your OS allows it.
 
 ### Extract a single member or folder {#extract-members}
 
