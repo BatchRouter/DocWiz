@@ -11,6 +11,11 @@ pattern = re.compile(r'https://github\.com/BatchRouter/([A-Za-z]+Wiz)/releases/d
 for page in Path("site").rglob("*.html"):
     for repo, tag, asset in pattern.findall(page.read_text(encoding="utf-8")):
         links.setdefault((repo, tag), set()).add(asset)
+    if page.parent.name != "site":
+        for url in re.findall(r'href="([^"]+\.ewz)"', page.read_text(encoding="utf-8")):
+            match = pattern.fullmatch(url)
+            if not match or match[1] != "StartWiz" or match[3].lower() != f"{page.parent.name}-setup.ewz":
+                raise SystemExit(f"Unexpected universal installer in {page}: {url}")
 
 if not links:
     raise SystemExit("No published package links found")

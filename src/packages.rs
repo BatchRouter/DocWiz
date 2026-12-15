@@ -200,7 +200,12 @@ pub fn online_installer(tool: &Tool) -> String {
         }
     };
     let name = tool.name;
-    let base = format!("{}/releases/latest/download", tool.source());
+    // StartWiz publishes every setup package beside its own checksum manifest.
+    let setup = crate::catalog::TOOLS
+        .iter()
+        .find(|entry| entry.slug == "startwiz")
+        .expect("StartWiz belongs in the installer catalog");
+    let base = format!("{}/releases/download/{}", setup.source(), setup.release);
     format!(
         r#"<div class="online-installer">
 
