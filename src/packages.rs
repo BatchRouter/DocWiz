@@ -190,13 +190,13 @@ const MCP: &[(&str, &[(&str, &str)])] = &[
 pub fn online_installer(tool: &Tool) -> String {
     let details = match tool.slug {
         "startwiz" => {
-            "StartWiz opens a desktop picker for Windows, Linux and macOS (x64 and ARM64). Choose compatible tools and confirm the install. The ExeWiz preview is available for Windows and Linux x64. On macOS or ARM64, use the native downloads."
+            "The same setup file opens the StartWiz desktop picker on Windows, Linux and macOS (x64 and ARM64). Choose tools with a build for your system and confirm the install. ExeWiz Finder launch verification on macOS is pending."
         }
         "filewiz" | "keywiz" | "shellwiz" => {
             "StartWiz opens with this Windows 11 x64 preview selected for confirmation."
         }
         _ => {
-            "StartWiz opens with this tool selected for confirmation on supported systems. Get the ExeWiz preview on Windows or Linux x64. Use the native packages below on macOS or ARM64."
+            "StartWiz opens with this tool selected for confirmation on supported systems. The setup file is shared across platforms. Check the packages below for this tool's platform support."
         }
     };
     let name = tool.name;

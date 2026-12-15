@@ -238,7 +238,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Open and build .ewz packages",
         summary: "Open Wiz online installers, or create and inspect portable app packages with a native launcher and command-line tools.",
         command: "ewiz",
-        release: "v0.4.0",
+        release: "v0.4.1",
     },
     Tool {
         slug: "startwiz",
