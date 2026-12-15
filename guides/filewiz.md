@@ -20,6 +20,19 @@ Use **Ctrl+T** to open a tab or **Ctrl+L** to enter a folder path. Browse with i
 
 ## Recipes {#recipes}
 
+### Preview and copy a scratch file {#sample-files}
+
+With FileWiz extracted, create a scratch folder and launch the app there.
+
+```powershell
+$demo = Join-Path $env:TEMP ('filewiz-demo-' + [guid]::NewGuid())
+New-Item -ItemType Directory $demo, (Join-Path $demo 'Copied')
+Set-Content -Path (Join-Path $demo 'note.txt') -Value 'FileWiz preview example'
+.\FileWiz.exe $demo
+```
+
+Select `note.txt`, press Alt+P and read the text in the preview. Copy it with Ctrl+C. Open `Copied`, paste with Ctrl+V and press F5 if the new row has yet to appear. Use Alt+Up to return to the parent. Use Ctrl+T to compare the two folders in separate tabs and Ctrl+Tab to switch between them.
+
 ### Set up your folder view {#settings-search}
 
 Choose **Settings** or press Ctrl+,. Press Ctrl+F while Settings is open and search for `compact rows` or `hidden items`. **Appearance** controls the preview pane and row density. **Folders** has hidden items and the new-window action. Outside Settings, Ctrl+F filters filenames in the current folder.

@@ -41,6 +41,18 @@ node scripts/bootstrap.mjs --update
 
 Update mode fast-forwards clean `dev` checkouts tracking `origin/dev` and reports projects that require attention.
 
+### Check a local project before updating it {#check-workspace}
+
+In a bootstrapped workspace, inspect CopyWiz and check its upstream. The current branch and uncommitted changes determine whether bootstrap can fast-forward it.
+
+```sh
+git -C projects/CopyWiz status --short --branch
+git -C projects/CopyWiz remote -v
+node scripts/bootstrap.mjs --update CopyWiz
+```
+
+Workspaces that use sibling checkouts can check one product's shared presentation from the CoreWiz root with `python scripts/sync-presentation.py --workspace .. --check CopyWiz`. Edit the app's own source in its checkout. Use CoreWiz for reused code such as shared controls and Linux mount parsing.
+
 ### Use the shared Rust crates {#shared-crates}
 
 Add either of these entries to your `Cargo.toml` at a reviewed CoreWiz revision.

@@ -22,6 +22,25 @@ PowerShell accepts the same relative paths. The executable names `cwz` and `copy
 
 ## Recipes {#recipes}
 
+### Copy a folder in the desktop app {#desktop}
+
+Run `cwz desktop` or open **CopyWiz** from your application menu where installed. Add the source file or folder, then choose an existing destination folder. Give the copy a new name if the default would collide, and keep the target outside the source tree. Enable BLAKE3 verification in the copy options, review both paths, then choose **Copy**.
+
+The desktop stages the copy next to the destination and checks again for a name collision before finalizing it. An interrupted or cancelled job discards its staging output after ongoing operations finish. Read the report for the verified count, skipped metadata and errors. The terminal `cwz copy --verify` command remains available for automated jobs.
+
+### Verify a disposable transfer {#sample-copy}
+
+In an empty working directory, create a source and copy it to a new sibling path. This PowerShell fixture uses text files, but content verification also applies to ordinary photos, archives and binaries.
+
+```powershell
+New-Item -ItemType Directory Photos
+Set-Content -Encoding ascii ./Photos/one.txt 'first file'
+Set-Content -Encoding ascii ./Photos/two.txt 'second file'
+cwz copy --verify ./Photos ./Photos-verified
+```
+
+On macOS or Linux, use `mkdir Photos` and `printf '%s\n' 'first file' > Photos/one.txt` and repeat for `two.txt`. For either shell, confirm that both files passed verification and that the destination contains `one.txt` and `two.txt` directly. Choose a fresh destination before repeating the example.
+
 ### Check the storage and keep a report {#copy-report}
 
 ```sh
@@ -31,16 +50,9 @@ cwz copy --verify --json ./Photos ./Photos-report > copy-report.json
 
 `media` reports best-effort storage detection. CopyWiz chooses an available copy path based on the source, destination and options. Content verification compares regular-file BLAKE3 hashes. Keep the report to inspect errors and metadata notices. To recheck the files later, [save a HashWiz checksum manifest](../hashwiz/#backup-manifest) while the tree is stable.
 
-### Preview an additive sync · development {#sync-preview}
+### Preview an additive sync through McpWiz {#sync-preview}
 
-The development CLI adds `sync` for directory trees. A dry run calculates the copy plan without modifying either tree. `--verify` compares contents before skipping files and verifies completed writes. Destination-only entries are kept.
-
-```sh
-cwz sync --dry-run --verify --json ./Photos ./Photos-verified
-cwz sync --verify ./Photos ./Photos-verified
-```
-
-By default, sync skips files with the same size and modification time. Check `files_to_copy`, `files_unchanged` and `errors_total` in the dry-run JSON before applying a sync.
+[Connect McpWiz](../mcpwiz/#quick-start) to a scratch workspace with `Photos` and `Photos-verified` already present. Call `copywiz_sync_preview` with `{"source":"Photos","destination":"Photos-verified","verify":true}`. Review additions and updates before starting a transfer. Files that only exist at the destination are kept. The preview operates within the workspace and writes no files.
 
 ## Reference {#reference}
 
@@ -48,8 +60,8 @@ By default, sync skips files with the same size and modification time. Check `fi
 | --- | --- |
 | `cwz copy SRC DST` | Copy a file or directory. Use `--verify` for content verification or `--json` for a machine-readable summary. |
 | `cwz media PATH` | Show best-effort storage characteristics. |
-| `cwz copy --progress SRC DST` | Development. Request progress on standard error. JSON output remains on standard output. |
-| `cwz copy --help` | Development. Show help for the copy subcommand. |
+| `cwz desktop` | Open the desktop copy workflow. |
+| `cwz --help` | Show the CLI options, including `--threads N`, `--no-clone`, `--no-times` and `--retries N`. |
 
 Copies preserve supported timestamps and permissions. Review the report for differences involving owners, Windows ACLs, hard links and extended attributes. [Metadata support and Rust/C integration](https://github.com/BatchRouter/CopyWiz#features) · [Benchmarks and reproducible workloads](https://batchrouter.github.io/CopyWiz/research.html)
 
@@ -61,4 +73,4 @@ With [McpWiz](../mcpwiz/#quick-start) started using `--allow-write`, call `copyw
 
 - **Verification reports a mismatch.** Review the error path, check for a changing source or storage errors, then retry with a stable source and fresh target.
 - **Metadata differs.** Check the target filesystem's capabilities. The report can contain metadata notices even when the file bytes verify.
-- **An operand starts with a dash.** The development parser accepts `cwz copy -- -source.txt -destination.txt`. For older shells or releases, an explicit path like `./-source.txt` avoids interpreting the name as an option.
+- **An operand starts with a dash.** Use an explicit relative path such as `./-source.txt` so the leading dash is part of the filename.

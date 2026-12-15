@@ -12,6 +12,19 @@ Choose a product palette, try the form controls and search for a preference in *
 
 ## Recipes {#recipes}
 
+### Check a product mark at its display size {#mark-sizing}
+
+In the gallery's product icons view, choose **48 px** and look at the same mark at **16 px**. Save the original SVG and use the `width` and `height` attributes to select the display size. The vector keeps its original colors and remains sharp at browser zoom levels and on high-density screens.
+
+```html
+<a href="docs/">
+  <img src="docwiz.svg" width="48" height="48" alt="">
+  DocWiz
+</a>
+```
+
+For a site favicon, use the same SVG with `rel="icon"`. When you publish a changed asset at an existing URL, update the URL's version so browsers request the new file.
+
 ### Use the DesignWiz stylesheet {#stylesheet}
 
 In an existing Node.js project, install the published package and import its CSS through your bundler.

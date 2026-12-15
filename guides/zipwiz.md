@@ -27,6 +27,23 @@ In the desktop app, open an archive to browse its contents or choose **Compress*
 
 ## Recipes {#recipes}
 
+### Create and restore a shareable ZIP {#shareable-zip}
+
+In an empty working directory, make `Reports/2025` and put one file named `invoice.txt` inside it. In PowerShell, use `New-Item -ItemType Directory -Force ./Reports/2025` and `Set-Content -Encoding ascii ./Reports/2025/invoice.txt 'example invoice'`. In a POSIX shell, use `mkdir -p Reports/2025` and `printf '%s\n' 'example invoice' > Reports/2025/invoice.txt`.
+
+```sh
+zwz create reports.zip Reports --format zip --preset standard
+zwz test reports.zip
+zwz find reports.zip invoice
+zwz extract reports.zip restored --member Reports/2025/invoice.txt
+```
+
+The final command restores just that member, with its stored path, under `restored`. Use the `.zwz` archive in the quick start for ZipWiz's native format and `.zip` when another extractor needs to open the result.
+
+### Encrypt a native archive interactively {#password-protection}
+
+With the same sample folder, write `zwz create private.zwz Reports --password`, then check it with `zwz test private.zwz --password`. Each command prompts for hidden input. Supply the password when restoring files later. Use `zwz formats` to check encryption support for other formats.
+
 ### Find a setting {#settings-search}
 
 Open **Settings** or press Ctrl+, (Cmd+, on macOS). Press Ctrl+F (Cmd+F on macOS) and search for `palette` or `file types`. **Appearance** explains the shared colors that ZipWiz follows while running. Use **File associations → Set as default** to choose ZipWiz for supported archives where your OS allows it.

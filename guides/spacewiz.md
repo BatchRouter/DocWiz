@@ -26,6 +26,12 @@ swz "$HOME"
 
 ## Recipes {#recipes}
 
+### Find which project folder grew {#compare-folders}
+
+Open **New scan** on a project folder that contains `src` and a build-output folder such as `target`. In **Map**, select the larger tile and use **List** to inspect exact sizes and paths. Read error and skip counts before comparing totals. Use F5 to rescan after building or moving files, then use the same starting folder for the comparison.
+
+To focus on the files you can review safely, use **Filter this folder** for a name such as `target`. Use **Find** when you need the full scanned tree. For a terminal record, run `swz ./target` from the project root and save the apparent-byte total along with the date and scan path.
+
 ### Review space before cleaning {#review-caches}
 
 Open **Cleaner**, preview the recognized cache and temporary-file groups, and select what to clear. Review the paths and byte counts first. Browser profiles appear separately, and shader or download caches can be rebuilt by their applications. You can also [find byte-identical duplicates with HashWiz](../hashwiz/#duplicate-files) and review any matches before taking action. Use **Installed apps** to compare known sizes and review how the OS would uninstall each app. [Cache locations and app removal details](https://github.com/BatchRouter/SpaceWiz#features)
@@ -42,23 +48,20 @@ On Windows, enter a UNC location such as `\\NAS\Media`. On macOS or Linux, mount
 swz --cross-filesystems /mnt
 ```
 
-### Explore from a terminal · development {#terminal-modes}
+### Save a terminal scan report {#terminal-modes}
 
-Build the updated local scanner with `cargo build --locked --release --no-default-features --bin swz`. These options require the development scanner beyond the released version. Use the resulting `target/release/swz` executable, or `target\release\swz.exe` on Windows.
+Scan a folder with a fixed worker count and redirect the summary to a file. Run this from the parent of `Downloads`.
 
 ```sh
-swz -sh ./Downloads
-swz -h --max-depth=1 ./Downloads
-swz --json --max-depth=1 -- ./Downloads
-swz --tui ./Downloads
+swz --threads 2 ./Downloads > downloads-scan.txt
 ```
 
-Usage modes measure allocated storage by default. Add `--apparent-size` for logical file lengths, `--one-file-system` to stop at mount boundaries, or `--exclude='*.tmp'` to skip matching paths. JSON gives `size_kind`, `entries`, `errors` and `error_count`. In the interactive terminal browser, navigate with arrows, Enter and Backspace. Use `s` to sort, `/` to filter, `?` for help and `q` to exit.
+Record the path and time alongside the summary. Use the same path and mount-boundary setting when comparing reports. For the interactive folder map and local filters, open the desktop app.
 
 ## Reference {#reference}
 
 - **Desktop shortcuts.** Ctrl+O / Cmd+O opens a location, Ctrl+K / Cmd+K finds across the scan, Ctrl+F / Cmd+F focuses the folder filter, and F5 rescans the starting location.
-- **Scanner.** `spacewiz-scan` and `swz` run the same scanner. The released summary accepts `--threads N` and `--cross-filesystems`. The development scanner retains the existing plain single-path summary.
+- **Scanner.** `spacewiz-scan` and `swz` run the same scanner. The released summary accepts `--threads N` and `--cross-filesystems`.
 - [Official SpaceWiz website and disk-map demo](https://batchrouter.github.io/SpaceWiz/#demo)
 - [Scanner, cache sources and supported uninstall routes](https://github.com/BatchRouter/SpaceWiz/tree/main/docs)
 

@@ -30,6 +30,12 @@ srw status
 
 ## Recipes {#recipes}
 
+### Find a newly saved report from your desktop {#quick-search}
+
+Start with **Search sources** and add the folder where you save reports. Save sources and wait for the results footer to show the indexed location. Create `quarterly-report.txt` in that folder, then search for `quarterly-report`. An active indexer updates the local index as files change. Use **Rebuild index** if you need to refresh all saved sources.
+
+On Windows, press Ctrl+Shift+K to open quick search while SearchWiz runs in the notification area. Type the same text and press Enter on the result. In **Settings → Global shortcut**, change or reset the binding if another app claims it. On Linux, the DEB and RPM packages also register a GNOME search provider.
+
 ### Consume the matching paths {#json-results}
 
 ```sh
@@ -50,28 +56,17 @@ srw storage compact
 
 `srw storage move --default` returns the index to the default location. Compaction may need temporary free space on the index drive.
 
-### Filter by file or folder · development {#result-kinds}
+### Read a result's kind in JSON {#result-kinds}
 
-Choose **All**, **Files** or **Folders** in the desktop results to narrow the current filename query. In the development terminal command, use `--kind file` or `--kind folder`.
-
-```sh
-srw search "report" --kind file
-srw --json search "report" --kind folder --limit 25
-```
-
-Omit the option for all result kinds. JSON continues to use `"directory"` as the kind value for folders.
+Run `srw --json search "report" --limit 25`. Use the kind in each returned record to distinguish files and directories when consuming results in a script. McpWiz's `searchwiz_search` tool can also filter candidates by file or folder.
 
 ### Find a setting {#settings-search}
 
 Open **Settings** or press Ctrl+, (Cmd+, on macOS). Press Ctrl+F (Cmd+F on macOS) and search for `folder`, `shortcut` or `palette`. Use **Search sources** to manage indexed folders, **Index storage** to choose where they are stored, or **Appearance → Shared palette** to change colors across compatible Wiz apps. Save source or storage changes in the corresponding section.
 
-### Watch indexing progress · development {#index-progress}
+### Watch indexing progress {#index-progress}
 
-The development CLI adds opt-in progress on standard error for `index` and `rebuild`. A JSON command still writes a single value on standard output.
-
-```sh
-srw --json rebuild --progress
-```
+When the desktop is indexing, check the footer for counts and the location it is scanning. In a separate terminal, use `srw status` to see the state of the saved index. If a location goes offline, check the offline count in the desktop app, reconnect the source and rebuild from the saved roots if needed.
 
 ## Reference {#reference}
 
