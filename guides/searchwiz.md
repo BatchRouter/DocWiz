@@ -2,7 +2,7 @@
 
 **Windows x64.** Run the Setup EXE for Start menu and PATH integration. Open a new PowerShell window afterward. The portable ZIP can run from its extracted folder.
 
-**macOS 12+.** Drag the appropriate DMG app into Applications. The CLI lives in `SearchWiz.app/Contents/MacOS/`. The [shell installer](https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.2/install.sh) also installs the command in `~/.local/bin`. Verify the script against the release manifest, then run `sh ./install.sh --version v0.4.2`.
+**macOS 12+.** Drag the appropriate DMG app into Applications. The CLI lives in `SearchWiz.app/Contents/MacOS/`. The [shell installer](https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.3/install.sh) also installs the command in `~/.local/bin`. Verify the script against the release manifest, then run `sh ./install.sh --version v0.4.3`.
 
 **Linux x64.** Use `sudo apt install ./searchwiz-linux-x64.deb` or `sudo dnf install ./searchwiz-linux-x64.rpm`. The native packages include the GNOME search provider.
 
@@ -59,9 +59,9 @@ srw --json search "report" --kind folder --limit 25
 
 Omit the option for all result kinds. JSON continues to use `"directory"` as the kind value for folders.
 
-### Find a setting · development {#settings-search}
+### Find a setting {#settings-search}
 
-Press Ctrl+, (Cmd+, on macOS) to open Settings. With Settings open, press Ctrl+F (Cmd+F on macOS) and type a term to find a matching setting.
+Open **Settings** or press Ctrl+, (Cmd+, on macOS). Press Ctrl+F (Cmd+F on macOS) and search for `folder`, `shortcut` or `palette`. Use **Search sources** to manage indexed folders, **Index storage** to choose where they are stored, or **Appearance → Shared palette** to change colors across compatible Wiz apps. Save source or storage changes in the corresponding section.
 
 ### Watch indexing progress · development {#index-progress}
 

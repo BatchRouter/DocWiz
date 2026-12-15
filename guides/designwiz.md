@@ -6,7 +6,7 @@ Open the [DesignWiz gallery](https://batchrouter.github.io/DesignWiz/) on any su
 
 ## Quick start {#quick-start}
 
-Choose a product palette, try the form controls and search for a preference in **Settings**. With focus inside Settings, press **Ctrl+F** or **Cmd+F** to focus settings search. Use the arrow keys to navigate matches or Escape to clear the filter.
+Choose from 17 product palettes, try the form controls and search for a preference in **Settings**. With focus inside Settings, press **Ctrl+F** or **Cmd+F** to focus settings search. Use the arrow keys to navigate matches or Escape to clear the filter. The gallery applies palette changes to its own preview and shares neither preference files nor settings with desktop apps.
 
 ## Recipes {#recipes}
 
@@ -15,7 +15,7 @@ Choose a product palette, try the form controls and search for a preference in *
 In an existing Node.js project, install the published package and import its CSS through your bundler.
 
 ```sh
-npm install https://github.com/BatchRouter/DesignWiz/releases/download/v0.3.0/batchrouter-designwiz-0.3.0.tgz
+npm install https://github.com/BatchRouter/DesignWiz/releases/download/v0.3.1/batchrouter-designwiz-0.3.1.tgz
 ```
 
 ```js
@@ -42,7 +42,7 @@ npm test
 
 ## Reference {#reference}
 
-- The gallery shows product colors, typography, spacing, native form controls, settings, and the product marks.
+- The gallery shows product colors, typography, spacing, native form controls, settings, and [product marks at common sizes](https://batchrouter.github.io/DesignWiz/#marks).
 - [CSS usage and class reference](https://github.com/BatchRouter/DesignWiz#use-the-stylesheet) · [Canonical icon sources](https://github.com/BatchRouter/DesignWiz/tree/main/marks)
 - The native apps use the shared Rust controls in [CoreWiz](../corewiz/#install).
 

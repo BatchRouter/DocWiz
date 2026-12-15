@@ -25,6 +25,11 @@ From the extracted folder, open the portable shell or run Setup for a per-user i
 
 Open **Personalization → Themes** and select a palette. Compatible Wiz apps follow it as they run. Choose **Use each app’s original colors** to restore each product’s default. [Try the web palettes in DesignWiz](../designwiz/#quick-start).
 
+### Search personalization settings {#settings-search}
+
+Right-click Start and choose **Personalization**, or press Ctrl+, when ShellWiz has focus. Press Ctrl+F and search for `clock`, `wallpaper` or `shortcut`. Use the arrow keys to navigate matches. **More settings** opens KeyWiz for shortcut editing.
+
+
 ### Snap one window {#snap}
 
 Open **Desktop shortcuts → Snap layouts** or press **Ctrl+Alt+Z**. Choose a region using the arrow keys and Enter, or click it. Press Escape to dismiss the picker.

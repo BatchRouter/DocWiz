@@ -55,7 +55,7 @@
         <a class="primary" href="#install">Install</a>
         <a class="quiet-action" href="#quick-start">Quick start</a>
         <a class="quiet-action" href="https://batchrouter.github.io/FileWiz/">Product website <span aria-hidden="true">↗</span></a>
-        <span class="release-label">Windows preview v0.1.1</span>
+        <span class="release-label">Windows preview v0.1.2</span>
       </div>
     </div>
     <nav class="mobile-sections" aria-label="On this page">
@@ -64,7 +64,7 @@
     </nav>
     <div class="doc-content"><h2 id="install">Install <a class="permalink" href="#install" aria-label="Link to Install">#</a></h2>
 <p>FileWiz is a portable preview for Windows 11 x64. Download and verify the ZIP, then extract it. It also comes in the <a href="../shellwiz/#install">ShellWiz bundle</a>.</p>
-<p><a href="https://github.com/BatchRouter/FileWiz/releases/download/v0.1.1/FileWiz-windows-x64.zip">Windows 11 x64 ZIP</a> · <a href="https://github.com/BatchRouter/FileWiz/releases/download/v0.1.1/SHA256SUMS">SHA-256 manifest</a> · <a href="https://github.com/BatchRouter/FileWiz/releases/tag/v0.1.1">Preview notes</a></p>
+<p><a href="https://github.com/BatchRouter/FileWiz/releases/download/v0.1.2/FileWiz-windows-x64.zip">Windows 11 x64 ZIP</a> · <a href="https://github.com/BatchRouter/FileWiz/releases/download/v0.1.2/SHA256SUMS">SHA-256 manifest</a> · <a href="https://github.com/BatchRouter/FileWiz/releases/tag/v0.1.2">Preview notes</a></p>
 <p>In PowerShell, compare the result with the ZIP entry in the manifest, then extract the entire archive.</p>
 <pre><code class="language-powershell">Get-FileHash -Algorithm SHA256 -LiteralPath .\FileWiz-windows-x64.zip
 </code></pre>
@@ -75,6 +75,8 @@
 <h2 id="quick-start">Quick start <a class="permalink" href="#quick-start" aria-label="Link to Quick start">#</a></h2>
 <p>Use <strong>Ctrl+T</strong> to open a tab or <strong>Ctrl+L</strong> to enter a folder path. Browse with independent Back and Forward history in each tab. Use <strong>Ctrl+F</strong> to filter names in the current folder.</p>
 <h2 id="recipes">Recipes <a class="permalink" href="#recipes" aria-label="Link to Recipes">#</a></h2>
+<h3 id="settings-search">Set up your folder view <a class="permalink" href="#settings-search" aria-label="Link to Set up your folder view">#</a></h3>
+<p>Choose <strong>Settings</strong> or press Ctrl+,. Press Ctrl+F while Settings is open and search for <code>compact rows</code> or <code>hidden items</code>. <strong>Appearance</strong> controls the preview pane and row density. <strong>Folders</strong> has hidden items and the new-window action. Outside Settings, Ctrl+F filters filenames in the current folder.</p>
 <h3 id="preview">Preview a file while browsing <a class="permalink" href="#preview" aria-label="Link to Preview a file while browsing">#</a></h3>
 <p>Open the folder in a tab. Select a supported text or image file and press <strong>Alt+P</strong> to show the preview pane. Sort by name, type, modified date or size by clicking its column. Use the <strong>View</strong> menu to adjust row density and visibility of hidden items.</p>
 <h3 id="places">Move between common locations <a class="permalink" href="#places" aria-label="Link to Move between common locations">#</a></h3>

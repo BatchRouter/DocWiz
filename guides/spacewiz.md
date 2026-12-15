@@ -2,7 +2,7 @@
 
 **Windows x64.** Run Setup for the app, Start menu shortcut and terminal scanner on your user PATH. The portable ZIP runs from its extracted folder.
 
-**macOS.** Open the DMG for your processor and drag SpaceWiz into Applications. For the desktop app and terminal links together, download and verify the [shell installer](https://github.com/BatchRouter/SpaceWiz/releases/download/v0.6.2/install.sh), then run `sh ./install.sh --version v0.6.2`.
+**macOS.** Open the DMG for your processor and drag SpaceWiz into Applications. For the desktop app and terminal links together, download and verify the [shell installer](https://github.com/BatchRouter/SpaceWiz/releases/download/v0.6.3/install.sh), then run `sh ./install.sh --version v0.6.3`.
 
 **Linux x64.** Use `sudo apt install ./spacewiz-linux-x64.deb` on Debian or Ubuntu or `sudo dnf install ./spacewiz-linux-x64.rpm` on Fedora. The portable archive includes the desktop executable and scanner. The published Linux archive uses Ubuntu 24.04 as its build baseline.
 
@@ -28,9 +28,9 @@ swz "$HOME"
 
 Open **Cleaner**, preview the recognized cache and temporary-file groups, and select what to clear. Review the paths and byte counts first. Browser profiles appear separately, and shader or download caches can be rebuilt by their applications. You can also [find byte-identical duplicates with HashWiz](../hashwiz/#duplicate-files) and review any matches before taking action. Use **Installed apps** to compare known sizes and review how the OS would uninstall each app. [Cache locations and app removal details](https://github.com/BatchRouter/SpaceWiz#features)
 
-### Find a setting · development {#settings-search}
+### Find a setting {#settings-search}
 
-Press Ctrl+, (Cmd+, on macOS) to open Settings. With Settings open, press Ctrl+F (Cmd+F on macOS) and type a term to find a matching setting. In the main Explorer, Ctrl+F still focuses the current folder's filter.
+Open **Settings** or press Ctrl+, (Cmd+, on macOS). Press Ctrl+F (Cmd+F on macOS) to search settings. Try `resume` for startup behavior, `network` for saved locations, or `theme` for **Appearance → Shared palette**. A palette change applies to compatible Wiz apps. Select **Use app colors** to restore each app’s default. In Explorer, Ctrl+F still filters the current folder.
 
 ### Scan mounted folders {#scan-network}
 
