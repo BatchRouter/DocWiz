@@ -1,6 +1,8 @@
 ## Install {#install}
 
-Run the StartWiz launcher in an interactive terminal. It downloads the temporary picker, verifies its SHA-256, then removes it when you exit. You choose which tools the picker installs.
+{{online-installer}}
+
+To use the terminal picker, run the StartWiz launcher in an interactive terminal. It downloads the temporary picker, verifies its SHA-256, then removes it when you exit. You choose which tools the picker installs.
 
 **Windows PowerShell**
 

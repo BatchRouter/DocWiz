@@ -38,7 +38,7 @@ For an offline copy, download the [v0.1.4 site ZIP](https://github.com/BatchRout
 
 Start with a [common task](https://batchrouter.github.io/DocWiz/#tasks), select a tool or press `/` to search. Try `verify archive` or `SHA-256`. Use the arrow keys to select a result, Enter to open it and Escape to close the search. Use **Copy** beside a command block to copy it.
 
-The **Install** section shows supported platforms and package checksums for released tools. Sections labeled **development** describe features that still require local builds.
+The **Install** section starts with the online `.ewz` installer for native Wiz tools. Open it with [ExeWiz](https://github.com/BatchRouter/ExeWiz) to review and confirm the selection in the StartWiz desktop picker. Guides also list supported platforms, standalone packages and checksums. Sections labeled **development** describe features that still require local builds.
 
 ## Features
 
@@ -59,6 +59,7 @@ The **Install** section shows supported platforms and package checksums for rele
 | [FileWiz](https://batchrouter.github.io/DocWiz/filewiz/) | Browse folders and preview files in the Windows preview. |
 | [KeyWiz](https://batchrouter.github.io/DocWiz/keywiz/) | Edit ShellWiz shortcuts in the Windows preview. |
 | [DesignWiz](https://batchrouter.github.io/DocWiz/designwiz/) | Browse Wiz Sunset icons and reuse the published web styles. |
+| [ExeWiz](https://batchrouter.github.io/DocWiz/exewiz/) | Download a native launcher kit to open online installers and portable app packages. |
 | [StartWiz](https://batchrouter.github.io/DocWiz/startwiz/) | Choose the correct download and compare its checksum. |
 | [CoreWiz](https://batchrouter.github.io/DocWiz/corewiz/) | Build the workspace and reuse shared Rust crates. |
 | [DocWiz](https://batchrouter.github.io/DocWiz/docwiz/) | Search the manuals or open the offline guide archive. |

@@ -12,6 +12,8 @@ impl Tool {
     pub fn status(&self) -> String {
         if matches!(self.slug, "shellwiz" | "filewiz" | "keywiz") {
             format!("Windows preview {}", self.release)
+        } else if self.slug == "exewiz" {
+            format!("Developer preview {}", self.release)
         } else {
             self.release.to_owned()
         }
@@ -33,10 +35,11 @@ pub const TASKS: &[(&str, &str, &str)] = &[
         "Find what is taking up disk space",
     ),
     ("searchwiz", "quick-start", "Find a file by name"),
+    ("exewiz", "install", "Get ExeWiz to open online installers"),
     (
         "startwiz",
         "install",
-        "Pick and install Wiz tools from the terminal",
+        "Pick and install Wiz tools with StartWiz",
     ),
     (
         "docwiz",
@@ -224,9 +227,18 @@ pub const TOOLS: &[Tool] = &[
         name: "DesignWiz",
         color: "#a6eee4",
         title: "Reuse the Wiz web styles",
-        summary: "Download Wiz Sunset icons and try shared palettes, controls and settings in the gallery.",
+        summary: "Try the shared colors, icons, controls and settings patterns in an interactive gallery.",
         command: "Design gallery",
-        release: "v0.5.0",
+        release: "v0.5.1",
+    },
+    Tool {
+        slug: "exewiz",
+        name: "ExeWiz",
+        color: "#6be4bd",
+        title: "Open and build .ewz packages",
+        summary: "Open Wiz online installers, or create and inspect portable app packages with a native launcher and command-line tools.",
+        command: "ewiz",
+        release: "v0.4.0",
     },
     Tool {
         slug: "startwiz",
@@ -244,7 +256,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Build with the shared Rust crates",
         summary: "Set up the development workspace and use shared UI controls, mount handling and reproducible research.",
         command: "Rust workspace",
-        release: "v0.2.3",
+        release: "v0.3.0",
     },
     Tool {
         slug: "docwiz",

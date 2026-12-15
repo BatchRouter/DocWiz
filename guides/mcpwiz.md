@@ -1,5 +1,7 @@
 ## Install {#install}
 
+{{online-installer}}
+
 Install McpWiz and the command-line tools for the jobs you want the agent to do. The [StartWiz terminal picker](../startwiz/#install) can install both. Check `mcpwiz --version` and use the matching release downloads on this page if your picker ships an older version.
 
 **Windows x64 and ARM64.** Verify and extract the ZIP, then use the absolute path to `mcpwiz.exe` in your MCP client. The executable is portable. The [StartWiz portable folder](../startwiz/#windows-portable) is another place to find it.
