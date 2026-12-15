@@ -1,12 +1,10 @@
-# DocWiz
+<h1><img src=".github/wiz-mark.svg" width="42" height="42" alt=""> DocWiz</h1>
 
-DocWiz is the searchable guide to the Wiz file tools from [BatchRouter](https://batchrouter.com). Find platform downloads, verification commands, task recipes, CLI arguments and local MCP setup in one place.
-
-[Read the guides](https://batchrouter.github.io/DocWiz/) · [Get the released tools](https://batchrouter.github.io/StartWiz/) · [Development workspace](https://batchrouter.github.io/CoreWiz/)
+Find the right Wiz command for the job, from installing a tool to verifying a backup.
 
 ## Install
 
-Open [DocWiz](https://batchrouter.github.io/DocWiz/) in a browser on Windows, macOS or Linux. For a local copy, clone the source with Git and serve the checked-in HTML with Python 3.
+**[Open the docs](https://batchrouter.github.io/DocWiz/)** or serve a local copy with Git and Python 3.
 
 **Windows PowerShell**
 
@@ -33,6 +31,8 @@ For an offline copy, download the [v0.1.0 site ZIP](https://github.com/BatchRout
 | Windows PowerShell | `Get-FileHash -Algorithm SHA256 .\docwiz-v0.1.0.zip` |
 | macOS | `shasum -a 256 ./docwiz-v0.1.0.zip` |
 | Linux | `sha256sum ./docwiz-v0.1.0.zip` |
+
+[Website](https://batchrouter.github.io/DocWiz/) · [Downloads](https://github.com/BatchRouter/DocWiz/releases) · [Docs](https://batchrouter.github.io/DocWiz/) · [Contribute](CONTRIBUTING.md)
 
 ## Quick start
 
