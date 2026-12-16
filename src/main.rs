@@ -13,7 +13,7 @@ use std::path::Path;
 const BASE: &str = "https://batchrouter.github.io/DocWiz/";
 const ASSET_VERSION: &str = env!("CARGO_PKG_VERSION");
 const SOURCE: &str = "https://github.com/BatchRouter/DocWiz";
-const DESCRIPTION: &str = "Find files by name or content, check disk space, verify copies and archives, and connect an MCP client. Wiz guides for Windows, macOS and Linux.";
+const DESCRIPTION: &str = "Find files, monitor processes, check disk space, verify copies and archives, and connect an MCP client. Wiz guides for Windows, macOS and Linux.";
 const PRIVACY_TITLE: &str = "Wiz website privacy and analytics | DocWiz";
 const PRIVACY_DESCRIPTION: &str = "Learn which Wiz websites offer optional Google Analytics, what it measures and how to withdraw your consent.";
 

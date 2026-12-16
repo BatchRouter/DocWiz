@@ -24,13 +24,13 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory site
 
 Open `http://127.0.0.1:8000/`. You can also open `site/index.html` directly. If the browser restricts clipboard access, the Copy button selects the command for manual copying.
 
-For an offline copy, download the [v0.2.0 site ZIP](https://github.com/BatchRouter/DocWiz/releases/download/v0.2.0/docwiz-v0.2.0.zip) and its [SHA-256 manifest](https://github.com/BatchRouter/DocWiz/releases/download/v0.2.0/SHA256SUMS). Compare the hash of the ZIP with the manifest, then extract the archive and open `site/index.html`.
+For an offline copy, download the [v0.2.1 site ZIP](https://github.com/BatchRouter/DocWiz/releases/download/v0.2.1/docwiz-v0.2.1.zip) and its [SHA-256 manifest](https://github.com/BatchRouter/DocWiz/releases/download/v0.2.1/SHA256SUMS). Compare the hash of the ZIP with the manifest, then extract the archive and open `site/index.html`.
 
 | Platform | Verify the ZIP |
 | --- | --- |
-| Windows PowerShell | `Get-FileHash -Algorithm SHA256 .\docwiz-v0.2.0.zip` |
-| macOS | `shasum -a 256 ./docwiz-v0.2.0.zip` |
-| Linux | `sha256sum ./docwiz-v0.2.0.zip` |
+| Windows PowerShell | `Get-FileHash -Algorithm SHA256 .\docwiz-v0.2.1.zip` |
+| macOS | `shasum -a 256 ./docwiz-v0.2.1.zip` |
+| Linux | `sha256sum ./docwiz-v0.2.1.zip` |
 
 [Website](https://batchrouter.github.io/DocWiz/) · [Downloads](https://github.com/BatchRouter/DocWiz/releases) · [Docs](https://batchrouter.github.io/DocWiz/) · [Contribute](CONTRIBUTING.md)
 
@@ -52,6 +52,7 @@ The **Install** section starts with the online `Tool-Setup.ewz` installer and th
 | [HashWiz](https://batchrouter.github.io/DocWiz/hashwiz/) | Verify files against checksums and identify byte-identical files. |
 | [WatchWiz](https://batchrouter.github.io/DocWiz/watchwiz/) | Stream and filter filesystem events. |
 | [BenchWiz](https://batchrouter.github.io/DocWiz/benchwiz/) | Time commands and sequential I/O, and compare reproducible samples. |
+| [TaskWiz](https://batchrouter.github.io/DocWiz/taskwiz/) | Monitor processes, CPU, memory and I/O from a desktop window or terminal. |
 | [DiskWiz](https://batchrouter.github.io/DocWiz/diskwiz/) | Inspect disks, check partition geometry and create a fresh GPT image. |
 | [ApiWiz](https://batchrouter.github.io/DocWiz/apiwiz/) | Send HTTP requests, replay a collection and inspect responses. |
 | [McpWiz](https://batchrouter.github.io/DocWiz/mcpwiz/) | Connect a local MCP client to the Wiz tools. |
