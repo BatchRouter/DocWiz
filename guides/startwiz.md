@@ -45,6 +45,8 @@ If you prefer individual downloads, choose your operating system in the [web cat
 
 Download **StartWiz-Setup.ewz** when you want to browse and choose several tools. A **Tool-Setup.ewz** file, for example **GrepWiz-Setup.ewz**, opens StartWiz at that tool's install review. Both setup paths need a connection to download the selected native release after you confirm.
 
+StartWiz 0.3.0 publishes 16 online setup files and 15 offline desktop app packages. [TaskWiz](../taskwiz/#install) is available as **TaskWiz-Setup.ewz** and **TaskWiz.ewz**. Use ExeWiz 0.5.0 or newer to open the packages.
+
 For a computer without internet access, download a tool's plain **Tool.ewz** file, such as **GrepWiz.ewz**, and a compatible [ExeWiz 0.5.0 launcher kit](../exewiz/#install) in advance. Verify both downloads against their publishers' matching manifests. Transfer the launcher and package together, then open the package in ExeWiz. An offline package runs the app using the builds it already contains. Check the product guide for supported systems and processor types.
 
 ### Set up GrepWiz on Windows with ExeWiz {#ewz-windows}
