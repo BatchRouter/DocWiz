@@ -70,6 +70,11 @@ pub const TASKS: &[(&str, &str, &str)] = &[
     ),
     ("benchwiz", "compare", "Compare command runtimes"),
     (
+        "taskwiz",
+        "quick-start",
+        "Find which processes are using CPU or memory",
+    ),
+    (
         "diskwiz",
         "launch-modes",
         "Open the DiskWiz terminal editor",
@@ -179,6 +184,15 @@ pub const TOOLS: &[Tool] = &[
         release: "v0.2.0",
     },
     Tool {
+        slug: "taskwiz",
+        name: "TaskWiz",
+        color: "#82c9ff",
+        title: "Monitor processes and resource use",
+        summary: "See live CPU, memory and I/O in a desktop window or terminal, filter by name or PID, and export a read-only JSON snapshot.",
+        command: "twz",
+        release: "v0.1.0",
+    },
+    Tool {
         slug: "diskwiz",
         name: "DiskWiz",
         color: "#6ed3f0",
@@ -212,7 +226,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Personalize the Windows taskbar",
         summary: "Find and pin apps, change the taskbar layout, and choose a shared theme for compatible Wiz apps.",
         command: "Windows preview",
-        release: "v0.1.12",
+        release: "v0.1.13",
     },
     Tool {
         slug: "filewiz",
@@ -239,7 +253,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Reuse the Wiz web styles",
         summary: "Try the shared colors, icons, controls and settings patterns in an interactive gallery.",
         command: "Design gallery",
-        release: "v0.5.1",
+        release: "v0.6.0",
     },
     Tool {
         slug: "exewiz",

@@ -41,6 +41,12 @@ Open **Personalization → Themes** and select a palette. Compatible Wiz apps fo
 
 Open **Personalization → Icons** to switch between Wiz Sunset and Windows defaults. Wiz Sunset is the default and applies to recognized apps, files and folders in Start, taskbar groups, search and Wiz desktop shortcuts. Other apps use their native icons where available. To use an ICO on a Windows shortcut, see [Wiz Sunset icons in DesignWiz](../designwiz/#wiz-sunset).
 
+ShellWiz 0.1.13 matches running taskbar apps by their executable or Windows package identity. It checks Start menu shortcuts using the stored target or app ID. This allows apps such as Steam and packaged ChatGPT to use their matching Wiz Sunset icon when ShellWiz recognizes the installed app.
+
+### Open the process monitor from Desktop shortcuts {#taskwiz}
+
+In **ShellWiz Setup**, select the optional **TaskWiz** download. Setup verifies the Windows x64 archive against its GitHub release digest before installing it alongside ShellWiz. Restart ShellWiz and choose **Desktop shortcuts → TaskWiz**. When TaskWiz is unavailable, the shortcut opens Windows Task Manager. [Launch and use TaskWiz](../taskwiz/#quick-start)
+
 ### Search personalization settings {#settings-search}
 
 Right-click Start and choose **Personalization**, or press Ctrl+, when ShellWiz has focus. Press Ctrl+F and search for `clock`, `wallpaper` or `shortcut`. Use the arrow keys to navigate matches. **More settings** opens KeyWiz for shortcut editing.

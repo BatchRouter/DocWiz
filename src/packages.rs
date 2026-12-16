@@ -384,6 +384,7 @@ mod tests {
             "hashwiz",
             "watchwiz",
             "benchwiz",
+            "taskwiz",
             "diskwiz",
             "apiwiz",
             "mcpwiz",
@@ -415,13 +416,25 @@ mod tests {
 
     #[test]
     fn short_commands_keep_the_published_archive_names() {
-        for slug in [
-            "benchwiz", "diskwiz", "grepwiz", "hashwiz", "watchwiz", "apiwiz",
+        for (slug, version) in [
+            ("benchwiz", "0.2.0"),
+            ("taskwiz", "0.1.0"),
+            ("diskwiz", "0.2.0"),
+            ("grepwiz", "0.2.0"),
+            ("hashwiz", "0.2.0"),
+            ("watchwiz", "0.2.0"),
+            ("apiwiz", "0.2.0"),
         ] {
             let tool = TOOLS.iter().find(|tool| tool.slug == slug).unwrap();
             let packages = released(tool);
-            assert!(packages.contains(&format!("/{slug}-0.2.0-x86_64-pc-windows-msvc.zip")));
-            assert!(packages.contains(&format!("/{slug}-0.2.0-x86_64-unknown-linux-gnu.tar.gz")));
+            for archive in [
+                "x86_64-pc-windows-msvc.zip",
+                "x86_64-unknown-linux-gnu.tar.gz",
+                "aarch64-apple-darwin.tar.gz",
+                "x86_64-apple-darwin.tar.gz",
+            ] {
+                assert!(packages.contains(&format!("/{slug}-{version}-{archive}")));
+            }
             assert!(packages.contains(&format!("\\{}.exe\" --version", tool.command)));
             assert!(packages.contains(&format!("`{} desktop`", tool.command)));
         }
