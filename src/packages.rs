@@ -188,50 +188,30 @@ const MCP: &[(&str, &[(&str, &str)])] = &[
 ];
 
 pub fn online_installer(tool: &Tool) -> String {
+    if tool.slug == "taskwiz" {
+        return "Use the TaskWiz archives below. The published StartWiz 0.2.14 picker does not include TaskWiz.".into();
+    }
     let details = match tool.slug {
-        "startwiz" => {
-            "This setup opens the StartWiz desktop catalog on Windows, Linux and macOS (x64 and ARM64). Choose tools with a build for your system, review the list and confirm the install. ExeWiz Finder launch verification on macOS is pending."
-        }
-        "filewiz" | "keywiz" | "shellwiz" => {
-            "StartWiz opens the review for this Windows 11 x64 preview. Confirm the install after checking the version and destination."
-        }
-        _ => {
-            "StartWiz opens the review with this tool selected on supported systems. Confirm the install after checking the version and destination. The native package still needs to match your platform."
-        }
+        "startwiz" => "Select one or more compatible tools and confirm the versions shown in the review screen.".to_owned(),
+        "filewiz" | "keywiz" | "shellwiz" => format!("Select {} on Windows 11 x64 and review the preview version before confirming.", tool.name),
+        _ => format!("Select {} and review the version before confirming. For the specific release documented here, use the direct downloads below.", tool.name),
     };
-    let name = tool.name;
-    // StartWiz publishes setup and offline packages beside the same checksum manifest.
     let setup = crate::catalog::TOOLS
         .iter()
         .find(|entry| entry.slug == "startwiz")
         .expect("StartWiz belongs in the installer catalog");
     let base = format!("{}/releases/download/{}", setup.source(), setup.release);
-    let offline = if tool.slug == "startwiz" {
-        String::new()
-    } else {
-        format!(
-            r#"
-
-<strong>Run offline with ExeWiz</strong>
-
-The offline package contains this app's supported native build or builds. Download it once, verify it, and open it in ExeWiz 0.5.0 or newer. The first launch needs an approval in ExeWiz. Keep the matching launcher kit with the package if you are taking it to a computer without internet access.
-
-<p class="actions">
-  <a class="quiet-action" href="{base}/{name}.ewz">Download {name} offline .ewz</a>
-</p>"#
-        )
-    };
     format!(
         r#"<div class="online-installer">
 
-<strong>Install online with ExeWiz</strong>
+<strong>Install with StartWiz</strong>
 
-Install [ExeWiz for your OS and processor](../exewiz/#install), then use **Open package** to open the downloaded file. StartWiz downloads and verifies the native package during installation. {details}
+Verify the setup file against the checksums, then open it in [ExeWiz](../exewiz/#install). StartWiz needs internet access to install the selected apps. {details}
 
 <p class="actions">
-  <a class="primary" href="{base}/{name}-Setup.ewz">Download {name} Setup .ewz</a>
+  <a class="primary" href="{base}/StartWiz-Setup.ewz">Download StartWiz Setup .ewz</a>
   <a href="{base}/SHA256SUMS">SHA-256 checksums</a>
-</p>{offline}
+</p>
 
 </div>"#
     )
@@ -374,7 +354,7 @@ mod tests {
     use std::fs;
 
     #[test]
-    fn installable_guides_use_the_matching_online_and_offline_packages() {
+    fn guides_only_offer_the_published_picker_for_supported_apps() {
         let installable = [
             "spacewiz",
             "searchwiz",
@@ -392,7 +372,7 @@ mod tests {
             "filewiz",
             "keywiz",
         ];
-        let base = "https://github.com/BatchRouter/StartWiz/releases/download/v0.3.0";
+        let base = "https://github.com/BatchRouter/StartWiz/releases/download/v0.2.14";
         for tool in TOOLS {
             let guide = fs::read_to_string(format!("guides/{}.md", tool.slug)).unwrap();
             let online = tool.slug == "startwiz" || installable.contains(&tool.slug);
@@ -404,12 +384,14 @@ mod tests {
             );
             if online {
                 let installer = online_installer(tool);
-                assert!(installer.contains(&format!("{base}/{}-Setup.ewz", tool.name)));
-                assert!(installer.contains(&format!("{base}/SHA256SUMS")));
-                assert_eq!(
-                    installer.contains(&format!("{base}/{}.ewz", tool.name)),
-                    installable.contains(&tool.slug)
-                );
+                if tool.slug == "taskwiz" {
+                    assert!(!installer.contains(".ewz"));
+                    assert!(installer.contains("TaskWiz archives"));
+                } else {
+                    assert_eq!(installer.matches(".ewz\"").count(), 1);
+                    assert!(installer.contains(&format!("{base}/StartWiz-Setup.ewz")));
+                    assert!(installer.contains(&format!("{base}/SHA256SUMS")));
+                }
             }
         }
     }

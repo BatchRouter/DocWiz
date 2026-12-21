@@ -1,8 +1,10 @@
 ## Install {#install}
 
-[Open the guide directory](../) or keep a verified copy for offline use. Download the [v0.2.1 site ZIP](https://github.com/BatchRouter/DocWiz/releases/download/v0.2.1/docwiz-v0.2.1.zip) and its [SHA-256 manifest](https://github.com/BatchRouter/DocWiz/releases/download/v0.2.1/SHA256SUMS). Compare the ZIP checksum and extract the archive. Open `site/index.html` in your browser.
+For offline reading, open the [latest DocWiz release](https://github.com/BatchRouter/DocWiz/releases/latest) and download `SHA256SUMS` with the file you choose. If the release includes `DocWiz-Setup.ewz`, verify it and open it with [ExeWiz](https://batchrouter.github.io/DocWiz/exewiz/#install). The viewer uses your browser. You can also verify and extract the site ZIP, then open `site/index.html`.
 
-| System | Check the ZIP from the download folder |
+Check the downloaded file against its entry in `SHA256SUMS`. These examples use the ZIP from [v0.2.1](https://github.com/BatchRouter/DocWiz/releases/tag/v0.2.1). Substitute the filename from your release.
+
+| Platform | Check the download |
 | --- | --- |
 | Windows PowerShell | `Get-FileHash -Algorithm SHA256 .\docwiz-v0.2.1.zip` |
 | macOS | `shasum -a 256 ./docwiz-v0.2.1.zip` |

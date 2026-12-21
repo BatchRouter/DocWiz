@@ -150,5 +150,5 @@ jobs:
           else
             gh release create "$tag" "$release_dir/$archive" "$release_dir/DocWiz-Setup.ewz" "$release_dir/SHA256SUMS" \
               --verify-tag --title "DocWiz $tag" \
-              --notes 'Extract the verified ZIP and open site/index.html to read and search the Wiz guides offline.'
+              --notes 'Verify the download against SHA256SUMS. Open DocWiz-Setup.ewz in ExeWiz or extract the ZIP and open site/index.html to read and search the Wiz guides offline.'
           fi
