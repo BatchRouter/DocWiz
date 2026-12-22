@@ -8,7 +8,7 @@
   <title>ExeWiz | Open and build .ewz packages | DocWiz</title>
   <meta name="description" content="Open Wiz online installers, or create and inspect portable app packages with a native launcher and command-line tools.">
   <link rel="canonical" href="https://batchrouter.github.io/DocWiz/exewiz/">
-  <link rel="icon" href="../assets/docwiz.svg?v=0.2.1" type="image/svg+xml">
+  <link rel="icon" href="../assets/docwiz.svg?v=0.2.2" type="image/svg+xml">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="DocWiz">
   <meta property="og:title" content="ExeWiz | Open and build .ewz packages | DocWiz">
@@ -20,16 +20,16 @@
   <meta property="og:image:alt" content="DocWiz documentation for the Wiz file tools">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","about":{"@type":"SoftwareApplication","name":"ExeWiz"},"description":"Open Wiz online installers, or create and inspect portable app packages with a native launcher and command-line tools.","headline":"ExeWiz: Open and build .ewz packages","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"DocWiz","url":"https://batchrouter.github.io/DocWiz/"},"mainEntityOfPage":"https://batchrouter.github.io/DocWiz/exewiz/","publisher":{"@type":"Organization","name":"BatchRouter","url":"https://batchrouter.com"},"url":"https://batchrouter.github.io/DocWiz/exewiz/"}</script>
-  <link rel="stylesheet" href="../assets/wiz-shell.css?v=0.2.1">
-  <link rel="stylesheet" href="../assets/docwiz.css?v=0.2.1">
-  <script src="../assets/docwiz.js?v=0.2.1" defer></script>
+  <link rel="stylesheet" href="../assets/wiz-shell.css?v=0.2.2">
+  <link rel="stylesheet" href="../assets/docwiz.css?v=0.2.2">
+  <script src="../assets/docwiz.js?v=0.2.2" defer></script>
 </head>
-<body data-search-index="../assets/search-index.js?v=0.2.1" style="--accent: #6be4bd">
+<body data-search-index="../assets/search-index.js?v=0.2.2" style="--accent: #6be4bd">
   <header class="wiz-chrome wiz-header" data-wiz-product="docwiz">
     <a class="wiz-skip" href="#main">Skip to content</a>
     <nav class="wiz-frame wiz-nav" aria-label="Main navigation">
       <a class="wiz-brand" href="../">
-        <img src="../assets/docwiz.svg?v=0.2.1" width="32" height="32" alt="">
+        <img src="../assets/docwiz.svg?v=0.2.2" width="32" height="32" alt="">
         <span>DocWiz</span>
       </a>
       <div class="wiz-nav-links">
@@ -48,7 +48,7 @@
   <main id="main" tabindex="-1" class="guide">
     <p class="breadcrumb"><a href="../#tools">All tools</a><span aria-hidden="true">/</span>ExeWiz</p>
     <div class="guide-heading">
-      <p class="product-line"><span class="product-mark" aria-hidden="true"><img class="tool-mark" src="../assets/exewiz.svg?v=0.2.1" width="48" height="48" alt=""></span>ExeWiz</p>
+      <p class="product-line"><span class="product-mark" aria-hidden="true"><img class="tool-mark" src="../assets/exewiz.svg?v=0.2.2" width="48" height="48" alt=""></span>ExeWiz</p>
       <h1>Open and build .ewz packages</h1>
       <p class="lede">Open Wiz online installers, or create and inspect portable app packages with a native launcher and command-line tools.</p>
       <div class="actions">
@@ -56,7 +56,7 @@
         <a class="quiet-action" href="#quick-start">Quick start</a>
         <a class="quiet-action" href="https://batchrouter.github.io/ExeWiz/">Product website <span aria-hidden="true">↗</span></a>
         <a class="quiet-action" href="https://github.com/BatchRouter/ExeWiz">Source <span aria-hidden="true">↗</span></a>
-        <span class="release-label">Developer preview v0.5.0</span>
+        <span class="release-label">Developer preview v0.5.1</span>
       </div>
     </div>
     <nav class="mobile-sections" aria-label="On this page">
@@ -64,43 +64,43 @@
       <ul><li><a href="#install">Install</a></li><li><a href="#quick-start">Quick start</a></li><li><a href="#recipes">Recipes</a></li><li><a href="#reference">Reference</a></li><li><a href="#troubleshooting">Troubleshooting</a></li></ul>
     </nav>
     <div class="doc-content"><h2 id="install">Install <a class="permalink" href="#install" aria-label="Link to Install">#</a></h2>
-<p>ExeWiz 0.5.0 is a <strong>developer preview</strong>. Choose the native launcher kit that matches your operating system and processor. Each kit contains the desktop launcher, the <code>ewiz</code> CLI, examples and the offline handbook.</p>
+<p>ExeWiz 0.5.1 is a <strong>developer preview</strong>. Choose the native launcher kit that matches your operating system and processor. Each kit contains the desktop launcher, the <code>ewiz</code> CLI, examples and the offline handbook.</p>
 <table><thead><tr><th>Platform</th><th>Native launcher kit</th></tr></thead><tbody>
-<tr><td>Windows x64</td><td><a href="https://github.com/BatchRouter/ExeWiz/releases/download/v0.5.0/ExeWiz-0.5.0-windows-x64.zip">ExeWiz ZIP</a></td></tr>
-<tr><td>Windows ARM64</td><td><a href="https://github.com/BatchRouter/ExeWiz/releases/download/v0.5.0/ExeWiz-0.5.0-windows-arm64.zip">ExeWiz ZIP</a></td></tr>
-<tr><td>Linux x64</td><td><a href="https://github.com/BatchRouter/ExeWiz/releases/download/v0.5.0/ExeWiz-0.5.0-linux-x64.tar.gz">ExeWiz tarball</a></td></tr>
-<tr><td>Linux ARM64</td><td><a href="https://github.com/BatchRouter/ExeWiz/releases/download/v0.5.0/ExeWiz-0.5.0-linux-arm64.tar.gz">ExeWiz tarball</a></td></tr>
-<tr><td>macOS Intel (x64)</td><td><a href="https://github.com/BatchRouter/ExeWiz/releases/download/v0.5.0/ExeWiz-0.5.0-macos-x64.tar.gz">ExeWiz tarball</a></td></tr>
-<tr><td>macOS Apple silicon (ARM64)</td><td><a href="https://github.com/BatchRouter/ExeWiz/releases/download/v0.5.0/ExeWiz-0.5.0-macos-arm64.tar.gz">ExeWiz tarball</a></td></tr>
+<tr><td>Windows x64</td><td><a href="https://github.com/BatchRouter/ExeWiz/releases/download/v0.5.1/ExeWiz-0.5.1-windows-x64.zip">ExeWiz ZIP</a></td></tr>
+<tr><td>Windows ARM64</td><td><a href="https://github.com/BatchRouter/ExeWiz/releases/download/v0.5.1/ExeWiz-0.5.1-windows-arm64.zip">ExeWiz ZIP</a></td></tr>
+<tr><td>Linux x64</td><td><a href="https://github.com/BatchRouter/ExeWiz/releases/download/v0.5.1/ExeWiz-0.5.1-linux-x64.tar.gz">ExeWiz tarball</a></td></tr>
+<tr><td>Linux ARM64</td><td><a href="https://github.com/BatchRouter/ExeWiz/releases/download/v0.5.1/ExeWiz-0.5.1-linux-arm64.tar.gz">ExeWiz tarball</a></td></tr>
+<tr><td>macOS Intel (x64)</td><td><a href="https://github.com/BatchRouter/ExeWiz/releases/download/v0.5.1/ExeWiz-0.5.1-macos-x64.tar.gz">ExeWiz tarball</a></td></tr>
+<tr><td>macOS Apple silicon (ARM64)</td><td><a href="https://github.com/BatchRouter/ExeWiz/releases/download/v0.5.1/ExeWiz-0.5.1-macos-arm64.tar.gz">ExeWiz tarball</a></td></tr>
 </tbody></table>
-<p>Compare the download with the matching filename in <a href="https://github.com/BatchRouter/ExeWiz/releases/download/v0.5.0/SHA256SUMS">SHA256SUMS</a>. Windows and Linux previews are unsigned. macOS previews use ad-hoc signing and lack Apple notarization. Keep your system's security protections enabled. Finder launch and file association verification are pending. See the <a href="https://github.com/BatchRouter/ExeWiz/blob/main/docs/macos-testing.md">macOS test plan</a>.</p>
+<p>Compare the download with the matching filename in <a href="https://github.com/BatchRouter/ExeWiz/releases/download/v0.5.1/SHA256SUMS">SHA256SUMS</a>. Windows and Linux previews are unsigned. macOS previews use ad-hoc signing and lack Apple notarization. Keep your system's security protections enabled. Finder launch and file association verification are pending. See the <a href="https://github.com/BatchRouter/ExeWiz/blob/main/docs/macos-testing.md">macOS test plan</a>.</p>
 <p>Use the command for your platform and substitute the filename you downloaded.</p>
 <p><strong>Windows PowerShell</strong></p>
-<pre><code class="language-powershell">Get-FileHash .\ExeWiz-0.5.0-windows-x64.zip -Algorithm SHA256
+<pre><code class="language-powershell">Get-FileHash .\ExeWiz-0.5.1-windows-x64.zip -Algorithm SHA256
 </code></pre>
 <p><strong>Linux</strong></p>
-<pre><code class="language-sh">sha256sum ./ExeWiz-0.5.0-linux-x64.tar.gz
+<pre><code class="language-sh">sha256sum ./ExeWiz-0.5.1-linux-x64.tar.gz
 </code></pre>
 <p><strong>macOS</strong></p>
-<pre><code class="language-sh">shasum -a 256 ./ExeWiz-0.5.0-macos-arm64.tar.gz
+<pre><code class="language-sh">shasum -a 256 ./ExeWiz-0.5.1-macos-arm64.tar.gz
 </code></pre>
 <p>After the hash matches, extract the archive to a new folder. In that folder, open <code>ExeWiz.exe</code> on Windows, run <code>./ExeWiz</code> in a graphical Linux session, or open <code>ExeWiz.app</code> on macOS.</p>
 <h2 id="quick-start">Quick start <a class="permalink" href="#quick-start" aria-label="Link to Quick start">#</a></h2>
-<p>Select <strong>Open package</strong> and open the kit's <code>Orbit.ewz</code> example. Choose <strong>Enable double-click</strong> if you want to open packages with this launcher from your file manager. To install Wiz tools, use the same <strong>Open package</strong> action with a <a href="../startwiz/#install">StartWiz or tool online installer</a>, then review and confirm the selection in StartWiz.</p>
+<p>Select <strong>Open package</strong> and open the kit's <code>Orbit.ewz</code> example. Choose <strong>Enable double-click</strong> if you want to open packages with this launcher from your file manager. To install Wiz tools, use the same <strong>Open package</strong> action with the <a href="../startwiz/#install">StartWiz setup file</a>, then review and confirm the selection in StartWiz.</p>
 <p>The same online setup file can open StartWiz from any of the six launcher kits. StartWiz installs each tool only where that tool has a compatible build. Check the tool's guide for platform availability.</p>
 <h2 id="recipes">Recipes <a class="permalink" href="#recipes" aria-label="Link to Recipes">#</a></h2>
 <h3 id="offline-app">Verify and open an offline Wiz app <a class="permalink" href="#offline-app" aria-label="Link to Verify and open an offline Wiz app">#</a></h3>
-<p>Download <strong>GrepWiz.ewz</strong> from the <a href="../grepwiz/#install">GrepWiz guide</a> and verify its SHA-256 against the StartWiz release manifest. From the extracted ExeWiz kit, run these checks, substituting the actual file path. In PowerShell, use <code>.\ewiz.exe</code> in place of <code>./ewiz</code>.</p>
-<pre><code class="language-sh">./ewiz inspect GrepWiz.ewz
-./ewiz test GrepWiz.ewz
+<p>Use the <code>Orbit.ewz</code> example in the verified launcher kit. From the extracted kit directory, inspect the manifest and check the package without launching it. In PowerShell, use <code>.\ewiz.exe</code> in place of <code>./ewiz</code>.</p>
+<pre><code class="language-sh">./ewiz inspect Orbit.ewz
+./ewiz test Orbit.ewz
 </code></pre>
-<p>Open the file with the ExeWiz desktop launcher, review the package and approve the launch. The package already contains its native payloads. A package for a limited-platform product, such as a Windows preview, still requires a supported platform. A file named <strong>GrepWiz-Setup.ewz</strong> instead opens a StartWiz install review and downloads the selected native release after confirmation.</p>
+<p>Open the file with the ExeWiz desktop launcher, review the package and approve the launch. The example runs offline. <a href="../startwiz/#install">StartWiz setup</a> downloads the native tools you choose and needs a network connection.</p>
 <h3 id="platform-specific">Package native builds for supported targets <a class="permalink" href="#platform-specific" aria-label="Link to Package native builds for supported targets">#</a></h3>
 <p>For your own native app, use <code>ewiz init recipe.json --native</code> to create a template. Fill in an existing build folder and executable entry for each architecture you support. Remove template rows that you cannot supply. Pack the app with extraction testing, then inspect the resulting archive.</p>
 <pre><code class="language-sh">./ewiz pack recipe.json -o MyApp.ewz --platform-specific --test
 ./ewiz inspect MyApp.ewz
 </code></pre>
-<p><code>--platform-specific</code> in ExeWiz 0.5.0 selects the format that can carry a native subset. A portable recipe uses one portable build. A full multi-platform native recipe can still use all six targets. Choose a new output file outside the source folders and test launch on the systems you advertise.</p>
+<p><code>--platform-specific</code> in ExeWiz 0.5.1 selects the format that can carry a native subset. A portable recipe uses one portable build. A full multi-platform native recipe can still use all six targets. Choose a new output file outside the source folders and test launch on the systems you advertise.</p>
 <h3 id="build-lua">Build a portable Lua example <a class="permalink" href="#build-lua" aria-label="Link to Build a portable Lua example">#</a></h3>
 <p>Open a shell in the extracted kit. On Windows, use <code>.\ewiz.exe</code> in place of <code>./ewiz</code>.</p>
 <pre><code class="language-sh">./ewiz new Counter --language lua
@@ -111,7 +111,7 @@
 <p>Approve your own example to see a count that persists when you reopen the same package. Build and development commands can run project scripts, so use them on projects you trust.</p>
 <h2 id="reference">Reference <a class="permalink" href="#reference" aria-label="Link to Reference">#</a></h2>
 <p>ExeWiz can open <code>.ewz</code> and <code>.ewiz</code> files, run portable Lua and WebAssembly commands and package browser games. Native packages assemble existing platform builds, with each build supplying its own supported operating system and CPU architecture.</p>
-<p><a href="https://batchrouter.github.io/ExeWiz/">Website</a> · <a href="https://github.com/BatchRouter/ExeWiz/releases/tag/v0.5.0">Release notes</a> · <a href="https://github.com/BatchRouter/ExeWiz/releases/download/v0.5.0/ExeWiz-Manual.html">Offline handbook</a> · <a href="https://github.com/BatchRouter/ExeWiz/blob/main/TERMINAL.md">CLI reference</a> · <a href="https://github.com/BatchRouter/ExeWiz/blob/main/docs/packaging.md">Packaging guide</a></p>
+<p><a href="https://batchrouter.github.io/ExeWiz/">Website</a> · <a href="https://github.com/BatchRouter/ExeWiz/releases/tag/v0.5.1">Release notes</a> · <a href="https://github.com/BatchRouter/ExeWiz/releases/download/v0.5.1/ExeWiz-Manual.html">Offline handbook</a> · <a href="https://github.com/BatchRouter/ExeWiz/blob/main/TERMINAL.md">CLI reference</a> · <a href="https://github.com/BatchRouter/ExeWiz/blob/main/docs/packaging.md">Packaging guide</a></p>
 <h2 id="troubleshooting">Troubleshooting <a class="permalink" href="#troubleshooting" aria-label="Link to Troubleshooting">#</a></h2>
 <ul>
 <li><strong>Double-click does not open the package.</strong> Open ExeWiz directly and select <strong>Open package</strong>. To register the launcher for your account, use <strong>Enable double-click</strong>.</li>

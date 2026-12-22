@@ -8,7 +8,7 @@
   <title>StartWiz | Download the Wiz tools | DocWiz</title>
   <meta name="description" content="Choose an operating system, find the right installer and verify it against the release checksum.">
   <link rel="canonical" href="https://batchrouter.github.io/DocWiz/startwiz/">
-  <link rel="icon" href="../assets/docwiz.svg?v=0.2.1" type="image/svg+xml">
+  <link rel="icon" href="../assets/docwiz.svg?v=0.2.2" type="image/svg+xml">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="DocWiz">
   <meta property="og:title" content="StartWiz | Download the Wiz tools | DocWiz">
@@ -20,16 +20,16 @@
   <meta property="og:image:alt" content="DocWiz documentation for the Wiz file tools">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","about":{"@type":"SoftwareApplication","name":"StartWiz"},"description":"Choose an operating system, find the right installer and verify it against the release checksum.","headline":"StartWiz: Download the Wiz tools","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"DocWiz","url":"https://batchrouter.github.io/DocWiz/"},"mainEntityOfPage":"https://batchrouter.github.io/DocWiz/startwiz/","publisher":{"@type":"Organization","name":"BatchRouter","url":"https://batchrouter.com"},"url":"https://batchrouter.github.io/DocWiz/startwiz/"}</script>
-  <link rel="stylesheet" href="../assets/wiz-shell.css?v=0.2.1">
-  <link rel="stylesheet" href="../assets/docwiz.css?v=0.2.1">
-  <script src="../assets/docwiz.js?v=0.2.1" defer></script>
+  <link rel="stylesheet" href="../assets/wiz-shell.css?v=0.2.2">
+  <link rel="stylesheet" href="../assets/docwiz.css?v=0.2.2">
+  <script src="../assets/docwiz.js?v=0.2.2" defer></script>
 </head>
-<body data-search-index="../assets/search-index.js?v=0.2.1" style="--accent: #f7d56f">
+<body data-search-index="../assets/search-index.js?v=0.2.2" style="--accent: #f7d56f">
   <header class="wiz-chrome wiz-header" data-wiz-product="docwiz">
     <a class="wiz-skip" href="#main">Skip to content</a>
     <nav class="wiz-frame wiz-nav" aria-label="Main navigation">
       <a class="wiz-brand" href="../">
-        <img src="../assets/docwiz.svg?v=0.2.1" width="32" height="32" alt="">
+        <img src="../assets/docwiz.svg?v=0.2.2" width="32" height="32" alt="">
         <span>DocWiz</span>
       </a>
       <div class="wiz-nav-links">
@@ -48,7 +48,7 @@
   <main id="main" tabindex="-1" class="guide">
     <p class="breadcrumb"><a href="../#tools">All tools</a><span aria-hidden="true">/</span>StartWiz</p>
     <div class="guide-heading">
-      <p class="product-line"><span class="product-mark" aria-hidden="true"><img class="tool-mark" src="../assets/startwiz.svg?v=0.2.1" width="48" height="48" alt=""></span>StartWiz</p>
+      <p class="product-line"><span class="product-mark" aria-hidden="true"><img class="tool-mark" src="../assets/startwiz.svg?v=0.2.2" width="48" height="48" alt=""></span>StartWiz</p>
       <h1>Download the Wiz tools</h1>
       <p class="lede">Choose an operating system, find the right installer and verify it against the release checksum.</p>
       <div class="actions">
@@ -56,7 +56,7 @@
         <a class="quiet-action" href="#quick-start">Quick start</a>
         <a class="quiet-action" href="https://batchrouter.github.io/StartWiz/">Product website <span aria-hidden="true">↗</span></a>
         <a class="quiet-action" href="https://github.com/BatchRouter/StartWiz">Source <span aria-hidden="true">↗</span></a>
-        <span class="release-label">v0.3.0</span>
+        <span class="release-label">v0.2.14</span>
       </div>
     </div>
     <nav class="mobile-sections" aria-label="On this page">
@@ -65,11 +65,11 @@
     </nav>
     <div class="doc-content"><h2 id="install">Install <a class="permalink" href="#install" aria-label="Link to Install">#</a></h2>
 <div class="online-installer">
-<p><strong>Install online with ExeWiz</strong></p>
-<p>Install <a href="../exewiz/#install">ExeWiz for your OS and processor</a>, then use <strong>Open package</strong> to open the downloaded file. StartWiz downloads and verifies the native package during installation. This setup opens the StartWiz desktop catalog on Windows, Linux and macOS (x64 and ARM64). Choose tools with a build for your system, review the list and confirm the install. ExeWiz Finder launch verification on macOS is pending.</p>
+<p><strong>Install with StartWiz</strong></p>
+<p>Verify the setup file against the checksums, then open it in <a href="../exewiz/#install">ExeWiz</a>. StartWiz needs internet access to install the selected apps. Select one or more compatible tools and confirm the versions shown in the review screen.</p>
 <p class="actions">
-  <a class="primary" href="https://github.com/BatchRouter/StartWiz/releases/download/v0.3.0/StartWiz-Setup.ewz">Download StartWiz Setup .ewz</a>
-  <a href="https://github.com/BatchRouter/StartWiz/releases/download/v0.3.0/SHA256SUMS">SHA-256 checksums</a>
+  <a class="primary" href="https://github.com/BatchRouter/StartWiz/releases/download/v0.2.14/StartWiz-Setup.ewz">Download StartWiz Setup .ewz</a>
+  <a href="https://github.com/BatchRouter/StartWiz/releases/download/v0.2.14/SHA256SUMS">SHA-256 checksums</a>
 </p>
 </div>
 <p>To use the terminal picker, run the StartWiz launcher in an interactive terminal. It downloads the temporary picker, verifies its SHA-256, then removes it when you exit. You choose which tools the picker installs.</p>
@@ -81,34 +81,33 @@
 </code></pre>
 <p>Use the arrow keys to move and <strong>Space</strong> to select tools. Press <strong>Enter</strong> to review and <strong>Y</strong> to install. <strong>Esc</strong> returns from review or exits the picker. <strong>Ctrl+C</strong> cancels from either view. The picker shows compatible builds for your system and labels Windows 11 x64 previews.</p>
 <p><a href="https://batchrouter.github.io/StartWiz/install.ps1">Read the PowerShell launcher</a> · <a href="https://batchrouter.github.io/StartWiz/install.sh">Read the shell launcher</a> · <a href="https://batchrouter.github.io/StartWiz/#downloads">Browse individual downloads</a></p>
-<p>To run the portal offline, download the <a href="https://github.com/BatchRouter/StartWiz/releases/download/v0.3.0/startwiz-v0.3.0.tar.gz">v0.3.0 site archive</a> and its <a href="https://github.com/BatchRouter/StartWiz/releases/download/v0.3.0/SHA256SUMS">SHA-256 manifest</a>. Compare the output for your platform with the manifest, then extract the archive and open its <code>index.html</code>.</p>
-<pre><code class="language-powershell">Get-FileHash -Algorithm SHA256 .\startwiz-v0.3.0.tar.gz
+<p>To run the portal offline, download the <a href="https://github.com/BatchRouter/StartWiz/releases/download/v0.2.14/startwiz-v0.2.14.tar.gz">v0.2.14 site archive</a> and its <a href="https://github.com/BatchRouter/StartWiz/releases/download/v0.2.14/SHA256SUMS">SHA-256 manifest</a>. Compare the output for your platform with the manifest, then extract the archive and open its <code>index.html</code>.</p>
+<pre><code class="language-powershell">Get-FileHash -Algorithm SHA256 .\startwiz-v0.2.14.tar.gz
 </code></pre>
 <pre><code class="language-sh"># macOS
-shasum -a 256 ./startwiz-v0.3.0.tar.gz
+shasum -a 256 ./startwiz-v0.2.14.tar.gz
 # Linux
-sha256sum ./startwiz-v0.3.0.tar.gz
+sha256sum ./startwiz-v0.2.14.tar.gz
 </code></pre>
 <h2 id="quick-start">Quick start <a class="permalink" href="#quick-start" aria-label="Link to Quick start">#</a></h2>
 <p>Try selecting CopyWiz and ZipWiz in the picker. Check both versions and actions in the review screen before confirming. Open a new terminal and run <code>cwz --version</code> and <code>zwz --version</code> after the installers finish. If a standalone installer prints a binary folder outside PATH, run the command from that folder.</p>
 <p>If you prefer individual downloads, choose your operating system in the <a href="https://batchrouter.github.io/StartWiz/#downloads">web catalog</a>. Check the processor label against <strong>Settings → System → About</strong> on Windows, <strong>About This Mac</strong> on macOS, or <code>uname -m</code> on Linux. Verify the package against the checksum manifest before opening it.</p>
 <h2 id="recipes">Recipes <a class="permalink" href="#recipes" aria-label="Link to Recipes">#</a></h2>
-<h3 id="ewz-packages">Choose online setup or an offline app package <a class="permalink" href="#ewz-packages" aria-label="Link to Choose online setup or an offline app package">#</a></h3>
-<p>Download <strong>StartWiz-Setup.ewz</strong> when you want to browse and choose several tools. A <strong>Tool-Setup.ewz</strong> file, for example <strong>GrepWiz-Setup.ewz</strong>, opens StartWiz at that tool's install review. Both setup paths need a connection to download the selected native release after you confirm.</p>
-<p>StartWiz 0.3.0 publishes 16 online setup files and 15 offline desktop app packages. <a href="../taskwiz/#install">TaskWiz</a> is available as <strong>TaskWiz-Setup.ewz</strong> and <strong>TaskWiz.ewz</strong>. Use ExeWiz 0.5.0 or newer to open the packages.</p>
-<p>For a computer without internet access, download a tool's plain <strong>Tool.ewz</strong> file, such as <strong>GrepWiz.ewz</strong>, and a compatible <a href="../exewiz/#install">ExeWiz 0.5.0 launcher kit</a> in advance. Verify both downloads against their publishers' matching manifests. Transfer the launcher and package together, then open the package in ExeWiz. An offline package runs the app using the builds it already contains. Check the product guide for supported systems and processor types.</p>
+<h3 id="ewz-packages">Choose StartWiz setup or an offline download <a class="permalink" href="#ewz-packages" aria-label="Link to Choose StartWiz setup or an offline download">#</a></h3>
+<p><strong>StartWiz-Setup.ewz</strong> opens a picker. The 0.2.14 release needs an internet connection to download and verify each tool after you confirm. Its catalog can include earlier versions. For <a href="../taskwiz/#install">TaskWiz</a>, use the direct downloads in its guide.</p>
+<p>To prepare an offline installation, download the native archive for the target operating system and CPU from the tool's guide. Verify it against the matching release checksum before transferring it. Keep the installation instructions with the archive.</p>
 <h3 id="ewz-windows">Set up GrepWiz on Windows with ExeWiz <a class="permalink" href="#ewz-windows" aria-label="Link to Set up GrepWiz on Windows with ExeWiz">#</a></h3>
 <ol>
-<li>Download the Windows launcher kit that matches your processor in the <a href="../exewiz/#install">ExeWiz guide</a>, verify it, and extract the ZIP.</li>
-<li>On the <a href="../grepwiz/#install">GrepWiz install page</a>, download <strong>GrepWiz-Setup.ewz</strong> and check its SHA-256 against the listed StartWiz manifest.</li>
-<li>Run <strong>ExeWiz.exe</strong>, choose <strong>Open package</strong>, select the setup file and approve the launch. StartWiz opens the review for GrepWiz.</li>
-<li>Confirm the displayed version and package. After installation, use the path shown by StartWiz or open a fresh terminal if the package adds itself to PATH. Run <code>gwz --version</code>; use <code>gwz desktop</code> for the desktop app.</li>
+<li>Download the matching Windows launcher kit from the <a href="../exewiz/#install">ExeWiz guide</a>, verify it and extract the ZIP.</li>
+<li>Download <strong>StartWiz-Setup.ewz</strong> from <a href="#install">Install</a>. Compare its SHA-256 with the StartWiz checksum list.</li>
+<li>In <strong>ExeWiz.exe</strong>, choose <strong>Open package</strong> and open the setup file. Approve the launch and select <strong>GrepWiz</strong> in the picker.</li>
+<li>Review the version and confirm the installation. Use the path shown by StartWiz or open a fresh terminal if the package adds itself to PATH. Run <code>gwz --version</code> to check the installed version.</li>
 </ol>
 <h3 id="windows-portable">Open a Windows portable app <a class="permalink" href="#windows-portable" aria-label="Link to Open a Windows portable app">#</a></h3>
 <p>When StartWiz extracts a Windows portable ZIP, it prints the executable path under <code>%LOCALAPPDATA%\StartWiz\Portable\&lt;Product&gt;\&lt;version&gt;\</code>. The folder name uses the version printed by the picker. Keep the executable beside its companion files.</p>
 <p>For McpWiz, use the printed absolute <code>mwz.exe</code> path as the executable in your MCP client. For a backend outside the client’s PATH, pass its absolute path with the matching option, such as <code>--searchwiz</code> or <code>--grepwiz</code>. <a href="../mcpwiz/#backend-paths">McpWiz client setup and backend paths</a></p>
 <h3 id="dry-run">Review a plan without installing <a class="permalink" href="#dry-run" aria-label="Link to Review a plan without installing">#</a></h3>
-<p>Download and verify the <a href="https://github.com/BatchRouter/StartWiz/releases/tag/v0.3.0">standalone picker</a> for your system. On Linux and macOS, mark it executable with <code>chmod +x</code>. With the binary on PATH as <code>startwiz</code>, run:</p>
+<p>Download and verify the <a href="https://github.com/BatchRouter/StartWiz/releases/tag/v0.2.14">standalone picker</a> for your system. On Linux and macOS, mark it executable with <code>chmod +x</code>. With the binary on PATH as <code>startwiz</code>, run:</p>
 <pre><code class="language-sh">startwiz --list
 startwiz --dry-run CopyWiz ZipWiz
 </code></pre>

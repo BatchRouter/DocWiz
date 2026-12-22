@@ -13,11 +13,13 @@ permissions:
 
 concurrency:
   group: docwiz-pages-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref_type != 'tag' }}
 
 jobs:
   check:
     runs-on: ubuntu-latest
+    outputs:
+      manifest: ${{ steps.manifest.outputs.digest }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -30,6 +32,30 @@ jobs:
       - run: cargo clippy --locked --all-targets -- -D warnings
       - run: cargo test --locked --all-targets
       - run: cargo run --locked -- --check
+      - name: Package the offline site
+        run: |
+          version="$(awk -F '"' '$1 == "version = " { print $2; exit }' Cargo.toml)"
+          mkdir dist
+          git archive --format=zip --output="dist/docwiz-v$version.zip" HEAD LICENSE site
+          cd dist
+          unzip -tq "docwiz-v$version.zip"
+          sha256sum "docwiz-v$version.zip" > SHA256SUMS
+      - name: Build and verify the EWZ installer
+        uses: BatchRouter/CoreWiz/scripts/ewz@a448c64d7d42634fdb28d1f91319d2f159a6df36
+        with:
+          product: DocWiz
+      - name: Record the final checksum list
+        id: manifest
+        run: echo "digest=$(sha256sum dist/SHA256SUMS | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+        with:
+          name: release-with-ewz
+          path: dist/*
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 14
 
   published:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
@@ -82,7 +108,7 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
-      - name: Package the reviewed site
+      - name: Check the reviewed release commit
         shell: bash
         run: |
           set -euo pipefail
@@ -93,14 +119,19 @@ jobs:
             exit 1
           fi
           git merge-base --is-ancestor HEAD origin/main
-          mkdir -p "$RUNNER_TEMP/docwiz-release"
-          release_dir="$RUNNER_TEMP/docwiz-release"
-          archive="docwiz-$tag.zip"
-          git archive --format=zip --output="$release_dir/$archive" HEAD LICENSE site
-          cd "$release_dir"
-          unzip -tq "$archive"
-          sha256sum "$archive" > SHA256SUMS
-          sha256sum --check SHA256SUMS
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-with-ewz
+          path: dist
+      - name: Check the release handoff
+        working-directory: dist
+        env:
+          EXPECTED: ${{ needs.check.outputs.manifest }}
+        run: |
+          echo "$EXPECTED  SHA256SUMS" | sha256sum --check --strict
+          sha256sum --check --strict SHA256SUMS
+          test -s DocWiz-Setup.ewz
+          diff -u <(awk '{print $2}' SHA256SUMS | LC_ALL=C sort) <(find . -maxdepth 1 -type f ! -name SHA256SUMS -printf '%f\n' | LC_ALL=C sort)
       - name: Publish or verify the release
         shell: bash
         env:
@@ -109,15 +140,15 @@ jobs:
           set -euo pipefail
           tag="$GITHUB_REF_NAME"
           archive="docwiz-$tag.zip"
-          release_dir="$RUNNER_TEMP/docwiz-release"
+          release_dir="$GITHUB_WORKSPACE/dist"
           if gh release view "$tag" >/dev/null 2>&1; then
             existing_dir="$RUNNER_TEMP/docwiz-existing"
             mkdir -p "$existing_dir"
-            gh release download "$tag" --dir "$existing_dir" --pattern "$archive" --pattern SHA256SUMS
+            gh release download "$tag" --dir "$existing_dir" --pattern "$archive" --pattern DocWiz-Setup.ewz --pattern SHA256SUMS
             cmp "$release_dir/SHA256SUMS" "$existing_dir/SHA256SUMS"
             (cd "$existing_dir" && sha256sum --check SHA256SUMS)
           else
-            gh release create "$tag" "$release_dir/$archive" "$release_dir/SHA256SUMS" \
+            gh release create "$tag" "$release_dir/$archive" "$release_dir/DocWiz-Setup.ewz" "$release_dir/SHA256SUMS" \
               --verify-tag --title "DocWiz $tag" \
-              --notes 'Extract the verified ZIP and open site/index.html to read and search the Wiz guides offline.'
+              --notes 'Verify the download against SHA256SUMS. Open DocWiz-Setup.ewz in ExeWiz or extract the ZIP and open site/index.html to read and search the Wiz guides offline.'
           fi

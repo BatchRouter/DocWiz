@@ -24,9 +24,11 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory site
 
 Open `http://127.0.0.1:8000/`. You can also open `site/index.html` directly. If the browser restricts clipboard access, the Copy button selects the command for manual copying.
 
-For an offline copy, download the [v0.2.1 site ZIP](https://github.com/BatchRouter/DocWiz/releases/download/v0.2.1/docwiz-v0.2.1.zip) and its [SHA-256 manifest](https://github.com/BatchRouter/DocWiz/releases/download/v0.2.1/SHA256SUMS). Compare the hash of the ZIP with the manifest, then extract the archive and open `site/index.html`.
+For offline reading, open the [latest DocWiz release](https://github.com/BatchRouter/DocWiz/releases/latest) and download `SHA256SUMS` with the file you choose. If the release includes `DocWiz-Setup.ewz`, verify it and open it with [ExeWiz](https://batchrouter.github.io/DocWiz/exewiz/#install). The viewer uses your browser. You can also verify and extract the site ZIP, then open `site/index.html`.
 
-| Platform | Verify the ZIP |
+Check the downloaded file against its entry in `SHA256SUMS`. These examples use the ZIP from [v0.2.1](https://github.com/BatchRouter/DocWiz/releases/tag/v0.2.1). Substitute the filename from your release.
+
+| Platform | Check the download |
 | --- | --- |
 | Windows PowerShell | `Get-FileHash -Algorithm SHA256 .\docwiz-v0.2.1.zip` |
 | macOS | `shasum -a 256 ./docwiz-v0.2.1.zip` |
@@ -38,7 +40,7 @@ For an offline copy, download the [v0.2.1 site ZIP](https://github.com/BatchRout
 
 Choose from the [Wiz tools directory](https://batchrouter.github.io/DocWiz/#tools), browse [common tasks](https://batchrouter.github.io/DocWiz/#tasks), or press `/` to search. Try `verify archive` or `SHA-256`. Use the arrow keys to select a result, Enter to open it and Escape to close the search. Use **Copy** beside a command block to copy it.
 
-The **Install** section starts with the online `Tool-Setup.ewz` installer and the offline `Tool.ewz` download for native Wiz tools. Use the [ExeWiz launcher kit](https://batchrouter.github.io/DocWiz/exewiz/#install) for your operating system and processor to open it. Online setup opens the StartWiz review. The offline download carries the app and opens directly through ExeWiz 0.5.0 or newer. Guides list each tool's supported platforms, standalone packages and checksums.
+The **Install** section lists direct downloads for the documented version. For apps in the StartWiz picker, you can also open [StartWiz Setup](https://batchrouter.github.io/DocWiz/startwiz/#install) with [ExeWiz](https://batchrouter.github.io/DocWiz/exewiz/#install). Check the version before confirming.
 
 ## Features
 
@@ -82,7 +84,7 @@ cargo clippy --locked --all-targets -- -D warnings
 
 Keep the explicit `{#anchor}` on each heading to preserve inbound links. Release tables and status labels live in [the Rust catalog](src/). Commit the resulting `site/` output alongside any source change. Select **GitHub Actions** as the Pages source. The workflow serves `site/` with relative links under `/DocWiz/`.
 
-The same workflow publishes `docwiz-v<version>.zip` and `SHA256SUMS` when a tag matching the Cargo version points to a verified commit on `main`. After the linked release assets are public, run the workflow on `main` to deploy the site.
+The same workflow packages `docwiz-v<version>.zip`, the offline viewer `DocWiz-Setup.ewz` and `SHA256SUMS` for publication when a tag matching the Cargo version points to a verified commit on `main`. After the linked release assets are public, run the workflow on `main` to deploy the site.
 
 ## The Wiz family
 

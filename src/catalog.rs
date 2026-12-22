@@ -83,7 +83,7 @@ pub const TASKS: &[(&str, &str, &str)] = &[
     (
         "startwiz",
         "ewz-packages",
-        "Choose online setup or an offline app package",
+        "Choose StartWiz setup or an offline download",
     ),
     (
         "apiwiz",
@@ -262,7 +262,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Open and build .ewz packages",
         summary: "Open Wiz online installers, or create and inspect portable app packages with a native launcher and command-line tools.",
         command: "ewiz",
-        release: "v0.5.0",
+        release: "v0.5.1",
     },
     Tool {
         slug: "startwiz",
@@ -271,7 +271,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Download the Wiz tools",
         summary: "Choose an operating system, find the right installer and verify it against the release checksum.",
         command: "Installer catalog",
-        release: "v0.3.0",
+        release: "v0.2.14",
     },
     Tool {
         slug: "corewiz",
