@@ -75,7 +75,7 @@
 <p>The install scripts select a package for your system and verify its SHA-256. Download <a href="https://github.com/BatchRouter/HashWiz/releases/download/v0.2.0/install.ps1">install.ps1</a> for Windows or <a href="https://github.com/BatchRouter/HashWiz/releases/download/v0.2.0/install.sh">install.sh</a> for macOS and Linux. Compare the script's checksum with the release manifest before running it.</p>
 <p><strong>Windows x64 (PowerShell)</strong></p>
 <div data-install-command data-wiz-product="hashwiz" data-wiz-os="windows" data-wiz-method="script">
-<pre><code class="language-powershell">.\install.ps1 v0.2.0
+<pre><code class="language-powershell">powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 v0.2.0
 &amp; "$env:LOCALAPPDATA\HashWiz\hwz.exe" --version
 $env:PATH = "$env:LOCALAPPDATA\HashWiz;$env:PATH"
 </code></pre>
