@@ -126,7 +126,11 @@ input.addEventListener("input", renderSearch);
 dialog.querySelector(".search-close").addEventListener("click", () => dialog.close());
 dialog.addEventListener("close", () => returnFocus?.focus());
 results.addEventListener("click", (event) => {
-  if (event.target.closest("a")) dialog.close();
+  if (event.target.closest("a")) {
+    // Focusing the opener would scroll back from the section the link leads to.
+    returnFocus = null;
+    dialog.close();
+  }
 });
 dialog.addEventListener("keydown", (event) => {
   const links = [...results.querySelectorAll("a")];

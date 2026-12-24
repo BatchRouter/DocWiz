@@ -426,3 +426,22 @@ fn escape(text: &str) -> String {
         .replace('>', "&gt;")
         .replace('"', "&quot;")
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn analytics_covers_the_projects_the_privacy_notice_names() {
+        let notice = include_str!("../guides/privacy.md");
+        let script = include_str!("../.github/analytics/wiz-analytics.js");
+        for tool in TOOLS {
+            assert_eq!(
+                script.contains(&format!("\"{}\"", tool.name)),
+                notice.contains(tool.name),
+                "{}",
+                tool.name
+            );
+        }
+    }
+}
