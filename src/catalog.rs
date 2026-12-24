@@ -36,6 +36,7 @@ pub const TASKS: &[(&str, &str, &str)] = &[
     ),
     ("searchwiz", "quick-start", "Find a file by name"),
     ("exewiz", "install", "Get ExeWiz to open online installers"),
+    ("storewiz", "quick-start", "Find and install an app"),
     (
         "startwiz",
         "install",
@@ -254,6 +255,15 @@ pub const TOOLS: &[Tool] = &[
         summary: "Try the shared colors, icons, controls and settings patterns in an interactive gallery.",
         command: "Design gallery",
         release: "v0.6.0",
+    },
+    Tool {
+        slug: "storewiz",
+        name: "StoreWiz",
+        color: "#82c9ff",
+        title: "Find, install and update apps",
+        summary: "Browse a public library of .ewz apps, install one with a click and keep it up to date on Windows, macOS and Linux.",
+        command: "storewiz",
+        release: "v0.1.0",
     },
     Tool {
         slug: "exewiz",

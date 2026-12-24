@@ -159,6 +159,52 @@ const ZIP: &[(&str, &[(&str, &str)])] = &[
     ),
 ];
 
+const STORE: &[(&str, &[(&str, &str)])] = &[
+    (
+        "Windows x64",
+        &[
+            ("Setup", "storewiz-windows-x64-setup.exe"),
+            ("ZIP", "storewiz-windows-x64.zip"),
+        ],
+    ),
+    (
+        "Windows ARM64",
+        &[
+            ("Setup", "storewiz-windows-arm64-setup.exe"),
+            ("ZIP", "storewiz-windows-arm64.zip"),
+        ],
+    ),
+    (
+        "macOS",
+        &[
+            ("DMG", "storewiz-macos-universal.dmg"),
+            (
+                "Apple Silicon archive",
+                "storewiz-macos-apple-silicon.tar.gz",
+            ),
+            ("Intel archive", "storewiz-macos-intel.tar.gz"),
+        ],
+    ),
+    (
+        "Linux x64",
+        &[
+            ("DEB", "storewiz-linux-x64.deb"),
+            ("RPM", "storewiz-linux-x64.rpm"),
+            ("AppImage", "storewiz-linux-x64.AppImage"),
+            ("Archive", "storewiz-linux-x64.tar.gz"),
+        ],
+    ),
+    (
+        "Linux ARM64",
+        &[
+            ("DEB", "storewiz-linux-arm64.deb"),
+            ("RPM", "storewiz-linux-arm64.rpm"),
+            ("AppImage", "storewiz-linux-arm64.AppImage"),
+            ("Archive", "storewiz-linux-arm64.tar.gz"),
+        ],
+    ),
+];
+
 const MCP: &[(&str, &[(&str, &str)])] = &[
     (
         "Windows x64",
@@ -224,6 +270,7 @@ pub fn released(tool: &Tool) -> String {
         "copywiz" => (COPY, COPY[2].1[0].1, COPY[3].1[0].1),
         "zipwiz" => (ZIP, ZIP[2].1[0].1, ZIP[4].1[0].1),
         "mcpwiz" => (MCP, MCP[2].1[0].1, MCP[4].1[0].1),
+        "storewiz" => (STORE, STORE[2].1[0].1, STORE[3].1[0].1),
         "shellwiz" | "filewiz" | "keywiz" => return windows_preview(tool),
         "designwiz" => return design_downloads(tool),
         "corewiz" | "startwiz" | "docwiz" | "exewiz" => return String::new(),
