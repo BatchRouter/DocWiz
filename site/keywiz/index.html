@@ -56,7 +56,7 @@
         <a class="quiet-action" href="#quick-start">Quick start</a>
         <a class="quiet-action" href="https://batchrouter.github.io/KeyWiz/">Product website <span aria-hidden="true">↗</span></a>
         <a class="quiet-action" href="https://github.com/BatchRouter/KeyWiz">Source <span aria-hidden="true">↗</span></a>
-        <span class="release-label">Windows preview v0.1.5</span>
+        <span class="release-label">Windows preview v0.2.0</span>
       </div>
     </div>
     <nav class="mobile-sections" aria-label="On this page">
@@ -72,9 +72,14 @@
   <a href="https://github.com/BatchRouter/StartWiz/releases/download/v0.2.17/SHA256SUMS">SHA-256 checksums</a>
 </p>
 </div>
-<p>KeyWiz is a portable preview for Windows 11 x64. Download and verify the ZIP, then extract it and open the unsigned executable. The <a href="../shellwiz/#install">ShellWiz bundle</a> also includes KeyWiz.</p>
-<p><a href="https://github.com/BatchRouter/KeyWiz/releases/download/v0.1.5/KeyWiz-windows-x64.zip">Windows 11 x64 ZIP</a> · <a href="https://github.com/BatchRouter/KeyWiz/releases/download/v0.1.5/SHA256SUMS">SHA-256 manifest</a> · <a href="https://github.com/BatchRouter/KeyWiz/releases/tag/v0.1.5">Preview notes</a></p>
-<p>In PowerShell, compare the result with the ZIP entry in the manifest, then extract the entire archive.</p>
+<p>KeyWiz is a preview for Windows 11 on x64 and ARM64. Run Setup to add it to the Start menu, or verify and extract the ZIP and open the unsigned executable. The <a href="../shellwiz/#install">ShellWiz bundle</a> also includes KeyWiz.</p>
+<p><a href="https://github.com/BatchRouter/KeyWiz/releases/tag/v0.2.0">Preview v0.2.0</a> · <a href="https://github.com/BatchRouter/KeyWiz/releases/download/v0.2.0/SHA256SUMS">SHA-256 manifest</a></p>
+<table><thead><tr><th>Platform</th><th>Downloads</th></tr></thead><tbody>
+<tr><td>Every system, with <a href="../exewiz/#install">ExeWiz</a></td><td><a href="https://github.com/BatchRouter/KeyWiz/releases/download/v0.2.0/KeyWiz-Setup.ewz">Setup .ewz</a></td></tr>
+<tr><td>Windows 11 x64</td><td><a href="https://github.com/BatchRouter/KeyWiz/releases/download/v0.2.0/keywiz-windows-x64-setup.exe">Setup</a> · <a href="https://github.com/BatchRouter/KeyWiz/releases/download/v0.2.0/KeyWiz-windows-x64.zip">ZIP</a></td></tr>
+<tr><td>Windows 11 ARM64</td><td><a href="https://github.com/BatchRouter/KeyWiz/releases/download/v0.2.0/keywiz-windows-arm64-setup.exe">Setup</a> · <a href="https://github.com/BatchRouter/KeyWiz/releases/download/v0.2.0/KeyWiz-windows-arm64.zip">ZIP</a></td></tr>
+</tbody></table>
+<p>In PowerShell, compare the result with the entry of your file in the manifest. If you chose the ZIP, extract the entire archive.</p>
 <pre><code class="language-powershell">Get-FileHash -Algorithm SHA256 -LiteralPath .\KeyWiz-windows-x64.zip
 </code></pre>
 <pre><code class="language-powershell">.\KeyWiz.exe

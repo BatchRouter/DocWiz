@@ -56,7 +56,7 @@
         <a class="quiet-action" href="#quick-start">Quick start</a>
         <a class="quiet-action" href="https://batchrouter.github.io/TaskWiz/">Product website <span aria-hidden="true">↗</span></a>
         <a class="quiet-action" href="https://github.com/BatchRouter/TaskWiz">Source <span aria-hidden="true">↗</span></a>
-        <span class="release-label">v0.2.1</span>
+        <span class="release-label">v0.3.0</span>
       </div>
     </div>
     <nav class="mobile-sections" aria-label="On this page">
@@ -64,7 +64,7 @@
       <ul><li><a href="#install">Install</a></li><li><a href="#quick-start">Quick start</a></li><li><a href="#recipes">Recipes</a></li><li><a href="#reference">Reference</a></li><li><a href="#troubleshooting">Troubleshooting</a></li></ul>
     </nav>
     <div class="doc-content"><h2 id="install">Install <a class="permalink" href="#install" aria-label="Link to Install">#</a></h2>
-<p>TaskWiz 0.2.1 monitors processes on Windows x64, Linux x64 and both Apple Silicon and Intel Macs. It can request termination of eligible processes on Windows and Linux. On macOS, monitoring is read-only.</p>
+<p>TaskWiz monitors processes on Windows, macOS and Linux, on x64 and ARM64. It can request termination of eligible processes on Windows and Linux. On macOS, monitoring is read-only.</p>
 <div class="online-installer">
 <p><strong>Install with StartWiz</strong></p>
 <p>Verify the setup file against the checksums, then open it in <a href="../exewiz/#install">ExeWiz</a>. StartWiz needs internet access to install the selected apps. Select TaskWiz and review the version before confirming. For the specific release documented here, use the direct downloads below.</p>
@@ -73,42 +73,45 @@
   <a href="https://github.com/BatchRouter/StartWiz/releases/download/v0.2.17/SHA256SUMS">SHA-256 checksums</a>
 </p>
 </div>
-<p>The install scripts select a package for your system and verify its SHA-256. Download <a href="https://github.com/BatchRouter/TaskWiz/releases/download/v0.2.1/install.ps1">install.ps1</a> for Windows or <a href="https://github.com/BatchRouter/TaskWiz/releases/download/v0.2.1/install.sh">install.sh</a> for macOS and Linux. Compare the script's checksum with the release manifest before running it.</p>
-<p><strong>Windows x64 (PowerShell)</strong></p>
+<p>The Windows setup, DEB and RPM put TaskWiz in the app menu and <code>twz</code> on your PATH. On macOS, the disk image and the package have the app, and the package also puts the commands on your PATH. The archives have the commands only.</p>
+<p>To install only the commands, use a script. It selects the files for your system and verifies their SHA-256. Download <a href="https://github.com/BatchRouter/TaskWiz/releases/download/v0.3.0/install.ps1">install.ps1</a> for Windows or <a href="https://github.com/BatchRouter/TaskWiz/releases/download/v0.3.0/install.sh">install.sh</a> for macOS and Linux. Compare the script's checksum with the release manifest before running it.</p>
+<p><strong>Windows (PowerShell)</strong></p>
 <div data-install-command data-wiz-product="taskwiz" data-wiz-os="windows" data-wiz-method="script">
-<pre><code class="language-powershell">powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 v0.2.1
+<pre><code class="language-powershell">powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 v0.3.0
 &amp; "$env:LOCALAPPDATA\TaskWiz\twz.exe" --version
 $env:PATH = "$env:LOCALAPPDATA\TaskWiz;$env:PATH"
 </code></pre>
 </div>
 <p><strong>macOS or Linux (terminal)</strong></p>
 <div data-install-command data-wiz-product="taskwiz" data-wiz-os="cross-platform" data-wiz-method="script">
-<pre><code class="language-sh">sh ./install.sh v0.2.1
+<pre><code class="language-sh">sh ./install.sh v0.3.0
 "${XDG_BIN_HOME:-$HOME/.local/bin}/twz" --version
 export PATH="${XDG_BIN_HOME:-$HOME/.local/bin}:$PATH"
 </code></pre>
 </div>
-<p>The last line adds the installation directory to PATH for the current terminal. You can also use the verified portable downloads below.</p>
-<p>Launch <code>twz desktop</code> from a graphical session. Keep companion files with the executable when using a portable download.</p>
-<p><a href="https://github.com/BatchRouter/TaskWiz/releases/tag/v0.2.1">Release v0.2.1</a> · <a href="https://github.com/BatchRouter/TaskWiz/releases/download/v0.2.1/SHA256SUMS">SHA-256 manifest</a></p>
+<p>The last line adds the installation directory to PATH for the current terminal.</p>
+<p>Launch <code>twz desktop</code> from a graphical session. Keep companion files with the executable when using an archive.</p>
+<p><a href="https://github.com/BatchRouter/TaskWiz/releases/tag/v0.3.0">Release v0.3.0</a> · <a href="https://github.com/BatchRouter/TaskWiz/releases/download/v0.3.0/SHA256SUMS">SHA-256 manifest</a></p>
 <table><thead><tr><th>Platform</th><th>Downloads</th></tr></thead><tbody>
-<tr><td>Windows x64</td><td><a href="https://github.com/BatchRouter/TaskWiz/releases/download/v0.2.1/taskwiz-0.2.1-x86_64-pc-windows-msvc.zip">Portable ZIP</a></td></tr>
-<tr><td>macOS Apple Silicon</td><td><a href="https://github.com/BatchRouter/TaskWiz/releases/download/v0.2.1/taskwiz-0.2.1-aarch64-apple-darwin.tar.gz">Portable archive</a></td></tr>
-<tr><td>macOS Intel</td><td><a href="https://github.com/BatchRouter/TaskWiz/releases/download/v0.2.1/taskwiz-0.2.1-x86_64-apple-darwin.tar.gz">Portable archive</a></td></tr>
-<tr><td>Linux x64</td><td><a href="https://github.com/BatchRouter/TaskWiz/releases/download/v0.2.1/taskwiz-0.2.1-x86_64-unknown-linux-gnu.tar.gz">Portable archive</a></td></tr>
+<tr><td>Every system, with <a href="../exewiz/#install">ExeWiz</a></td><td><a href="https://github.com/BatchRouter/TaskWiz/releases/download/v0.3.0/TaskWiz-Setup.ewz">Setup .ewz</a></td></tr>
+<tr><td>Windows x64</td><td><a href="https://github.com/BatchRouter/TaskWiz/releases/download/v0.3.0/taskwiz-windows-x64-setup.exe">Setup</a> · <a href="https://github.com/BatchRouter/TaskWiz/releases/download/v0.3.0/taskwiz-0.3.0-x86_64-pc-windows-msvc.zip">ZIP</a></td></tr>
+<tr><td>Windows ARM64</td><td><a href="https://github.com/BatchRouter/TaskWiz/releases/download/v0.3.0/taskwiz-windows-arm64-setup.exe">Setup</a> · <a href="https://github.com/BatchRouter/TaskWiz/releases/download/v0.3.0/taskwiz-0.3.0-aarch64-pc-windows-msvc.zip">ZIP</a></td></tr>
+<tr><td>macOS</td><td><a href="https://github.com/BatchRouter/TaskWiz/releases/download/v0.3.0/taskwiz-macos-universal.dmg">DMG</a> · <a href="https://github.com/BatchRouter/TaskWiz/releases/download/v0.3.0/taskwiz-macos-universal.pkg">PKG</a> · <a href="https://github.com/BatchRouter/TaskWiz/releases/download/v0.3.0/taskwiz-0.3.0-aarch64-apple-darwin.tar.gz">Apple Silicon archive</a> · <a href="https://github.com/BatchRouter/TaskWiz/releases/download/v0.3.0/taskwiz-0.3.0-x86_64-apple-darwin.tar.gz">Intel archive</a></td></tr>
+<tr><td>Linux x64</td><td><a href="https://github.com/BatchRouter/TaskWiz/releases/download/v0.3.0/taskwiz-linux-x64.deb">DEB</a> · <a href="https://github.com/BatchRouter/TaskWiz/releases/download/v0.3.0/taskwiz-linux-x64.rpm">RPM</a> · <a href="https://github.com/BatchRouter/TaskWiz/releases/download/v0.3.0/taskwiz-linux-x64.AppImage">AppImage</a> · <a href="https://github.com/BatchRouter/TaskWiz/releases/download/v0.3.0/taskwiz-0.3.0-x86_64-unknown-linux-gnu.tar.gz">Archive</a></td></tr>
+<tr><td>Linux ARM64</td><td><a href="https://github.com/BatchRouter/TaskWiz/releases/download/v0.3.0/taskwiz-linux-arm64.deb">DEB</a> · <a href="https://github.com/BatchRouter/TaskWiz/releases/download/v0.3.0/taskwiz-linux-arm64.rpm">RPM</a> · <a href="https://github.com/BatchRouter/TaskWiz/releases/download/v0.3.0/taskwiz-linux-arm64.AppImage">AppImage</a> · <a href="https://github.com/BatchRouter/TaskWiz/releases/download/v0.3.0/taskwiz-0.3.0-aarch64-unknown-linux-gnu.tar.gz">Archive</a></td></tr>
 </tbody></table>
 <h3 id="verify-download">Verify a download <a class="permalink" href="#verify-download" aria-label="Link to Verify a download">#</a></h3>
 <p>Run the line for your OS in the download folder, using the filename you actually downloaded. Compare the full result with the entry for that filename in the manifest. Re-download any file whose checksum differs.</p>
 <p><strong>Windows (PowerShell)</strong></p>
-<pre><code class="language-powershell">Get-FileHash -Algorithm SHA256 .\taskwiz-0.2.1-x86_64-pc-windows-msvc.zip
+<pre><code class="language-powershell">Get-FileHash -Algorithm SHA256 .\taskwiz-windows-x64-setup.exe
 </code></pre>
 <p><strong>macOS</strong></p>
-<pre><code class="language-sh">shasum -a 256 ./taskwiz-0.2.1-aarch64-apple-darwin.tar.gz
+<pre><code class="language-sh">shasum -a 256 ./taskwiz-macos-universal.dmg
 </code></pre>
 <p><strong>Linux</strong></p>
-<pre><code class="language-sh">sha256sum ./taskwiz-0.2.1-x86_64-unknown-linux-gnu.tar.gz
+<pre><code class="language-sh">sha256sum ./taskwiz-linux-x64.deb
 </code></pre>
-<p>The standalone archives contain the <code>twz</code> command and its <code>taskwiz</code> alias. To run directly from an extracted archive, use <code>.\twz.exe desktop</code> in Windows PowerShell or <code>./twz desktop</code> in a macOS or Linux terminal.</p>
+<p>The archives contain the <code>twz</code> command and its <code>taskwiz</code> alias. To run directly from an extracted archive, use <code>.\twz.exe desktop</code> in Windows PowerShell or <code>./twz desktop</code> in a macOS or Linux terminal.</p>
 <h2 id="quick-start">Quick start <a class="permalink" href="#quick-start" aria-label="Link to Quick start">#</a></h2>
 <p>Run <code>twz desktop</code> for the desktop monitor. Click <strong>CPU</strong> or <strong>Memory</strong> in the process table to sort by that measure. Click the same header again to reverse the order. Use <strong>Search name or PID</strong> to narrow the list and select a row to inspect the PID, parent PID, status, executable path and resource use. Use the pause button to hold the current view and resume when you want fresh measurements.</p>
 <p>In an interactive terminal, run <code>twz</code> or <code>twz tui</code>. Press <strong>/</strong> to filter by name or PID, then <strong>Enter</strong> to keep the filter. Use <strong>↑</strong> and <strong>↓</strong> to select a process and <strong>Enter</strong> again for details. Press <strong>Esc</strong> to return to the list, <strong>←</strong> and <strong>→</strong> to choose a sort column, <strong>r</strong> to reverse the sort, and <strong>p</strong> to pause or resume the list. Press <strong>?</strong> for shortcuts and <strong>q</strong> to quit from the list.</p>
@@ -152,7 +155,7 @@ twz desktop --demo
 <p>JSON includes <code>cpu</code>, <code>memory_used</code>, <code>memory_total</code> and a <code>tasks</code> array. Each task includes <code>id.pid</code>, <code>id.started</code>, <code>name</code>, <code>parent</code>, <code>status</code>, <code>path</code>, <code>cpu</code>, <code>memory</code>, <code>read_per_sec</code>, <code>write_per_sec</code> and <code>can_end</code>. The start value is an OS-specific identity value. The live snapshot can include executable paths and process names from your computer.</p>
 <h3 id="end-eligibility">Understand process eligibility <a class="permalink" href="#end-eligibility" aria-label="Link to Understand process eligibility">#</a></h3>
 <p>Both interactive monitors recheck the selected process's identity. TaskWiz blocks ending itself, system processes it recognizes as protected, and targets it cannot verify. Windows requires termination access and the same interactive session, and excludes critical and protected processes. Linux requires a matching <code>/proc</code> PID namespace, pidfd support and a process owned by the current non-root user. The end action applies to one process. <code>twz list</code>, <code>--demo</code> and macOS monitoring are read-only.</p>
-<p><a href="https://github.com/BatchRouter/TaskWiz/releases/tag/v0.2.1">TaskWiz source and release notes</a></p>
+<p><a href="https://github.com/BatchRouter/TaskWiz/releases/tag/v0.3.0">TaskWiz source and release notes</a></p>
 <h2 id="troubleshooting">Troubleshooting <a class="permalink" href="#troubleshooting" aria-label="Link to Troubleshooting">#</a></h2>
 <ul>
 <li><strong>The terminal monitor asks for an interactive terminal.</strong> Run it in a terminal with keyboard input and screen output. Use <code>twz list --json</code> for pipes, redirected output or scripts.</li>

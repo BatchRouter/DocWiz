@@ -73,8 +73,12 @@
 </p>
 </div>
 <p>ShellWiz is a preview for Windows 11 x64. Keep Explorer running and extract the entire ZIP into its own folder. The bundle includes FileWiz and KeyWiz. The preview executables are unsigned.</p>
-<p><a href="https://github.com/BatchRouter/ShellWiz/releases/download/v0.1.16/ShellWiz-windows-x64.zip">Windows 11 x64 ZIP</a> · <a href="https://github.com/BatchRouter/ShellWiz/releases/download/v0.1.16/SHA256SUMS">SHA-256 manifest</a> · <a href="https://github.com/BatchRouter/ShellWiz/releases/tag/v0.1.16">Preview notes</a></p>
-<p>In PowerShell, compare the result with the ZIP entry in the manifest, then extract the entire archive.</p>
+<p><a href="https://github.com/BatchRouter/ShellWiz/releases/tag/v0.1.16">Preview v0.1.16</a> · <a href="https://github.com/BatchRouter/ShellWiz/releases/download/v0.1.16/SHA256SUMS">SHA-256 manifest</a></p>
+<table><thead><tr><th>Platform</th><th>Downloads</th></tr></thead><tbody>
+<tr><td>Every system, with <a href="../exewiz/#install">ExeWiz</a></td><td><a href="https://github.com/BatchRouter/ShellWiz/releases/download/v0.1.16/ShellWiz-Setup.ewz">Setup .ewz</a></td></tr>
+<tr><td>Windows 11 x64</td><td><a href="https://github.com/BatchRouter/ShellWiz/releases/download/v0.1.16/ShellWiz-windows-x64.zip">ZIP</a></td></tr>
+</tbody></table>
+<p>In PowerShell, compare the result with the entry of your file in the manifest. If you chose the ZIP, extract the entire archive.</p>
 <pre><code class="language-powershell">Get-FileHash -Algorithm SHA256 -LiteralPath .\ShellWiz-windows-x64.zip
 </code></pre>
 <p>From the extracted folder, open the portable shell or run Setup for a per-user installation.</p>

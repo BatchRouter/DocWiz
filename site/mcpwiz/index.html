@@ -56,7 +56,7 @@
         <a class="quiet-action" href="#quick-start">Quick start</a>
         <a class="quiet-action" href="https://batchrouter.github.io/McpWiz/">Product website <span aria-hidden="true">↗</span></a>
         <a class="quiet-action" href="https://github.com/BatchRouter/McpWiz">Source <span aria-hidden="true">↗</span></a>
-        <span class="release-label">v0.4.1</span>
+        <span class="release-label">v0.5.0</span>
       </div>
     </div>
     <nav class="mobile-sections" aria-label="On this page">
@@ -73,29 +73,29 @@
 </p>
 </div>
 <p>Install McpWiz and the command-line tools for the jobs you want the agent to do. The <a href="../startwiz/#install">StartWiz terminal picker</a> can install both. Check <code>mwz --version</code> and use the matching release downloads on this page if your picker ships an older version.</p>
-<p><strong>Windows x64 and ARM64.</strong> Verify and extract the ZIP, then use the absolute path to <code>mwz.exe</code> in your MCP client. The executable is portable. The <a href="../startwiz/#windows-portable">StartWiz portable folder</a> is another place to find it.</p>
-<p><strong>macOS 12+ and glibc Linux.</strong> Verify <a href="https://github.com/BatchRouter/McpWiz/releases/download/v0.4.1/install.sh">install.sh</a> against the release manifest. Run <code>sh ./install.sh v0.4.0</code> and ensure <code>${XDG_BIN_HOME:-$HOME/.local/bin}</code> is on PATH. The Linux releases require glibc 2.35 or later.</p>
+<p><strong>Windows.</strong> Run Setup. It adds McpWiz to the Start menu and puts <code>mwz</code> on your PATH. You can also verify and extract the ZIP, then use the absolute path to <code>mwz.exe</code> in your MCP client. The <a href="../startwiz/#windows-portable">StartWiz portable folder</a> is another place to find it.</p>
+<p><strong>macOS 11+ and Linux.</strong> The PKG, DEB and RPM put <code>mwz</code> on your PATH. To install only the commands for your account, verify <a href="https://github.com/BatchRouter/McpWiz/releases/download/v0.5.0/install.sh">install.sh</a> against the release manifest. Run <code>sh ./install.sh v0.5.0</code> and ensure <code>${XDG_BIN_HOME:-$HOME/.local/bin}</code> is on PATH. The Linux releases require glibc 2.35 or later.</p>
 <p>For Claude Desktop, double-click the MCP Bundle from the release and choose the workspace folder.</p>
-<p><a href="https://github.com/BatchRouter/McpWiz/releases/tag/v0.4.1">Release v0.4.1</a> · <a href="https://github.com/BatchRouter/McpWiz/releases/download/v0.4.1/SHA256SUMS">SHA-256 manifest</a></p>
+<p><a href="https://github.com/BatchRouter/McpWiz/releases/tag/v0.5.0">Release v0.5.0</a> · <a href="https://github.com/BatchRouter/McpWiz/releases/download/v0.5.0/SHA256SUMS">SHA-256 manifest</a></p>
 <table><thead><tr><th>Platform</th><th>Downloads</th></tr></thead><tbody>
-<tr><td>Windows x64</td><td><a href="https://github.com/BatchRouter/McpWiz/releases/download/v0.4.1/mcpwiz-0.4.1-x86_64-pc-windows-msvc.zip">ZIP</a></td></tr>
-<tr><td>Windows ARM64</td><td><a href="https://github.com/BatchRouter/McpWiz/releases/download/v0.4.1/mcpwiz-0.4.1-aarch64-pc-windows-msvc.zip">ZIP</a></td></tr>
-<tr><td>macOS Apple Silicon</td><td><a href="https://github.com/BatchRouter/McpWiz/releases/download/v0.4.1/mcpwiz-0.4.1-aarch64-apple-darwin.tar.gz">Archive</a></td></tr>
-<tr><td>macOS Intel</td><td><a href="https://github.com/BatchRouter/McpWiz/releases/download/v0.4.1/mcpwiz-0.4.1-x86_64-apple-darwin.tar.gz">Archive</a></td></tr>
-<tr><td>Linux x64</td><td><a href="https://github.com/BatchRouter/McpWiz/releases/download/v0.4.1/mcpwiz-0.4.1-x86_64-unknown-linux-gnu.tar.gz">Archive</a></td></tr>
-<tr><td>Linux ARM64</td><td><a href="https://github.com/BatchRouter/McpWiz/releases/download/v0.4.1/mcpwiz-0.4.1-aarch64-unknown-linux-gnu.tar.gz">Archive</a></td></tr>
-<tr><td>Claude Desktop</td><td><a href="https://github.com/BatchRouter/McpWiz/releases/download/v0.4.1/mcpwiz-0.4.1.mcpb">MCP Bundle</a></td></tr>
+<tr><td>Every system, with <a href="../exewiz/#install">ExeWiz</a></td><td><a href="https://github.com/BatchRouter/McpWiz/releases/download/v0.5.0/McpWiz-Setup.ewz">Setup .ewz</a></td></tr>
+<tr><td>Windows x64</td><td><a href="https://github.com/BatchRouter/McpWiz/releases/download/v0.5.0/mcpwiz-windows-x64-setup.exe">Setup</a> · <a href="https://github.com/BatchRouter/McpWiz/releases/download/v0.5.0/mcpwiz-0.5.0-x86_64-pc-windows-msvc.zip">ZIP</a></td></tr>
+<tr><td>Windows ARM64</td><td><a href="https://github.com/BatchRouter/McpWiz/releases/download/v0.5.0/mcpwiz-windows-arm64-setup.exe">Setup</a> · <a href="https://github.com/BatchRouter/McpWiz/releases/download/v0.5.0/mcpwiz-0.5.0-aarch64-pc-windows-msvc.zip">ZIP</a></td></tr>
+<tr><td>macOS</td><td><a href="https://github.com/BatchRouter/McpWiz/releases/download/v0.5.0/mcpwiz-macos-universal.dmg">DMG</a> · <a href="https://github.com/BatchRouter/McpWiz/releases/download/v0.5.0/mcpwiz-macos-universal.pkg">PKG</a> · <a href="https://github.com/BatchRouter/McpWiz/releases/download/v0.5.0/mcpwiz-0.5.0-aarch64-apple-darwin.tar.gz">Apple Silicon archive</a> · <a href="https://github.com/BatchRouter/McpWiz/releases/download/v0.5.0/mcpwiz-0.5.0-x86_64-apple-darwin.tar.gz">Intel archive</a></td></tr>
+<tr><td>Linux x64</td><td><a href="https://github.com/BatchRouter/McpWiz/releases/download/v0.5.0/mcpwiz-linux-x64.deb">DEB</a> · <a href="https://github.com/BatchRouter/McpWiz/releases/download/v0.5.0/mcpwiz-linux-x64.rpm">RPM</a> · <a href="https://github.com/BatchRouter/McpWiz/releases/download/v0.5.0/mcpwiz-linux-x64.AppImage">AppImage</a> · <a href="https://github.com/BatchRouter/McpWiz/releases/download/v0.5.0/mcpwiz-0.5.0-x86_64-unknown-linux-gnu.tar.gz">Archive</a></td></tr>
+<tr><td>Linux ARM64</td><td><a href="https://github.com/BatchRouter/McpWiz/releases/download/v0.5.0/mcpwiz-linux-arm64.deb">DEB</a> · <a href="https://github.com/BatchRouter/McpWiz/releases/download/v0.5.0/mcpwiz-linux-arm64.rpm">RPM</a> · <a href="https://github.com/BatchRouter/McpWiz/releases/download/v0.5.0/mcpwiz-linux-arm64.AppImage">AppImage</a> · <a href="https://github.com/BatchRouter/McpWiz/releases/download/v0.5.0/mcpwiz-0.5.0-aarch64-unknown-linux-gnu.tar.gz">Archive</a></td></tr>
+<tr><td>Claude Desktop</td><td><a href="https://github.com/BatchRouter/McpWiz/releases/download/v0.5.0/mcpwiz-0.5.0.mcpb">MCP Bundle</a></td></tr>
 </tbody></table>
 <h3 id="verify-download">Verify a download <a class="permalink" href="#verify-download" aria-label="Link to Verify a download">#</a></h3>
 <p>Run the line for your OS in the download folder, using the filename you actually downloaded. Compare the full result with the entry for that filename in the manifest. Re-download any file whose checksum differs.</p>
 <p><strong>Windows (PowerShell)</strong></p>
-<pre><code class="language-powershell">Get-FileHash -Algorithm SHA256 .\mcpwiz-0.4.1-x86_64-pc-windows-msvc.zip
+<pre><code class="language-powershell">Get-FileHash -Algorithm SHA256 .\mcpwiz-windows-x64-setup.exe
 </code></pre>
 <p><strong>macOS</strong></p>
-<pre><code class="language-sh">shasum -a 256 ./mcpwiz-0.4.1-aarch64-apple-darwin.tar.gz
+<pre><code class="language-sh">shasum -a 256 ./mcpwiz-macos-universal.dmg
 </code></pre>
 <p><strong>Linux</strong></p>
-<pre><code class="language-sh">sha256sum ./mcpwiz-0.4.1-x86_64-unknown-linux-gnu.tar.gz
+<pre><code class="language-sh">sha256sum ./mcpwiz-linux-x64.deb
 </code></pre>
 <h2 id="quick-start">Quick start <a class="permalink" href="#quick-start" aria-label="Link to Quick start">#</a></h2>
 <p>With Codex CLI, register McpWiz in an existing folder you want an agent to use. The default connection enables read-only workspace tasks. It can read the help for the Wiz project catalog even before any other Wiz tools are installed.</p>
@@ -107,11 +107,11 @@ codex mcp list
 <p>Install <a href="../searchwiz/#install">SearchWiz</a> to try the same workspace with filename search. In a new client session, ask “Find filenames containing meeting-notes.” A <code>searchwiz_search</code> call reports <code>notes/meeting-notes.txt</code> as a relative path. <a href="https://github.com/BatchRouter/McpWiz/blob/main/docs/clients.md">Client setup and manual configuration</a></p>
 <h3 id="backend-paths">Use the Windows executable and explicit backend paths <a class="permalink" href="#backend-paths" aria-label="Link to Use the Windows executable and explicit backend paths">#</a></h3>
 <p>Use an absolute executable path when the client cannot find an app on PATH. Each product has a separate option, such as <code>--searchwiz</code>, <code>--grepwiz</code> or <code>--startwiz</code>. Pick the corresponding CLI executable. A file manager or search window is a separate executable from its CLI.</p>
-<p>This example uses the folder reported by StartWiz when its catalog includes McpWiz v0.4.1. If you extracted the verified ZIP yourself, replace <code>$server</code> with that executable’s absolute path. Open a new client session after changing the command.</p>
+<p>This example uses the folder reported by StartWiz when its catalog includes McpWiz v0.5.0. If you extracted the verified ZIP yourself, replace <code>$server</code> with that executable’s absolute path. Open a new client session after changing the command.</p>
 <pre><code class="language-powershell">$demo = Join-Path $env:USERPROFILE 'mcpwiz-demo'
 $notes = New-Item -ItemType Directory -Force (Join-Path $demo 'notes')
 Set-Content -Path (Join-Path $notes.FullName 'meeting-notes.txt') -Value 'Review project scope'
-$server = "$env:LOCALAPPDATA\StartWiz\Portable\McpWiz\v0.4.1\mwz.exe"
+$server = "$env:LOCALAPPDATA\StartWiz\Portable\McpWiz\v0.5.0\mwz.exe"
 $search = (Get-Command srw.exe -ErrorAction Stop).Source
 codex mcp add mcpwiz -- $server --root $demo --searchwiz $search
 codex mcp list

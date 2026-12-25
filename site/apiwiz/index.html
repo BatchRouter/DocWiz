@@ -56,7 +56,7 @@
         <a class="quiet-action" href="#quick-start">Quick start</a>
         <a class="quiet-action" href="https://batchrouter.github.io/ApiWiz/">Product website <span aria-hidden="true">↗</span></a>
         <a class="quiet-action" href="https://github.com/BatchRouter/ApiWiz">Source <span aria-hidden="true">↗</span></a>
-        <span class="release-label">v0.2.4</span>
+        <span class="release-label">v0.3.0</span>
       </div>
     </div>
     <nav class="mobile-sections" aria-label="On this page">
@@ -72,41 +72,43 @@
   <a href="https://github.com/BatchRouter/StartWiz/releases/download/v0.2.17/SHA256SUMS">SHA-256 checksums</a>
 </p>
 </div>
-<p>The install scripts select a package for your system and verify its SHA-256. Download <a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.2.4/install.ps1">install.ps1</a> for Windows or <a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.2.4/install.sh">install.sh</a> for macOS and Linux. Compare the script's checksum with the release manifest before running it.</p>
-<p><strong>Windows x64 (PowerShell)</strong></p>
+<p>The Windows setup, DEB and RPM put ApiWiz in the app menu and <code>awz</code> on your PATH. On macOS, the disk image and the package have the app, and the package also puts the commands on your PATH. The archives have <code>ApiWiz.app</code> with the commands inside.</p>
+<p>To install only the commands, use a script. It selects the files for your system and verifies their SHA-256. Download <a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.0/install.ps1">install.ps1</a> for Windows or <a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.0/install.sh">install.sh</a> for macOS and Linux. Compare the script's checksum with the release manifest before running it.</p>
+<p><strong>Windows (PowerShell)</strong></p>
 <div data-install-command data-wiz-product="apiwiz" data-wiz-os="windows" data-wiz-method="script">
-<pre><code class="language-powershell">powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 v0.2.4
+<pre><code class="language-powershell">powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 v0.3.0
 &amp; "$env:LOCALAPPDATA\ApiWiz\awz.exe" --version
 $env:PATH = "$env:LOCALAPPDATA\ApiWiz;$env:PATH"
 </code></pre>
 </div>
 <p><strong>macOS or Linux (terminal)</strong></p>
 <div data-install-command data-wiz-product="apiwiz" data-wiz-os="cross-platform" data-wiz-method="script">
-<pre><code class="language-sh">sh ./install.sh v0.2.4
+<pre><code class="language-sh">sh ./install.sh v0.3.0
 "${XDG_BIN_HOME:-$HOME/.local/bin}/awz" --version
 export PATH="${XDG_BIN_HOME:-$HOME/.local/bin}:$PATH"
 </code></pre>
 </div>
-<p>The last line adds the installation directory to PATH for the current terminal. You can also use the verified portable downloads below.</p>
-<p>Launch <code>awz desktop</code> from a graphical session. Keep companion files with the executable when using a portable download.</p>
-<p>On macOS, you can also open <code>ApiWiz.app</code> from the extracted app archive.</p>
-<p><a href="https://github.com/BatchRouter/ApiWiz/releases/tag/v0.2.4">Release v0.2.4</a> · <a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.2.4/SHA256SUMS">SHA-256 manifest</a></p>
+<p>The last line adds the installation directory to PATH for the current terminal.</p>
+<p>Launch <code>awz desktop</code> from a graphical session. Keep companion files with the executable when using an archive.</p>
+<p><a href="https://github.com/BatchRouter/ApiWiz/releases/tag/v0.3.0">Release v0.3.0</a> · <a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.0/SHA256SUMS">SHA-256 manifest</a></p>
 <table><thead><tr><th>Platform</th><th>Downloads</th></tr></thead><tbody>
-<tr><td>Windows x64</td><td><a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.2.4/apiwiz-0.2.4-x86_64-pc-windows-msvc.zip">Portable ZIP</a></td></tr>
-<tr><td>macOS Apple Silicon</td><td><a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.2.4/apiwiz-0.2.4-aarch64-apple-darwin.tar.gz">App archive</a></td></tr>
-<tr><td>macOS Intel</td><td><a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.2.4/apiwiz-0.2.4-x86_64-apple-darwin.tar.gz">App archive</a></td></tr>
-<tr><td>Linux x64</td><td><a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.2.4/apiwiz-0.2.4-x86_64-unknown-linux-gnu.tar.gz">Portable archive</a></td></tr>
+<tr><td>Every system, with <a href="../exewiz/#install">ExeWiz</a></td><td><a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.0/ApiWiz-Setup.ewz">Setup .ewz</a></td></tr>
+<tr><td>Windows x64</td><td><a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.0/apiwiz-windows-x64-setup.exe">Setup</a> · <a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.0/apiwiz-0.3.0-x86_64-pc-windows-msvc.zip">ZIP</a></td></tr>
+<tr><td>Windows ARM64</td><td><a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.0/apiwiz-windows-arm64-setup.exe">Setup</a> · <a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.0/apiwiz-0.3.0-aarch64-pc-windows-msvc.zip">ZIP</a></td></tr>
+<tr><td>macOS</td><td><a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.0/apiwiz-macos-universal.dmg">DMG</a> · <a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.0/apiwiz-macos-universal.pkg">PKG</a> · <a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.0/apiwiz-0.3.0-aarch64-apple-darwin.tar.gz">Apple Silicon archive</a> · <a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.0/apiwiz-0.3.0-x86_64-apple-darwin.tar.gz">Intel archive</a></td></tr>
+<tr><td>Linux x64</td><td><a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.0/apiwiz-linux-x64.deb">DEB</a> · <a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.0/apiwiz-linux-x64.rpm">RPM</a> · <a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.0/apiwiz-0.3.0-x86_64-unknown-linux-gnu.AppImage">AppImage</a> · <a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.0/apiwiz-0.3.0-x86_64-unknown-linux-gnu.tar.gz">Archive</a></td></tr>
+<tr><td>Linux ARM64</td><td><a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.0/apiwiz-linux-arm64.deb">DEB</a> · <a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.0/apiwiz-linux-arm64.rpm">RPM</a> · <a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.0/apiwiz-0.3.0-aarch64-unknown-linux-gnu.AppImage">AppImage</a> · <a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.0/apiwiz-0.3.0-aarch64-unknown-linux-gnu.tar.gz">Archive</a></td></tr>
 </tbody></table>
 <h3 id="verify-download">Verify a download <a class="permalink" href="#verify-download" aria-label="Link to Verify a download">#</a></h3>
 <p>Run the line for your OS in the download folder, using the filename you actually downloaded. Compare the full result with the entry for that filename in the manifest. Re-download any file whose checksum differs.</p>
 <p><strong>Windows (PowerShell)</strong></p>
-<pre><code class="language-powershell">Get-FileHash -Algorithm SHA256 .\apiwiz-0.2.4-x86_64-pc-windows-msvc.zip
+<pre><code class="language-powershell">Get-FileHash -Algorithm SHA256 .\apiwiz-windows-x64-setup.exe
 </code></pre>
 <p><strong>macOS</strong></p>
-<pre><code class="language-sh">shasum -a 256 ./apiwiz-0.2.4-aarch64-apple-darwin.tar.gz
+<pre><code class="language-sh">shasum -a 256 ./apiwiz-macos-universal.dmg
 </code></pre>
 <p><strong>Linux</strong></p>
-<pre><code class="language-sh">sha256sum ./apiwiz-0.2.4-x86_64-unknown-linux-gnu.tar.gz
+<pre><code class="language-sh">sha256sum ./apiwiz-linux-x64.deb
 </code></pre>
 <h2 id="quick-start">Quick start <a class="permalink" href="#quick-start" aria-label="Link to Quick start">#</a></h2>
 <p>Use a scratch directory with a file named <code>status.json</code> containing <code>{"ok":true}</code>. From that directory, start Python's file server bound to the local computer.</p>

@@ -2,11 +2,11 @@
 
 {{online-installer}}
 
-**Windows x64.** Run the Setup EXE for Start menu and PATH integration. Open a new PowerShell window afterward. The portable ZIP can run from its extracted folder.
+**Windows.** Run the Setup EXE for Start menu and PATH integration. Open a new PowerShell window afterward. The portable ZIP can run from its extracted folder.
 
-**macOS 12+.** Drag the appropriate DMG app into Applications. The CLI lives in `SearchWiz.app/Contents/MacOS/`. The [shell installer](https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.8/install.sh) also installs the command in `~/.local/bin`. Verify the script against the release manifest, then run `sh ./install.sh --version v0.4.7`.
+**macOS 11+.** Open the DMG and drag SearchWiz into Applications, or run the PKG, which also puts the commands on your PATH. The CLI lives in `SearchWiz.app/Contents/MacOS/`. The [shell installer](https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.8/install.sh) also installs the command in `~/.local/bin`. Verify the script against the release manifest, then run `sh ./install.sh --version v0.4.8`.
 
-**Linux x64.** Use `sudo apt install ./searchwiz-linux-x64.deb` or `sudo dnf install ./searchwiz-linux-x64.rpm`. The native packages include the GNOME search provider.
+**Linux.** Use `sudo apt install ./searchwiz-linux-x64.deb` or `sudo dnf install ./searchwiz-linux-x64.rpm`. On ARM64, use the package with `arm64` in its name. The native packages include the GNOME search provider.
 
 {{packages}}
 
