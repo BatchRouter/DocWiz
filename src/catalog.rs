@@ -229,7 +229,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Personalize the Windows taskbar",
         summary: "Find and pin apps, change the taskbar layout, and choose a shared theme for compatible Wiz apps.",
         command: "Windows preview",
-        release: "v0.1.15",
+        release: "v0.1.16",
     },
     Tool {
         slug: "filewiz",
