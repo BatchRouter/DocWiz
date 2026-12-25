@@ -56,7 +56,7 @@
         <a class="quiet-action" href="#quick-start">Quick start</a>
         <a class="quiet-action" href="https://batchrouter.github.io/CoreWiz/">Product website <span aria-hidden="true">↗</span></a>
         <a class="quiet-action" href="https://github.com/BatchRouter/CoreWiz">Source <span aria-hidden="true">↗</span></a>
-        <span class="release-label">v0.3.0</span>
+        <span class="release-label">v0.4.0</span>
       </div>
     </div>
     <nav class="mobile-sections" aria-label="On this page">
@@ -69,13 +69,13 @@
 cd CoreWiz
 node scripts/bootstrap.mjs
 </code></pre>
-<p>CoreWiz holds the shared Rust crates. Bootstrap clones tools into <code>projects/</code>, each with its own Git history. For the crates, download the source packages from <a href="https://github.com/BatchRouter/CoreWiz/releases/tag/v0.3.0">v0.3.0</a> and compare the results with <a href="https://github.com/BatchRouter/CoreWiz/releases/download/v0.3.0/SHA256SUMS">SHA256SUMS</a>.</p>
-<pre><code class="language-powershell">Get-FileHash -Algorithm SHA256 .\wiz-ui-0.3.0.crate
+<p>CoreWiz holds the shared Rust crates. Bootstrap clones tools into <code>projects/</code>, each with its own Git history. For the crates, download the source packages from <a href="https://github.com/BatchRouter/CoreWiz/releases/tag/v0.4.0">v0.4.0</a> and compare the results with <a href="https://github.com/BatchRouter/CoreWiz/releases/download/v0.4.0/SHA256SUMS">SHA256SUMS</a>.</p>
+<pre><code class="language-powershell">Get-FileHash -Algorithm SHA256 .\wiz-ui-0.4.0.crate
 </code></pre>
 <pre><code class="language-sh"># macOS
-shasum -a 256 ./wiz-ui-0.3.0.crate
+shasum -a 256 ./wiz-ui-0.4.0.crate
 # Linux
-sha256sum ./wiz-ui-0.3.0.crate
+sha256sum ./wiz-ui-0.4.0.crate
 </code></pre>
 <h2 id="quick-start">Quick start <a class="permalink" href="#quick-start" aria-label="Link to Quick start">#</a></h2>
 <p>Use Rust 1.92+ and the native C toolchain for your platform. From the CoreWiz root, run the shared crate tests and bootstrap checks.</p>

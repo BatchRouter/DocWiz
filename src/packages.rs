@@ -216,35 +216,32 @@ const BOOT: &[(&str, &[(&str, &str)])] = desktop_files!("bootwiz");
 const MCP: &[(&str, &[(&str, &str)])] = &[
     (
         "Windows x64",
-        &[("ZIP", "mcpwiz-0.3.0-x86_64-pc-windows-msvc.zip")],
+        &[("ZIP", "mcpwiz-0.4.0-x86_64-pc-windows-msvc.zip")],
     ),
     (
         "Windows ARM64",
-        &[("ZIP", "mcpwiz-0.3.0-aarch64-pc-windows-msvc.zip")],
+        &[("ZIP", "mcpwiz-0.4.0-aarch64-pc-windows-msvc.zip")],
     ),
     (
         "macOS Apple Silicon",
-        &[("Archive", "mcpwiz-0.3.0-aarch64-apple-darwin.tar.gz")],
+        &[("Archive", "mcpwiz-0.4.0-aarch64-apple-darwin.tar.gz")],
     ),
     (
         "macOS Intel",
-        &[("Archive", "mcpwiz-0.3.0-x86_64-apple-darwin.tar.gz")],
+        &[("Archive", "mcpwiz-0.4.0-x86_64-apple-darwin.tar.gz")],
     ),
     (
         "Linux x64",
-        &[("Archive", "mcpwiz-0.3.0-x86_64-unknown-linux-gnu.tar.gz")],
+        &[("Archive", "mcpwiz-0.4.0-x86_64-unknown-linux-gnu.tar.gz")],
     ),
     (
         "Linux ARM64",
-        &[("Archive", "mcpwiz-0.3.0-aarch64-unknown-linux-gnu.tar.gz")],
+        &[("Archive", "mcpwiz-0.4.0-aarch64-unknown-linux-gnu.tar.gz")],
     ),
-    ("Claude Desktop", &[("MCP Bundle", "mcpwiz-0.3.0.mcpb")]),
+    ("Claude Desktop", &[("MCP Bundle", "mcpwiz-0.4.0.mcpb")]),
 ];
 
 pub fn online_installer(tool: &Tool) -> String {
-    if tool.slug == "taskwiz" {
-        return "Use the TaskWiz archives below. The published StartWiz 0.2.14 picker does not include TaskWiz.".into();
-    }
     let details = match tool.slug {
         "startwiz" => "Select one or more compatible tools and confirm the versions shown in the review screen.".to_owned(),
         "filewiz" | "keywiz" | "shellwiz" => format!("Select {} on Windows 11 x64 and review the preview version before confirming.", tool.name),
@@ -429,7 +426,7 @@ mod tests {
             "filewiz",
             "keywiz",
         ];
-        let base = "https://github.com/BatchRouter/StartWiz/releases/download/v0.2.14";
+        let base = "https://github.com/BatchRouter/StartWiz/releases/download/v0.2.17";
         for tool in TOOLS {
             let guide = fs::read_to_string(format!("guides/{}.md", tool.slug)).unwrap();
             let online = tool.slug == "startwiz" || installable.contains(&tool.slug);
@@ -441,14 +438,9 @@ mod tests {
             );
             if online {
                 let installer = online_installer(tool);
-                if tool.slug == "taskwiz" {
-                    assert!(!installer.contains(".ewz"));
-                    assert!(installer.contains("TaskWiz archives"));
-                } else {
-                    assert_eq!(installer.matches(".ewz\"").count(), 1);
-                    assert!(installer.contains(&format!("{base}/StartWiz-Setup.ewz")));
-                    assert!(installer.contains(&format!("{base}/SHA256SUMS")));
-                }
+                assert_eq!(installer.matches(".ewz\"").count(), 1);
+                assert!(installer.contains(&format!("{base}/StartWiz-Setup.ewz")));
+                assert!(installer.contains(&format!("{base}/SHA256SUMS")));
             }
         }
     }
@@ -456,13 +448,13 @@ mod tests {
     #[test]
     fn short_commands_keep_the_published_archive_names() {
         for (slug, version) in [
-            ("benchwiz", "0.2.0"),
-            ("taskwiz", "0.1.0"),
-            ("diskwiz", "0.2.0"),
-            ("grepwiz", "0.2.0"),
-            ("hashwiz", "0.2.0"),
-            ("watchwiz", "0.2.0"),
-            ("apiwiz", "0.2.0"),
+            ("benchwiz", "0.2.1"),
+            ("taskwiz", "0.2.1"),
+            ("diskwiz", "0.2.1"),
+            ("grepwiz", "0.2.1"),
+            ("hashwiz", "0.2.1"),
+            ("watchwiz", "0.2.1"),
+            ("apiwiz", "0.2.3"),
         ] {
             let tool = TOOLS.iter().find(|tool| tool.slug == slug).unwrap();
             let packages = released(tool);
