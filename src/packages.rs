@@ -216,29 +216,29 @@ const BOOT: &[(&str, &[(&str, &str)])] = desktop_files!("bootwiz");
 const MCP: &[(&str, &[(&str, &str)])] = &[
     (
         "Windows x64",
-        &[("ZIP", "mcpwiz-0.4.0-x86_64-pc-windows-msvc.zip")],
+        &[("ZIP", "mcpwiz-0.4.1-x86_64-pc-windows-msvc.zip")],
     ),
     (
         "Windows ARM64",
-        &[("ZIP", "mcpwiz-0.4.0-aarch64-pc-windows-msvc.zip")],
+        &[("ZIP", "mcpwiz-0.4.1-aarch64-pc-windows-msvc.zip")],
     ),
     (
         "macOS Apple Silicon",
-        &[("Archive", "mcpwiz-0.4.0-aarch64-apple-darwin.tar.gz")],
+        &[("Archive", "mcpwiz-0.4.1-aarch64-apple-darwin.tar.gz")],
     ),
     (
         "macOS Intel",
-        &[("Archive", "mcpwiz-0.4.0-x86_64-apple-darwin.tar.gz")],
+        &[("Archive", "mcpwiz-0.4.1-x86_64-apple-darwin.tar.gz")],
     ),
     (
         "Linux x64",
-        &[("Archive", "mcpwiz-0.4.0-x86_64-unknown-linux-gnu.tar.gz")],
+        &[("Archive", "mcpwiz-0.4.1-x86_64-unknown-linux-gnu.tar.gz")],
     ),
     (
         "Linux ARM64",
-        &[("Archive", "mcpwiz-0.4.0-aarch64-unknown-linux-gnu.tar.gz")],
+        &[("Archive", "mcpwiz-0.4.1-aarch64-unknown-linux-gnu.tar.gz")],
     ),
-    ("Claude Desktop", &[("MCP Bundle", "mcpwiz-0.4.0.mcpb")]),
+    ("Claude Desktop", &[("MCP Bundle", "mcpwiz-0.4.1.mcpb")]),
 ];
 
 pub fn online_installer(tool: &Tool) -> String {
@@ -448,13 +448,13 @@ mod tests {
     #[test]
     fn short_commands_keep_the_published_archive_names() {
         for (slug, version) in [
-            ("benchwiz", "0.2.1"),
+            ("benchwiz", "0.2.2"),
             ("taskwiz", "0.2.1"),
             ("diskwiz", "0.2.1"),
-            ("grepwiz", "0.2.1"),
-            ("hashwiz", "0.2.1"),
-            ("watchwiz", "0.2.1"),
-            ("apiwiz", "0.2.3"),
+            ("grepwiz", "0.2.2"),
+            ("hashwiz", "0.2.2"),
+            ("watchwiz", "0.2.2"),
+            ("apiwiz", "0.2.4"),
         ] {
             let tool = TOOLS.iter().find(|tool| tool.slug == slug).unwrap();
             let packages = released(tool);

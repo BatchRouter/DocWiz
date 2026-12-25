@@ -6,7 +6,7 @@ Install McpWiz and the command-line tools for the jobs you want the agent to do.
 
 **Windows x64 and ARM64.** Verify and extract the ZIP, then use the absolute path to `mwz.exe` in your MCP client. The executable is portable. The [StartWiz portable folder](../startwiz/#windows-portable) is another place to find it.
 
-**macOS 12+ and glibc Linux.** Verify [install.sh](https://github.com/BatchRouter/McpWiz/releases/download/v0.4.0/install.sh) against the release manifest. Run `sh ./install.sh v0.4.0` and ensure `${XDG_BIN_HOME:-$HOME/.local/bin}` is on PATH. The Linux releases require glibc 2.35 or later.
+**macOS 12+ and glibc Linux.** Verify [install.sh](https://github.com/BatchRouter/McpWiz/releases/download/v0.4.1/install.sh) against the release manifest. Run `sh ./install.sh v0.4.0` and ensure `${XDG_BIN_HOME:-$HOME/.local/bin}` is on PATH. The Linux releases require glibc 2.35 or later.
 
 For Claude Desktop, double-click the MCP Bundle from the release and choose the workspace folder.
 
@@ -29,13 +29,13 @@ Install [SearchWiz](../searchwiz/#install) to try the same workspace with filena
 
 Use an absolute executable path when the client cannot find an app on PATH. Each product has a separate option, such as `--searchwiz`, `--grepwiz` or `--startwiz`. Pick the corresponding CLI executable. A file manager or search window is a separate executable from its CLI.
 
-This example uses the folder reported by StartWiz when its catalog includes McpWiz v0.4.0. If you extracted the verified ZIP yourself, replace `$server` with that executable’s absolute path. Open a new client session after changing the command.
+This example uses the folder reported by StartWiz when its catalog includes McpWiz v0.4.1. If you extracted the verified ZIP yourself, replace `$server` with that executable’s absolute path. Open a new client session after changing the command.
 
 ```powershell
 $demo = Join-Path $env:USERPROFILE 'mcpwiz-demo'
 $notes = New-Item -ItemType Directory -Force (Join-Path $demo 'notes')
 Set-Content -Path (Join-Path $notes.FullName 'meeting-notes.txt') -Value 'Review project scope'
-$server = "$env:LOCALAPPDATA\StartWiz\Portable\McpWiz\v0.4.0\mwz.exe"
+$server = "$env:LOCALAPPDATA\StartWiz\Portable\McpWiz\v0.4.1\mwz.exe"
 $search = (Get-Command srw.exe -ErrorAction Stop).Source
 codex mcp add mcpwiz -- $server --root $demo --searchwiz $search
 codex mcp list

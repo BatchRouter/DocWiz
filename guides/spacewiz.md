@@ -4,7 +4,7 @@
 
 **Windows x64.** Run Setup for the app, Start menu shortcut and terminal scanner on your user PATH. The portable ZIP runs from its extracted folder.
 
-**macOS.** Open the DMG for your processor and drag SpaceWiz into Applications. For the desktop app and terminal links together, download and verify the [shell installer](https://github.com/BatchRouter/SpaceWiz/releases/download/v0.6.7/install.sh), then run `sh ./install.sh --version v0.6.7`.
+**macOS.** Open the DMG for your processor and drag SpaceWiz into Applications. For the desktop app and terminal links together, download and verify the [shell installer](https://github.com/BatchRouter/SpaceWiz/releases/download/v0.6.8/install.sh), then run `sh ./install.sh --version v0.6.7`.
 
 **Linux x64.** Use `sudo apt install ./spacewiz-linux-x64.deb` on Debian or Ubuntu or `sudo dnf install ./spacewiz-linux-x64.rpm` on Fedora. The portable archive includes the desktop executable and scanner. The published Linux archive uses Ubuntu 24.04 as its build baseline.
 

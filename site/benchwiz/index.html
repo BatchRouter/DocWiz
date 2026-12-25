@@ -56,7 +56,7 @@
         <a class="quiet-action" href="#quick-start">Quick start</a>
         <a class="quiet-action" href="https://batchrouter.github.io/BenchWiz/">Product website <span aria-hidden="true">↗</span></a>
         <a class="quiet-action" href="https://github.com/BatchRouter/BenchWiz">Source <span aria-hidden="true">↗</span></a>
-        <span class="release-label">v0.2.1</span>
+        <span class="release-label">v0.2.2</span>
       </div>
     </div>
     <nav class="mobile-sections" aria-label="On this page">
@@ -72,40 +72,40 @@
   <a href="https://github.com/BatchRouter/StartWiz/releases/download/v0.2.17/SHA256SUMS">SHA-256 checksums</a>
 </p>
 </div>
-<p>The install scripts select a package for your system and verify its SHA-256. Download <a href="https://github.com/BatchRouter/BenchWiz/releases/download/v0.2.1/install.ps1">install.ps1</a> for Windows or <a href="https://github.com/BatchRouter/BenchWiz/releases/download/v0.2.1/install.sh">install.sh</a> for macOS and Linux. Compare the script's checksum with the release manifest before running it.</p>
+<p>The install scripts select a package for your system and verify its SHA-256. Download <a href="https://github.com/BatchRouter/BenchWiz/releases/download/v0.2.2/install.ps1">install.ps1</a> for Windows or <a href="https://github.com/BatchRouter/BenchWiz/releases/download/v0.2.2/install.sh">install.sh</a> for macOS and Linux. Compare the script's checksum with the release manifest before running it.</p>
 <p><strong>Windows x64 (PowerShell)</strong></p>
 <div data-install-command data-wiz-product="benchwiz" data-wiz-os="windows" data-wiz-method="script">
-<pre><code class="language-powershell">powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 v0.2.1
+<pre><code class="language-powershell">powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 v0.2.2
 &amp; "$env:LOCALAPPDATA\BenchWiz\bwiz.exe" --version
 $env:PATH = "$env:LOCALAPPDATA\BenchWiz;$env:PATH"
 </code></pre>
 </div>
 <p><strong>macOS or Linux (terminal)</strong></p>
 <div data-install-command data-wiz-product="benchwiz" data-wiz-os="cross-platform" data-wiz-method="script">
-<pre><code class="language-sh">sh ./install.sh v0.2.1
+<pre><code class="language-sh">sh ./install.sh v0.2.2
 "${XDG_BIN_HOME:-$HOME/.local/bin}/bwiz" --version
 export PATH="${XDG_BIN_HOME:-$HOME/.local/bin}:$PATH"
 </code></pre>
 </div>
 <p>The last line adds the installation directory to PATH for the current terminal. You can also use the verified portable downloads below.</p>
 <p>Launch <code>bwiz desktop</code> from a graphical session. Keep companion files with the executable when using a portable download.</p>
-<p><a href="https://github.com/BatchRouter/BenchWiz/releases/tag/v0.2.1">Release v0.2.1</a> · <a href="https://github.com/BatchRouter/BenchWiz/releases/download/v0.2.1/SHA256SUMS">SHA-256 manifest</a></p>
+<p><a href="https://github.com/BatchRouter/BenchWiz/releases/tag/v0.2.2">Release v0.2.2</a> · <a href="https://github.com/BatchRouter/BenchWiz/releases/download/v0.2.2/SHA256SUMS">SHA-256 manifest</a></p>
 <table><thead><tr><th>Platform</th><th>Downloads</th></tr></thead><tbody>
-<tr><td>Windows x64</td><td><a href="https://github.com/BatchRouter/BenchWiz/releases/download/v0.2.1/benchwiz-0.2.1-x86_64-pc-windows-msvc.zip">Portable ZIP</a></td></tr>
-<tr><td>macOS Apple Silicon</td><td><a href="https://github.com/BatchRouter/BenchWiz/releases/download/v0.2.1/benchwiz-0.2.1-aarch64-apple-darwin.tar.gz">Portable archive</a></td></tr>
-<tr><td>macOS Intel</td><td><a href="https://github.com/BatchRouter/BenchWiz/releases/download/v0.2.1/benchwiz-0.2.1-x86_64-apple-darwin.tar.gz">Portable archive</a></td></tr>
-<tr><td>Linux x64</td><td><a href="https://github.com/BatchRouter/BenchWiz/releases/download/v0.2.1/benchwiz-0.2.1-x86_64-unknown-linux-gnu.tar.gz">Portable archive</a></td></tr>
+<tr><td>Windows x64</td><td><a href="https://github.com/BatchRouter/BenchWiz/releases/download/v0.2.2/benchwiz-0.2.2-x86_64-pc-windows-msvc.zip">Portable ZIP</a></td></tr>
+<tr><td>macOS Apple Silicon</td><td><a href="https://github.com/BatchRouter/BenchWiz/releases/download/v0.2.2/benchwiz-0.2.2-aarch64-apple-darwin.tar.gz">Portable archive</a></td></tr>
+<tr><td>macOS Intel</td><td><a href="https://github.com/BatchRouter/BenchWiz/releases/download/v0.2.2/benchwiz-0.2.2-x86_64-apple-darwin.tar.gz">Portable archive</a></td></tr>
+<tr><td>Linux x64</td><td><a href="https://github.com/BatchRouter/BenchWiz/releases/download/v0.2.2/benchwiz-0.2.2-x86_64-unknown-linux-gnu.tar.gz">Portable archive</a></td></tr>
 </tbody></table>
 <h3 id="verify-download">Verify a download <a class="permalink" href="#verify-download" aria-label="Link to Verify a download">#</a></h3>
 <p>Run the line for your OS in the download folder, using the filename you actually downloaded. Compare the full result with the entry for that filename in the manifest. Re-download any file whose checksum differs.</p>
 <p><strong>Windows (PowerShell)</strong></p>
-<pre><code class="language-powershell">Get-FileHash -Algorithm SHA256 .\benchwiz-0.2.1-x86_64-pc-windows-msvc.zip
+<pre><code class="language-powershell">Get-FileHash -Algorithm SHA256 .\benchwiz-0.2.2-x86_64-pc-windows-msvc.zip
 </code></pre>
 <p><strong>macOS</strong></p>
-<pre><code class="language-sh">shasum -a 256 ./benchwiz-0.2.1-aarch64-apple-darwin.tar.gz
+<pre><code class="language-sh">shasum -a 256 ./benchwiz-0.2.2-aarch64-apple-darwin.tar.gz
 </code></pre>
 <p><strong>Linux</strong></p>
-<pre><code class="language-sh">sha256sum ./benchwiz-0.2.1-x86_64-unknown-linux-gnu.tar.gz
+<pre><code class="language-sh">sha256sum ./benchwiz-0.2.2-x86_64-unknown-linux-gnu.tar.gz
 </code></pre>
 <h2 id="quick-start">Quick start <a class="permalink" href="#quick-start" aria-label="Link to Quick start">#</a></h2>
 <p>Run two warmups followed by ten timed samples of a native executable. This command includes process startup and exit in its timing.</p>

@@ -121,7 +121,7 @@ pub const TOOLS: &[Tool] = &[
         title: "See what fills your drive",
         summary: "Explore a live disk map, review caches and installed apps, or scan a folder from your terminal.",
         command: "swz",
-        release: "v0.6.7",
+        release: "v0.6.8",
     },
     Tool {
         slug: "searchwiz",
@@ -130,7 +130,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Find files by name",
         summary: "Index folders you choose and find files from the desktop or a terminal, even while the index is building.",
         command: "srw",
-        release: "v0.4.7",
+        release: "v0.4.8",
     },
     Tool {
         slug: "copywiz",
@@ -139,7 +139,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Copy and verify files",
         summary: "Move a working copy across drives or filesystems with content verification and a transfer report.",
         command: "cwz",
-        release: "v0.5.3",
+        release: "v0.5.4",
     },
     Tool {
         slug: "zipwiz",
@@ -148,7 +148,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Create and check archives",
         summary: "Browse members, compress files, test integrity and extract what you need from an archive.",
         command: "zwz",
-        release: "v0.3.9",
+        release: "v0.3.10",
     },
     Tool {
         slug: "grepwiz",
@@ -157,7 +157,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Search inside files",
         summary: "Search text or regular expressions across a tree, print surrounding lines and preview substitutions.",
         command: "gwz",
-        release: "v0.2.1",
+        release: "v0.2.2",
     },
     Tool {
         slug: "hashwiz",
@@ -166,7 +166,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Verify files and find duplicates",
         summary: "Compute BLAKE3 or SHA-256, check a portable manifest and report identical file contents.",
         command: "hwz",
-        release: "v0.2.1",
+        release: "v0.2.2",
     },
     Tool {
         slug: "watchwiz",
@@ -175,7 +175,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Watch files change",
         summary: "Stream filtered filesystem events from native notifications or poll an unreliable mount.",
         command: "wwz",
-        release: "v0.2.1",
+        release: "v0.2.2",
     },
     Tool {
         slug: "benchwiz",
@@ -184,7 +184,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Time commands and storage",
         summary: "Run repeatable process timings, compare samples and measure sequential writes and reads.",
         command: "bwiz",
-        release: "v0.2.1",
+        release: "v0.2.2",
     },
     Tool {
         slug: "taskwiz",
@@ -211,7 +211,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Send and inspect HTTP requests",
         summary: "Use a desktop request editor or a terminal, reuse saved requests, and inspect bounded response bodies.",
         command: "awz",
-        release: "v0.2.3",
+        release: "v0.2.4",
     },
     Tool {
         slug: "mcpwiz",
@@ -220,7 +220,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Connect a local MCP client",
         summary: "Expose Wiz commands to an MCP client within a workspace you choose, with read-only defaults.",
         command: "mwz",
-        release: "v0.4.0",
+        release: "v0.4.1",
     },
     Tool {
         slug: "shellwiz",
@@ -229,7 +229,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Personalize the Windows taskbar",
         summary: "Find and pin apps, change the taskbar layout, and choose a shared theme for compatible Wiz apps.",
         command: "Windows preview",
-        release: "v0.1.14",
+        release: "v0.1.15",
     },
     Tool {
         slug: "filewiz",
@@ -238,7 +238,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Browse and preview files in tabs",
         summary: "Use a tabbed Windows file manager with local folder filters, familiar shortcuts and a preview pane.",
         command: "Windows preview",
-        release: "v0.1.5",
+        release: "v0.1.6",
     },
     Tool {
         slug: "keywiz",
@@ -247,7 +247,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Set shortcuts for Wiz actions",
         summary: "Edit the keys ShellWiz uses to open the launcher, folders and desktop controls.",
         command: "Windows preview",
-        release: "v0.1.4",
+        release: "v0.1.5",
     },
     Tool {
         slug: "designwiz",
