@@ -159,51 +159,59 @@ const ZIP: &[(&str, &[(&str, &str)])] = &[
     ),
 ];
 
-const STORE: &[(&str, &[(&str, &str)])] = &[
-    (
-        "Windows x64",
+/// The files of an app that is built like StoreWiz.
+macro_rules! desktop_files {
+    ($app:literal) => {
         &[
-            ("Setup", "storewiz-windows-x64-setup.exe"),
-            ("ZIP", "storewiz-windows-x64.zip"),
-        ],
-    ),
-    (
-        "Windows ARM64",
-        &[
-            ("Setup", "storewiz-windows-arm64-setup.exe"),
-            ("ZIP", "storewiz-windows-arm64.zip"),
-        ],
-    ),
-    (
-        "macOS",
-        &[
-            ("DMG", "storewiz-macos-universal.dmg"),
             (
-                "Apple Silicon archive",
-                "storewiz-macos-apple-silicon.tar.gz",
+                "Windows x64",
+                &[
+                    ("Setup", concat!($app, "-windows-x64-setup.exe")),
+                    ("ZIP", concat!($app, "-windows-x64.zip")),
+                ],
             ),
-            ("Intel archive", "storewiz-macos-intel.tar.gz"),
-        ],
-    ),
-    (
-        "Linux x64",
-        &[
-            ("DEB", "storewiz-linux-x64.deb"),
-            ("RPM", "storewiz-linux-x64.rpm"),
-            ("AppImage", "storewiz-linux-x64.AppImage"),
-            ("Archive", "storewiz-linux-x64.tar.gz"),
-        ],
-    ),
-    (
-        "Linux ARM64",
-        &[
-            ("DEB", "storewiz-linux-arm64.deb"),
-            ("RPM", "storewiz-linux-arm64.rpm"),
-            ("AppImage", "storewiz-linux-arm64.AppImage"),
-            ("Archive", "storewiz-linux-arm64.tar.gz"),
-        ],
-    ),
-];
+            (
+                "Windows ARM64",
+                &[
+                    ("Setup", concat!($app, "-windows-arm64-setup.exe")),
+                    ("ZIP", concat!($app, "-windows-arm64.zip")),
+                ],
+            ),
+            (
+                "macOS",
+                &[
+                    ("DMG", concat!($app, "-macos-universal.dmg")),
+                    (
+                        "Apple Silicon archive",
+                        concat!($app, "-macos-apple-silicon.tar.gz"),
+                    ),
+                    ("Intel archive", concat!($app, "-macos-intel.tar.gz")),
+                ],
+            ),
+            (
+                "Linux x64",
+                &[
+                    ("DEB", concat!($app, "-linux-x64.deb")),
+                    ("RPM", concat!($app, "-linux-x64.rpm")),
+                    ("AppImage", concat!($app, "-linux-x64.AppImage")),
+                    ("Archive", concat!($app, "-linux-x64.tar.gz")),
+                ],
+            ),
+            (
+                "Linux ARM64",
+                &[
+                    ("DEB", concat!($app, "-linux-arm64.deb")),
+                    ("RPM", concat!($app, "-linux-arm64.rpm")),
+                    ("AppImage", concat!($app, "-linux-arm64.AppImage")),
+                    ("Archive", concat!($app, "-linux-arm64.tar.gz")),
+                ],
+            ),
+        ]
+    };
+}
+const STORE: &[(&str, &[(&str, &str)])] = desktop_files!("storewiz");
+const SORT: &[(&str, &[(&str, &str)])] = desktop_files!("sortwiz");
+const BOOT: &[(&str, &[(&str, &str)])] = desktop_files!("bootwiz");
 
 const MCP: &[(&str, &[(&str, &str)])] = &[
     (
@@ -271,6 +279,8 @@ pub fn released(tool: &Tool) -> String {
         "zipwiz" => (ZIP, ZIP[2].1[0].1, ZIP[4].1[0].1),
         "mcpwiz" => (MCP, MCP[2].1[0].1, MCP[4].1[0].1),
         "storewiz" => (STORE, STORE[2].1[0].1, STORE[3].1[0].1),
+        "sortwiz" => (SORT, SORT[2].1[0].1, SORT[3].1[0].1),
+        "bootwiz" => (BOOT, BOOT[2].1[0].1, BOOT[3].1[0].1),
         "shellwiz" | "filewiz" | "keywiz" => return windows_preview(tool),
         "designwiz" => return design_downloads(tool),
         "corewiz" | "startwiz" | "docwiz" | "exewiz" => return String::new(),

@@ -37,6 +37,8 @@ pub const TASKS: &[(&str, &str, &str)] = &[
     ("searchwiz", "quick-start", "Find a file by name"),
     ("exewiz", "install", "Get ExeWiz to open online installers"),
     ("storewiz", "quick-start", "Find and install an app"),
+    ("bootwiz", "quick-start", "Write an image to a USB stick"),
+    ("sortwiz", "quick-start", "Sort a folder full of files"),
     (
         "startwiz",
         "install",
@@ -263,6 +265,24 @@ pub const TOOLS: &[Tool] = &[
         title: "Find, install and update apps",
         summary: "Browse a public library of .ewz apps, install one with a click and keep it up to date on Windows, macOS and Linux.",
         command: "storewiz",
+        release: "v0.1.0",
+    },
+    Tool {
+        slug: "sortwiz",
+        name: "SortWiz",
+        color: "#57dcca",
+        title: "Sort a folder by what is in the files",
+        summary: "Sort photos, music, films and documents into folders, look at the result before anything moves and put it all back if you want.",
+        command: "sortwiz",
+        release: "v0.1.0",
+    },
+    Tool {
+        slug: "bootwiz",
+        name: "BootWiz",
+        color: "#ffa97e",
+        title: "Write an image to a USB stick",
+        summary: "Write Linux, Windows and Raspberry Pi images to USB sticks and memory cards, and check what was written.",
+        command: "bootwiz",
         release: "v0.1.0",
     },
     Tool {

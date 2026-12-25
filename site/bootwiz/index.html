@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#101820">
+  <title>BootWiz | Write an image to a USB stick | DocWiz</title>
+  <meta name="description" content="Write Linux, Windows and Raspberry Pi images to USB sticks and memory cards, and check what was written.">
+  <link rel="canonical" href="https://batchrouter.github.io/DocWiz/bootwiz/">
+  <link rel="icon" href="../assets/docwiz.svg?v=0.2.2" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DocWiz">
+  <meta property="og:title" content="BootWiz | Write an image to a USB stick | DocWiz">
+  <meta property="og:description" content="Write Linux, Windows and Raspberry Pi images to USB sticks and memory cards, and check what was written.">
+  <meta property="og:url" content="https://batchrouter.github.io/DocWiz/bootwiz/">
+  <meta property="og:image" content="https://batchrouter.github.io/DocWiz/assets/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="DocWiz documentation for the Wiz file tools">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","about":{"@type":"SoftwareApplication","name":"BootWiz"},"description":"Write Linux, Windows and Raspberry Pi images to USB sticks and memory cards, and check what was written.","headline":"BootWiz: Write an image to a USB stick","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"DocWiz","url":"https://batchrouter.github.io/DocWiz/"},"mainEntityOfPage":"https://batchrouter.github.io/DocWiz/bootwiz/","publisher":{"@type":"Organization","name":"BatchRouter","url":"https://batchrouter.com"},"url":"https://batchrouter.github.io/DocWiz/bootwiz/"}</script>
+  <link rel="stylesheet" href="../assets/wiz-shell.css?v=0.2.2">
+  <link rel="stylesheet" href="../assets/docwiz.css?v=0.2.2">
+  <script src="../assets/docwiz.js?v=0.2.2" defer></script>
+</head>
+<body data-search-index="../assets/search-index.js?v=0.2.2" style="--accent: #ffa97e">
+  <header class="wiz-chrome wiz-header" data-wiz-product="docwiz">
+    <a class="wiz-skip" href="#main">Skip to content</a>
+    <nav class="wiz-frame wiz-nav" aria-label="Main navigation">
+      <a class="wiz-brand" href="../">
+        <img src="../assets/docwiz.svg?v=0.2.2" width="32" height="32" alt="">
+        <span>DocWiz</span>
+      </a>
+      <div class="wiz-nav-links">
+        <a class="header-all-tools" href="../#tools"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" data-wiz-nav-icon="windows-tools" aria-hidden="true" focusable="false" style="flex:none;margin-inline-end:.375rem;vertical-align:middle" viewBox="0 0 32 32"><path d="M10 10V7Q10 5 12 5H20Q22 5 22 7V10" fill="none" stroke="#839DBD" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="2" y="9" width="28" height="19" rx="4" fill="#D63F56"/><rect x="2" y="9" width="28" height="10" rx="3" fill="#FA645B"/><rect x="7" y="16" width="5" height="6" rx="1.5" fill="#FFE375"/><rect x="20" y="16" width="5" height="6" rx="1.5" fill="#FFE375"/></svg>All tools</a>
+        <a href="../startwiz/#install"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" data-wiz-nav-icon="file-installer" aria-hidden="true" focusable="false" style="flex:none;margin-inline-end:.375rem;vertical-align:middle" viewBox="0 0 32 32"><path fill="#F78943" d="M8 3h12l7 7v16a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Z"/><path fill="#FFF3D6" d="M8 3h12l7 7v14a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Z"/><path fill="#FFE375" d="M20 3l7 7h-5a2 2 0 0 1-2-2Z"/><path fill="#FFE375" d="m7.4 19 8.6-4 8.6 4-8.6 4Z"/><path fill="#F78943" d="m7.4 19 8.6 4v6l-8.6-4Zm8.6 4 8.6-4v6l-8.6 4Z"/><polygon points="16,23 24.6,19 24.6,25 16,29" fill="#FA645B"/><path d="M16 10v9m-3-3 3 3 3-3" fill="none" stroke="#213960" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Install</a>
+        <a class="header-tasks" href="../#tasks"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" data-wiz-nav-icon="to-do" aria-hidden="true" focusable="false" style="flex:none;margin-inline-end:.375rem;vertical-align:middle" viewBox="0 0 32 32"><rect x="6" y="4" width="22" height="25" rx="4" fill="#16ACAB"/><rect x="6" y="4" width="19" height="23" rx="4" fill="#D7F2FF"/><rect x="11" y="2" width="9" height="5" rx="1.7" fill="#107676"/><path d="m10.5 15 2.5 2.5 4.2-5m-6.7 10 2.5 2.5 4.2-5" fill="none" stroke="#16ACAB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22" cy="11" r="2.2" fill="#F78943"/></svg>Common tasks</a>
+        <button class="search-launch" type="button" data-search-open hidden><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" data-wiz-nav-icon="search" aria-hidden="true" focusable="false" style="flex:none;margin-inline-end:.375rem;vertical-align:middle" viewBox="0 0 32 32"><path d="M21 21L28 28" fill="none" stroke="#427AED" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13.5" cy="13.5" r="11.5" fill="#427AED"/><circle cx="13.5" cy="13.5" r="8" fill="#D7F2FF"/><path d="M9 14Q9 9 14 9" fill="none" stroke="#73C6FF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Search <kbd aria-hidden="true">/</kbd></button>
+      </div>
+    </nav>
+  </header>
+  <div class="frame guide-layout">
+  <nav class="tool-sidebar" aria-label="Tool guides">
+    <a class="all-guides" href="../#tools"><span aria-hidden="true">←</span> All tools</a>
+    <ul><li style="--tool: #78e7bb"><a href="../spacewiz/"><span class="tool-dot" aria-hidden="true"></span>SpaceWiz</a></li><li style="--tool: #6fe2bd"><a href="../searchwiz/"><span class="tool-dot" aria-hidden="true"></span>SearchWiz</a></li><li style="--tool: #ffc46b"><a href="../copywiz/"><span class="tool-dot" aria-hidden="true"></span>CopyWiz</a></li><li style="--tool: #57dcca"><a href="../zipwiz/"><span class="tool-dot" aria-hidden="true"></span>ZipWiz</a></li><li style="--tool: #ffa97e"><a href="../grepwiz/"><span class="tool-dot" aria-hidden="true"></span>GrepWiz</a></li><li style="--tool: #f7d56f"><a href="../hashwiz/"><span class="tool-dot" aria-hidden="true"></span>HashWiz</a></li><li style="--tool: #f79a9a"><a href="../watchwiz/"><span class="tool-dot" aria-hidden="true"></span>WatchWiz</a></li><li style="--tool: #9bdc91"><a href="../benchwiz/"><span class="tool-dot" aria-hidden="true"></span>BenchWiz</a></li><li style="--tool: #82c9ff"><a href="../taskwiz/"><span class="tool-dot" aria-hidden="true"></span>TaskWiz</a></li><li style="--tool: #6ed3f0"><a href="../diskwiz/"><span class="tool-dot" aria-hidden="true"></span>DiskWiz</a></li><li style="--tool: #73e3ec"><a href="../apiwiz/"><span class="tool-dot" aria-hidden="true"></span>ApiWiz</a></li><li style="--tool: #8ab8ff"><a href="../mcpwiz/"><span class="tool-dot" aria-hidden="true"></span>McpWiz</a></li><li style="--tool: #82c9ff"><a href="../shellwiz/"><span class="tool-dot" aria-hidden="true"></span>ShellWiz</a></li><li style="--tool: #78e7bb"><a href="../filewiz/"><span class="tool-dot" aria-hidden="true"></span>FileWiz</a></li><li style="--tool: #f7d56f"><a href="../keywiz/"><span class="tool-dot" aria-hidden="true"></span>KeyWiz</a></li><li style="--tool: #a6eee4"><a href="../designwiz/"><span class="tool-dot" aria-hidden="true"></span>DesignWiz</a></li><li style="--tool: #82c9ff"><a href="../storewiz/"><span class="tool-dot" aria-hidden="true"></span>StoreWiz</a></li><li style="--tool: #57dcca"><a href="../sortwiz/"><span class="tool-dot" aria-hidden="true"></span>SortWiz</a></li><li style="--tool: #ffa97e"><a href="../bootwiz/" aria-current="page"><span class="tool-dot" aria-hidden="true"></span>BootWiz</a></li><li style="--tool: #6be4bd"><a href="../exewiz/"><span class="tool-dot" aria-hidden="true"></span>ExeWiz</a></li><li style="--tool: #f7d56f"><a href="../startwiz/"><span class="tool-dot" aria-hidden="true"></span>StartWiz</a></li><li style="--tool: #82c9ff"><a href="../corewiz/"><span class="tool-dot" aria-hidden="true"></span>CoreWiz</a></li><li style="--tool: #82c9ff"><a href="../docwiz/"><span class="tool-dot" aria-hidden="true"></span>DocWiz</a></li></ul>
+  </nav>
+  <main id="main" tabindex="-1" class="guide">
+    <p class="breadcrumb"><a href="../#tools">All tools</a><span aria-hidden="true">/</span>BootWiz</p>
+    <div class="guide-heading">
+      <p class="product-line"><span class="product-mark" aria-hidden="true"><img class="tool-mark" src="../assets/bootwiz.svg?v=0.2.2" width="48" height="48" alt=""></span>BootWiz</p>
+      <h1>Write an image to a USB stick</h1>
+      <p class="lede">Write Linux, Windows and Raspberry Pi images to USB sticks and memory cards, and check what was written.</p>
+      <div class="actions">
+        <a class="primary" href="#install">Install</a>
+        <a class="quiet-action" href="#quick-start">Quick start</a>
+        <a class="quiet-action" href="https://batchrouter.github.io/BootWiz/">Product website <span aria-hidden="true">↗</span></a>
+        <a class="quiet-action" href="https://github.com/BatchRouter/BootWiz">Source <span aria-hidden="true">↗</span></a>
+        <span class="release-label">v0.1.0</span>
+      </div>
+    </div>
+    <nav class="mobile-sections" aria-label="On this page">
+      <p>On this page</p>
+      <ul><li><a href="#install">Install</a></li><li><a href="#quick-start">Quick start</a></li><li><a href="#recipes">Recipes</a></li><li><a href="#reference">Reference</a></li><li><a href="#troubleshooting">Troubleshooting</a></li></ul>
+    </nav>
+    <div class="doc-content"><h2 id="install">Install <a class="permalink" href="#install" aria-label="Link to Install">#</a></h2>
+<p>BootWiz runs on Windows, macOS 11 or later and Linux with glibc 2.35 or later, on x64 and ARM64 computers. The install commands need no administrator rights. They get the newest version, compare it with the SHA-256 list of its release and add BootWiz to your menu.</p>
+<p>On macOS and Linux, in a terminal:</p>
+<div data-install-command data-wiz-product="bootwiz" data-wiz-os="cross-platform" data-wiz-method="script">
+<pre><code class="language-sh">curl -fsSL https://github.com/BatchRouter/BootWiz/releases/latest/download/install.sh | sh
+</code></pre>
+</div>
+<p>On Windows, in PowerShell:</p>
+<div data-install-command data-wiz-product="bootwiz" data-wiz-os="windows" data-wiz-method="script">
+<pre><code class="language-powershell">irm https://github.com/BatchRouter/BootWiz/releases/latest/download/install.ps1 | iex
+</code></pre>
+</div>
+<p><a href="https://github.com/BatchRouter/BootWiz/releases/tag/v0.1.0">Release v0.1.0</a> · <a href="https://github.com/BatchRouter/BootWiz/releases/download/v0.1.0/SHA256SUMS">SHA-256 manifest</a></p>
+<table><thead><tr><th>Platform</th><th>Downloads</th></tr></thead><tbody>
+<tr><td>Windows x64</td><td><a href="https://github.com/BatchRouter/BootWiz/releases/download/v0.1.0/bootwiz-windows-x64-setup.exe">Setup</a> · <a href="https://github.com/BatchRouter/BootWiz/releases/download/v0.1.0/bootwiz-windows-x64.zip">ZIP</a></td></tr>
+<tr><td>Windows ARM64</td><td><a href="https://github.com/BatchRouter/BootWiz/releases/download/v0.1.0/bootwiz-windows-arm64-setup.exe">Setup</a> · <a href="https://github.com/BatchRouter/BootWiz/releases/download/v0.1.0/bootwiz-windows-arm64.zip">ZIP</a></td></tr>
+<tr><td>macOS</td><td><a href="https://github.com/BatchRouter/BootWiz/releases/download/v0.1.0/bootwiz-macos-universal.dmg">DMG</a> · <a href="https://github.com/BatchRouter/BootWiz/releases/download/v0.1.0/bootwiz-macos-apple-silicon.tar.gz">Apple Silicon archive</a> · <a href="https://github.com/BatchRouter/BootWiz/releases/download/v0.1.0/bootwiz-macos-intel.tar.gz">Intel archive</a></td></tr>
+<tr><td>Linux x64</td><td><a href="https://github.com/BatchRouter/BootWiz/releases/download/v0.1.0/bootwiz-linux-x64.deb">DEB</a> · <a href="https://github.com/BatchRouter/BootWiz/releases/download/v0.1.0/bootwiz-linux-x64.rpm">RPM</a> · <a href="https://github.com/BatchRouter/BootWiz/releases/download/v0.1.0/bootwiz-linux-x64.AppImage">AppImage</a> · <a href="https://github.com/BatchRouter/BootWiz/releases/download/v0.1.0/bootwiz-linux-x64.tar.gz">Archive</a></td></tr>
+<tr><td>Linux ARM64</td><td><a href="https://github.com/BatchRouter/BootWiz/releases/download/v0.1.0/bootwiz-linux-arm64.deb">DEB</a> · <a href="https://github.com/BatchRouter/BootWiz/releases/download/v0.1.0/bootwiz-linux-arm64.rpm">RPM</a> · <a href="https://github.com/BatchRouter/BootWiz/releases/download/v0.1.0/bootwiz-linux-arm64.AppImage">AppImage</a> · <a href="https://github.com/BatchRouter/BootWiz/releases/download/v0.1.0/bootwiz-linux-arm64.tar.gz">Archive</a></td></tr>
+</tbody></table>
+<h3 id="verify-download">Verify a download <a class="permalink" href="#verify-download" aria-label="Link to Verify a download">#</a></h3>
+<p>Run the line for your OS in the download folder, using the filename you actually downloaded. Compare the full result with the entry for that filename in the manifest. Re-download any file whose checksum differs.</p>
+<p><strong>Windows (PowerShell)</strong></p>
+<pre><code class="language-powershell">Get-FileHash -Algorithm SHA256 .\bootwiz-windows-x64-setup.exe
+</code></pre>
+<p><strong>macOS</strong></p>
+<pre><code class="language-sh">shasum -a 256 ./bootwiz-macos-universal.dmg
+</code></pre>
+<p><strong>Linux</strong></p>
+<pre><code class="language-sh">sha256sum ./bootwiz-linux-x64.deb
+</code></pre>
+<p>The files are not signed by Microsoft or Apple, so your system can warn about one that you downloaded with a browser. On Linux you also need OpenGL and UDisks2, which most desktops have.</p>
+<h2 id="quick-start">Quick start <a class="permalink" href="#quick-start" aria-label="Link to Quick start">#</a></h2>
+<ol>
+<li>Drop an image on the window, or choose one.</li>
+<li>Choose the stick. BootWiz never chooses one for you.</li>
+<li>Choose <strong>Write</strong> and agree in the window that says what will be erased.</li>
+<li>Give your password if the system asks. When it says that the stick is ready, pull it out.</li>
+</ol>
+<p><strong>Everything on the stick is erased.</strong> Copy what you want to keep first.</p>
+<h2 id="recipes">Recipes <a class="permalink" href="#recipes" aria-label="Link to Recipes">#</a></h2>
+<h3 id="windows">Make a Windows stick <a class="permalink" href="#windows" aria-label="Link to Make a Windows stick">#</a></h3>
+<p>Download the Windows 10 or 11 image (<code>.iso</code>) from Microsoft and choose it. This works on Linux and macOS too, and needs no other program. The stick starts computers with UEFI.</p>
+<p>Under <strong>Windows setup</strong> you can choose to</p>
+<ul>
+<li>allow computers without TPM 2.0, Secure Boot or 4 GB of memory</li>
+<li>make an account without Microsoft</li>
+<li>say no to the privacy questions</li>
+<li>keep Windows from encrypting the disk by itself</li>
+<li>use the language and keyboard of this computer.</li>
+</ul>
+<p>BootWiz writes these answers in a file called <code>autounattend.xml</code> on the stick. All are off until you turn them on. Microsoft does not support Windows 11 on computers that miss its requirements, and such a computer may not get all updates.</p>
+<h3 id="checksum">Check a download <a class="permalink" href="#checksum" aria-label="Link to Check a download">#</a></h3>
+<p>Put the checksum file from the download page, such as <code>SHA256SUMS</code>, next to the image. BootWiz uses it by itself. You can also paste a checksum under <strong>More options</strong>. To check a file without writing it, use <a href="../hashwiz/">HashWiz</a>.</p>
+<h3 id="several">Write several sticks <a class="permalink" href="#several" aria-label="Link to Write several sticks">#</a></h3>
+<p>Choose more than one stick to write the same image to all of them at once. This does not work for Windows images yet.</p>
+<h3 id="save">Save a stick to a file <a class="permalink" href="#save" aria-label="Link to Save a stick to a file">#</a></h3>
+<p>Open <strong>Save</strong>, choose the stick and a name that ends with <code>.img</code> or <code>.img.gz</code>. The stick is not changed. Write the file to another stick later to get the same one again.</p>
+<h3 id="test">Find a fake stick <a class="permalink" href="#test" aria-label="Link to Find a fake stick">#</a></h3>
+<p>Open <strong>Test</strong> and choose the stick. The quick test takes a few minutes, and the test of every part can take hours. Both find sticks that say they are larger than they are. The stick is empty afterwards.</p>
+<h3 id="empty">Use a stick for files again <a class="permalink" href="#empty" aria-label="Link to Use a stick for files again">#</a></h3>
+<p>Open <strong>Empty</strong>, choose exFAT for all computers and large files, or FAT32 for old devices, and give the stick a name.</p>
+<h2 id="reference">Reference <a class="permalink" href="#reference" aria-label="Link to Reference">#</a></h2>
+<table><thead><tr><th>Image</th><th>What happens</th></tr></thead><tbody>
+<tr><td>Linux, Raspberry Pi, and copies of whole disks (<code>.iso</code>, <code>.img</code>, <code>.raw</code>, <code>.wic</code>)</td><td>It is written as it is</td></tr>
+<tr><td>Windows 10 and 11 from Microsoft (<code>.iso</code>)</td><td>Its files go on a stick that starts on computers with UEFI</td></tr>
+<tr><td>The same, packed as <code>.gz</code>, <code>.xz</code>, <code>.zst</code>, <code>.bz2</code> or <code>.zip</code></td><td>It is unpacked while it is written</td></tr>
+</tbody></table>
+<h3 id="safety">What protects your disks <a class="permalink" href="#safety" aria-label="Link to What protects your disks">#</a></h3>
+<ul>
+<li>Disks that the system runs from are not in the list. Disks over 256 GB are hidden until you ask for them, because they are often backups.</li>
+<li>If you swap a stick while the window is open, your choice is cleared.</li>
+<li>BootWiz reads everything back after writing and compares it with the image.</li>
+</ul>
+<p><a href="https://github.com/BatchRouter/BootWiz/releases/tag/v0.1.0">BootWiz source and release notes</a></p>
+<h2 id="troubleshooting">Troubleshooting <a class="permalink" href="#troubleshooting" aria-label="Link to Troubleshooting">#</a></h2>
+<ul>
+<li><strong>The computer does not start from the stick.</strong> Open its boot menu while it starts, often with <strong>F12</strong>, <strong>F9</strong> or <strong>Esc</strong>, and choose the stick. A Windows stick needs a computer with UEFI. Computers with only an old BIOS, mostly from before 2012, do not start from it.</li>
+<li><strong>The stick is not in the list.</strong> Plug it in again. If it is larger than 256 GB, turn on <strong>Show large disks too</strong>.</li>
+<li><strong>A Linux stick does not keep my files.</strong> Room for saved files on a Linux stick is not there yet.</li>
+<li><strong>The checksum is different.</strong> The download is damaged or somebody changed it. Download it again from the page of its maker.</li>
+</ul>
+</div>
+  </main>
+  <nav class="section-sidebar" aria-label="On this page">
+    <p>On this page</p>
+    <ul><li><a href="#install">Install</a></li><li><a href="#quick-start">Quick start</a></li><li><a href="#recipes">Recipes</a></li><li><a href="#reference">Reference</a></li><li><a href="#troubleshooting">Troubleshooting</a></li></ul>
+  </nav>
+</div>
+
+  <footer class="wiz-chrome wiz-footer" data-wiz-product="docwiz">
+    <div class="wiz-frame wiz-footer-inner">
+      <div class="wiz-footer-identity">
+        <a class="wiz-footer-home" href="../">DocWiz</a>
+        <p>Made by <a href="https://batchrouter.com">BatchRouter</a></p>
+      </div>
+      <div class="wiz-footer-nav">
+        <nav aria-label="Wiz projects">
+          <ul class="wiz-footer-list" role="list"><li><a href="../spacewiz/">SpaceWiz</a></li><li><a href="../searchwiz/">SearchWiz</a></li><li><a href="../copywiz/">CopyWiz</a></li><li><a href="../zipwiz/">ZipWiz</a></li><li><a href="../grepwiz/">GrepWiz</a></li><li><a href="../hashwiz/">HashWiz</a></li><li><a href="../watchwiz/">WatchWiz</a></li><li><a href="../benchwiz/">BenchWiz</a></li><li><a href="../taskwiz/">TaskWiz</a></li><li><a href="../diskwiz/">DiskWiz</a></li><li><a href="../apiwiz/">ApiWiz</a></li><li><a href="../mcpwiz/">McpWiz</a></li><li><a href="../shellwiz/">ShellWiz</a></li><li><a href="../filewiz/">FileWiz</a></li><li><a href="../keywiz/">KeyWiz</a></li><li><a href="../designwiz/">DesignWiz</a></li><li><a href="../storewiz/">StoreWiz</a></li><li><a href="../sortwiz/">SortWiz</a></li><li><a href="../bootwiz/">BootWiz</a></li><li><a href="../exewiz/">ExeWiz</a></li><li><a href="../startwiz/">StartWiz</a></li><li><a href="../corewiz/">CoreWiz</a></li><li><a href="../docwiz/">DocWiz</a></li></ul>
+        </nav>
+        <nav class="wiz-project-links" aria-label="Site links">
+          <ul class="wiz-footer-list" role="list">
+            <li><a href="https://github.com/BatchRouter/BootWiz">Source</a></li>
+            <li><a href="https://github.com/BatchRouter/BootWiz/issues">Report an issue</a></li>
+            <li><a href="https://github.com/BatchRouter/BootWiz/blob/main/LICENSE">License</a></li>
+            <li><a href="../privacy/">Privacy notice</a></li>
+            <li><a href="../sitemap.xml">Sitemap</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </footer>
+  <dialog class="search-dialog" aria-label="Search the documentation">
+    <label for="doc-search">Search guides</label>
+    <div class="search-entry">
+      <input id="doc-search" type="search" autocomplete="off" placeholder="Try ‘SHA-256’ or ‘archive’" aria-describedby="search-keys" autofocus>
+      <button class="search-close" type="button">Close</button>
+    </div>
+    <p id="search-summary" role="status"></p>
+    <ol class="search-results"></ol>
+    <p id="search-keys"><kbd>↑</kbd> <kbd>↓</kbd> Navigate <kbd>Enter</kbd> Open <kbd>Esc</kbd> Close</p>
+  </dialog>
+</body>
+</html>
