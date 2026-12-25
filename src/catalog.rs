@@ -139,7 +139,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Copy and verify files",
         summary: "Move a working copy across drives or filesystems with content verification and a transfer report.",
         command: "cwz",
-        release: "v0.5.5",
+        release: "v0.5.6",
     },
     Tool {
         slug: "zipwiz",
@@ -148,7 +148,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Create and check archives",
         summary: "Browse members, compress files, test integrity and extract what you need from an archive.",
         command: "zwz",
-        release: "v0.3.11",
+        release: "v0.3.12",
     },
     Tool {
         slug: "grepwiz",

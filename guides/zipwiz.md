@@ -8,7 +8,7 @@
 
 **Linux.** Use `sudo apt install ./zipwiz-linux-x64.deb` or `sudo dnf install ./zipwiz-linux-x64.rpm`, substituting the ARM64 filename as needed. The standalone CLI archives contain `zwz` and the notices.
 
-On macOS and Linux, the verified [user installer](https://github.com/BatchRouter/ZipWiz/releases/download/v0.3.11/install.sh) supports `sh ./install.sh --version v0.3.11` or `sh ./install.sh --cli --version v0.3.11`. See the [complete platform requirements](https://github.com/BatchRouter/ZipWiz/blob/main/docs/install.md).
+On macOS and Linux, the verified [user installer](https://github.com/BatchRouter/ZipWiz/releases/download/v0.3.12/install.sh) supports `sh ./install.sh --version v0.3.12` or `sh ./install.sh --cli --version v0.3.12`. See the [complete platform requirements](https://github.com/BatchRouter/ZipWiz/blob/main/docs/install.md).
 
 {{packages}}
 
