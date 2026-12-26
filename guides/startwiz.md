@@ -89,7 +89,7 @@ cwz --help
 These examples use pinned SearchWiz filenames. Compare the output for your OS with the [SearchWiz v0.4.8 manifest](https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.8/SHA256SUMS). On Windows, use `Get-FileHash -Algorithm SHA256 .\searchwiz-windows-x64-setup.exe`.
 
 ```sh
-# Apple Silicon Mac
+# Apple silicon Mac
 shasum -a 256 ./searchwiz-macos-apple-silicon.dmg
 # Linux x64
 sha256sum ./searchwiz-linux-x64.deb

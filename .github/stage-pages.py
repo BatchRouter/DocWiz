@@ -27,7 +27,11 @@ def stage_pages(destination: Path) -> None:
         if html.count("</head>") != 1 or any(asset in html for asset in ASSETS):
             raise ValueError(f"Expected an untagged HTML head in {relative.as_posix()}.")
 
-        assets = "../" * len(relative.parent.parts) + "assets/"
+        # The missing page is shown at any depth, so its paths start at the site.
+        if relative.as_posix() == "404.html":
+            assets = "/DocWiz/assets/"
+        else:
+            assets = "../" * len(relative.parent.parts) + "assets/"
         tags = (
             f'  <link rel="stylesheet" href="{assets}wiz-analytics.css">\n'
             f'  <script src="{assets}wiz-analytics.js" data-measurement-id='

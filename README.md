@@ -85,6 +85,8 @@ cargo fmt --all -- --check
 cargo clippy --locked --all-targets -- -D warnings
 ```
 
+The footer lists the Wiz projects from `templates/projects.json`, and `site/assets/wiz-shell.css` holds the shared header, footer and sizes. Both are copies from [DesignWiz](https://github.com/BatchRouter/DesignWiz/tree/main/website).
+
 Keep the explicit `{#anchor}` on each heading to preserve inbound links. Release tables and status labels live in [the Rust catalog](src/). Commit the resulting `site/` output alongside any source change. Select **GitHub Actions** as the Pages source. The workflow serves `site/` with relative links under `/DocWiz/`.
 
 The same workflow packages `docwiz-v<version>.zip`, the offline viewer `DocWiz-Setup.ewz` and `SHA256SUMS` for publication when a tag matching the Cargo version points to a verified commit on `main`. After the linked release assets are public, run the workflow on `main` to deploy the site.

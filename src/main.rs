@@ -3,7 +3,7 @@ mod packages;
 
 use catalog::{TASKS, TOOLS, Tool};
 use pulldown_cmark::{CowStr, Event, HeadingLevel, Options, Parser, Tag, TagEnd, html};
-use serde_json::json;
+use serde_json::{Value, json};
 use std::collections::BTreeSet;
 use std::error::Error;
 use std::fmt::Write as _;
@@ -17,6 +17,20 @@ const DESCRIPTION: &str = "Find files, monitor processes, check disk space, veri
 const PRIVACY_TITLE: &str = "Wiz website privacy and analytics | DocWiz";
 const PRIVACY_DESCRIPTION: &str = "Learn which Wiz websites offer optional Google Analytics, what it measures and how to withdraw your consent.";
 
+/// The footer lists the projects in DesignWiz's order. templates/projects.json
+/// is a copy of its website/projects.json.
+fn footer_projects() -> Result<String, serde_json::Error> {
+    let projects: Vec<Value> = serde_json::from_str(include_str!("../templates/projects.json"))?;
+    Ok(projects
+        .iter()
+        .filter(|project| project["live"] != false)
+        .filter_map(|project| project["name"].as_str())
+        .map(|name| {
+            format!(r#"<li><a href="https://batchrouter.github.io/{name}/">{name}</a></li>"#)
+        })
+        .collect())
+}
+
 fn main() -> Result<(), Box<dyn Error>> {
     let check = match std::env::args().skip(1).collect::<Vec<_>>().as_slice() {
         [] => false,
@@ -27,15 +41,7 @@ fn main() -> Result<(), Box<dyn Error>> {
         check,
         stale: Vec::new(),
     };
-    let footer = TOOLS
-        .iter()
-        .map(|tool| {
-            format!(
-                r#"<li><a href="$root{}/">{}</a></li>"#,
-                tool.slug, tool.name
-            )
-        })
-        .collect::<String>();
+    let footer = footer_projects()?;
     let tasks = TASKS
         .iter()
         .map(|(slug, anchor, title)| {
@@ -155,7 +161,7 @@ fn main() -> Result<(), Box<dyn Error>> {
                 ("heading", &escape(tool.title)),
                 ("summary", &escape(tool.summary)),
                 ("status", &tool.status()),
-                ("website", &tool.website()),
+                ("website_link", &website_link(tool)),
                 ("tool_source", &tool.source()),
                 ("side_tools", &nav),
                 ("sections", &sections),
@@ -192,6 +198,23 @@ fn main() -> Result<(), Box<dyn Error>> {
         writeln!(sitemap, "  <url><loc>{BASE}{}/</loc></url>", tool.slug)?;
     }
     sitemap.push_str("</urlset>\n");
+    // Served at whatever address was asked for, so it cannot use relative
+    // links, and it must not claim to be the canonical page of one.
+    let missing = page(
+        "404.html",
+        None,
+        "Page not found | DocWiz",
+        "There is no page at this address in the Wiz manuals.",
+        include_str!("../templates/404.html"),
+        &footer,
+    );
+    output.write(
+        "404.html",
+        &missing.replace(
+            &format!(r#"<link rel="canonical" href="{BASE}404.html">"#),
+            r#"<meta name="robots" content="noindex">"#,
+        ),
+    )?;
     output.write("sitemap.xml", &sitemap)?;
     output.write("robots.txt", &format!("Sitemap: {BASE}sitemap.xml\n"))?;
     output.write(
@@ -324,7 +347,11 @@ fn page(
     body: &str,
     footer: &str,
 ) -> String {
-    let root = if route.is_empty() { "./" } else { "../" };
+    let root = match route {
+        "" => "./",
+        "404.html" => "/DocWiz/",
+        _ => "../",
+    };
     let canonical = format!("{BASE}{route}");
     let source = tool.map_or_else(|| SOURCE.to_owned(), Tool::source);
     let schema = tool.map_or_else(
@@ -363,6 +390,10 @@ fn page(
             ("accent", tool.map_or("#82c9ff", |item| item.color)),
             ("source", &source),
             ("body", body),
+            (
+                "docs_current",
+                if route.is_empty() { "page" } else { "true" },
+            ),
             ("tools", footer),
             ("asset_version", ASSET_VERSION),
             (
@@ -371,7 +402,7 @@ fn page(
                     ""
                 } else {
                     concat!(
-                        r##"        <button class="search-launch" type="button" data-search-open hidden><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" data-wiz-nav-icon="search" aria-hidden="true" focusable="false" style="flex:none;margin-inline-end:.375rem;vertical-align:middle" viewBox="0 0 32 32"><path d="M21 21L28 28" fill="none" stroke="#427AED" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13.5" cy="13.5" r="11.5" fill="#427AED"/><circle cx="13.5" cy="13.5" r="8" fill="#D7F2FF"/><path d="M9 14Q9 9 14 9" fill="none" stroke="#73C6FF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Search <kbd aria-hidden="true">/</kbd></button>"##,
+                        r#"        <button class="search-launch" type="button" data-search-open hidden>Search <kbd aria-hidden="true">/</kbd></button>"#,
                         "\n"
                     )
                 },
@@ -388,8 +419,22 @@ fn card(tool: &Tool) -> String {
         color = tool.color,
         mark = product_mark(tool, "./"),
         name = tool.name,
-        summary = escape(tool.title),
-        command = tool.command,
+        summary = escape(tool.sentence()),
+        command = if tool.is_public() {
+            tool.command
+        } else {
+            "Not released yet"
+        },
+    )
+}
+
+fn website_link(tool: &Tool) -> String {
+    if !tool.is_public() {
+        return String::new();
+    }
+    format!(
+        r#"<a class="quiet-action" href="{}">Product website <span aria-hidden="true">↗</span></a>"#,
+        tool.website()
     )
 }
 
