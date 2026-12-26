@@ -8,7 +8,7 @@
   const products = [
     "CoreWiz", "StartWiz", "SpaceWiz", "SearchWiz", "CopyWiz", "ZipWiz", "McpWiz",
     "DiskWiz", "ApiWiz", "GrepWiz", "HashWiz", "WatchWiz", "BenchWiz", "TaskWiz", "DocWiz",
-    "DesignWiz", "FileWiz", "KeyWiz", "ShellWiz", "StoreWiz",
+    "DesignWiz", "FileWiz", "KeyWiz", "ShellWiz", "ExeWiz", "StoreWiz",
     "SortWiz", "BootWiz",
   ];
   const productByName = new Map(products.map(name => [name, name.toLowerCase()]));
