@@ -19,6 +19,9 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="DocWiz documentation for the Wiz file tools">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DiskWiz | Inspect disks and stage partitions | DocWiz">
+  <meta name="twitter:description" content="Read inventory and partition geometry, rehearse a change, and write a fresh GPT image to inspect.">
+  <meta name="twitter:image" content="https://batchrouter.github.io/DocWiz/assets/social-card.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","about":{"@type":"SoftwareApplication","name":"DiskWiz"},"description":"Read inventory and partition geometry, rehearse a change, and write a fresh GPT image to inspect.","headline":"DiskWiz: Inspect disks and stage partitions","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"DocWiz","url":"https://batchrouter.github.io/DocWiz/"},"mainEntityOfPage":"https://batchrouter.github.io/DocWiz/diskwiz/","publisher":{"@type":"Organization","name":"BatchRouter","url":"https://batchrouter.com"},"url":"https://batchrouter.github.io/DocWiz/diskwiz/"}</script>
   <link rel="stylesheet" href="../assets/wiz-shell.css?v=0.2.2">
   <link rel="stylesheet" href="../assets/docwiz.css?v=0.2.2">
@@ -33,10 +36,11 @@
         <span>DocWiz</span>
       </a>
       <div class="wiz-nav-links">
-        <a class="header-all-tools" href="../#tools"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" data-wiz-nav-icon="windows-tools" aria-hidden="true" focusable="false" style="flex:none;margin-inline-end:.375rem;vertical-align:middle" viewBox="0 0 32 32"><path d="M10 10V7Q10 5 12 5H20Q22 5 22 7V10" fill="none" stroke="#839DBD" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="2" y="9" width="28" height="19" rx="4" fill="#D63F56"/><rect x="2" y="9" width="28" height="10" rx="3" fill="#FA645B"/><rect x="7" y="16" width="5" height="6" rx="1.5" fill="#FFE375"/><rect x="20" y="16" width="5" height="6" rx="1.5" fill="#FFE375"/></svg>All tools</a>
-        <a href="../startwiz/#install"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" data-wiz-nav-icon="file-installer" aria-hidden="true" focusable="false" style="flex:none;margin-inline-end:.375rem;vertical-align:middle" viewBox="0 0 32 32"><path fill="#F78943" d="M8 3h12l7 7v16a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Z"/><path fill="#FFF3D6" d="M8 3h12l7 7v14a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Z"/><path fill="#FFE375" d="M20 3l7 7h-5a2 2 0 0 1-2-2Z"/><path fill="#FFE375" d="m7.4 19 8.6-4 8.6 4-8.6 4Z"/><path fill="#F78943" d="m7.4 19 8.6 4v6l-8.6-4Zm8.6 4 8.6-4v6l-8.6 4Z"/><polygon points="16,23 24.6,19 24.6,25 16,29" fill="#FA645B"/><path d="M16 10v9m-3-3 3 3 3-3" fill="none" stroke="#213960" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Install</a>
-        <a class="header-tasks" href="../#tasks"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" data-wiz-nav-icon="to-do" aria-hidden="true" focusable="false" style="flex:none;margin-inline-end:.375rem;vertical-align:middle" viewBox="0 0 32 32"><rect x="6" y="4" width="22" height="25" rx="4" fill="#16ACAB"/><rect x="6" y="4" width="19" height="23" rx="4" fill="#D7F2FF"/><rect x="11" y="2" width="9" height="5" rx="1.7" fill="#107676"/><path d="m10.5 15 2.5 2.5 4.2-5m-6.7 10 2.5 2.5 4.2-5" fill="none" stroke="#16ACAB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22" cy="11" r="2.2" fill="#F78943"/></svg>Common tasks</a>
-        <button class="search-launch" type="button" data-search-open hidden><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" data-wiz-nav-icon="search" aria-hidden="true" focusable="false" style="flex:none;margin-inline-end:.375rem;vertical-align:middle" viewBox="0 0 32 32"><path d="M21 21L28 28" fill="none" stroke="#427AED" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13.5" cy="13.5" r="11.5" fill="#427AED"/><circle cx="13.5" cy="13.5" r="8" fill="#D7F2FF"/><path d="M9 14Q9 9 14 9" fill="none" stroke="#73C6FF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Search <kbd aria-hidden="true">/</kbd></button>
+        <a href="https://batchrouter.github.io/StartWiz/#downloads">Wiz tools</a>
+        <a href="../" aria-current="true">Docs</a>
+        <a href="https://github.com/BatchRouter/DocWiz">GitHub</a>
+        <a class="wiz-action" href="../startwiz/#install">Install</a>
+        <button class="search-launch" type="button" data-search-open hidden>Search <kbd aria-hidden="true">/</kbd></button>
       </div>
     </nav>
   </header>
@@ -95,7 +99,7 @@ export PATH="${XDG_BIN_HOME:-$HOME/.local/bin}:$PATH"
 <tr><td>Every system, with <a href="../exewiz/#install">ExeWiz</a></td><td><a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.2.1/DiskWiz-Setup.ewz">Setup .ewz</a></td></tr>
 <tr><td>Windows x64</td><td><a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.2.1/diskwiz-windows-x64-setup.exe">Setup</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.2.1/diskwiz-0.2.1-x86_64-pc-windows-msvc.zip">ZIP</a></td></tr>
 <tr><td>Windows ARM64</td><td><a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.2.1/diskwiz-windows-arm64-setup.exe">Setup</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.2.1/diskwiz-0.2.1-aarch64-pc-windows-msvc.zip">ZIP</a></td></tr>
-<tr><td>macOS</td><td><a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.2.1/diskwiz-macos-universal.dmg">DMG</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.2.1/diskwiz-macos-universal.pkg">PKG</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.2.1/diskwiz-0.2.1-aarch64-apple-darwin.tar.gz">Apple Silicon archive</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.2.1/diskwiz-0.2.1-x86_64-apple-darwin.tar.gz">Intel archive</a></td></tr>
+<tr><td>macOS</td><td><a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.2.1/diskwiz-macos-universal.dmg">DMG</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.2.1/diskwiz-macos-universal.pkg">PKG</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.2.1/diskwiz-0.2.1-aarch64-apple-darwin.tar.gz">Apple silicon archive</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.2.1/diskwiz-0.2.1-x86_64-apple-darwin.tar.gz">Intel archive</a></td></tr>
 <tr><td>Linux x64</td><td><a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.2.1/diskwiz-linux-x64.deb">DEB</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.2.1/diskwiz-linux-x64.rpm">RPM</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.2.1/diskwiz-linux-x64.AppImage">AppImage</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.2.1/diskwiz-0.2.1-x86_64-unknown-linux-gnu.tar.gz">Archive</a></td></tr>
 <tr><td>Linux ARM64</td><td><a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.2.1/diskwiz-linux-arm64.deb">DEB</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.2.1/diskwiz-linux-arm64.rpm">RPM</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.2.1/diskwiz-linux-arm64.AppImage">AppImage</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.2.1/diskwiz-0.2.1-aarch64-unknown-linux-gnu.tar.gz">Archive</a></td></tr>
 </tbody></table>
@@ -184,19 +188,19 @@ dwz create-image --output demo.img --image-size 33554432 --operations operations
   <footer class="wiz-chrome wiz-footer" data-wiz-product="docwiz">
     <div class="wiz-frame wiz-footer-inner">
       <div class="wiz-footer-identity">
-        <a class="wiz-footer-home" href="../">DocWiz</a>
+        <a class="wiz-footer-home" href="https://batchrouter.github.io/StartWiz/#downloads">Wiz tools</a>
         <p>Made by <a href="https://batchrouter.com">BatchRouter</a></p>
       </div>
       <div class="wiz-footer-nav">
         <nav aria-label="Wiz projects">
-          <ul class="wiz-footer-list" role="list"><li><a href="../spacewiz/">SpaceWiz</a></li><li><a href="../searchwiz/">SearchWiz</a></li><li><a href="../copywiz/">CopyWiz</a></li><li><a href="../zipwiz/">ZipWiz</a></li><li><a href="../grepwiz/">GrepWiz</a></li><li><a href="../hashwiz/">HashWiz</a></li><li><a href="../watchwiz/">WatchWiz</a></li><li><a href="../benchwiz/">BenchWiz</a></li><li><a href="../taskwiz/">TaskWiz</a></li><li><a href="../diskwiz/">DiskWiz</a></li><li><a href="../apiwiz/">ApiWiz</a></li><li><a href="../mcpwiz/">McpWiz</a></li><li><a href="../shellwiz/">ShellWiz</a></li><li><a href="../filewiz/">FileWiz</a></li><li><a href="../keywiz/">KeyWiz</a></li><li><a href="../designwiz/">DesignWiz</a></li><li><a href="../storewiz/">StoreWiz</a></li><li><a href="../sortwiz/">SortWiz</a></li><li><a href="../bootwiz/">BootWiz</a></li><li><a href="../exewiz/">ExeWiz</a></li><li><a href="../startwiz/">StartWiz</a></li><li><a href="../corewiz/">CoreWiz</a></li><li><a href="../docwiz/">DocWiz</a></li></ul>
+          <ul class="wiz-footer-list" role="list"><li><a href="https://batchrouter.github.io/StartWiz/">StartWiz</a></li><li><a href="https://batchrouter.github.io/SpaceWiz/">SpaceWiz</a></li><li><a href="https://batchrouter.github.io/SearchWiz/">SearchWiz</a></li><li><a href="https://batchrouter.github.io/CopyWiz/">CopyWiz</a></li><li><a href="https://batchrouter.github.io/ZipWiz/">ZipWiz</a></li><li><a href="https://batchrouter.github.io/McpWiz/">McpWiz</a></li><li><a href="https://batchrouter.github.io/CoreWiz/">CoreWiz</a></li><li><a href="https://batchrouter.github.io/DiskWiz/">DiskWiz</a></li><li><a href="https://batchrouter.github.io/ApiWiz/">ApiWiz</a></li><li><a href="https://batchrouter.github.io/GrepWiz/">GrepWiz</a></li><li><a href="https://batchrouter.github.io/HashWiz/">HashWiz</a></li><li><a href="https://batchrouter.github.io/WatchWiz/">WatchWiz</a></li><li><a href="https://batchrouter.github.io/BenchWiz/">BenchWiz</a></li><li><a href="https://batchrouter.github.io/TaskWiz/">TaskWiz</a></li><li><a href="https://batchrouter.github.io/DocWiz/">DocWiz</a></li><li><a href="https://batchrouter.github.io/ShellWiz/">ShellWiz</a></li><li><a href="https://batchrouter.github.io/FileWiz/">FileWiz</a></li><li><a href="https://batchrouter.github.io/KeyWiz/">KeyWiz</a></li><li><a href="https://batchrouter.github.io/ExeWiz/">ExeWiz</a></li><li><a href="https://batchrouter.github.io/StoreWiz/">StoreWiz</a></li><li><a href="https://batchrouter.github.io/SortWiz/">SortWiz</a></li><li><a href="https://batchrouter.github.io/DesignWiz/">DesignWiz</a></li></ul>
         </nav>
-        <nav class="wiz-project-links" aria-label="Site links">
+        <nav class="wiz-project-links" aria-label="Project links">
           <ul class="wiz-footer-list" role="list">
             <li><a href="https://github.com/BatchRouter/DiskWiz">Source</a></li>
             <li><a href="https://github.com/BatchRouter/DiskWiz/issues">Report an issue</a></li>
             <li><a href="https://github.com/BatchRouter/DiskWiz/blob/main/LICENSE">License</a></li>
-            <li><a href="../privacy/">Privacy notice</a></li>
+            <li><a href="../privacy/">Privacy</a></li>
             <li><a href="../sitemap.xml">Sitemap</a></li>
           </ul>
         </nav>

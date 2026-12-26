@@ -32,7 +32,7 @@ fn built_files(name: &str, archive: impl Fn(&str, &str) -> String) -> Files {
                 ("DMG", file("macos-universal.dmg")),
                 ("PKG", file("macos-universal.pkg")),
                 tar(
-                    "Apple Silicon archive",
+                    "Apple silicon archive",
                     "macos-apple-silicon",
                     "aarch64-apple-darwin",
                 ),
@@ -78,7 +78,7 @@ fn zipwiz_files() -> Files {
             "Windows x64" => &[("CLI ZIP", "windows-x64-cli.zip")],
             "Windows ARM64" => &[("CLI ZIP", "windows-arm64-cli.zip")],
             "macOS" => &[
-                ("Apple Silicon CLI", "macos-apple-silicon-cli.tar.gz"),
+                ("Apple silicon CLI", "macos-apple-silicon-cli.tar.gz"),
                 ("Intel CLI", "macos-intel-cli.tar.gz"),
             ],
             "Linux x64" => &[("CLI archive", "linux-x64-cli.tar.gz")],
@@ -122,6 +122,12 @@ Verify the setup file against the checksums, then open it in [ExeWiz](../exewiz/
 }
 
 pub fn released(tool: &Tool) -> String {
+    if !tool.is_public() {
+        return format!(
+            "{} has no public release yet, so there is nothing to download.\n",
+            tool.name
+        );
+    }
     let version = tool.release.trim_start_matches('v');
     let files = match tool.slug {
         "spacewiz" => built_files(tool.name, |_, target| format!("spacewiz-{target}")),
