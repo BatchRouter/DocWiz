@@ -8,17 +8,17 @@ cd CoreWiz
 node scripts/bootstrap.mjs
 ```
 
-CoreWiz holds the shared Rust crates. Bootstrap clones tools into `projects/`, each with its own Git history. For the crates, download the source packages from [v0.3.0](https://github.com/BatchRouter/CoreWiz/releases/tag/v0.3.0) and compare the results with [SHA256SUMS](https://github.com/BatchRouter/CoreWiz/releases/download/v0.3.0/SHA256SUMS).
+CoreWiz holds the shared Rust crates. Bootstrap clones tools into `projects/`, each with its own Git history. For the crates, download the source packages from [v0.4.0](https://github.com/BatchRouter/CoreWiz/releases/tag/v0.4.0) and compare the results with [SHA256SUMS](https://github.com/BatchRouter/CoreWiz/releases/download/v0.4.0/SHA256SUMS).
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\wiz-ui-0.3.0.crate
+Get-FileHash -Algorithm SHA256 .\wiz-ui-0.4.0.crate
 ```
 
 ```sh
 # macOS
-shasum -a 256 ./wiz-ui-0.3.0.crate
+shasum -a 256 ./wiz-ui-0.4.0.crate
 # Linux
-sha256sum ./wiz-ui-0.3.0.crate
+sha256sum ./wiz-ui-0.4.0.crate
 ```
 
 ## Quick start {#quick-start}

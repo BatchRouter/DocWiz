@@ -1,6 +1,6 @@
 ## Where this notice applies {#scope}
 
-This notice covers optional website analytics on the Wiz directory and participating project sites at `batchrouter.github.io`. The projects are ApiWiz, BenchWiz, CopyWiz, CoreWiz, DesignWiz, DiskWiz, DocWiz, FileWiz, GrepWiz, HashWiz, KeyWiz, McpWiz, SearchWiz, ShellWiz, SpaceWiz, StartWiz, TaskWiz, WatchWiz and ZipWiz.
+This notice covers optional website analytics on the Wiz directory and participating project sites at `batchrouter.github.io`. The projects are ApiWiz, BenchWiz, BootWiz, CopyWiz, CoreWiz, DesignWiz, DiskWiz, DocWiz, FileWiz, GrepWiz, HashWiz, KeyWiz, McpWiz, SearchWiz, ShellWiz, SortWiz, SpaceWiz, StartWiz, StoreWiz, TaskWiz, WatchWiz and ZipWiz.
 
 The integration measures activity on the listed websites. It collects no usage data from the desktop apps, terminal tools, installers, local MCP servers or offline DocWiz. Other websites and services you visit, including GitHub release pages, have their own privacy practices.
 

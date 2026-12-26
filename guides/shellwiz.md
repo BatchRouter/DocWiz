@@ -17,15 +17,15 @@ From the extracted folder, open the portable shell or run Setup for a per-user i
 ## Quick start {#quick-start}
 
 1. Launch ShellWiz while Explorer is running. Your existing apps stay open.
-2. Tap the **Windows key**, click Start or press **Ctrl+Alt+Space**. Tap the Windows key again to close Wiz Start. Search for an app and press Enter to launch it. Press Ctrl+Enter to pin a result.
-3. Right-click Start or empty space on the taskbar and choose **Personalization**. Choose Tiles, Spark or Wiz, then set the alignment and theme. Wallpaper and desktop widgets apply to the optional separate desktop.
-4. Open Desktop shortcuts using the chevron and choose **Exit ShellWiz** to reveal the regular taskbar.
+2. Tap the **Windows key**, click Start or press **Ctrl+Alt+Space**. Tap the Windows key again to close it. Search for an app, a setting or an open window and press Enter to open it. Type `display`, for example, to go to the display settings or straight to the resolution. Press Ctrl+Enter to pin an app.
+3. Right-click Start or empty space on the taskbar to open **Settings**. Under **Taskbar**, small drawings show each choice: Start at the taskbar or a launcher in the middle of the screen, with or without the Start button, centered or left, and three heights. Set the colors under **Themes**. Wallpaper and desktop widgets apply to the optional separate desktop.
+4. Choose **Exit taskbar** in Settings to bring back the Windows taskbar. It is also in Desktop shortcuts: right-click the arrow next to Network.
 
 ## Recipes {#recipes}
 
 ### Try the taskbar in an ordinary window {#preview-window}
 
-Open PowerShell in the extracted ZIP and run `.\ShellWiz.exe --preview`. Open the Start menu, search for FileWiz and find the Desktop shortcuts chevron. Open **Personalization** to compare the layout styles. Close the window or choose the exit action when finished. On the shared desktop, the normal launch places ShellWiz on your current Windows desktop.
+Open PowerShell in the extracted ZIP and run `.\ShellWiz.exe --preview`. Open the Start menu, search for FileWiz and find the Desktop shortcuts chevron. Open **Settings → Taskbar** to compare the layouts. Close the window or choose the exit action when finished. On the shared desktop, the normal launch places ShellWiz on your current Windows desktop.
 
 ### Switch windows and inspect the tray {#taskbar-controls}
 
@@ -35,21 +35,21 @@ Open the chevron next to Network and choose **Tray apps** for icons exposed by W
 
 ### Give compatible Wiz apps one palette {#theme}
 
-Open **Personalization → Themes** and select a palette. Compatible Wiz apps follow it as they run. Choose **Use each app’s original colors** to restore each product’s default. [Try the web palettes in DesignWiz](../designwiz/#quick-start).
+Open **Settings → Themes** and select a palette. Compatible Wiz apps follow it as they run. Choose **Use each app’s original colors** to restore each product’s default. [Try the web palettes in DesignWiz](../designwiz/#quick-start).
 
 ### Choose the icons ShellWiz displays {#icons}
 
-Open **Personalization → Icons** to switch between Wiz Sunset and Windows defaults. Wiz Sunset is the default and applies to recognized apps, files and folders in Start, taskbar groups, search and Wiz desktop shortcuts. Other apps use their native icons where available. To use an ICO on a Windows shortcut, see [Wiz Sunset icons in DesignWiz](../designwiz/#wiz-sunset).
+Open **Settings → Icons** to switch between Wiz Sunset and Windows defaults. Wiz Sunset is the default and applies to recognized apps, files and folders in Start, taskbar groups, search and Wiz desktop shortcuts. Other apps use their native icons where available. To use an ICO on a Windows shortcut, see [Wiz Sunset icons in DesignWiz](../designwiz/#wiz-sunset).
 
-ShellWiz 0.1.13 matches running taskbar apps by their executable or Windows package identity. It checks Start menu shortcuts using the stored target or app ID. This allows apps such as Steam and packaged ChatGPT to use their matching Wiz Sunset icon when ShellWiz recognizes the installed app.
+ShellWiz 0.1.16 matches running taskbar apps by their executable or Windows package identity. It checks Start menu shortcuts using the stored target or app ID. This allows apps such as Steam and packaged ChatGPT to use their matching Wiz Sunset icon when ShellWiz recognizes the installed app.
 
 ### Open the process monitor from Desktop shortcuts {#taskwiz}
 
 In **ShellWiz Setup**, select the optional **TaskWiz** download. Setup verifies the Windows x64 archive against its GitHub release digest before installing it alongside ShellWiz. Restart ShellWiz and choose **Desktop shortcuts → TaskWiz**. When TaskWiz is unavailable, the shortcut opens Windows Task Manager. [Launch and use TaskWiz](../taskwiz/#quick-start)
 
-### Search personalization settings {#settings-search}
+### Search the settings {#settings-search}
 
-Right-click Start and choose **Personalization**, or press Ctrl+, when ShellWiz has focus. Press Ctrl+F and search for `clock`, `wallpaper` or `shortcut`. Use the arrow keys to navigate matches. **More settings** opens KeyWiz for shortcut editing.
+Right-click Start to open **Settings**, or press Ctrl+, when a ShellWiz window has focus. Press Ctrl+F and search for `clock`, `wallpaper` or `launcher`. Use the arrow keys to move through the matches. To change keyboard shortcuts, open **Shortcuts** and choose **Open KeyWiz**. The search in Start finds the same pages.
 
 
 ### Snap one window {#snap}
@@ -76,6 +76,6 @@ On Windows, start [McpWiz](../mcpwiz/#windows-desktop) with `--allow-desktop` an
 
 ## Troubleshooting {#troubleshooting}
 
-- **The main taskbar is covered.** Open Desktop shortcuts and choose **Exit ShellWiz**. Moving to the primary display’s bottom edge can reveal the bar.
+- **The main taskbar is covered.** Open Desktop shortcuts and choose **Exit taskbar**. Moving to the primary display’s bottom edge can reveal the bar.
 - **An app is missing from Search.** Check its Start menu registration. For file results, first configure a local index in [SearchWiz](../searchwiz/).
 - **Trying an independent desktop.** Save work first and use **Ctrl+Alt+F11** to return to Windows. Keep the existing Explorer sign-in configuration.
