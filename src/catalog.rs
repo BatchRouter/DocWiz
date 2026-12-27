@@ -9,8 +9,52 @@ pub struct Tool {
 }
 
 impl Tool {
+    /// BootWiz has no release or website yet, so its guide links to neither.
+    pub fn is_public(&self) -> bool {
+        self.slug != "bootwiz"
+    }
+
+    /// The one-line description that every Wiz website uses for an app.
+    pub fn sentence(&self) -> &'static str {
+        match self.slug {
+            "spacewiz" => {
+                "See what filled your disk and follow the biggest blocks down to the files."
+            }
+            "searchwiz" => {
+                "Find a file or folder by name, with an index that stays on your computer."
+            }
+            "copywiz" => {
+                "Copy a folder, verify every byte and see which file details made it across."
+            }
+            "zipwiz" => {
+                "Pack, browse, test and restore archives from the desktop or the command line."
+            }
+            "sortwiz" => "Sort a folder full of files into folders by what is in them.",
+            "hashwiz" => "Check that files are complete and find files with the same content.",
+            "grepwiz" => "Search inside files and look at replacements before you make them.",
+            "watchwiz" => "See files change live, or send the changes to a script.",
+            "benchwiz" => "Measure how long commands take and how fast a disk is.",
+            "apiwiz" => {
+                "Send HTTP requests, read the responses and keep the calls you want to run again."
+            }
+            "taskwiz" => "See which programs use your processor, memory and disk.",
+            "mcpwiz" => "Let an AI assistant use the Wiz tools, with your permission.",
+            "diskwiz" => "See your disks and partitions, plan changes and make new disk images.",
+            "shellwiz" => "Replace the Windows taskbar with one you can arrange yourself.",
+            "filewiz" => "Open folders in tabs, preview files and stay on the keyboard.",
+            "keywiz" => "Give the ShellWiz actions you use most a shortcut of their own.",
+            "exewiz" => "Run, install and build apps packed in one .ewz file.",
+            "storewiz" => "Find an app, install it with one click and keep it up to date.",
+            "startwiz" => "Choose several Wiz tools and install them in one go.",
+            // No shared sentence for these.
+            _ => self.title,
+        }
+    }
+
     pub fn status(&self) -> String {
-        if matches!(self.slug, "shellwiz" | "filewiz" | "keywiz") {
+        if !self.is_public() {
+            "Not released yet".to_owned()
+        } else if matches!(self.slug, "shellwiz" | "filewiz" | "keywiz") {
             format!("Windows preview {}", self.release)
         } else if self.slug == "exewiz" {
             format!("Developer preview {}", self.release)
@@ -310,7 +354,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Build with the shared Rust crates",
         summary: "Set up the development workspace and use shared UI controls, mount handling and reproducible research.",
         command: "Rust workspace",
-        release: "v0.4.0",
+        release: "v0.3.0",
     },
     Tool {
         slug: "docwiz",

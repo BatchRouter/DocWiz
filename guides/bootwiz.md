@@ -1,5 +1,7 @@
 ## Install {#install}
 
+**BootWiz is not released yet.** The commands below work once its first release is out.
+
 BootWiz runs on Windows, macOS 11 or later and Linux with glibc 2.35 or later, on x64 and ARM64 computers. The install commands need no administrator rights. They get the newest version, compare it with the SHA-256 list of its release and add BootWiz to your menu.
 
 On macOS and Linux, in a terminal:
@@ -85,7 +87,7 @@ Open **Empty**, choose exFAT for all computers and large files, or FAT32 for old
 - If you swap a stick while the window is open, your choice is cleared.
 - BootWiz reads everything back after writing and compares it with the image.
 
-[BootWiz source and release notes](https://github.com/BatchRouter/BootWiz/releases/tag/v0.1.0)
+[BootWiz source](https://github.com/BatchRouter/BootWiz)
 
 ## Troubleshooting {#troubleshooting}
 
