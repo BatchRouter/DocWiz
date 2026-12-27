@@ -9,7 +9,7 @@
     "CoreWiz", "StartWiz", "SpaceWiz", "SearchWiz", "CopyWiz", "ZipWiz", "McpWiz",
     "DiskWiz", "ApiWiz", "GrepWiz", "HashWiz", "WatchWiz", "BenchWiz", "TaskWiz", "DocWiz",
     "DesignWiz", "FileWiz", "KeyWiz", "ShellWiz", "ExeWiz", "StoreWiz",
-    "SortWiz", "BootWiz",
+    "SortWiz", "BootWiz", "TermWiz",
   ];
   const productByName = new Map(products.map(name => [name, name.toLowerCase()]));
   const routes = new Map(products.map(name => [`/${name}/`, name]));

@@ -20,17 +20,17 @@ Use the arrow keys to move and **Space** to select tools. Press **Enter** to rev
 
 [Read the PowerShell launcher](https://batchrouter.github.io/StartWiz/install.ps1) · [Read the shell launcher](https://batchrouter.github.io/StartWiz/install.sh) · [Browse individual downloads](https://batchrouter.github.io/StartWiz/#downloads)
 
-To run the portal offline, download the [v0.2.17 site archive](https://github.com/BatchRouter/StartWiz/releases/download/v0.2.17/startwiz-v0.2.17.tar.gz) and its [SHA-256 manifest](https://github.com/BatchRouter/StartWiz/releases/download/v0.2.17/SHA256SUMS). Compare the output for your platform with the manifest, then extract the archive and open its `index.html`.
+To run the portal offline, download the [v0.2.19 site archive](https://github.com/BatchRouter/StartWiz/releases/download/v0.2.19/startwiz-v0.2.19.tar.gz) and its [SHA-256 manifest](https://github.com/BatchRouter/StartWiz/releases/download/v0.2.19/SHA256SUMS). Compare the output for your platform with the manifest, then extract the archive and open its `index.html`.
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\startwiz-v0.2.17.tar.gz
+Get-FileHash -Algorithm SHA256 .\startwiz-v0.2.19.tar.gz
 ```
 
 ```sh
 # macOS
-shasum -a 256 ./startwiz-v0.2.17.tar.gz
+shasum -a 256 ./startwiz-v0.2.19.tar.gz
 # Linux
-sha256sum ./startwiz-v0.2.17.tar.gz
+sha256sum ./startwiz-v0.2.19.tar.gz
 ```
 
 ## Quick start {#quick-start}
@@ -43,7 +43,7 @@ If you prefer individual downloads, choose your operating system in the [web cat
 
 ### Choose StartWiz setup or an offline download {#ewz-packages}
 
-**StartWiz-Setup.ewz** opens a picker. The 0.2.17 release needs an internet connection to download and verify each tool after you confirm. Its catalog can include earlier versions.
+**StartWiz-Setup.ewz** opens a picker. The 0.2.19 release needs an internet connection to download and verify each tool after you confirm. Its catalog can include earlier versions.
 
 To prepare an offline installation, download the native archive for the target operating system and CPU from the tool's guide. Verify it against the matching release checksum before transferring it. Keep the installation instructions with the archive.
 
@@ -62,7 +62,7 @@ For McpWiz, use the printed absolute `mwz.exe` path as the executable in your MC
 
 ### Review a plan without installing {#dry-run}
 
-Download and verify the [standalone picker](https://github.com/BatchRouter/StartWiz/releases/tag/v0.2.17) for your system. On Linux and macOS, mark it executable with `chmod +x`. With the binary on PATH as `startwiz`, run:
+Download and verify the [standalone picker](https://github.com/BatchRouter/StartWiz/releases/tag/v0.2.19) for your system. On Linux and macOS, mark it executable with `chmod +x`. With the binary on PATH as `startwiz`, run:
 
 ```sh
 startwiz --list

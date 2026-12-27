@@ -44,6 +44,7 @@ impl Tool {
             "filewiz" => "Open folders in tabs, preview files and stay on the keyboard.",
             "keywiz" => "Give the ShellWiz actions you use most a shortcut of their own.",
             "exewiz" => "Run, install and build apps packed in one .ewz file.",
+            "termwiz" => "Run PowerShell, WSL, Bash and other shells in tabs and split panes.",
             "storewiz" => "Find an app, install it with one click and keep it up to date.",
             "startwiz" => "Choose several Wiz tools and install them in one go.",
             // No shared sentence for these.
@@ -83,6 +84,11 @@ pub const TASKS: &[(&str, &str, &str)] = &[
     ("storewiz", "quick-start", "Find and install an app"),
     ("bootwiz", "quick-start", "Write an image to a USB stick"),
     ("sortwiz", "quick-start", "Sort a folder full of files"),
+    (
+        "termwiz",
+        "quick-start",
+        "Run shells in tabs and split panes",
+    ),
     (
         "startwiz",
         "install",
@@ -225,10 +231,10 @@ pub const TOOLS: &[Tool] = &[
         slug: "benchwiz",
         name: "BenchWiz",
         color: "#9bdc91",
-        title: "Time commands and storage",
-        summary: "Run repeatable process timings, compare samples and measure sequential writes and reads.",
+        title: "Benchmark your PC, commands and storage",
+        summary: "Test the CPU, GPU, memory and storage of your PC, or time commands and file reads and writes.",
         command: "bwiz",
-        release: "v0.3.0",
+        release: "v0.4.0",
     },
     Tool {
         slug: "taskwiz",
@@ -321,6 +327,15 @@ pub const TOOLS: &[Tool] = &[
         release: "v0.1.0",
     },
     Tool {
+        slug: "termwiz",
+        name: "TermWiz",
+        color: "#6be4bd",
+        title: "Run shells side by side",
+        summary: "Open PowerShell, WSL, Bash and your own shell profiles in tabs and split panes, search the scrollback and save workspace layouts.",
+        command: "termwiz",
+        release: "v0.1.1",
+    },
+    Tool {
         slug: "bootwiz",
         name: "BootWiz",
         color: "#ffa97e",
@@ -345,7 +360,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Download the Wiz tools",
         summary: "Choose an operating system, find the right installer and verify it against the release checksum.",
         command: "Installer catalog",
-        release: "v0.2.17",
+        release: "v0.2.19",
     },
     Tool {
         slug: "corewiz",
