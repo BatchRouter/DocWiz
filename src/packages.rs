@@ -1,266 +1,212 @@
 use crate::catalog::Tool;
 use std::fmt::Write as _;
 
-const SPACE: &[(&str, &[(&str, &str)])] = &[
-    (
-        "Windows x64",
-        &[
-            ("Setup", "spacewiz-windows-x64-setup.exe"),
-            ("ZIP", "spacewiz-x86_64-pc-windows-msvc.zip"),
-        ],
-    ),
-    (
-        "macOS Apple Silicon",
-        &[
-            ("DMG", "spacewiz-macos-apple-silicon.dmg"),
-            ("Archive", "spacewiz-aarch64-apple-darwin.tar.gz"),
-        ],
-    ),
-    (
-        "macOS Intel",
-        &[
-            ("DMG", "spacewiz-macos-intel.dmg"),
-            ("Archive", "spacewiz-x86_64-apple-darwin.tar.gz"),
-        ],
-    ),
-    (
-        "Linux x64",
-        &[
-            ("DEB", "spacewiz-linux-x64.deb"),
-            ("RPM", "spacewiz-linux-x64.rpm"),
-            ("Archive", "spacewiz-x86_64-unknown-linux-gnu.tar.gz"),
-        ],
-    ),
-];
+/// The systems with their files: a label and a file name each.
+type Files = Vec<(&'static str, Vec<(&'static str, String)>)>;
 
-const SEARCH: &[(&str, &[(&str, &str)])] = &[
-    (
-        "Windows x64",
-        &[
-            ("Setup", "searchwiz-windows-x64-setup.exe"),
-            ("ZIP", "searchwiz-windows-x64-portable.zip"),
-        ],
-    ),
-    (
-        "macOS Apple Silicon",
-        &[
-            ("DMG", "searchwiz-macos-apple-silicon.dmg"),
-            ("Archive", "searchwiz-macos-apple-silicon.tar.gz"),
-        ],
-    ),
-    (
-        "macOS Intel",
-        &[
-            ("DMG", "searchwiz-macos-intel.dmg"),
-            ("Archive", "searchwiz-macos-intel.tar.gz"),
-        ],
-    ),
-    (
-        "Linux x64",
-        &[
-            ("DEB", "searchwiz-linux-x64.deb"),
-            ("RPM", "searchwiz-linux-x64.rpm"),
-            ("Archive", "searchwiz-linux-x64.tar.gz"),
-        ],
-    ),
-];
+/// The files BuildWiz makes for an app. `archive` names the ZIP or tar archive
+/// of a system, because some apps had other names before.
+fn built_files(name: &str, archive: impl Fn(&str, &str) -> String) -> Files {
+    let file = |end: &str| format!("{}-{end}", name.to_lowercase());
+    let zip = |system, target| ("ZIP", format!("{}.zip", archive(system, target)));
+    let tar = |label, system, target| (label, format!("{}.tar.gz", archive(system, target)));
+    vec![
+        ewz(name),
+        (
+            "Windows x64",
+            vec![
+                ("Setup", file("windows-x64-setup.exe")),
+                zip("windows-x64", "x86_64-pc-windows-msvc"),
+            ],
+        ),
+        (
+            "Windows ARM64",
+            vec![
+                ("Setup", file("windows-arm64-setup.exe")),
+                zip("windows-arm64", "aarch64-pc-windows-msvc"),
+            ],
+        ),
+        (
+            "macOS",
+            vec![
+                ("DMG", file("macos-universal.dmg")),
+                ("PKG", file("macos-universal.pkg")),
+                tar(
+                    "Apple silicon archive",
+                    "macos-apple-silicon",
+                    "aarch64-apple-darwin",
+                ),
+                tar("Intel archive", "macos-intel", "x86_64-apple-darwin"),
+            ],
+        ),
+        (
+            "Linux x64",
+            vec![
+                ("DEB", file("linux-x64.deb")),
+                ("RPM", file("linux-x64.rpm")),
+                ("AppImage", file("linux-x64.AppImage")),
+                tar("Archive", "linux-x64", "x86_64-unknown-linux-gnu"),
+            ],
+        ),
+        (
+            "Linux ARM64",
+            vec![
+                ("DEB", file("linux-arm64.deb")),
+                ("RPM", file("linux-arm64.rpm")),
+                ("AppImage", file("linux-arm64.AppImage")),
+                tar("Archive", "linux-arm64", "aarch64-unknown-linux-gnu"),
+            ],
+        ),
+    ]
+}
 
-const COPY: &[(&str, &[(&str, &str)])] = &[
+fn ewz(name: &str) -> (&'static str, Vec<(&'static str, String)>) {
     (
-        "Windows x64",
-        &[
-            ("Setup", "copywiz-windows-x64-setup.exe"),
-            ("ZIP", "copywiz-windows-x64.zip"),
-        ],
-    ),
-    (
-        "Windows ARM64",
-        &[
-            ("Setup", "copywiz-windows-arm64-setup.exe"),
-            ("ZIP", "copywiz-windows-arm64.zip"),
-        ],
-    ),
-    (
-        "macOS Universal",
-        &[
-            ("DMG", "copywiz-macos-universal.dmg"),
-            ("PKG", "copywiz-macos-universal.pkg"),
-            ("Archive", "copywiz-macos-universal.tar.gz"),
-        ],
-    ),
-    (
-        "Linux x64",
-        &[
-            ("DEB", "copywiz-linux-x64.deb"),
-            ("RPM", "copywiz-linux-x64.rpm"),
-            ("Archive", "copywiz-linux-x64.tar.gz"),
-        ],
-    ),
-    (
-        "Linux ARM64",
-        &[
-            ("DEB", "copywiz-linux-arm64.deb"),
-            ("RPM", "copywiz-linux-arm64.rpm"),
-            ("Archive", "copywiz-linux-arm64.tar.gz"),
-        ],
-    ),
-];
+        "Every system, with [ExeWiz](../exewiz/#install)",
+        vec![("Setup .ewz", format!("{name}-Setup.ewz"))],
+    )
+}
 
-const ZIP: &[(&str, &[(&str, &str)])] = &[
-    (
-        "Windows x64",
-        &[
-            ("Setup", "zipwiz-windows-x64-setup.exe"),
-            ("Portable", "zipwiz-windows-x64-portable.zip"),
-            ("CLI ZIP", "zipwiz-windows-x64-cli.zip"),
-        ],
-    ),
-    (
-        "Windows ARM64",
-        &[
-            ("Setup", "zipwiz-windows-arm64-setup.exe"),
-            ("Portable", "zipwiz-windows-arm64-portable.zip"),
-            ("CLI ZIP", "zipwiz-windows-arm64-cli.zip"),
-        ],
-    ),
-    (
-        "macOS Apple Silicon",
-        &[
-            ("DMG", "zipwiz-macos-apple-silicon.dmg"),
-            ("Full archive", "zipwiz-macos-apple-silicon.tar.gz"),
-            ("CLI archive", "zipwiz-macos-apple-silicon-cli.tar.gz"),
-        ],
-    ),
-    (
-        "macOS Intel",
-        &[
-            ("DMG", "zipwiz-macos-intel.dmg"),
-            ("Full archive", "zipwiz-macos-intel.tar.gz"),
-            ("CLI archive", "zipwiz-macos-intel-cli.tar.gz"),
-        ],
-    ),
-    (
-        "Linux x64",
-        &[
-            ("DEB", "zipwiz-linux-x64.deb"),
-            ("RPM", "zipwiz-linux-x64.rpm"),
-            ("Full archive", "zipwiz-linux-x64.tar.gz"),
-            ("CLI archive", "zipwiz-linux-x64-cli.tar.gz"),
-        ],
-    ),
-    (
-        "Linux ARM64",
-        &[
-            ("DEB", "zipwiz-linux-arm64.deb"),
-            ("RPM", "zipwiz-linux-arm64.rpm"),
-            ("Full archive", "zipwiz-linux-arm64.tar.gz"),
-            ("CLI archive", "zipwiz-linux-arm64-cli.tar.gz"),
-        ],
-    ),
-];
+/// TermWiz has no setup programs and no ARM64 builds for Windows or Linux.
+fn termwiz_files() -> Files {
+    let file = |label, name: &str| (label, format!("termwiz-{name}"));
+    vec![
+        ewz("TermWiz"),
+        ("Windows x64", vec![file("ZIP", "windows-x64.zip")]),
+        (
+            "macOS",
+            vec![
+                file("Apple silicon archive", "macos-apple-silicon.tar.gz"),
+                file("Intel archive", "macos-intel.tar.gz"),
+            ],
+        ),
+        ("Linux x64", vec![file("Archive", "linux-x64.tar.gz")]),
+        (
+            "Install script for macOS and Linux",
+            vec![("install.sh", "install.sh".to_owned())],
+        ),
+    ]
+}
 
-const MCP: &[(&str, &[(&str, &str)])] = &[
-    (
-        "Windows x64",
-        &[("ZIP", "mcpwiz-0.3.0-x86_64-pc-windows-msvc.zip")],
-    ),
-    (
-        "Windows ARM64",
-        &[("ZIP", "mcpwiz-0.3.0-aarch64-pc-windows-msvc.zip")],
-    ),
-    (
-        "macOS Apple Silicon",
-        &[("Archive", "mcpwiz-0.3.0-aarch64-apple-darwin.tar.gz")],
-    ),
-    (
-        "macOS Intel",
-        &[("Archive", "mcpwiz-0.3.0-x86_64-apple-darwin.tar.gz")],
-    ),
-    (
-        "Linux x64",
-        &[("Archive", "mcpwiz-0.3.0-x86_64-unknown-linux-gnu.tar.gz")],
-    ),
-    (
-        "Linux ARM64",
-        &[("Archive", "mcpwiz-0.3.0-aarch64-unknown-linux-gnu.tar.gz")],
-    ),
-    ("Claude Desktop", &[("MCP Bundle", "mcpwiz-0.3.0.mcpb")]),
-];
+/// ZipWiz also has the command alone, and calls its Windows ZIP portable.
+fn zipwiz_files() -> Files {
+    let mut files = built_files("ZipWiz", |system, _| match system.strip_prefix("windows") {
+        Some(_) => format!("zipwiz-{system}-portable"),
+        None => format!("zipwiz-{system}"),
+    });
+    for (platform, list) in &mut files {
+        let systems: &[(&str, &str)] = match *platform {
+            "Windows x64" => &[("CLI ZIP", "windows-x64-cli.zip")],
+            "Windows ARM64" => &[("CLI ZIP", "windows-arm64-cli.zip")],
+            "macOS" => &[
+                ("Apple silicon CLI", "macos-apple-silicon-cli.tar.gz"),
+                ("Intel CLI", "macos-intel-cli.tar.gz"),
+            ],
+            "Linux x64" => &[("CLI archive", "linux-x64-cli.tar.gz")],
+            "Linux ARM64" => &[("CLI archive", "linux-arm64-cli.tar.gz")],
+            _ => &[],
+        };
+        list.extend(
+            systems
+                .iter()
+                .map(|(label, end)| (*label, format!("zipwiz-{end}"))),
+        );
+    }
+    files
+}
 
 pub fn online_installer(tool: &Tool) -> String {
     let details = match tool.slug {
-        "startwiz" => {
-            "This setup opens the StartWiz desktop catalog on Windows, Linux and macOS (x64 and ARM64). Choose tools with a build for your system, review the list and confirm the install. ExeWiz Finder launch verification on macOS is pending."
-        }
-        "filewiz" | "keywiz" | "shellwiz" => {
-            "StartWiz opens the review for this Windows 11 x64 preview. Confirm the install after checking the version and destination."
-        }
-        _ => {
-            "StartWiz opens the review with this tool selected on supported systems. Confirm the install after checking the version and destination. The native package still needs to match your platform."
-        }
+        "startwiz" => "Select one or more compatible tools and confirm the versions shown in the review screen.".to_owned(),
+        "filewiz" | "keywiz" | "shellwiz" => format!("Select {} on Windows 11 x64 and review the preview version before confirming.", tool.name),
+        _ => format!("Select {} and review the version before confirming. For the specific release documented here, use the direct downloads below.", tool.name),
     };
-    let name = tool.name;
-    // StartWiz publishes setup and offline packages beside the same checksum manifest.
     let setup = crate::catalog::TOOLS
         .iter()
         .find(|entry| entry.slug == "startwiz")
         .expect("StartWiz belongs in the installer catalog");
     let base = format!("{}/releases/download/{}", setup.source(), setup.release);
-    let offline = if tool.slug == "startwiz" {
-        String::new()
-    } else {
-        format!(
-            r#"
-
-<strong>Run offline with ExeWiz</strong>
-
-The offline package contains this app's supported native build or builds. Download it once, verify it, and open it in ExeWiz 0.5.0 or newer. The first launch needs an approval in ExeWiz. Keep the matching launcher kit with the package if you are taking it to a computer without internet access.
-
-<p class="actions">
-  <a class="quiet-action" href="{base}/{name}.ewz">Download {name} offline .ewz</a>
-</p>"#
-        )
-    };
     format!(
         r#"<div class="online-installer">
 
-<strong>Install online with ExeWiz</strong>
+<strong>Install with StartWiz</strong>
 
-Install [ExeWiz for your OS and processor](../exewiz/#install), then use **Open package** to open the downloaded file. StartWiz downloads and verifies the native package during installation. {details}
+Verify the setup file against the checksums, then open it in [ExeWiz](../exewiz/#install). StartWiz needs internet access to install the selected apps. {details}
 
 <p class="actions">
-  <a class="primary" href="{base}/{name}-Setup.ewz">Download {name} Setup .ewz</a>
+  <a class="primary" href="{base}/StartWiz-Setup.ewz">Download StartWiz Setup .ewz</a>
   <a href="{base}/SHA256SUMS">SHA-256 checksums</a>
-</p>{offline}
+</p>
 
 </div>"#
     )
 }
 
 pub fn released(tool: &Tool) -> String {
-    let (rows, mac_file, linux_file) = match tool.slug {
-        "spacewiz" => (SPACE, SPACE[1].1[0].1, SPACE[3].1[0].1),
-        "searchwiz" => (SEARCH, SEARCH[1].1[0].1, SEARCH[3].1[0].1),
-        "copywiz" => (COPY, COPY[2].1[0].1, COPY[3].1[0].1),
-        "zipwiz" => (ZIP, ZIP[2].1[0].1, ZIP[4].1[0].1),
-        "mcpwiz" => (MCP, MCP[2].1[0].1, MCP[4].1[0].1),
+    if !tool.is_public() {
+        return format!(
+            "{} has no public release yet, so there is nothing to download.\n",
+            tool.name
+        );
+    }
+    let version = tool.release.trim_start_matches('v');
+    let files = match tool.slug {
+        "spacewiz" => built_files(tool.name, |_, target| format!("spacewiz-{target}")),
+        "searchwiz" => built_files(tool.name, |system, _| {
+            let portable = if system.starts_with("windows") {
+                "-portable"
+            } else {
+                ""
+            };
+            format!("searchwiz-{system}{portable}")
+        }),
+        "zipwiz" => zipwiz_files(),
+        "termwiz" => termwiz_files(),
+        "mcpwiz" => {
+            let mut files =
+                built_files(tool.name, |_, target| format!("mcpwiz-{version}-{target}"));
+            files.push((
+                "Claude Desktop",
+                vec![("MCP Bundle", format!("mcpwiz-{version}.mcpb"))],
+            ));
+            files
+        }
+        "copywiz" | "storewiz" | "sortwiz" | "bootwiz" => {
+            built_files(tool.name, |system, _| format!("{}-{system}", tool.slug))
+        }
         "shellwiz" | "filewiz" | "keywiz" => return windows_preview(tool),
         "designwiz" => return design_downloads(tool),
         "corewiz" | "startwiz" | "docwiz" | "exewiz" => return String::new(),
-        _ => return portable(tool),
+        _ => return with_commands(tool),
     };
-    download_table(tool, rows, mac_file, linux_file)
+    download_table(tool, &files)
 }
 
 fn windows_preview(tool: &Tool) -> String {
     let tag = tool.release;
     let source = tool.source();
     let base = format!("{source}/releases/download/{tag}");
-    let archive = format!("{}-windows-x64.zip", tool.name);
+    let name = tool.name;
+    let slug = tool.slug;
+    let archive = format!("{name}-windows-x64.zip");
+    let mut files = vec![ewz(name)];
+    if slug == "shellwiz" {
+        files.push(("Windows 11 x64", vec![("ZIP", archive.clone())]));
+    } else {
+        for (platform, cpu) in [("Windows 11 x64", "x64"), ("Windows 11 ARM64", "arm64")] {
+            files.push((
+                platform,
+                vec![
+                    ("Setup", format!("{slug}-windows-{cpu}-setup.exe")),
+                    ("ZIP", format!("{name}-windows-{cpu}.zip")),
+                ],
+            ));
+        }
+    }
+    let table = table(&base, &files);
     format!(
-        "[Windows 11 x64 ZIP]({base}/{archive}) · [SHA-256 manifest]({base}/SHA256SUMS) · \
-         [Preview notes]({source}/releases/tag/{tag})\n\n\
-         In PowerShell, compare the result with the ZIP entry in the manifest, then extract the entire archive.\n\n\
+        "[Preview {tag}]({source}/releases/tag/{tag}) · [SHA-256 manifest]({base}/SHA256SUMS)\n\n{table}\n\
+         In PowerShell, compare the result with the entry of your file in the manifest. If you chose the ZIP, extract the entire archive.\n\n\
          ```powershell\nGet-FileHash -Algorithm SHA256 -LiteralPath .\\{archive}\n```\n"
     )
 }
@@ -278,93 +224,87 @@ fn design_downloads(tool: &Tool) -> String {
     )
 }
 
-fn download_table(
-    tool: &Tool,
-    rows: &[(&str, &[(&str, &str)])],
-    mac_file: &str,
-    linux_file: &str,
-) -> String {
-    let tag = tool.release;
-    let source = tool.source();
-    let base = format!("{source}/releases/download/{tag}");
-    let windows_file = rows[0].1[0].1;
-    let manifest = if tool.slug == "spacewiz" {
-        "SHA256SUMS.txt"
-    } else {
-        "SHA256SUMS"
-    };
-
-    let mut markdown = format!(
-        "[Release {tag}]({source}/releases/tag/{tag}) · [SHA-256 manifest]({base}/{manifest})\n\n\
-         | Platform | Downloads |\n| --- | --- |\n"
-    );
-    for (platform, files) in rows {
+fn table(base: &str, files: &Files) -> String {
+    let mut markdown = "| Platform | Downloads |\n| --- | --- |\n".to_owned();
+    for (platform, files) in files {
         let links = files
             .iter()
             .map(|(name, file)| format!("[{name}]({base}/{file})"))
             .collect::<Vec<_>>();
         writeln!(markdown, "| {platform} | {} |", links.join(" · ")).expect("write to string");
     }
-    write!(
-        markdown,
-        "\n### Verify a download {{#verify-download}}\n\n\
+    markdown
+}
+
+fn download_table(tool: &Tool, files: &Files) -> String {
+    let tag = tool.release;
+    let source = tool.source();
+    let base = format!("{source}/releases/download/{tag}");
+    let first = |system: &str| {
+        let row = files
+            .iter()
+            .find(|(platform, _)| platform.starts_with(system));
+        &row.expect("every app here has files for this system").1[0].1
+    };
+    let (windows_file, mac_file, linux_file) = (first("Windows"), first("macOS"), first("Linux"));
+    let manifest = if tool.slug == "spacewiz" {
+        "SHA256SUMS.txt"
+    } else {
+        "SHA256SUMS"
+    };
+    let table = table(&base, files);
+    format!(
+        "[Release {tag}]({source}/releases/tag/{tag}) · [SHA-256 manifest]({base}/{manifest})\n\n\
+         {table}\n### Verify a download {{#verify-download}}\n\n\
          Run the line for your OS in the download folder, using the filename you actually downloaded. Compare the full result with the entry for that filename in the manifest. Re-download any file whose checksum differs.\n\n\
          **Windows (PowerShell)**\n\n```powershell\nGet-FileHash -Algorithm SHA256 .\\{windows_file}\n```\n\n\
          **macOS**\n\n```sh\nshasum -a 256 ./{mac_file}\n```\n\n\
          **Linux**\n\n```sh\nsha256sum ./{linux_file}\n```\n"
-    ).expect("write to string");
-    markdown
+    )
 }
 
-fn portable(tool: &Tool) -> String {
+/// The apps whose main use is a command, with the script that installs only that.
+fn with_commands(tool: &Tool) -> String {
     let command = tool.command;
     let name = tool.name;
+    let slug = tool.slug;
     let tag = tool.release;
     let version = tag.trim_start_matches('v');
-    let source = tool.source();
-    let base = format!("{source}/releases/download/{tag}");
-    let asset_prefix = tool.slug;
-    let windows = format!("{asset_prefix}-{version}-x86_64-pc-windows-msvc.zip");
-    let linux = format!("{asset_prefix}-{version}-x86_64-unknown-linux-gnu.tar.gz");
-    let apple = format!("{asset_prefix}-{version}-aarch64-apple-darwin.tar.gz");
-    let intel = format!("{asset_prefix}-{version}-x86_64-apple-darwin.tar.gz");
-    let mac_bundle = matches!(tool.slug, "diskwiz" | "apiwiz");
-    let mac_label = if mac_bundle {
-        "App archive"
+    let base = format!("{}/releases/download/{tag}", tool.source());
+    let mut files = built_files(name, |_, target| format!("{slug}-{version}-{target}"));
+    if slug == "apiwiz" {
+        // An installed AppImage looks for updates under the name it had from the start.
+        for (label, file) in files.iter_mut().flat_map(|(_, list)| list) {
+            if *label == "AppImage" {
+                let cpu = if file.contains("arm64") {
+                    "aarch64"
+                } else {
+                    "x86_64"
+                };
+                *file = format!("apiwiz-{version}-{cpu}-unknown-linux-gnu.AppImage");
+            }
+        }
+    }
+    let table = download_table(tool, &files);
+    // Only these two have the app in their archive for macOS.
+    let mac_archive = if matches!(slug, "diskwiz" | "apiwiz") {
+        format!("The archives have `{name}.app` with the commands inside.")
     } else {
-        "Portable archive"
+        "The archives have the commands only.".to_owned()
     };
-    let rows: &[(&str, &[(&str, &str)])] = &[
-        ("Windows x64", &[("Portable ZIP", &windows)]),
-        ("macOS Apple Silicon", &[(mac_label, &apple)]),
-        ("macOS Intel", &[(mac_label, &intel)]),
-        ("Linux x64", &[("Portable archive", &linux)]),
-    ];
-    let mut markdown = format!(
-        "The install scripts select a package for your system and verify its SHA-256. \
+    format!(
+        "The Windows setup, DEB and RPM put {name} in the app menu and `{command}` on your PATH. \
+         On macOS, the disk image and the package have the app, and the package also puts the commands on your PATH. {mac_archive}\n\n\
+         To install only the commands, use a script. It selects the files for your system and verifies their SHA-256. \
          Download [install.ps1]({base}/install.ps1) for Windows or [install.sh]({base}/install.sh) \
          for macOS and Linux. Compare the script's checksum with the release manifest before running it.\n\n\
-         **Windows x64 (PowerShell)**\n\n\
-         <div data-install-command data-wiz-product=\"{asset_prefix}\" data-wiz-os=\"windows\" data-wiz-method=\"script\">\n\n```powershell\n.\\install.ps1 {tag}\n& \"$env:LOCALAPPDATA\\{name}\\{command}.exe\" --version\n$env:PATH = \"$env:LOCALAPPDATA\\{name};$env:PATH\"\n```\n\n</div>\n\n\
+         **Windows (PowerShell)**\n\n\
+         <div data-install-command data-wiz-product=\"{slug}\" data-wiz-os=\"windows\" data-wiz-method=\"script\">\n\n```powershell\npowershell -NoProfile -ExecutionPolicy Bypass -File .\\install.ps1 {tag}\n& \"$env:LOCALAPPDATA\\{name}\\{command}.exe\" --version\n$env:PATH = \"$env:LOCALAPPDATA\\{name};$env:PATH\"\n```\n\n</div>\n\n\
          **macOS or Linux (terminal)**\n\n\
-         <div data-install-command data-wiz-product=\"{asset_prefix}\" data-wiz-os=\"cross-platform\" data-wiz-method=\"script\">\n\n```sh\nsh ./install.sh {tag}\n\"${{XDG_BIN_HOME:-$HOME/.local/bin}}/{command}\" --version\nexport PATH=\"${{XDG_BIN_HOME:-$HOME/.local/bin}}:$PATH\"\n```\n\n</div>\n\n\
-         The last line adds the installation directory to PATH for the current terminal. \
-         You can also use the verified portable downloads below.\n\n"
-    );
-    writeln!(
-        markdown,
-        "Launch `{command} desktop` from a graphical session. Keep companion files with the executable when using a portable download.\n"
+         <div data-install-command data-wiz-product=\"{slug}\" data-wiz-os=\"cross-platform\" data-wiz-method=\"script\">\n\n```sh\nsh ./install.sh {tag}\n\"${{XDG_BIN_HOME:-$HOME/.local/bin}}/{command}\" --version\nexport PATH=\"${{XDG_BIN_HOME:-$HOME/.local/bin}}:$PATH\"\n```\n\n</div>\n\n\
+         The last line adds the installation directory to PATH for the current terminal.\n\n\
+         Launch `{command} desktop` from a graphical session. Keep companion files with the executable when using an archive.\n\n{table}"
     )
-    .expect("write to string");
-    if mac_bundle {
-        writeln!(
-            markdown,
-            "On macOS, you can also open `{name}.app` from the extracted app archive.\n"
-        )
-        .expect("write to string");
-    }
-    markdown.push_str(&download_table(tool, rows, &apple, &linux));
-    markdown
 }
 
 #[cfg(test)]
@@ -374,7 +314,7 @@ mod tests {
     use std::fs;
 
     #[test]
-    fn installable_guides_use_the_matching_online_and_offline_packages() {
+    fn guides_only_offer_the_published_picker_for_supported_apps() {
         let installable = [
             "spacewiz",
             "searchwiz",
@@ -391,8 +331,9 @@ mod tests {
             "shellwiz",
             "filewiz",
             "keywiz",
+            "termwiz",
         ];
-        let base = "https://github.com/BatchRouter/StartWiz/releases/download/v0.3.0";
+        let base = "https://github.com/BatchRouter/StartWiz/releases/download/v0.2.19";
         for tool in TOOLS {
             let guide = fs::read_to_string(format!("guides/{}.md", tool.slug)).unwrap();
             let online = tool.slug == "startwiz" || installable.contains(&tool.slug);
@@ -404,32 +345,55 @@ mod tests {
             );
             if online {
                 let installer = online_installer(tool);
-                assert!(installer.contains(&format!("{base}/{}-Setup.ewz", tool.name)));
+                assert_eq!(installer.matches(".ewz\"").count(), 1);
+                assert!(installer.contains(&format!("{base}/StartWiz-Setup.ewz")));
                 assert!(installer.contains(&format!("{base}/SHA256SUMS")));
-                assert_eq!(
-                    installer.contains(&format!("{base}/{}.ewz", tool.name)),
-                    installable.contains(&tool.slug)
-                );
             }
         }
     }
 
     #[test]
+    fn termwiz_offers_only_its_published_files() {
+        let tool = TOOLS.iter().find(|tool| tool.slug == "termwiz").unwrap();
+        let packages = released(tool);
+        let base = "https://github.com/BatchRouter/TermWiz/releases/download/v0.1.1/";
+        let files = packages
+            .split(base)
+            .skip(1)
+            .map(|rest| rest.split(')').next().unwrap())
+            .collect::<std::collections::BTreeSet<_>>();
+        assert_eq!(
+            files.into_iter().collect::<Vec<_>>(),
+            [
+                "SHA256SUMS",
+                "TermWiz-Setup.ewz",
+                "install.sh",
+                "termwiz-linux-x64.tar.gz",
+                "termwiz-macos-apple-silicon.tar.gz",
+                "termwiz-macos-intel.tar.gz",
+                "termwiz-windows-x64.zip",
+            ]
+        );
+    }
+
+    #[test]
     fn short_commands_keep_the_published_archive_names() {
         for (slug, version) in [
-            ("benchwiz", "0.2.0"),
-            ("taskwiz", "0.1.0"),
-            ("diskwiz", "0.2.0"),
-            ("grepwiz", "0.2.0"),
-            ("hashwiz", "0.2.0"),
-            ("watchwiz", "0.2.0"),
-            ("apiwiz", "0.2.0"),
+            ("benchwiz", "0.4.0"),
+            ("taskwiz", "0.3.0"),
+            ("diskwiz", "0.2.1"),
+            ("grepwiz", "0.3.0"),
+            ("hashwiz", "0.3.0"),
+            ("watchwiz", "0.3.0"),
+            ("apiwiz", "0.3.0"),
         ] {
             let tool = TOOLS.iter().find(|tool| tool.slug == slug).unwrap();
             let packages = released(tool);
             for archive in [
                 "x86_64-pc-windows-msvc.zip",
+                "aarch64-pc-windows-msvc.zip",
                 "x86_64-unknown-linux-gnu.tar.gz",
+                "aarch64-unknown-linux-gnu.tar.gz",
                 "aarch64-apple-darwin.tar.gz",
                 "x86_64-apple-darwin.tar.gz",
             ] {

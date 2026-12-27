@@ -2,11 +2,11 @@
 
 {{online-installer}}
 
-FileWiz is a portable preview for Windows 11 x64. Download and verify the ZIP, then extract it. It also comes in the [ShellWiz bundle](../shellwiz/#install).
+FileWiz is a preview for Windows 11 on x64 and ARM64. Run Setup to add it to the Start menu, or verify and extract the ZIP. It also comes in the [ShellWiz bundle](../shellwiz/#install).
 
 {{packages}}
 
-From the extracted folder, run FileWiz in your home folder or pass another folder by path.
+Open FileWiz from the Start menu. From the extracted ZIP, run it in your home folder or pass another folder by path.
 
 ```powershell
 .\FileWiz.exe "$env:USERPROFILE\Downloads"

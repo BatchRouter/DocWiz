@@ -2,7 +2,7 @@
 
 {{online-installer}}
 
-KeyWiz is a portable preview for Windows 11 x64. Download and verify the ZIP, then extract it and open the unsigned executable. The [ShellWiz bundle](../shellwiz/#install) also includes KeyWiz.
+KeyWiz is a preview for Windows 11 on x64 and ARM64. Run Setup to add it to the Start menu, or verify and extract the ZIP and open the unsigned executable. The [ShellWiz bundle](../shellwiz/#install) also includes KeyWiz.
 
 {{packages}}
 

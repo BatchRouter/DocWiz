@@ -8,7 +8,7 @@
   <title>SearchWiz | Find files by name | DocWiz</title>
   <meta name="description" content="Index folders you choose and find files from the desktop or a terminal, even while the index is building.">
   <link rel="canonical" href="https://batchrouter.github.io/DocWiz/searchwiz/">
-  <link rel="icon" href="../assets/docwiz.svg?v=0.2.1" type="image/svg+xml">
+  <link rel="icon" href="../assets/docwiz.svg?v=0.2.2" type="image/svg+xml">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="DocWiz">
   <meta property="og:title" content="SearchWiz | Find files by name | DocWiz">
@@ -19,36 +19,40 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="DocWiz documentation for the Wiz file tools">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SearchWiz | Find files by name | DocWiz">
+  <meta name="twitter:description" content="Index folders you choose and find files from the desktop or a terminal, even while the index is building.">
+  <meta name="twitter:image" content="https://batchrouter.github.io/DocWiz/assets/social-card.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","about":{"@type":"SoftwareApplication","name":"SearchWiz"},"description":"Index folders you choose and find files from the desktop or a terminal, even while the index is building.","headline":"SearchWiz: Find files by name","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"DocWiz","url":"https://batchrouter.github.io/DocWiz/"},"mainEntityOfPage":"https://batchrouter.github.io/DocWiz/searchwiz/","publisher":{"@type":"Organization","name":"BatchRouter","url":"https://batchrouter.com"},"url":"https://batchrouter.github.io/DocWiz/searchwiz/"}</script>
-  <link rel="stylesheet" href="../assets/wiz-shell.css?v=0.2.1">
-  <link rel="stylesheet" href="../assets/docwiz.css?v=0.2.1">
-  <script src="../assets/docwiz.js?v=0.2.1" defer></script>
+  <link rel="stylesheet" href="../assets/wiz-shell.css?v=0.2.2">
+  <link rel="stylesheet" href="../assets/docwiz.css?v=0.2.2">
+  <script src="../assets/docwiz.js?v=0.2.2" defer></script>
 </head>
-<body data-search-index="../assets/search-index.js?v=0.2.1" style="--accent: #6fe2bd">
+<body data-search-index="../assets/search-index.js?v=0.2.2" style="--accent: #6fe2bd">
   <header class="wiz-chrome wiz-header" data-wiz-product="docwiz">
     <a class="wiz-skip" href="#main">Skip to content</a>
     <nav class="wiz-frame wiz-nav" aria-label="Main navigation">
       <a class="wiz-brand" href="../">
-        <img src="../assets/docwiz.svg?v=0.2.1" width="32" height="32" alt="">
+        <img src="../assets/docwiz.svg?v=0.2.2" width="32" height="32" alt="">
         <span>DocWiz</span>
       </a>
       <div class="wiz-nav-links">
-        <a class="header-all-tools" href="../#tools"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" data-wiz-nav-icon="windows-tools" aria-hidden="true" focusable="false" style="flex:none;margin-inline-end:.375rem;vertical-align:middle" viewBox="0 0 32 32"><path d="M10 10V7Q10 5 12 5H20Q22 5 22 7V10" fill="none" stroke="#839DBD" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="2" y="9" width="28" height="19" rx="4" fill="#D63F56"/><rect x="2" y="9" width="28" height="10" rx="3" fill="#FA645B"/><rect x="7" y="16" width="5" height="6" rx="1.5" fill="#FFE375"/><rect x="20" y="16" width="5" height="6" rx="1.5" fill="#FFE375"/></svg>All tools</a>
-        <a href="../startwiz/#install"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" data-wiz-nav-icon="file-installer" aria-hidden="true" focusable="false" style="flex:none;margin-inline-end:.375rem;vertical-align:middle" viewBox="0 0 32 32"><path fill="#F78943" d="M8 3h12l7 7v16a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Z"/><path fill="#FFF3D6" d="M8 3h12l7 7v14a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Z"/><path fill="#FFE375" d="M20 3l7 7h-5a2 2 0 0 1-2-2Z"/><path fill="#FFE375" d="m7.4 19 8.6-4 8.6 4-8.6 4Z"/><path fill="#F78943" d="m7.4 19 8.6 4v6l-8.6-4Zm8.6 4 8.6-4v6l-8.6 4Z"/><polygon points="16,23 24.6,19 24.6,25 16,29" fill="#FA645B"/><path d="M16 10v9m-3-3 3 3 3-3" fill="none" stroke="#213960" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Install</a>
-        <a class="header-tasks" href="../#tasks"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" data-wiz-nav-icon="to-do" aria-hidden="true" focusable="false" style="flex:none;margin-inline-end:.375rem;vertical-align:middle" viewBox="0 0 32 32"><rect x="6" y="4" width="22" height="25" rx="4" fill="#16ACAB"/><rect x="6" y="4" width="19" height="23" rx="4" fill="#D7F2FF"/><rect x="11" y="2" width="9" height="5" rx="1.7" fill="#107676"/><path d="m10.5 15 2.5 2.5 4.2-5m-6.7 10 2.5 2.5 4.2-5" fill="none" stroke="#16ACAB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22" cy="11" r="2.2" fill="#F78943"/></svg>Common tasks</a>
-        <button class="search-launch" type="button" data-search-open hidden><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" data-wiz-nav-icon="search" aria-hidden="true" focusable="false" style="flex:none;margin-inline-end:.375rem;vertical-align:middle" viewBox="0 0 32 32"><path d="M21 21L28 28" fill="none" stroke="#427AED" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13.5" cy="13.5" r="11.5" fill="#427AED"/><circle cx="13.5" cy="13.5" r="8" fill="#D7F2FF"/><path d="M9 14Q9 9 14 9" fill="none" stroke="#73C6FF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Search <kbd aria-hidden="true">/</kbd></button>
+        <a href="https://batchrouter.github.io/StartWiz/#downloads">Wiz tools</a>
+        <a href="../" aria-current="true">Docs</a>
+        <a href="https://github.com/BatchRouter/DocWiz">GitHub</a>
+        <a class="wiz-action" href="../startwiz/#install">Install</a>
+        <button class="search-launch" type="button" data-search-open hidden>Search <kbd aria-hidden="true">/</kbd></button>
       </div>
     </nav>
   </header>
   <div class="frame guide-layout">
   <nav class="tool-sidebar" aria-label="Tool guides">
     <a class="all-guides" href="../#tools"><span aria-hidden="true">←</span> All tools</a>
-    <ul><li style="--tool: #78e7bb"><a href="../spacewiz/"><span class="tool-dot" aria-hidden="true"></span>SpaceWiz</a></li><li style="--tool: #6fe2bd"><a href="../searchwiz/" aria-current="page"><span class="tool-dot" aria-hidden="true"></span>SearchWiz</a></li><li style="--tool: #ffc46b"><a href="../copywiz/"><span class="tool-dot" aria-hidden="true"></span>CopyWiz</a></li><li style="--tool: #57dcca"><a href="../zipwiz/"><span class="tool-dot" aria-hidden="true"></span>ZipWiz</a></li><li style="--tool: #ffa97e"><a href="../grepwiz/"><span class="tool-dot" aria-hidden="true"></span>GrepWiz</a></li><li style="--tool: #f7d56f"><a href="../hashwiz/"><span class="tool-dot" aria-hidden="true"></span>HashWiz</a></li><li style="--tool: #f79a9a"><a href="../watchwiz/"><span class="tool-dot" aria-hidden="true"></span>WatchWiz</a></li><li style="--tool: #9bdc91"><a href="../benchwiz/"><span class="tool-dot" aria-hidden="true"></span>BenchWiz</a></li><li style="--tool: #82c9ff"><a href="../taskwiz/"><span class="tool-dot" aria-hidden="true"></span>TaskWiz</a></li><li style="--tool: #6ed3f0"><a href="../diskwiz/"><span class="tool-dot" aria-hidden="true"></span>DiskWiz</a></li><li style="--tool: #73e3ec"><a href="../apiwiz/"><span class="tool-dot" aria-hidden="true"></span>ApiWiz</a></li><li style="--tool: #8ab8ff"><a href="../mcpwiz/"><span class="tool-dot" aria-hidden="true"></span>McpWiz</a></li><li style="--tool: #82c9ff"><a href="../shellwiz/"><span class="tool-dot" aria-hidden="true"></span>ShellWiz</a></li><li style="--tool: #78e7bb"><a href="../filewiz/"><span class="tool-dot" aria-hidden="true"></span>FileWiz</a></li><li style="--tool: #f7d56f"><a href="../keywiz/"><span class="tool-dot" aria-hidden="true"></span>KeyWiz</a></li><li style="--tool: #a6eee4"><a href="../designwiz/"><span class="tool-dot" aria-hidden="true"></span>DesignWiz</a></li><li style="--tool: #6be4bd"><a href="../exewiz/"><span class="tool-dot" aria-hidden="true"></span>ExeWiz</a></li><li style="--tool: #f7d56f"><a href="../startwiz/"><span class="tool-dot" aria-hidden="true"></span>StartWiz</a></li><li style="--tool: #82c9ff"><a href="../corewiz/"><span class="tool-dot" aria-hidden="true"></span>CoreWiz</a></li><li style="--tool: #82c9ff"><a href="../docwiz/"><span class="tool-dot" aria-hidden="true"></span>DocWiz</a></li></ul>
+    <ul><li style="--tool: #78e7bb"><a href="../spacewiz/"><span class="tool-dot" aria-hidden="true"></span>SpaceWiz</a></li><li style="--tool: #6fe2bd"><a href="../searchwiz/" aria-current="page"><span class="tool-dot" aria-hidden="true"></span>SearchWiz</a></li><li style="--tool: #ffc46b"><a href="../copywiz/"><span class="tool-dot" aria-hidden="true"></span>CopyWiz</a></li><li style="--tool: #57dcca"><a href="../zipwiz/"><span class="tool-dot" aria-hidden="true"></span>ZipWiz</a></li><li style="--tool: #ffa97e"><a href="../grepwiz/"><span class="tool-dot" aria-hidden="true"></span>GrepWiz</a></li><li style="--tool: #f7d56f"><a href="../hashwiz/"><span class="tool-dot" aria-hidden="true"></span>HashWiz</a></li><li style="--tool: #f79a9a"><a href="../watchwiz/"><span class="tool-dot" aria-hidden="true"></span>WatchWiz</a></li><li style="--tool: #9bdc91"><a href="../benchwiz/"><span class="tool-dot" aria-hidden="true"></span>BenchWiz</a></li><li style="--tool: #82c9ff"><a href="../taskwiz/"><span class="tool-dot" aria-hidden="true"></span>TaskWiz</a></li><li style="--tool: #6ed3f0"><a href="../diskwiz/"><span class="tool-dot" aria-hidden="true"></span>DiskWiz</a></li><li style="--tool: #73e3ec"><a href="../apiwiz/"><span class="tool-dot" aria-hidden="true"></span>ApiWiz</a></li><li style="--tool: #8ab8ff"><a href="../mcpwiz/"><span class="tool-dot" aria-hidden="true"></span>McpWiz</a></li><li style="--tool: #82c9ff"><a href="../shellwiz/"><span class="tool-dot" aria-hidden="true"></span>ShellWiz</a></li><li style="--tool: #78e7bb"><a href="../filewiz/"><span class="tool-dot" aria-hidden="true"></span>FileWiz</a></li><li style="--tool: #f7d56f"><a href="../keywiz/"><span class="tool-dot" aria-hidden="true"></span>KeyWiz</a></li><li style="--tool: #a6eee4"><a href="../designwiz/"><span class="tool-dot" aria-hidden="true"></span>DesignWiz</a></li><li style="--tool: #82c9ff"><a href="../storewiz/"><span class="tool-dot" aria-hidden="true"></span>StoreWiz</a></li><li style="--tool: #57dcca"><a href="../sortwiz/"><span class="tool-dot" aria-hidden="true"></span>SortWiz</a></li><li style="--tool: #6be4bd"><a href="../termwiz/"><span class="tool-dot" aria-hidden="true"></span>TermWiz</a></li><li style="--tool: #ffa97e"><a href="../bootwiz/"><span class="tool-dot" aria-hidden="true"></span>BootWiz</a></li><li style="--tool: #6be4bd"><a href="../exewiz/"><span class="tool-dot" aria-hidden="true"></span>ExeWiz</a></li><li style="--tool: #f7d56f"><a href="../startwiz/"><span class="tool-dot" aria-hidden="true"></span>StartWiz</a></li><li style="--tool: #82c9ff"><a href="../corewiz/"><span class="tool-dot" aria-hidden="true"></span>CoreWiz</a></li><li style="--tool: #82c9ff"><a href="../docwiz/"><span class="tool-dot" aria-hidden="true"></span>DocWiz</a></li></ul>
   </nav>
   <main id="main" tabindex="-1" class="guide">
     <p class="breadcrumb"><a href="../#tools">All tools</a><span aria-hidden="true">/</span>SearchWiz</p>
     <div class="guide-heading">
-      <p class="product-line"><span class="product-mark" aria-hidden="true"><img class="tool-mark" src="../assets/searchwiz.svg?v=0.2.1" width="48" height="48" alt=""></span>SearchWiz</p>
+      <p class="product-line"><span class="product-mark" aria-hidden="true"><img class="tool-mark" src="../assets/searchwiz.svg?v=0.2.2" width="48" height="48" alt=""></span>SearchWiz</p>
       <h1>Find files by name</h1>
       <p class="lede">Index folders you choose and find files from the desktop or a terminal, even while the index is building.</p>
       <div class="actions">
@@ -56,7 +60,7 @@
         <a class="quiet-action" href="#quick-start">Quick start</a>
         <a class="quiet-action" href="https://batchrouter.github.io/SearchWiz/">Product website <span aria-hidden="true">↗</span></a>
         <a class="quiet-action" href="https://github.com/BatchRouter/SearchWiz">Source <span aria-hidden="true">↗</span></a>
-        <span class="release-label">v0.4.4</span>
+        <span class="release-label">v0.4.8</span>
       </div>
     </div>
     <nav class="mobile-sections" aria-label="On this page">
@@ -65,27 +69,24 @@
     </nav>
     <div class="doc-content"><h2 id="install">Install <a class="permalink" href="#install" aria-label="Link to Install">#</a></h2>
 <div class="online-installer">
-<p><strong>Install online with ExeWiz</strong></p>
-<p>Install <a href="../exewiz/#install">ExeWiz for your OS and processor</a>, then use <strong>Open package</strong> to open the downloaded file. StartWiz downloads and verifies the native package during installation. StartWiz opens the review with this tool selected on supported systems. Confirm the install after checking the version and destination. The native package still needs to match your platform.</p>
+<p><strong>Install with StartWiz</strong></p>
+<p>Verify the setup file against the checksums, then open it in <a href="../exewiz/#install">ExeWiz</a>. StartWiz needs internet access to install the selected apps. Select SearchWiz and review the version before confirming. For the specific release documented here, use the direct downloads below.</p>
 <p class="actions">
-  <a class="primary" href="https://github.com/BatchRouter/StartWiz/releases/download/v0.3.0/SearchWiz-Setup.ewz">Download SearchWiz Setup .ewz</a>
-  <a href="https://github.com/BatchRouter/StartWiz/releases/download/v0.3.0/SHA256SUMS">SHA-256 checksums</a>
-</p>
-<p><strong>Run offline with ExeWiz</strong></p>
-<p>The offline package contains this app's supported native build or builds. Download it once, verify it, and open it in ExeWiz 0.5.0 or newer. The first launch needs an approval in ExeWiz. Keep the matching launcher kit with the package if you are taking it to a computer without internet access.</p>
-<p class="actions">
-  <a class="quiet-action" href="https://github.com/BatchRouter/StartWiz/releases/download/v0.3.0/SearchWiz.ewz">Download SearchWiz offline .ewz</a>
+  <a class="primary" href="https://github.com/BatchRouter/StartWiz/releases/download/v0.2.19/StartWiz-Setup.ewz">Download StartWiz Setup .ewz</a>
+  <a href="https://github.com/BatchRouter/StartWiz/releases/download/v0.2.19/SHA256SUMS">SHA-256 checksums</a>
 </p>
 </div>
-<p><strong>Windows x64.</strong> Run the Setup EXE for Start menu and PATH integration. Open a new PowerShell window afterward. The portable ZIP can run from its extracted folder.</p>
-<p><strong>macOS 12+.</strong> Drag the appropriate DMG app into Applications. The CLI lives in <code>SearchWiz.app/Contents/MacOS/</code>. The <a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.4/install.sh">shell installer</a> also installs the command in <code>~/.local/bin</code>. Verify the script against the release manifest, then run <code>sh ./install.sh --version v0.4.4</code>.</p>
-<p><strong>Linux x64.</strong> Use <code>sudo apt install ./searchwiz-linux-x64.deb</code> or <code>sudo dnf install ./searchwiz-linux-x64.rpm</code>. The native packages include the GNOME search provider.</p>
-<p><a href="https://github.com/BatchRouter/SearchWiz/releases/tag/v0.4.4">Release v0.4.4</a> · <a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.4/SHA256SUMS">SHA-256 manifest</a></p>
+<p><strong>Windows.</strong> Run the Setup EXE for Start menu and PATH integration. Open a new PowerShell window afterward. The portable ZIP can run from its extracted folder.</p>
+<p><strong>macOS 11+.</strong> Open the DMG and drag SearchWiz into Applications, or run the PKG, which also puts the commands on your PATH. The CLI lives in <code>SearchWiz.app/Contents/MacOS/</code>. The <a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.8/install.sh">shell installer</a> also installs the command in <code>~/.local/bin</code>. Verify the script against the release manifest, then run <code>sh ./install.sh --version v0.4.8</code>.</p>
+<p><strong>Linux.</strong> Use <code>sudo apt install ./searchwiz-linux-x64.deb</code> or <code>sudo dnf install ./searchwiz-linux-x64.rpm</code>. On ARM64, use the package with <code>arm64</code> in its name. The native packages include the GNOME search provider.</p>
+<p><a href="https://github.com/BatchRouter/SearchWiz/releases/tag/v0.4.8">Release v0.4.8</a> · <a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.8/SHA256SUMS">SHA-256 manifest</a></p>
 <table><thead><tr><th>Platform</th><th>Downloads</th></tr></thead><tbody>
-<tr><td>Windows x64</td><td><a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.4/searchwiz-windows-x64-setup.exe">Setup</a> · <a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.4/searchwiz-windows-x64-portable.zip">ZIP</a></td></tr>
-<tr><td>macOS Apple Silicon</td><td><a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.4/searchwiz-macos-apple-silicon.dmg">DMG</a> · <a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.4/searchwiz-macos-apple-silicon.tar.gz">Archive</a></td></tr>
-<tr><td>macOS Intel</td><td><a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.4/searchwiz-macos-intel.dmg">DMG</a> · <a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.4/searchwiz-macos-intel.tar.gz">Archive</a></td></tr>
-<tr><td>Linux x64</td><td><a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.4/searchwiz-linux-x64.deb">DEB</a> · <a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.4/searchwiz-linux-x64.rpm">RPM</a> · <a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.4/searchwiz-linux-x64.tar.gz">Archive</a></td></tr>
+<tr><td>Every system, with <a href="../exewiz/#install">ExeWiz</a></td><td><a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.8/SearchWiz-Setup.ewz">Setup .ewz</a></td></tr>
+<tr><td>Windows x64</td><td><a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.8/searchwiz-windows-x64-setup.exe">Setup</a> · <a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.8/searchwiz-windows-x64-portable.zip">ZIP</a></td></tr>
+<tr><td>Windows ARM64</td><td><a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.8/searchwiz-windows-arm64-setup.exe">Setup</a> · <a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.8/searchwiz-windows-arm64-portable.zip">ZIP</a></td></tr>
+<tr><td>macOS</td><td><a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.8/searchwiz-macos-universal.dmg">DMG</a> · <a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.8/searchwiz-macos-universal.pkg">PKG</a> · <a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.8/searchwiz-macos-apple-silicon.tar.gz">Apple silicon archive</a> · <a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.8/searchwiz-macos-intel.tar.gz">Intel archive</a></td></tr>
+<tr><td>Linux x64</td><td><a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.8/searchwiz-linux-x64.deb">DEB</a> · <a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.8/searchwiz-linux-x64.rpm">RPM</a> · <a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.8/searchwiz-linux-x64.AppImage">AppImage</a> · <a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.8/searchwiz-linux-x64.tar.gz">Archive</a></td></tr>
+<tr><td>Linux ARM64</td><td><a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.8/searchwiz-linux-arm64.deb">DEB</a> · <a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.8/searchwiz-linux-arm64.rpm">RPM</a> · <a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.8/searchwiz-linux-arm64.AppImage">AppImage</a> · <a href="https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.8/searchwiz-linux-arm64.tar.gz">Archive</a></td></tr>
 </tbody></table>
 <h3 id="verify-download">Verify a download <a class="permalink" href="#verify-download" aria-label="Link to Verify a download">#</a></h3>
 <p>Run the line for your OS in the download folder, using the filename you actually downloaded. Compare the full result with the entry for that filename in the manifest. Re-download any file whose checksum differs.</p>
@@ -93,7 +94,7 @@
 <pre><code class="language-powershell">Get-FileHash -Algorithm SHA256 .\searchwiz-windows-x64-setup.exe
 </code></pre>
 <p><strong>macOS</strong></p>
-<pre><code class="language-sh">shasum -a 256 ./searchwiz-macos-apple-silicon.dmg
+<pre><code class="language-sh">shasum -a 256 ./searchwiz-macos-universal.dmg
 </code></pre>
 <p><strong>Linux</strong></p>
 <pre><code class="language-sh">sha256sum ./searchwiz-linux-x64.deb
@@ -159,19 +160,19 @@ srw storage compact
   <footer class="wiz-chrome wiz-footer" data-wiz-product="docwiz">
     <div class="wiz-frame wiz-footer-inner">
       <div class="wiz-footer-identity">
-        <a class="wiz-footer-home" href="../">DocWiz</a>
+        <a class="wiz-footer-home" href="https://batchrouter.github.io/StartWiz/#downloads">Wiz tools</a>
         <p>Made by <a href="https://batchrouter.com">BatchRouter</a></p>
       </div>
       <div class="wiz-footer-nav">
         <nav aria-label="Wiz projects">
-          <ul class="wiz-footer-list" role="list"><li><a href="../spacewiz/">SpaceWiz</a></li><li><a href="../searchwiz/">SearchWiz</a></li><li><a href="../copywiz/">CopyWiz</a></li><li><a href="../zipwiz/">ZipWiz</a></li><li><a href="../grepwiz/">GrepWiz</a></li><li><a href="../hashwiz/">HashWiz</a></li><li><a href="../watchwiz/">WatchWiz</a></li><li><a href="../benchwiz/">BenchWiz</a></li><li><a href="../taskwiz/">TaskWiz</a></li><li><a href="../diskwiz/">DiskWiz</a></li><li><a href="../apiwiz/">ApiWiz</a></li><li><a href="../mcpwiz/">McpWiz</a></li><li><a href="../shellwiz/">ShellWiz</a></li><li><a href="../filewiz/">FileWiz</a></li><li><a href="../keywiz/">KeyWiz</a></li><li><a href="../designwiz/">DesignWiz</a></li><li><a href="../exewiz/">ExeWiz</a></li><li><a href="../startwiz/">StartWiz</a></li><li><a href="../corewiz/">CoreWiz</a></li><li><a href="../docwiz/">DocWiz</a></li></ul>
+          <ul class="wiz-footer-list" role="list"><li><a href="https://batchrouter.github.io/StartWiz/">StartWiz</a></li><li><a href="https://batchrouter.github.io/SpaceWiz/">SpaceWiz</a></li><li><a href="https://batchrouter.github.io/SearchWiz/">SearchWiz</a></li><li><a href="https://batchrouter.github.io/CopyWiz/">CopyWiz</a></li><li><a href="https://batchrouter.github.io/ZipWiz/">ZipWiz</a></li><li><a href="https://batchrouter.github.io/McpWiz/">McpWiz</a></li><li><a href="https://batchrouter.github.io/CoreWiz/">CoreWiz</a></li><li><a href="https://batchrouter.github.io/DiskWiz/">DiskWiz</a></li><li><a href="https://batchrouter.github.io/ApiWiz/">ApiWiz</a></li><li><a href="https://batchrouter.github.io/GrepWiz/">GrepWiz</a></li><li><a href="https://batchrouter.github.io/HashWiz/">HashWiz</a></li><li><a href="https://batchrouter.github.io/WatchWiz/">WatchWiz</a></li><li><a href="https://batchrouter.github.io/BenchWiz/">BenchWiz</a></li><li><a href="https://batchrouter.github.io/TaskWiz/">TaskWiz</a></li><li><a href="https://batchrouter.github.io/DocWiz/">DocWiz</a></li><li><a href="https://batchrouter.github.io/ShellWiz/">ShellWiz</a></li><li><a href="https://batchrouter.github.io/FileWiz/">FileWiz</a></li><li><a href="https://batchrouter.github.io/KeyWiz/">KeyWiz</a></li><li><a href="https://batchrouter.github.io/ExeWiz/">ExeWiz</a></li><li><a href="https://batchrouter.github.io/StoreWiz/">StoreWiz</a></li><li><a href="https://batchrouter.github.io/SortWiz/">SortWiz</a></li><li><a href="https://batchrouter.github.io/TermWiz/">TermWiz</a></li><li><a href="https://batchrouter.github.io/DesignWiz/">DesignWiz</a></li></ul>
         </nav>
-        <nav class="wiz-project-links" aria-label="Site links">
+        <nav class="wiz-project-links" aria-label="Project links">
           <ul class="wiz-footer-list" role="list">
             <li><a href="https://github.com/BatchRouter/SearchWiz">Source</a></li>
             <li><a href="https://github.com/BatchRouter/SearchWiz/issues">Report an issue</a></li>
             <li><a href="https://github.com/BatchRouter/SearchWiz/blob/main/LICENSE">License</a></li>
-            <li><a href="../privacy/">Privacy notice</a></li>
+            <li><a href="../privacy/">Privacy</a></li>
             <li><a href="../sitemap.xml">Sitemap</a></li>
           </ul>
         </nav>

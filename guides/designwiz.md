@@ -30,7 +30,7 @@ For a site favicon, use the same SVG with `rel="icon"`. When you publish a chang
 In an existing Node.js project, install the published package and import its CSS through your bundler.
 
 ```sh
-npm install https://github.com/BatchRouter/DesignWiz/releases/download/v0.6.0/batchrouter-designwiz-0.6.0.tgz
+npm install https://github.com/BatchRouter/DesignWiz/releases/download/v0.7.0/batchrouter-designwiz-0.7.0.tgz
 ```
 
 ```js

@@ -4,9 +4,9 @@
 
 Install McpWiz and the command-line tools for the jobs you want the agent to do. The [StartWiz terminal picker](../startwiz/#install) can install both. Check `mwz --version` and use the matching release downloads on this page if your picker ships an older version.
 
-**Windows x64 and ARM64.** Verify and extract the ZIP, then use the absolute path to `mwz.exe` in your MCP client. The executable is portable. The [StartWiz portable folder](../startwiz/#windows-portable) is another place to find it.
+**Windows.** Run Setup. It adds McpWiz to the Start menu and puts `mwz` on your PATH. You can also verify and extract the ZIP, then use the absolute path to `mwz.exe` in your MCP client. The [StartWiz portable folder](../startwiz/#windows-portable) is another place to find it.
 
-**macOS 12+ and glibc Linux.** Verify [install.sh](https://github.com/BatchRouter/McpWiz/releases/download/v0.3.0/install.sh) against the release manifest. Run `sh ./install.sh v0.3.0` and ensure `${XDG_BIN_HOME:-$HOME/.local/bin}` is on PATH. The Linux releases require glibc 2.35 or later.
+**macOS 11+ and Linux.** The PKG, DEB and RPM put `mwz` on your PATH. To install only the commands for your account, verify [install.sh](https://github.com/BatchRouter/McpWiz/releases/download/v0.5.0/install.sh) against the release manifest. Run `sh ./install.sh v0.5.0` and ensure `${XDG_BIN_HOME:-$HOME/.local/bin}` is on PATH. The Linux releases require glibc 2.35 or later.
 
 For Claude Desktop, double-click the MCP Bundle from the release and choose the workspace folder.
 
@@ -29,13 +29,13 @@ Install [SearchWiz](../searchwiz/#install) to try the same workspace with filena
 
 Use an absolute executable path when the client cannot find an app on PATH. Each product has a separate option, such as `--searchwiz`, `--grepwiz` or `--startwiz`. Pick the corresponding CLI executable. A file manager or search window is a separate executable from its CLI.
 
-This example uses the folder reported by StartWiz when its catalog includes McpWiz v0.3.0. If you extracted the verified ZIP yourself, replace `$server` with that executable’s absolute path. Open a new client session after changing the command.
+This example uses the folder reported by StartWiz when its catalog includes McpWiz v0.5.0. If you extracted the verified ZIP yourself, replace `$server` with that executable’s absolute path. Open a new client session after changing the command.
 
 ```powershell
 $demo = Join-Path $env:USERPROFILE 'mcpwiz-demo'
 $notes = New-Item -ItemType Directory -Force (Join-Path $demo 'notes')
 Set-Content -Path (Join-Path $notes.FullName 'meeting-notes.txt') -Value 'Review project scope'
-$server = "$env:LOCALAPPDATA\StartWiz\Portable\McpWiz\v0.3.0\mwz.exe"
+$server = "$env:LOCALAPPDATA\StartWiz\Portable\McpWiz\v0.5.0\mwz.exe"
 $search = (Get-Command srw.exe -ErrorAction Stop).Source
 codex mcp add mcpwiz -- $server --root $demo --searchwiz $search
 codex mcp list
@@ -47,7 +47,7 @@ If SearchWiz used a portable download, replace the `Get-Command` line with the f
 
 ### Prepare a client connection {#desktop}
 
-Open `mwz desktop` on a graphical system. In **Setup**, choose an existing workspace folder or start with `mwz desktop --root PATH`. Generate Codex TOML or Claude Desktop JSON and copy the configuration into your client. **Backends** shows the paths McpWiz can resolve and links to installation guides, and **Guides** lists all 19 Wiz projects. Leave the separate write, approved HTTP and Windows desktop options off for a read-only workspace connection. Start a fresh client session and call `wiz_status` before using a backend.
+Open `mwz desktop` on a graphical system. In **Setup**, choose an existing workspace folder or start with `mwz desktop --root PATH`. Generate Codex TOML or Claude Desktop JSON and copy the configuration into your client. **Backends** shows the paths McpWiz can resolve and links to installation guides, and **Guides** lists all 20 Wiz projects. Leave the separate write, approved HTTP and Windows desktop options off for a read-only workspace connection. Start a fresh client session and call `wiz_status` before using a backend.
 
 A client starts the stdio process with `mwz --root PATH`, or `mcpwiz --root PATH` for an existing configuration. Use the executable and its arguments as separate values. McpWiz prefers short commands such as `gwz` and `awz` over the matching long name in the same PATH directory. An explicit backend path takes precedence. Keep `desktop` out of the server arguments. For multiple roots, register a separate connection for each workspace you need.
 

@@ -1,12 +1,12 @@
 ## Install {#install}
 
-TaskWiz 0.1.0 monitors processes on Windows x64, Linux x64 and both Apple Silicon and Intel Macs. It can request termination of eligible processes on Windows and Linux. On macOS, monitoring is read-only.
+TaskWiz monitors processes on Windows, macOS and Linux, on x64 and ARM64. It can request termination of eligible processes on Windows and Linux. On macOS, monitoring is read-only.
 
 {{online-installer}}
 
 {{packages}}
 
-The standalone archives contain the `twz` command and its `taskwiz` alias. To run directly from an extracted archive, use `.\twz.exe desktop` in Windows PowerShell or `./twz desktop` in a macOS or Linux terminal.
+The archives contain the `twz` command and its `taskwiz` alias. To run directly from an extracted archive, use `.\twz.exe desktop` in Windows PowerShell or `./twz desktop` in a macOS or Linux terminal.
 
 ## Quick start {#quick-start}
 
@@ -80,7 +80,7 @@ JSON includes `cpu`, `memory_used`, `memory_total` and a `tasks` array. Each tas
 
 Both interactive monitors recheck the selected process's identity. TaskWiz blocks ending itself, system processes it recognizes as protected, and targets it cannot verify. Windows requires termination access and the same interactive session, and excludes critical and protected processes. Linux requires a matching `/proc` PID namespace, pidfd support and a process owned by the current non-root user. The end action applies to one process. `twz list`, `--demo` and macOS monitoring are read-only.
 
-[TaskWiz source and release notes](https://github.com/BatchRouter/TaskWiz/releases/tag/v0.1.0)
+[TaskWiz source and release notes](https://github.com/BatchRouter/TaskWiz/releases/tag/v0.3.0)
 
 ## Troubleshooting {#troubleshooting}
 

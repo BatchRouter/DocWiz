@@ -9,8 +9,53 @@ pub struct Tool {
 }
 
 impl Tool {
+    /// BootWiz has no release or website yet, so its guide links to neither.
+    pub fn is_public(&self) -> bool {
+        self.slug != "bootwiz"
+    }
+
+    /// The one-line description that every Wiz website uses for an app.
+    pub fn sentence(&self) -> &'static str {
+        match self.slug {
+            "spacewiz" => {
+                "See what filled your disk and follow the biggest blocks down to the files."
+            }
+            "searchwiz" => {
+                "Find a file or folder by name, with an index that stays on your computer."
+            }
+            "copywiz" => {
+                "Copy a folder, verify every byte and see which file details made it across."
+            }
+            "zipwiz" => {
+                "Pack, browse, test and restore archives from the desktop or the command line."
+            }
+            "sortwiz" => "Sort a folder full of files into folders by what is in them.",
+            "hashwiz" => "Check that files are complete and find files with the same content.",
+            "grepwiz" => "Search inside files and look at replacements before you make them.",
+            "watchwiz" => "See files change live, or send the changes to a script.",
+            "benchwiz" => "Measure how long commands take and how fast a disk is.",
+            "apiwiz" => {
+                "Send HTTP requests, read the responses and keep the calls you want to run again."
+            }
+            "taskwiz" => "See which programs use your processor, memory and disk.",
+            "mcpwiz" => "Let an AI assistant use the Wiz tools, with your permission.",
+            "diskwiz" => "See your disks and partitions, plan changes and make new disk images.",
+            "shellwiz" => "Replace the Windows taskbar with one you can arrange yourself.",
+            "filewiz" => "Open folders in tabs, preview files and stay on the keyboard.",
+            "keywiz" => "Give the ShellWiz actions you use most a shortcut of their own.",
+            "exewiz" => "Run, install and build apps packed in one .ewz file.",
+            "termwiz" => "Run PowerShell, WSL, Bash and other shells in tabs and split panes.",
+            "storewiz" => "Find an app, install it with one click and keep it up to date.",
+            "startwiz" => "Choose several Wiz tools and install them in one go.",
+            // No shared sentence for these.
+            _ => self.title,
+        }
+    }
+
     pub fn status(&self) -> String {
-        if matches!(self.slug, "shellwiz" | "filewiz" | "keywiz") {
+        if !self.is_public() {
+            "Not released yet".to_owned()
+        } else if matches!(self.slug, "shellwiz" | "filewiz" | "keywiz") {
             format!("Windows preview {}", self.release)
         } else if self.slug == "exewiz" {
             format!("Developer preview {}", self.release)
@@ -36,6 +81,14 @@ pub const TASKS: &[(&str, &str, &str)] = &[
     ),
     ("searchwiz", "quick-start", "Find a file by name"),
     ("exewiz", "install", "Get ExeWiz to open online installers"),
+    ("storewiz", "quick-start", "Find and install an app"),
+    ("bootwiz", "quick-start", "Write an image to a USB stick"),
+    ("sortwiz", "quick-start", "Sort a folder full of files"),
+    (
+        "termwiz",
+        "quick-start",
+        "Run shells in tabs and split panes",
+    ),
     (
         "startwiz",
         "install",
@@ -83,7 +136,7 @@ pub const TASKS: &[(&str, &str, &str)] = &[
     (
         "startwiz",
         "ewz-packages",
-        "Choose online setup or an offline app package",
+        "Choose StartWiz setup or an offline download",
     ),
     (
         "apiwiz",
@@ -118,7 +171,7 @@ pub const TOOLS: &[Tool] = &[
         title: "See what fills your drive",
         summary: "Explore a live disk map, review caches and installed apps, or scan a folder from your terminal.",
         command: "swz",
-        release: "v0.6.4",
+        release: "v0.7.0",
     },
     Tool {
         slug: "searchwiz",
@@ -127,7 +180,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Find files by name",
         summary: "Index folders you choose and find files from the desktop or a terminal, even while the index is building.",
         command: "srw",
-        release: "v0.4.4",
+        release: "v0.4.8",
     },
     Tool {
         slug: "copywiz",
@@ -136,7 +189,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Copy and verify files",
         summary: "Move a working copy across drives or filesystems with content verification and a transfer report.",
         command: "cwz",
-        release: "v0.5.0",
+        release: "v0.5.6",
     },
     Tool {
         slug: "zipwiz",
@@ -145,7 +198,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Create and check archives",
         summary: "Browse members, compress files, test integrity and extract what you need from an archive.",
         command: "zwz",
-        release: "v0.3.7",
+        release: "v0.3.12",
     },
     Tool {
         slug: "grepwiz",
@@ -154,7 +207,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Search inside files",
         summary: "Search text or regular expressions across a tree, print surrounding lines and preview substitutions.",
         command: "gwz",
-        release: "v0.2.0",
+        release: "v0.3.0",
     },
     Tool {
         slug: "hashwiz",
@@ -163,7 +216,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Verify files and find duplicates",
         summary: "Compute BLAKE3 or SHA-256, check a portable manifest and report identical file contents.",
         command: "hwz",
-        release: "v0.2.0",
+        release: "v0.3.0",
     },
     Tool {
         slug: "watchwiz",
@@ -172,16 +225,16 @@ pub const TOOLS: &[Tool] = &[
         title: "Watch files change",
         summary: "Stream filtered filesystem events from native notifications or poll an unreliable mount.",
         command: "wwz",
-        release: "v0.2.0",
+        release: "v0.3.0",
     },
     Tool {
         slug: "benchwiz",
         name: "BenchWiz",
         color: "#9bdc91",
-        title: "Time commands and storage",
-        summary: "Run repeatable process timings, compare samples and measure sequential writes and reads.",
+        title: "Benchmark your PC, commands and storage",
+        summary: "Test the CPU, GPU, memory and storage of your PC, or time commands and file reads and writes.",
         command: "bwiz",
-        release: "v0.2.0",
+        release: "v0.4.0",
     },
     Tool {
         slug: "taskwiz",
@@ -190,7 +243,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Monitor processes and resource use",
         summary: "See live CPU, memory and I/O in a desktop window or terminal, filter by name or PID, and export a read-only JSON snapshot.",
         command: "twz",
-        release: "v0.1.0",
+        release: "v0.3.0",
     },
     Tool {
         slug: "diskwiz",
@@ -199,7 +252,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Inspect disks and stage partitions",
         summary: "Read inventory and partition geometry, rehearse a change, and write a fresh GPT image to inspect.",
         command: "dwz",
-        release: "v0.2.0",
+        release: "v0.2.1",
     },
     Tool {
         slug: "apiwiz",
@@ -208,7 +261,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Send and inspect HTTP requests",
         summary: "Use a desktop request editor or a terminal, reuse saved requests, and inspect bounded response bodies.",
         command: "awz",
-        release: "v0.2.0",
+        release: "v0.3.0",
     },
     Tool {
         slug: "mcpwiz",
@@ -217,7 +270,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Connect a local MCP client",
         summary: "Expose Wiz commands to an MCP client within a workspace you choose, with read-only defaults.",
         command: "mwz",
-        release: "v0.3.0",
+        release: "v0.5.0",
     },
     Tool {
         slug: "shellwiz",
@@ -226,7 +279,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Personalize the Windows taskbar",
         summary: "Find and pin apps, change the taskbar layout, and choose a shared theme for compatible Wiz apps.",
         command: "Windows preview",
-        release: "v0.1.13",
+        release: "v0.1.16",
     },
     Tool {
         slug: "filewiz",
@@ -235,7 +288,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Browse and preview files in tabs",
         summary: "Use a tabbed Windows file manager with local folder filters, familiar shortcuts and a preview pane.",
         command: "Windows preview",
-        release: "v0.1.3",
+        release: "v0.2.0",
     },
     Tool {
         slug: "keywiz",
@@ -244,7 +297,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Set shortcuts for Wiz actions",
         summary: "Edit the keys ShellWiz uses to open the launcher, folders and desktop controls.",
         command: "Windows preview",
-        release: "v0.1.3",
+        release: "v0.2.0",
     },
     Tool {
         slug: "designwiz",
@@ -253,7 +306,43 @@ pub const TOOLS: &[Tool] = &[
         title: "Reuse the Wiz web styles",
         summary: "Try the shared colors, icons, controls and settings patterns in an interactive gallery.",
         command: "Design gallery",
-        release: "v0.6.0",
+        release: "v0.7.0",
+    },
+    Tool {
+        slug: "storewiz",
+        name: "StoreWiz",
+        color: "#82c9ff",
+        title: "Find, install and update apps",
+        summary: "Browse a public library of .ewz apps, install one with a click and keep it up to date on Windows, macOS and Linux.",
+        command: "storewiz",
+        release: "v0.1.0",
+    },
+    Tool {
+        slug: "sortwiz",
+        name: "SortWiz",
+        color: "#57dcca",
+        title: "Sort a folder by what is in the files",
+        summary: "Sort photos, music, films and documents into folders, look at the result before anything moves and put it all back if you want.",
+        command: "sortwiz",
+        release: "v0.1.0",
+    },
+    Tool {
+        slug: "termwiz",
+        name: "TermWiz",
+        color: "#6be4bd",
+        title: "Run shells side by side",
+        summary: "Open PowerShell, WSL, Bash and your own shell profiles in tabs and split panes, search the scrollback and save workspace layouts.",
+        command: "termwiz",
+        release: "v0.1.1",
+    },
+    Tool {
+        slug: "bootwiz",
+        name: "BootWiz",
+        color: "#ffa97e",
+        title: "Write an image to a USB stick",
+        summary: "Write Linux, Windows and Raspberry Pi images to USB sticks and memory cards, and check what was written.",
+        command: "bootwiz",
+        release: "v0.1.0",
     },
     Tool {
         slug: "exewiz",
@@ -262,7 +351,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Open and build .ewz packages",
         summary: "Open Wiz online installers, or create and inspect portable app packages with a native launcher and command-line tools.",
         command: "ewiz",
-        release: "v0.5.0",
+        release: "v0.5.4",
     },
     Tool {
         slug: "startwiz",
@@ -271,7 +360,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Download the Wiz tools",
         summary: "Choose an operating system, find the right installer and verify it against the release checksum.",
         command: "Installer catalog",
-        release: "v0.3.0",
+        release: "v0.2.19",
     },
     Tool {
         slug: "corewiz",
