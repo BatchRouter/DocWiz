@@ -53,7 +53,7 @@ The **Install** section lists direct downloads for the documented version. For a
 | [GrepWiz](https://batchrouter.github.io/DocWiz/grepwiz/) | Search contents with regex, context and replacement previews. |
 | [HashWiz](https://batchrouter.github.io/DocWiz/hashwiz/) | Verify files against checksums and identify byte-identical files. |
 | [WatchWiz](https://batchrouter.github.io/DocWiz/watchwiz/) | Stream and filter filesystem events. |
-| [BenchWiz](https://batchrouter.github.io/DocWiz/benchwiz/) | Time commands and sequential I/O, and compare reproducible samples. |
+| [BenchWiz](https://batchrouter.github.io/DocWiz/benchwiz/) | Benchmark the whole PC, or time commands and sequential I/O. |
 | [TaskWiz](https://batchrouter.github.io/DocWiz/taskwiz/) | Monitor processes, CPU, memory and I/O from a desktop window or terminal. |
 | [DiskWiz](https://batchrouter.github.io/DocWiz/diskwiz/) | Inspect disks, check partition geometry and create a fresh GPT image. |
 | [ApiWiz](https://batchrouter.github.io/DocWiz/apiwiz/) | Send HTTP requests, replay a collection and inspect responses. |
@@ -64,6 +64,7 @@ The **Install** section lists direct downloads for the documented version. For a
 | [DesignWiz](https://batchrouter.github.io/DocWiz/designwiz/) | Browse Wiz Sunset icons and reuse the published web styles. |
 | [StoreWiz](https://batchrouter.github.io/DocWiz/storewiz/) | Find, install and update apps from a public library. |
 | [SortWiz](https://batchrouter.github.io/DocWiz/sortwiz/) | Sort a folder full of files by what is in them. |
+| [TermWiz](https://batchrouter.github.io/DocWiz/termwiz/) | Run shells in tabs and split panes. |
 | [BootWiz](https://batchrouter.github.io/DocWiz/bootwiz/) | Write Linux, Windows and Raspberry Pi images to USB sticks. |
 | [ExeWiz](https://batchrouter.github.io/DocWiz/exewiz/) | Download a native launcher kit to open online installers and portable app packages. |
 | [StartWiz](https://batchrouter.github.io/DocWiz/startwiz/) | Choose the correct download and compare its checksum. |

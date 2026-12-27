@@ -14,7 +14,7 @@ for page in Path("site").rglob("*.html"):
     if page.parent.name != "site":
         for url in re.findall(r'href="([^"]+\.ewz)"', page.read_text(encoding="utf-8")):
             match = pattern.fullmatch(url)
-            if not match or match[1] != "StartWiz" or match[3] != "StartWiz-Setup.ewz":
+            if not match or match[3] != f"{match[1]}-Setup.ewz":
                 raise SystemExit(f"Unexpected universal installer in {page}: {url}")
 
 if not links:
