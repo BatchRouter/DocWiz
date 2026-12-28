@@ -20,8 +20,8 @@ The script downloads the archive for your system and checks its SHA-256. It inst
 <div data-install-command data-wiz-product="termwiz" data-wiz-os="cross-platform" data-wiz-method="script">
 
 ```sh
-curl -fsSLO https://github.com/BatchRouter/TermWiz/releases/download/v0.1.1/install.sh
-sh install.sh --version v0.1.1
+curl -fsSLO https://github.com/BatchRouter/TermWiz/releases/download/v0.1.2/install.sh
+sh install.sh --version v0.1.2
 ```
 
 </div>
@@ -101,9 +101,9 @@ Put a name with spaces in quotes, as in `termwiz --profile "Command Prompt"`. Th
 
 ### Data and safety {#data}
 
-TermWiz has no telemetry and no account, and it does not write transcripts by itself. Your shell can still keep its own history. Settings, profiles, snippets and workspaces are stored on your computer as plain text. **Settings → About** shows the file. A shell runs with your own permissions. TermWiz asks before a paste with several lines or control characters, unless you turn that off. [Security notes](https://github.com/BatchRouter/TermWiz/blob/v0.1.1/SECURITY.md)
+TermWiz has no telemetry and no account, and it does not write transcripts by itself. Your shell can still keep its own history. Settings, profiles, snippets and workspaces are stored on your computer as plain text. **Settings → About** shows the file. A shell runs with your own permissions. TermWiz asks before a paste with several lines or control characters, unless you turn that off. [Security notes](https://github.com/BatchRouter/TermWiz/blob/v0.1.2/SECURITY.md)
 
-[TermWiz features](https://github.com/BatchRouter/TermWiz/blob/v0.1.1/docs/features.md) · [TermWiz source and release notes](https://github.com/BatchRouter/TermWiz/releases/tag/v0.1.1)
+[TermWiz features](https://github.com/BatchRouter/TermWiz/blob/v0.1.2/docs/features.md) · [TermWiz source and release notes](https://github.com/BatchRouter/TermWiz/releases/tag/v0.1.2)
 
 ## Troubleshooting {#troubleshooting}
 

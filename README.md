@@ -58,9 +58,9 @@ The **Install** section lists direct downloads for the documented version. For a
 | [DiskWiz](https://batchrouter.github.io/DocWiz/diskwiz/) | Inspect disks, check partition geometry and create a fresh GPT image. |
 | [ApiWiz](https://batchrouter.github.io/DocWiz/apiwiz/) | Send HTTP requests, replay a collection and inspect responses. |
 | [McpWiz](https://batchrouter.github.io/DocWiz/mcpwiz/) | Connect a local MCP client to the Wiz tools. |
-| [ShellWiz](https://batchrouter.github.io/DocWiz/shellwiz/) | Customize the taskbar and theme in the Windows preview. |
-| [FileWiz](https://batchrouter.github.io/DocWiz/filewiz/) | Browse folders and preview files in the Windows preview. |
-| [KeyWiz](https://batchrouter.github.io/DocWiz/keywiz/) | Edit ShellWiz shortcuts in the Windows preview. |
+| [ShellWiz](https://batchrouter.github.io/DocWiz/shellwiz/) | Try a custom taskbar and desktop on Windows or Linux. |
+| [FileWiz](https://batchrouter.github.io/DocWiz/filewiz/) | Browse folders and preview files on Windows and Linux. |
+| [KeyWiz](https://batchrouter.github.io/DocWiz/keywiz/) | Edit ShellWiz shortcuts on Windows and Linux. |
 | [DesignWiz](https://batchrouter.github.io/DocWiz/designwiz/) | Browse Wiz Sunset icons and reuse the published web styles. |
 | [StoreWiz](https://batchrouter.github.io/DocWiz/storewiz/) | Find, install and update apps from a public library. |
 | [SortWiz](https://batchrouter.github.io/DocWiz/sortwiz/) | Sort a folder full of files by what is in them. |

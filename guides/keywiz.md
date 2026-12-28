@@ -2,9 +2,11 @@
 
 {{online-installer}}
 
-KeyWiz is a preview for Windows 11 on x64 and ARM64. Run Setup to add it to the Start menu, or verify and extract the ZIP and open the unsigned executable. The [ShellWiz bundle](../shellwiz/#install) also includes KeyWiz.
+KeyWiz is a preview for Windows 11 on x64 and ARM64 and for Linux x64. Run Setup to add it to the Start menu, or verify and extract the ZIP and open the unsigned executable. The [ShellWiz bundle](../shellwiz/#install) also includes KeyWiz.
 
 {{packages}}
+
+On Linux x64, install the DEB or RPM or extract the portable archive. Check the file against the SHA-256 manifest with `sha256sum`. Run `keywiz --self-check` to verify the program, then open `keywiz` to edit shortcuts. ShellWiz handles the actions.
 
 ```powershell
 .\KeyWiz.exe

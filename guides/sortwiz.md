@@ -7,7 +7,7 @@ On macOS and Linux, in a terminal:
 <div data-install-command data-wiz-product="sortwiz" data-wiz-os="cross-platform" data-wiz-method="script">
 
 ```sh
-curl -fsSL https://github.com/BatchRouter/SortWiz/releases/latest/download/install.sh | sh
+curl -fsSL https://github.com/BatchRouter/SortWiz/releases/download/v0.1.1/install.sh | sh
 ```
 
 </div>
@@ -17,7 +17,7 @@ On Windows, in PowerShell:
 <div data-install-command data-wiz-product="sortwiz" data-wiz-os="windows" data-wiz-method="script">
 
 ```powershell
-irm https://github.com/BatchRouter/SortWiz/releases/latest/download/install.ps1 | iex
+irm https://github.com/BatchRouter/SortWiz/releases/download/v0.1.1/install.ps1 | iex
 ```
 
 </div>
@@ -101,7 +101,7 @@ SortWiz does not replace a file. If a name is taken, the new file gets a number.
 
 You can also start it with a folder: `sortwiz ~/Downloads`.
 
-[SortWiz source and release notes](https://github.com/BatchRouter/SortWiz/releases/tag/v0.1.0)
+[SortWiz source and release notes](https://github.com/BatchRouter/SortWiz/releases/tag/v0.1.1)
 
 ## Troubleshooting {#troubleshooting}
 

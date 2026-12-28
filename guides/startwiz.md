@@ -1,5 +1,7 @@
 ## Install {#install}
 
+[Get the latest StartWiz release](https://github.com/BatchRouter/StartWiz/releases/latest). The offline examples in this guide use v0.2.20. Always use the checksums from the release you download.
+
 {{online-installer}}
 
 To use the terminal picker, run the StartWiz launcher in an interactive terminal. It downloads the temporary picker, verifies its SHA-256, then removes it when you exit. You choose which tools the picker installs.
@@ -16,21 +18,21 @@ irm https://batchrouter.github.io/StartWiz/install.ps1 | iex
 curl -fsSL https://batchrouter.github.io/StartWiz/install.sh | sh
 ```
 
-Use the arrow keys to move and **Space** to select tools. Press **Enter** to review and **Y** to install. **Esc** returns from review or exits the picker. **Ctrl+C** cancels from either view. The picker shows compatible builds for your system and labels Windows 11 x64 previews.
+Use the arrow keys to move and **Space** to select tools. Press **Enter** to review and **Y** to install. **Esc** returns from review or exits the picker. **Ctrl+C** cancels from either view. The picker shows compatible builds for your system and labels previews.
 
 [Read the PowerShell launcher](https://batchrouter.github.io/StartWiz/install.ps1) · [Read the shell launcher](https://batchrouter.github.io/StartWiz/install.sh) · [Browse individual downloads](https://batchrouter.github.io/StartWiz/#downloads)
 
-To run the portal offline, download the [v0.2.19 site archive](https://github.com/BatchRouter/StartWiz/releases/download/v0.2.19/startwiz-v0.2.19.tar.gz) and its [SHA-256 manifest](https://github.com/BatchRouter/StartWiz/releases/download/v0.2.19/SHA256SUMS). Compare the output for your platform with the manifest, then extract the archive and open its `index.html`.
+To run the portal offline, download the [v0.2.20 site archive](https://github.com/BatchRouter/StartWiz/releases/download/v0.2.20/startwiz-v0.2.20.tar.gz) and its [SHA-256 manifest](https://github.com/BatchRouter/StartWiz/releases/download/v0.2.20/SHA256SUMS). Compare the output for your platform with the manifest, then extract the archive and open its `index.html`.
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\startwiz-v0.2.19.tar.gz
+Get-FileHash -Algorithm SHA256 .\startwiz-v0.2.20.tar.gz
 ```
 
 ```sh
 # macOS
-shasum -a 256 ./startwiz-v0.2.19.tar.gz
+shasum -a 256 ./startwiz-v0.2.20.tar.gz
 # Linux
-sha256sum ./startwiz-v0.2.19.tar.gz
+sha256sum ./startwiz-v0.2.20.tar.gz
 ```
 
 ## Quick start {#quick-start}
@@ -43,7 +45,7 @@ If you prefer individual downloads, choose your operating system in the [web cat
 
 ### Choose StartWiz setup or an offline download {#ewz-packages}
 
-**StartWiz-Setup.ewz** opens a picker. The 0.2.19 release needs an internet connection to download and verify each tool after you confirm. Its catalog can include earlier versions.
+**StartWiz-Setup.ewz** opens a picker. The 0.2.20 release needs an internet connection to download and verify each tool after you confirm. Its catalog can include earlier versions.
 
 To prepare an offline installation, download the native archive for the target operating system and CPU from the tool's guide. Verify it against the matching release checksum before transferring it. Keep the installation instructions with the archive.
 
@@ -62,7 +64,7 @@ For McpWiz, use the printed absolute `mwz.exe` path as the executable in your MC
 
 ### Review a plan without installing {#dry-run}
 
-Download and verify the [standalone picker](https://github.com/BatchRouter/StartWiz/releases/tag/v0.2.19) for your system. On Linux and macOS, mark it executable with `chmod +x`. With the binary on PATH as `startwiz`, run:
+Download and verify the [standalone picker](https://github.com/BatchRouter/StartWiz/releases/tag/v0.2.20) for your system. On Linux and macOS, mark it executable with `chmod +x`. With the binary on PATH as `startwiz`, run:
 
 ```sh
 startwiz --list
@@ -86,7 +88,7 @@ cwz --help
 
 ### Verify an app download with SHA-256 {#verify-app}
 
-These examples use pinned SearchWiz filenames. Compare the output for your OS with the [SearchWiz v0.4.8 manifest](https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.8/SHA256SUMS). On Windows, use `Get-FileHash -Algorithm SHA256 .\searchwiz-windows-x64-setup.exe`.
+These examples use pinned SearchWiz filenames. Compare the output for your OS with the [SearchWiz v0.4.9 manifest](https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.9/SHA256SUMS). On Windows, use `Get-FileHash -Algorithm SHA256 .\searchwiz-windows-x64-setup.exe`.
 
 ```sh
 # Apple silicon Mac

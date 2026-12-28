@@ -420,18 +420,11 @@ fn card(tool: &Tool) -> String {
         mark = product_mark(tool, "./"),
         name = tool.name,
         summary = escape(tool.sentence()),
-        command = if tool.is_public() {
-            tool.command
-        } else {
-            "Not released yet"
-        },
+        command = tool.command,
     )
 }
 
 fn website_link(tool: &Tool) -> String {
-    if !tool.is_public() {
-        return String::new();
-    }
     format!(
         r#"<a class="quiet-action" href="{}">Product website <span aria-hidden="true">↗</span></a>"#,
         tool.website()
