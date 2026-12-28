@@ -37,6 +37,22 @@ Open `dwz tui` and press **n** to add a draft. Enter a capacity such as `32 MiB`
 
 Press **4** to review **Queue**. Press **u** to undo the last change or **e** to export the projected layout and operation list to a new JSON file. When the draft matches the intended geometry, press **w**, give it a fresh `.img` filename and confirm. Use **?** for shortcuts and **q** to quit. Use **s** for settings or **f** to refresh the physical inventory.
 
+### Inspect an existing image without mounting it {#inspect-image}
+
+In the desktop editor, choose **Open image** or press **Ctrl+O** (**Command+O** on macOS). In the terminal editor, press **o**. You can also read a local file from a script. Try the [sample image](#gpt-image) after creating it.
+
+```sh
+dwz inspect demo.img --json
+```
+
+DiskWiz reads partition metadata from raw IMG files and fixed or dynamic VHDX images. It leaves the source file untouched. A readable partition table tells you where the partitions begin and end. To verify the contents, check the filesystem separately.
+
+### Compare and recover a layout {#review-plan}
+
+Compare the original and proposed partitions on the same scale. Choose **Expand map** to select a tiny region. Read the exact size in the details panel because the expanded widths are illustrative.
+
+After a restart, **Restore** opens a saved draft for review. For a physical plan, check the device yourself. Two devices can report the same model and geometry. If the inventory has changed, refresh it and inspect the drive again.
+
 ### Change map labels or the starting image size {#settings-search}
 
 In the desktop app, open **Settings** or press Ctrl+, (Cmd+, on macOS). Press Ctrl+F (Cmd+F on macOS) and search for `labels` or `capacity`. Use **Partition map** to show or hide labels on regions large enough to fit them. Use **Disk images** to set the initial capacity of new drafts during the current session.
@@ -80,6 +96,7 @@ Choose a start offset and size aligned to the disk's reported logical sector siz
 | Command or operation | Purpose |
 | --- | --- |
 | `dwz list [--json]` | Read physical disk and partition inventory. |
+| `dwz inspect IMAGE [--json]` | Read partition metadata from an existing IMG or VHDX file. |
 | `dwz plan --disk ID --operations FILE [--output FILE]` | Validate a plan against a physical disk's current layout. |
 | `dwz plan --image-size BYTES --operations FILE [--output FILE]` | Validate proposed operations for a new GPT image. |
 | `dwz create-image --output FILE.img --image-size BYTES --operations FILE` | Write a new GPT image with the planned geometry. |
@@ -95,6 +112,7 @@ With [McpWiz](../mcpwiz/#mcp) and the DiskWiz CLI, use `diskwiz_plan` to preview
 
 ## Troubleshooting {#troubleshooting}
 
+- **DiskWiz cannot inspect an image.** Check the image format. Extended MBR partitions, differencing VHDX files and VHDX logs that need replay fall outside the supported layouts.
 - **A drive is missing or has incomplete geometry.** Refresh the inventory, verify that the operating system reports the drive and partitions, and review inventory warnings. Use a new image draft for a self-contained practice case.
 - **A proposed range fails validation.** Check logical sector alignment, reserved table regions, disk bounds and existing partitions.
 - **The output exists.** Pick a new filename. DiskWiz writes images and exports to new paths.

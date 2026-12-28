@@ -60,7 +60,7 @@
         <a class="quiet-action" href="#quick-start">Quick start</a>
         <a class="quiet-action" href="https://batchrouter.github.io/DesignWiz/">Product website <span aria-hidden="true">↗</span></a>
         <a class="quiet-action" href="https://github.com/BatchRouter/DesignWiz">Source <span aria-hidden="true">↗</span></a>
-        <span class="release-label">v0.8.0</span>
+        <span class="release-label">v0.9.0</span>
       </div>
     </div>
     <nav class="mobile-sections" aria-label="On this page">
@@ -69,9 +69,10 @@
     </nav>
     <div class="doc-content"><h2 id="install">Install <a class="permalink" href="#install" aria-label="Link to Install">#</a></h2>
 <p>Open the <a href="https://batchrouter.github.io/DesignWiz/">DesignWiz gallery</a> in your browser. To use the gallery offline, download the gallery ZIP, compare its SHA-256 with the manifest, then extract it and open its <code>index.html</code>.</p>
-<p><a href="https://github.com/BatchRouter/DesignWiz/releases/download/v0.8.0/DesignWiz-gallery-0.8.0.zip">Offline gallery ZIP</a> · <a href="https://github.com/BatchRouter/DesignWiz/releases/download/v0.8.0/batchrouter-designwiz-0.8.0.tgz">npm package</a> · <a href="https://github.com/BatchRouter/DesignWiz/releases/download/v0.8.0/Wiz-Sunset-0.8.0.zip">Wiz Sunset icon pack</a> · <a href="https://github.com/BatchRouter/DesignWiz/releases/download/v0.8.0/SHA256SUMS">SHA-256 manifest</a> · <a href="https://github.com/BatchRouter/DesignWiz/releases/tag/v0.8.0">Release notes</a></p>
+<p><a href="https://github.com/BatchRouter/DesignWiz/releases/download/v0.9.0/DesignWiz-Setup.ewz">Setup with ExeWiz</a> · <a href="https://github.com/BatchRouter/DesignWiz/releases/download/v0.9.0/DesignWiz-gallery-0.9.0.zip">Offline gallery ZIP</a> · <a href="https://github.com/BatchRouter/DesignWiz/releases/download/v0.9.0/batchrouter-designwiz-0.9.0.tgz">npm package</a> · <a href="https://github.com/BatchRouter/DesignWiz/releases/download/v0.9.0/Wiz-Sunset-0.9.0.zip">Wiz Sunset icon pack</a> · <a href="https://github.com/BatchRouter/DesignWiz/releases/download/v0.9.0/SHA256SUMS">SHA-256 manifest</a> · <a href="https://github.com/BatchRouter/DesignWiz/releases/tag/v0.9.0">Release notes</a></p>
+<p>Open the <code>.ewz</code> package with <a href="../exewiz/#install">ExeWiz</a> or extract the gallery ZIP to a local folder.</p>
 <h2 id="quick-start">Quick start <a class="permalink" href="#quick-start" aria-label="Link to Quick start">#</a></h2>
-<p>Open <a href="https://batchrouter.github.io/DesignWiz/#marks">Product icons</a> to preview the marks at 16, 32 or 48 pixels and download their SVGs. Open <a href="https://batchrouter.github.io/DesignWiz/#wiz-sunset">Wiz Sunset</a> to search the collection of app and system icons, including 26 suite and product marks. Search for TaskWiz or for the name of a native app.</p>
+<p>Open <a href="https://batchrouter.github.io/DesignWiz/#marks">Product icons</a> to preview the marks at 16, 32 or 48 pixels and download their SVGs. Open <a href="https://batchrouter.github.io/DesignWiz/#wiz-sunset">Wiz Sunset</a> to search the collection of app and system icons, including 28 suite and product marks. Search for TaskWiz or for the name of a native app.</p>
 <p>Choose a product palette, try the form controls and search for a preference in <strong>Settings</strong>. With focus inside Settings, press <strong>Ctrl+F</strong> or <strong>Cmd+F</strong> to focus settings search. Use the arrow keys to navigate matches or Escape to clear the filter. The gallery applies palette changes to its own preview.</p>
 <h2 id="recipes">Recipes <a class="permalink" href="#recipes" aria-label="Link to Recipes">#</a></h2>
 <h3 id="mark-sizing">Check a product mark at its display size <a class="permalink" href="#mark-sizing" aria-label="Link to Check a product mark at its display size">#</a></h3>
@@ -84,7 +85,7 @@
 <p>For a site favicon, use the same SVG with <code>rel="icon"</code>. When you publish a changed asset at an existing URL, update the URL's version so browsers request the new file.</p>
 <h3 id="stylesheet">Use the DesignWiz stylesheet <a class="permalink" href="#stylesheet" aria-label="Link to Use the DesignWiz stylesheet">#</a></h3>
 <p>In an existing Node.js project, install the published package and import its CSS through your bundler.</p>
-<pre><code class="language-sh">npm install https://github.com/BatchRouter/DesignWiz/releases/download/v0.8.0/batchrouter-designwiz-0.8.0.tgz
+<pre><code class="language-sh">npm install https://github.com/BatchRouter/DesignWiz/releases/download/v0.9.0/batchrouter-designwiz-0.9.0.tgz
 </code></pre>
 <pre><code class="language-js">import '@batchrouter/designwiz/designwiz.css';
 </code></pre>
@@ -100,6 +101,9 @@
 <p>Give a standalone icon an accessible name. Use empty alternative text when the adjacent product name already identifies it.</p>
 <p>For Windows shortcuts, download the Wiz Sunset icon pack, compare its SHA-256 with the release manifest and extract it to a permanent folder. Each ICO includes ten sizes from 16 to 256 pixels. Choose the extracted ICO from the shortcut’s <strong>Properties → Change Icon</strong> dialog.</p>
 <p>For Rust apps, see the <a href="https://github.com/BatchRouter/DesignWiz/tree/main/icons"><code>wiz-icons</code> crate and identity catalog</a>. The <a href="https://github.com/BatchRouter/DesignWiz/tree/main/marks">product mark guide</a> explains how to export the artwork for desktop packages.</p>
+<h3 id="settings-borders">Follow the shared settings style <a class="permalink" href="#settings-borders" aria-label="Link to Follow the shared settings style">#</a></h3>
+<p>DesignWiz 0.9.0 draws borders around settings groups by default. Change <a href="../shellwiz/#settings-borders">Show settings borders in ShellWiz</a> to compare the two layouts in compatible apps. A theme change leaves each product’s mark in its original colors.</p>
+<p>For a Rust app, use <code>wiz_ui::configure_product</code> at startup so the shared controls can follow the user’s preferences. Check keyboard focus, selected items and contrast with the borders both on and off. Changes in the web gallery affect only the preview in that tab.</p>
 <h3 id="local-gallery">Open the source gallery locally <a class="permalink" href="#local-gallery" aria-label="Link to Open the source gallery locally">#</a></h3>
 <p>Use Git to clone the gallery, then open its <code>index.html</code> from disk. Node.js 20 or newer runs the local test suite.</p>
 <pre><code class="language-sh">git clone https://github.com/BatchRouter/DesignWiz.git
@@ -109,7 +113,7 @@ npm test
 <h2 id="reference">Reference <a class="permalink" href="#reference" aria-label="Link to Reference">#</a></h2>
 <ul>
 <li><a href="https://github.com/BatchRouter/DesignWiz#use-the-stylesheet">CSS usage and class reference</a> · <a href="https://github.com/BatchRouter/DesignWiz/blob/main/icons/products.mjs">Wiz product artwork source</a></li>
-<li>The native apps use the shared Rust controls in <a href="../corewiz/#install">CoreWiz</a>.</li>
+<li>Native apps use the <a href="https://github.com/BatchRouter/DesignWiz/tree/v0.9.0/crates/wiz-ui">DesignWiz Rust controls</a>. See the <a href="../corewiz/#shared-crates">CoreWiz workspace guide</a> for Cargo dependencies.</li>
 </ul>
 <h2 id="troubleshooting">Troubleshooting <a class="permalink" href="#troubleshooting" aria-label="Link to Troubleshooting">#</a></h2>
 <ul>

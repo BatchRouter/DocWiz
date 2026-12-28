@@ -1,17 +1,15 @@
 ## Install {#install}
 
-{{online-installer}}
+Choose a native installer from the table below. If you already have [ExeWiz](../exewiz/#install), open `StoreWiz-Setup.ewz` in it. Compare each file with its entry in the SHA-256 manifest for the same release.
 
-[Get the latest StoreWiz release](https://github.com/BatchRouter/StoreWiz/releases/latest). The offline examples in this guide use v0.1.1. Always use the checksums from the release you download.
-
-StoreWiz runs on Windows, macOS 11 or later and Linux with glibc 2.35 or later, on x64 and ARM64 computers. The install commands need no administrator rights. They get the newest version, compare it with the SHA-256 list of its release and add StoreWiz to your app menu.
+StoreWiz supports x64 and ARM64 on Windows, macOS 11 or later and Linux with glibc 2.35 or later. For a per-user installation, review the [shell](https://github.com/BatchRouter/StoreWiz/releases/download/v0.2.0/install.sh) or [PowerShell](https://github.com/BatchRouter/StoreWiz/releases/download/v0.2.0/install.ps1) script first. The commands below use the scripts from v0.2.0. They download the latest version, verify the release checksums and add StoreWiz to your app menu.
 
 On macOS and Linux, in a terminal:
 
 <div data-install-command data-wiz-product="storewiz" data-wiz-os="cross-platform" data-wiz-method="script">
 
 ```sh
-curl -fsSL https://github.com/BatchRouter/StoreWiz/releases/download/v0.1.1/install.sh | sh
+curl -fsSL https://github.com/BatchRouter/StoreWiz/releases/download/v0.2.0/install.sh | sh
 ```
 
 </div>
@@ -21,7 +19,7 @@ On Windows, in PowerShell:
 <div data-install-command data-wiz-product="storewiz" data-wiz-os="windows" data-wiz-method="script">
 
 ```powershell
-irm https://github.com/BatchRouter/StoreWiz/releases/download/v0.1.1/install.ps1 | iex
+irm https://github.com/BatchRouter/StoreWiz/releases/download/v0.2.0/install.ps1 | iex
 ```
 
 </div>
@@ -32,16 +30,35 @@ The [online library](https://batchrouter.github.io/StoreWiz/) links each app to 
 
 {{packages}}
 
-The files are not signed by Microsoft or Apple, so your system can warn about one that you downloaded with a browser. On Linux you also need OpenGL and `curl`.
+These builds are unsigned. Windows or macOS may display a warning. Linux also requires OpenGL and `curl`.
 
 ## Quick start {#quick-start}
 
 1. Open StoreWiz. **Discover** lists the apps that run on your computer.
-2. Pick an app, or type a few letters to search.
-3. Choose **Install**. Check the publisher and the address in the window that opens, then agree.
-4. Choose **Open** when it is done. The app is also in your menu.
+2. Type a few letters to find an app. To install two at once, select **CopyWiz** and **ZipWiz** if they are available for this computer.
+3. Choose **Review installs** for a selection or **Install** for one app. Check each publisher, version and package address before confirming.
+4. Follow the queue until each installation finishes. Choose **Open** to start the app.
 
 ## Recipes {#recipes}
+
+### Review several apps in a terminal {#terminal-picker}
+
+In a terminal with `storewiz` on PATH, list the apps and check which packages match your computer. Both commands leave your installed apps alone.
+
+```sh
+storewiz --list
+storewiz --dry-run CopyWiz ZipWiz
+```
+
+For an interactive selection, run `storewiz --terminal` or `storewiz --plain`. Enter app numbers separated by spaces. Press Enter at the empty selection prompt to cancel. Review the packages, then type `yes` to install. Any other answer cancels.
+
+On Windows, keep PowerShell connected while StoreWiz prompts for input. This example uses the per-user Windows installer’s default path.
+
+```powershell
+Start-Process -Wait -NoNewWindow -FilePath "$env:LOCALAPPDATA\Programs\StoreWiz\storewiz.exe" -ArgumentList '--terminal'
+```
+
+The terminal picker uses the default BatchRouter library. It requires a connection for interactive installation. Use the desktop window to update or remove apps and manage extra libraries.
 
 ### Update your apps {#update-apps}
 
@@ -55,9 +72,9 @@ Open **Installed**, find the app and remove it. This list also shows apps that y
 
 ### Add another library {#add-library}
 
-A library is one `index.json` file on a web server. Open **Libraries**, paste its https address and choose **Add**. When two libraries list the same app, the higher one in the list counts, so you decide which one goes first.
+A library is an `index.json` file on a web server. Open **Libraries**, paste its HTTPS address and choose **Add**. When two libraries list the same app, the one higher in the list takes priority.
 
-The keeper of a library chooses what you are offered. Add only libraries that you trust.
+Add only libraries you trust. Each publisher controls the software offered there. Only the standard library can list BatchRouter apps.
 
 ### Offer your own app {#add-app}
 
@@ -85,11 +102,11 @@ A listing means that the file is the one that was reviewed. It is not a promise 
 
 StoreWiz updates the ExeWiz that it set up. It leaves an ExeWiz from a Linux package alone and tells you about the new version. StoreWiz offers an update of itself when you installed it with ExeWiz. In all other cases, run the install command again.
 
-[StoreWiz source and release notes](https://github.com/BatchRouter/StoreWiz/releases/tag/v0.1.1)
+[StoreWiz source and release notes](https://github.com/BatchRouter/StoreWiz/releases/tag/v0.2.0)
 
 ## Troubleshooting {#troubleshooting}
 
-- **The list says that it is old.** StoreWiz could not reach the library and shows the last list it saved. Check your connection and press **F5**. Installed apps open as usual.
+- **StoreWiz reports an old list.** Check your connection and press **F5**. The store can display the last saved list offline. Installs and updates require a list no more than seven days old.
 - **An app is missing from the list.** It may not have a package for your system or processor. The [library page](https://batchrouter.github.io/StoreWiz/) shows the systems of every app.
 - **The window stays open when you close it.** An app is being installed or removed. The window closes when that step has ended.
 - **Which version do I have?** Run `storewiz --version` on Linux. On Windows look under Installed apps, and on macOS choose **Get Info** on StoreWiz in Finder.

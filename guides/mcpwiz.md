@@ -2,9 +2,9 @@
 
 {{online-installer}}
 
-Install McpWiz and the command-line tools for the jobs you want the agent to do. The [StartWiz terminal picker](../startwiz/#install) can install both. Check `mwz --version` and use the matching release downloads on this page if your picker ships an older version.
+Install McpWiz and the command-line tools for the jobs you want the agent to do. Use the [StoreWiz terminal picker](../storewiz/#terminal-picker) to review a selection or choose the matching downloads on this page. Verify the installed version with `mwz --version`.
 
-**Windows.** Run Setup. It adds McpWiz to the Start menu and puts `mwz` on your PATH. You can also verify and extract the ZIP, then use the absolute path to `mwz.exe` in your MCP client. The [StartWiz portable folder](../startwiz/#windows-portable) is another place to find it.
+**Windows.** Run Setup. It adds McpWiz to the Start menu and puts `mwz` on your PATH. You can also verify and extract the ZIP, then use the absolute path to `mwz.exe` in your MCP client. For a previous installation, the [archived StartWiz portable folder](../startwiz/#windows-portable) is another place to find it.
 
 **macOS 11+ and Linux.** The PKG, DEB and RPM put `mwz` on your PATH. To install only the commands for your account, verify [install.sh](https://github.com/BatchRouter/McpWiz/releases/download/v0.5.1/install.sh) against the release manifest. Run `sh ./install.sh v0.5.1` and ensure `${XDG_BIN_HOME:-$HOME/.local/bin}` is on PATH. The Linux releases require glibc 2.35 or later.
 
@@ -68,7 +68,7 @@ A minimal configuration for clients that accept an `mcpServers` object looks lik
 
 Call `wiz_status` with `{}` to inspect the suite and available backends. Call `wiz_guide` with `{"project":"FileWiz"}` for install links and help with that product. Documentation and browser resources are listed alongside executable tools.
 
-Use the standalone [StartWiz picker](../startwiz/#dry-run) with `startwiz_plan` and `{"tools":["CopyWiz","ZipWiz"]}` to review an install plan. The call only plans the actions. Use the picker to confirm and install yourself.
+Use the archived [StartWiz picker](../startwiz/#dry-run) with `startwiz_plan` and `{"tools":["CopyWiz","ZipWiz"]}` to review an install plan. The call previews the archived catalog without installing anything. Review current versions separately in [StoreWiz](../storewiz/#terminal-picker).
 
 ### Inspect a workspace with read-only tools {#read-only}
 
@@ -122,7 +122,7 @@ Use `"kind":"file"` or `"kind":"folder"` with `searchwiz_search` to filter resul
 | DiskWiz | Plan a hypothetical GPT image with `diskwiz_plan` using `image_size_bytes` and `operations`. Physical drives remain untouched. |
 | BenchWiz | Run a bounded temporary-file I/O measurement with writes enabled. |
 | ApiWiz | Send an opt-in GET to an exact allowed URL. |
-| StartWiz | Show a dry-run plan using the standalone picker. |
+| StartWiz | Show a dry-run plan using the archived standalone picker. |
 | ShellWiz, FileWiz and KeyWiz | Open a Windows preview window when opted in. |
 | CoreWiz, DesignWiz, DocWiz and McpWiz | Find project information and documented next steps. |
 

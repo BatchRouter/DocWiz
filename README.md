@@ -40,7 +40,7 @@ Check the downloaded file against its entry in `SHA256SUMS`. These examples use 
 
 Choose from the [Wiz tools directory](https://batchrouter.github.io/DocWiz/#tools), browse [common tasks](https://batchrouter.github.io/DocWiz/#tasks), or press `/` to search. Try `verify archive` or `SHA-256`. Use the arrow keys to select a result, Enter to open it and Escape to close the search. Use **Copy** beside a command block to copy it.
 
-The **Install** section lists direct downloads for the documented version. For apps in the StartWiz picker, you can also open [StartWiz Setup](https://batchrouter.github.io/DocWiz/startwiz/#install) with [ExeWiz](https://batchrouter.github.io/DocWiz/exewiz/#install). Check the version before confirming.
+The **Install** section lists direct downloads for the documented version. Use [StartWiz](https://batchrouter.github.io/StartWiz/) to compare platform options or [StoreWiz](https://batchrouter.github.io/DocWiz/storewiz/#quick-start) to review and install several apps together.
 
 ## Features
 
@@ -62,7 +62,7 @@ The **Install** section lists direct downloads for the documented version. For a
 | [FileWiz](https://batchrouter.github.io/DocWiz/filewiz/) | Browse folders and preview files on Windows and Linux. |
 | [KeyWiz](https://batchrouter.github.io/DocWiz/keywiz/) | Edit ShellWiz shortcuts on Windows and Linux. |
 | [DesignWiz](https://batchrouter.github.io/DocWiz/designwiz/) | Browse Wiz Sunset icons and reuse the published web styles. |
-| [StoreWiz](https://batchrouter.github.io/DocWiz/storewiz/) | Find, install and update apps from a public library. |
+| [StoreWiz](https://batchrouter.github.io/DocWiz/storewiz/) | Install several tools in one go from a window or terminal. |
 | [SortWiz](https://batchrouter.github.io/DocWiz/sortwiz/) | Sort a folder full of files by what is in them. |
 | [TermWiz](https://batchrouter.github.io/DocWiz/termwiz/) | Run shells in tabs and split panes. |
 | [NoteWiz](https://batchrouter.github.io/DocWiz/notewiz/) | Link Markdown notes, restore a copy and sync a vault. |
@@ -96,7 +96,7 @@ The same workflow packages `docwiz-v<version>.zip`, the offline viewer `DocWiz-S
 
 ## The Wiz family
 
-[StartWiz](https://batchrouter.github.io/StartWiz/) publishes installers, [CoreWiz](https://batchrouter.github.io/CoreWiz/) provides the developer workspace, and [DocWiz](https://batchrouter.github.io/DocWiz/) documents the tools. All are made by [BatchRouter](https://batchrouter.com).
+[StartWiz](https://batchrouter.github.io/StartWiz/) lists downloads, [StoreWiz](https://batchrouter.github.io/StoreWiz/) installs apps, [CoreWiz](https://batchrouter.github.io/CoreWiz/) provides the developer workspace, and [DocWiz](https://batchrouter.github.io/DocWiz/) documents the tools. All are made by [BatchRouter](https://batchrouter.com).
 
 Read the [Wiz website privacy and analytics notice](https://batchrouter.github.io/DocWiz/privacy/).
 

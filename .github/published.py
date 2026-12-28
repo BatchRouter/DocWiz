@@ -31,8 +31,7 @@ for (repo, tag), expected in sorted(links.items()):
         continue
     result.check_returncode()
     release = json.loads(result.stdout)
-    # FileWiz, KeyWiz and ShellWiz deliberately link their public preview
-    # releases. An explicitly linked tag can be read as soon as it is public.
+    # Explicit preview tags such as KeyWiz are ready as soon as they are public.
     if release["draft"] or not release["published_at"]:
         ready = False
         continue

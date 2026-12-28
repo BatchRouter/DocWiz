@@ -6,7 +6,7 @@ KeyWiz is a preview for Windows 11 on x64 and ARM64 and for Linux x64. Run Setup
 
 {{packages}}
 
-On Linux x64, install the DEB or RPM or extract the portable archive. Check the file against the SHA-256 manifest with `sha256sum`. Run `keywiz --self-check` to verify the program, then open `keywiz` to edit shortcuts. ShellWiz handles the actions.
+On Linux x64, install the DEB or RPM, make the AppImage executable, or extract the portable archive. Check the file against the SHA-256 manifest with `sha256sum`. Run `keywiz --self-check` to verify the program, then open `keywiz` to edit shortcuts. ShellWiz handles the actions.
 
 ```powershell
 .\KeyWiz.exe
@@ -36,6 +36,9 @@ Open **Behavior**. With ShellWiz installed or beside KeyWiz, choose **Keep short
 
 Press Ctrl+, or choose **Settings** to return to **Shortcuts**. Use Ctrl+F to search by action or key. Open **Behavior** for background options and registration status. Choose **Save shortcuts** after editing a binding.
 
+### Change the outlines around settings groups {#settings-borders}
+
+Open [ShellWiz settings](../shellwiz/#settings-borders) and go to **Themes → Settings layout**. **Show settings borders** starts on. Switching it off also hides the outlines in KeyWiz 0.2.3. Your key assignments stay the same.
 
 ### Resolve a shortcut conflict {#conflicts}
 
