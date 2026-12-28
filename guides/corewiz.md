@@ -8,17 +8,17 @@ cd CoreWiz
 node scripts/bootstrap.mjs
 ```
 
-CoreWiz holds the shared Rust crates. Bootstrap clones tools into `projects/`, each with its own Git history. For the crates, download the source packages from [v0.3.0](https://github.com/BatchRouter/CoreWiz/releases/tag/v0.3.0) and compare the results with [SHA256SUMS](https://github.com/BatchRouter/CoreWiz/releases/download/v0.3.0/SHA256SUMS).
+CoreWiz holds the shared workspace and Linux mount parser. [DesignWiz](../designwiz/#install) supplies the shared desktop controls. Bootstrap clones tools into `projects/`, each with its own Git history. For the mount parser, download the source package from [v0.4.0](https://github.com/BatchRouter/CoreWiz/releases/tag/v0.4.0) and compare its checksum with [SHA256SUMS](https://github.com/BatchRouter/CoreWiz/releases/download/v0.4.0/SHA256SUMS).
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\wiz-ui-0.3.0.crate
+Get-FileHash -Algorithm SHA256 .\wiz-mounts-0.4.0.crate
 ```
 
 ```sh
 # macOS
-shasum -a 256 ./wiz-ui-0.3.0.crate
+shasum -a 256 ./wiz-mounts-0.4.0.crate
 # Linux
-sha256sum ./wiz-ui-0.3.0.crate
+sha256sum ./wiz-mounts-0.4.0.crate
 ```
 
 ## Quick start {#quick-start}
@@ -51,19 +51,23 @@ git -C projects/CopyWiz remote -v
 node scripts/bootstrap.mjs --update CopyWiz
 ```
 
-Workspaces that use sibling checkouts can check one product's shared presentation from the CoreWiz root with `python scripts/sync-presentation.py --workspace .. --check CopyWiz`. Edit the app's own source in its checkout. Use CoreWiz for reused code such as shared controls and Linux mount parsing.
+Workspaces that use sibling checkouts can check one product's shared presentation from the CoreWiz root with `python scripts/sync-presentation.py --workspace .. --check CopyWiz`. Edit the app's own source in its checkout. Use CoreWiz for Linux mount parsing and DesignWiz for shared controls.
 
 ### Use the shared Rust crates {#shared-crates}
 
-Add either of these entries to your `Cargo.toml` at a reviewed CoreWiz revision.
+Choose the entries you need in `Cargo.toml` from the published tags.
 
 ```toml
 [dependencies]
-wiz-ui = { git = "https://github.com/BatchRouter/CoreWiz.git", rev = "f0d560a65992b2117b7525a9a88bfa2523e6e41b" }
-wiz-mounts = { git = "https://github.com/BatchRouter/CoreWiz.git", rev = "f0d560a65992b2117b7525a9a88bfa2523e6e41b" }
+wiz-ui = { git = "https://github.com/BatchRouter/DesignWiz.git", tag = "v0.8.0" }
+wiz-mounts = { git = "https://github.com/BatchRouter/CoreWiz.git", tag = "v0.4.0" }
 ```
 
 Initialize egui with `wiz_ui::configure`, and use `wiz_mounts::decode_mount_field` when parsing raw Linux mountinfo paths. Keep each product's Cargo lockfile and branch separate.
+
+### Package an app with BuildWiz {#buildwiz}
+
+[BuildWiz v1.8.0](https://github.com/BatchRouter/BuildWiz/releases/tag/v1.8.0) provides the shared packaging and website workflows. Keep each app's supported platforms and package options in `packaging/app.toml`. In GitHub Actions, pin the workflow to the release commit. For example, use `BatchRouter/BuildWiz/.github/workflows/app.yml@dff54c4f2be70d0fa70e0fcbc48aa4849d56794a`. The [setup guide](https://github.com/BatchRouter/BuildWiz/blob/v1.8.0/README.md#add-an-app) covers the triggers and permissions.
 
 ## Reference {#reference}
 

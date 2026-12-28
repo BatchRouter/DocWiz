@@ -6,7 +6,7 @@ Open the [DesignWiz gallery](https://batchrouter.github.io/DesignWiz/) in your b
 
 ## Quick start {#quick-start}
 
-Open [Product icons](https://batchrouter.github.io/DesignWiz/#marks) to preview the marks at 16, 32 or 48 pixels and download their SVGs. Open [Wiz Sunset](https://batchrouter.github.io/DesignWiz/#wiz-sunset) to search the collection of 263 icons, including 21 suite and product marks. Search for TaskWiz or for the name of a native app.
+Open [Product icons](https://batchrouter.github.io/DesignWiz/#marks) to preview the marks at 16, 32 or 48 pixels and download their SVGs. Open [Wiz Sunset](https://batchrouter.github.io/DesignWiz/#wiz-sunset) to search the collection of app and system icons, including 26 suite and product marks. Search for TaskWiz or for the name of a native app.
 
 Choose a product palette, try the form controls and search for a preference in **Settings**. With focus inside Settings, press **Ctrl+F** or **Cmd+F** to focus settings search. Use the arrow keys to navigate matches or Escape to clear the filter. The gallery applies palette changes to its own preview.
 
@@ -30,7 +30,7 @@ For a site favicon, use the same SVG with `rel="icon"`. When you publish a chang
 In an existing Node.js project, install the published package and import its CSS through your bundler.
 
 ```sh
-npm install https://github.com/BatchRouter/DesignWiz/releases/download/v0.7.0/batchrouter-designwiz-0.7.0.tgz
+npm install https://github.com/BatchRouter/DesignWiz/releases/download/v0.8.0/batchrouter-designwiz-0.8.0.tgz
 ```
 
 ```js
