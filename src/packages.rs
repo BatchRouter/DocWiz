@@ -134,8 +134,36 @@ pub fn released(tool: &Tool) -> String {
             format!("searchwiz-{system}{portable}")
         }),
         "zipwiz" => zipwiz_files(),
-        "termwiz" => {
-            let mut files = built_files(tool.name, |system, _| format!("termwiz-{system}"));
+        "contextwiz" => vec![
+            ewz(tool.name),
+            (
+                "Windows x64",
+                vec![("Portable ZIP", "contextwiz-windows-x64.zip".into())],
+            ),
+            (
+                "macOS 12 or later",
+                vec![
+                    (
+                        "Apple silicon archive",
+                        "contextwiz-macos-apple-silicon.tar.gz".into(),
+                    ),
+                    ("Intel archive", "contextwiz-macos-intel.tar.gz".into()),
+                ],
+            ),
+            (
+                "Linux x64",
+                vec![("Archive", "contextwiz-linux-x64.tar.gz".into())],
+            ),
+            (
+                "Developers",
+                vec![
+                    ("Rust crate", format!("contextwiz-{version}.crate")),
+                    ("Product icons", format!("contextwiz-icons-{version}.zip")),
+                ],
+            ),
+        ],
+        "notewiz" | "termwiz" => {
+            let mut files = built_files(tool.name, |system, _| format!("{}-{system}", tool.slug));
             files.push((
                 "Windows PowerShell",
                 vec![("install.ps1", "install.ps1".into())],
@@ -354,6 +382,31 @@ mod tests {
                 assert!(installer.contains(&format!("{base}/SHA256SUMS")));
             }
         }
+    }
+
+    #[test]
+    fn contextwiz_lists_the_portable_editor_and_developer_files() {
+        let tool = TOOLS.iter().find(|tool| tool.slug == "contextwiz").unwrap();
+        let packages = released(tool);
+        let base = "https://github.com/BatchRouter/ContextWiz/releases/download/v0.2.0/";
+        let files = packages
+            .split(base)
+            .skip(1)
+            .map(|rest| rest.split(')').next().unwrap())
+            .collect::<std::collections::BTreeSet<_>>();
+        assert_eq!(
+            files.into_iter().collect::<Vec<_>>(),
+            [
+                "ContextWiz-Setup.ewz",
+                "SHA256SUMS",
+                "contextwiz-0.2.0.crate",
+                "contextwiz-icons-0.2.0.zip",
+                "contextwiz-linux-x64.tar.gz",
+                "contextwiz-macos-apple-silicon.tar.gz",
+                "contextwiz-macos-intel.tar.gz",
+                "contextwiz-windows-x64.zip",
+            ]
+        );
     }
 
     #[test]
