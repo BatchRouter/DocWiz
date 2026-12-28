@@ -60,7 +60,7 @@
         <a class="quiet-action" href="#quick-start">Quick start</a>
         <a class="quiet-action" href="https://batchrouter.github.io/StoreWiz/">Product website <span aria-hidden="true">↗</span></a>
         <a class="quiet-action" href="https://github.com/BatchRouter/StoreWiz">Source <span aria-hidden="true">↗</span></a>
-        <span class="release-label">v0.1.0</span>
+        <span class="release-label">v0.1.1</span>
       </div>
     </div>
     <nav class="mobile-sections" aria-label="On this page">
@@ -68,27 +68,35 @@
       <ul><li><a href="#install">Install</a></li><li><a href="#quick-start">Quick start</a></li><li><a href="#recipes">Recipes</a></li><li><a href="#reference">Reference</a></li><li><a href="#troubleshooting">Troubleshooting</a></li></ul>
     </nav>
     <div class="doc-content"><h2 id="install">Install <a class="permalink" href="#install" aria-label="Link to Install">#</a></h2>
-<p><a href="https://github.com/BatchRouter/StoreWiz/releases/latest">Get the latest StoreWiz release</a>. The offline examples in this guide use v0.1.0. Always use the checksums from the release you download.</p>
+<div class="online-installer">
+<p><strong>Install with StartWiz</strong></p>
+<p>Verify the setup file against the checksums, then open it in <a href="../exewiz/#install">ExeWiz</a>. StartWiz needs internet access to install the selected apps. Select StoreWiz and review the version before confirming. For the specific release documented here, use the direct downloads below.</p>
+<p class="actions">
+  <a class="primary" href="https://github.com/BatchRouter/StartWiz/releases/download/v0.2.21/StartWiz-Setup.ewz">Download StartWiz Setup .ewz</a>
+  <a href="https://github.com/BatchRouter/StartWiz/releases/download/v0.2.21/SHA256SUMS">SHA-256 checksums</a>
+</p>
+</div>
+<p><a href="https://github.com/BatchRouter/StoreWiz/releases/latest">Get the latest StoreWiz release</a>. The offline examples in this guide use v0.1.1. Always use the checksums from the release you download.</p>
 <p>StoreWiz runs on Windows, macOS 11 or later and Linux with glibc 2.35 or later, on x64 and ARM64 computers. The install commands need no administrator rights. They get the newest version, compare it with the SHA-256 list of its release and add StoreWiz to your app menu.</p>
 <p>On macOS and Linux, in a terminal:</p>
 <div data-install-command data-wiz-product="storewiz" data-wiz-os="cross-platform" data-wiz-method="script">
-<pre><code class="language-sh">curl -fsSL https://github.com/BatchRouter/StoreWiz/releases/download/v0.1.0/install.sh | sh
+<pre><code class="language-sh">curl -fsSL https://github.com/BatchRouter/StoreWiz/releases/download/v0.1.1/install.sh | sh
 </code></pre>
 </div>
 <p>On Windows, in PowerShell:</p>
 <div data-install-command data-wiz-product="storewiz" data-wiz-os="windows" data-wiz-method="script">
-<pre><code class="language-powershell">irm https://github.com/BatchRouter/StoreWiz/releases/download/v0.1.0/install.ps1 | iex
+<pre><code class="language-powershell">irm https://github.com/BatchRouter/StoreWiz/releases/download/v0.1.1/install.ps1 | iex
 </code></pre>
 </div>
 <p>StoreWiz opens and installs apps with <a href="../exewiz/">ExeWiz</a>. If ExeWiz is missing, StoreWiz gets the newest one by itself.</p>
-<p><a href="https://github.com/BatchRouter/StoreWiz/releases/tag/v0.1.0">Release v0.1.0</a> · <a href="https://github.com/BatchRouter/StoreWiz/releases/download/v0.1.0/SHA256SUMS">SHA-256 manifest</a></p>
+<p><a href="https://github.com/BatchRouter/StoreWiz/releases/tag/v0.1.1">Release v0.1.1</a> · <a href="https://github.com/BatchRouter/StoreWiz/releases/download/v0.1.1/SHA256SUMS">SHA-256 manifest</a></p>
 <table><thead><tr><th>Platform</th><th>Downloads</th></tr></thead><tbody>
-<tr><td>Every system, with <a href="../exewiz/#install">ExeWiz</a></td><td><a href="https://github.com/BatchRouter/StoreWiz/releases/download/v0.1.0/StoreWiz-Setup.ewz">Setup .ewz</a></td></tr>
-<tr><td>Windows x64</td><td><a href="https://github.com/BatchRouter/StoreWiz/releases/download/v0.1.0/storewiz-windows-x64-setup.exe">Setup</a> · <a href="https://github.com/BatchRouter/StoreWiz/releases/download/v0.1.0/storewiz-windows-x64.zip">ZIP</a></td></tr>
-<tr><td>Windows ARM64</td><td><a href="https://github.com/BatchRouter/StoreWiz/releases/download/v0.1.0/storewiz-windows-arm64-setup.exe">Setup</a> · <a href="https://github.com/BatchRouter/StoreWiz/releases/download/v0.1.0/storewiz-windows-arm64.zip">ZIP</a></td></tr>
-<tr><td>macOS</td><td><a href="https://github.com/BatchRouter/StoreWiz/releases/download/v0.1.0/storewiz-macos-universal.dmg">DMG</a> · <a href="https://github.com/BatchRouter/StoreWiz/releases/download/v0.1.0/storewiz-macos-universal.pkg">PKG</a> · <a href="https://github.com/BatchRouter/StoreWiz/releases/download/v0.1.0/storewiz-macos-apple-silicon.tar.gz">Apple silicon archive</a> · <a href="https://github.com/BatchRouter/StoreWiz/releases/download/v0.1.0/storewiz-macos-intel.tar.gz">Intel archive</a></td></tr>
-<tr><td>Linux x64</td><td><a href="https://github.com/BatchRouter/StoreWiz/releases/download/v0.1.0/storewiz-linux-x64.deb">DEB</a> · <a href="https://github.com/BatchRouter/StoreWiz/releases/download/v0.1.0/storewiz-linux-x64.rpm">RPM</a> · <a href="https://github.com/BatchRouter/StoreWiz/releases/download/v0.1.0/storewiz-linux-x64.AppImage">AppImage</a> · <a href="https://github.com/BatchRouter/StoreWiz/releases/download/v0.1.0/storewiz-linux-x64.tar.gz">Archive</a></td></tr>
-<tr><td>Linux ARM64</td><td><a href="https://github.com/BatchRouter/StoreWiz/releases/download/v0.1.0/storewiz-linux-arm64.deb">DEB</a> · <a href="https://github.com/BatchRouter/StoreWiz/releases/download/v0.1.0/storewiz-linux-arm64.rpm">RPM</a> · <a href="https://github.com/BatchRouter/StoreWiz/releases/download/v0.1.0/storewiz-linux-arm64.AppImage">AppImage</a> · <a href="https://github.com/BatchRouter/StoreWiz/releases/download/v0.1.0/storewiz-linux-arm64.tar.gz">Archive</a></td></tr>
+<tr><td>Every system, with <a href="../exewiz/#install">ExeWiz</a></td><td><a href="https://github.com/BatchRouter/StoreWiz/releases/download/v0.1.1/StoreWiz-Setup.ewz">Setup .ewz</a></td></tr>
+<tr><td>Windows x64</td><td><a href="https://github.com/BatchRouter/StoreWiz/releases/download/v0.1.1/storewiz-windows-x64-setup.exe">Setup</a> · <a href="https://github.com/BatchRouter/StoreWiz/releases/download/v0.1.1/storewiz-windows-x64.zip">ZIP</a></td></tr>
+<tr><td>Windows ARM64</td><td><a href="https://github.com/BatchRouter/StoreWiz/releases/download/v0.1.1/storewiz-windows-arm64-setup.exe">Setup</a> · <a href="https://github.com/BatchRouter/StoreWiz/releases/download/v0.1.1/storewiz-windows-arm64.zip">ZIP</a></td></tr>
+<tr><td>macOS</td><td><a href="https://github.com/BatchRouter/StoreWiz/releases/download/v0.1.1/storewiz-macos-universal.dmg">DMG</a> · <a href="https://github.com/BatchRouter/StoreWiz/releases/download/v0.1.1/storewiz-macos-universal.pkg">PKG</a> · <a href="https://github.com/BatchRouter/StoreWiz/releases/download/v0.1.1/storewiz-macos-apple-silicon.tar.gz">Apple silicon archive</a> · <a href="https://github.com/BatchRouter/StoreWiz/releases/download/v0.1.1/storewiz-macos-intel.tar.gz">Intel archive</a></td></tr>
+<tr><td>Linux x64</td><td><a href="https://github.com/BatchRouter/StoreWiz/releases/download/v0.1.1/storewiz-linux-x64.deb">DEB</a> · <a href="https://github.com/BatchRouter/StoreWiz/releases/download/v0.1.1/storewiz-linux-x64.rpm">RPM</a> · <a href="https://github.com/BatchRouter/StoreWiz/releases/download/v0.1.1/storewiz-linux-x64.AppImage">AppImage</a> · <a href="https://github.com/BatchRouter/StoreWiz/releases/download/v0.1.1/storewiz-linux-x64.tar.gz">Archive</a></td></tr>
+<tr><td>Linux ARM64</td><td><a href="https://github.com/BatchRouter/StoreWiz/releases/download/v0.1.1/storewiz-linux-arm64.deb">DEB</a> · <a href="https://github.com/BatchRouter/StoreWiz/releases/download/v0.1.1/storewiz-linux-arm64.rpm">RPM</a> · <a href="https://github.com/BatchRouter/StoreWiz/releases/download/v0.1.1/storewiz-linux-arm64.AppImage">AppImage</a> · <a href="https://github.com/BatchRouter/StoreWiz/releases/download/v0.1.1/storewiz-linux-arm64.tar.gz">Archive</a></td></tr>
 </tbody></table>
 <h3 id="verify-download">Verify a download <a class="permalink" href="#verify-download" aria-label="Link to Verify a download">#</a></h3>
 <p>Run the line for your OS in the download folder, using the filename you actually downloaded. Compare the full result with the entry for that filename in the manifest. Re-download any file whose checksum differs.</p>
@@ -134,7 +142,7 @@
 <p>A listing means that the file is the one that was reviewed. It is not a promise that the program is safe. The apps you install run with your own rights.</p>
 <h3 id="self-update">Update StoreWiz and ExeWiz <a class="permalink" href="#self-update" aria-label="Link to Update StoreWiz and ExeWiz">#</a></h3>
 <p>StoreWiz updates the ExeWiz that it set up. It leaves an ExeWiz from a Linux package alone and tells you about the new version. StoreWiz offers an update of itself when you installed it with ExeWiz. In all other cases, run the install command again.</p>
-<p><a href="https://github.com/BatchRouter/StoreWiz/releases/tag/v0.1.0">StoreWiz source and release notes</a></p>
+<p><a href="https://github.com/BatchRouter/StoreWiz/releases/tag/v0.1.1">StoreWiz source and release notes</a></p>
 <h2 id="troubleshooting">Troubleshooting <a class="permalink" href="#troubleshooting" aria-label="Link to Troubleshooting">#</a></h2>
 <ul>
 <li><strong>The list says that it is old.</strong> StoreWiz could not reach the library and shows the last list it saved. Check your connection and press <strong>F5</strong>. Installed apps open as usual.</li>
