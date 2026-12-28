@@ -1,15 +1,15 @@
 ## Install {#install}
 
-**BootWiz is not released yet.** The commands below work once its first release is out.
-
-BootWiz runs on Windows, macOS 11 or later and Linux with glibc 2.35 or later, on x64 and ARM64 computers. The install commands need no administrator rights. They get the newest version, compare it with the SHA-256 list of its release and add BootWiz to your menu.
+BootWiz runs on Windows, macOS 11 or later and Linux with glibc 2.35 or later, on x64 and ARM64 computers. The installers check the download against its release checksum and add BootWiz to your menu. Read the installer and compare it with the SHA-256 manifest below before running it.
 
 On macOS and Linux, in a terminal:
 
 <div data-install-command data-wiz-product="bootwiz" data-wiz-os="cross-platform" data-wiz-method="script">
 
 ```sh
-curl -fsSL https://github.com/BatchRouter/BootWiz/releases/latest/download/install.sh | sh
+curl -fsSLO https://github.com/BatchRouter/BootWiz/releases/download/v0.1.1/install.sh
+# Compare the hash with SHA256SUMS before running the installer.
+sh ./install.sh
 ```
 
 </div>
@@ -19,7 +19,9 @@ On Windows, in PowerShell:
 <div data-install-command data-wiz-product="bootwiz" data-wiz-os="windows" data-wiz-method="script">
 
 ```powershell
-irm https://github.com/BatchRouter/BootWiz/releases/latest/download/install.ps1 | iex
+Invoke-WebRequest https://github.com/BatchRouter/BootWiz/releases/download/v0.1.1/install.ps1 -OutFile install.ps1
+# Compare the hash with SHA256SUMS before running the installer.
+.\install.ps1
 ```
 
 </div>

@@ -2,11 +2,13 @@
 
 {{online-installer}}
 
-ShellWiz is a preview for Windows 11 x64. Keep Explorer running and extract the entire ZIP into its own folder. The bundle includes FileWiz and KeyWiz. The preview executables are unsigned.
+ShellWiz is a preview for Windows 11 x64 and Linux x64. On Windows, keep Explorer running and extract the entire ZIP into its own folder. The bundle includes FileWiz and KeyWiz. The preview executables are unsigned.
 
 {{packages}}
 
-From the extracted folder, open the portable shell or run Setup for a per-user installation.
+**Linux x64.** Choose the DEB, RPM or Arch package for your distribution. Try `shellwiz --try` in an X11 session for 15 minutes. The Linux preview was tested on Linux Mint 22.3. Wayland has only run in tests. See the [Linux instructions and limitations](https://github.com/BatchRouter/ShellWiz/blob/v0.1.18/docs/linux.md) before signing in. The .ewz package runs the Windows preview in its own window.
+
+**Windows.** From the extracted folder, open the portable shell or run Setup for a per-user installation.
 
 ```powershell
 .\ShellWiz.exe
@@ -41,7 +43,7 @@ Open **Settings → Themes** and select a palette. Compatible Wiz apps follow it
 
 Open **Settings → Icons** to switch between Wiz Sunset and Windows defaults. Wiz Sunset is the default and applies to recognized apps, files and folders in Start, taskbar groups, search and Wiz desktop shortcuts. Other apps use their native icons where available. To use an ICO on a Windows shortcut, see [Wiz Sunset icons in DesignWiz](../designwiz/#wiz-sunset).
 
-ShellWiz 0.1.16 matches running taskbar apps by their executable or Windows package identity. It checks Start menu shortcuts using the stored target or app ID. This allows apps such as Steam and packaged ChatGPT to use their matching Wiz Sunset icon when ShellWiz recognizes the installed app.
+ShellWiz 0.1.18 matches running taskbar apps by their executable or Windows package identity. It checks Start menu shortcuts using the stored target or app ID. This allows apps such as Steam and packaged ChatGPT to use their matching Wiz Sunset icon when ShellWiz recognizes the installed app.
 
 ### Open the process monitor from Desktop shortcuts {#taskwiz}
 

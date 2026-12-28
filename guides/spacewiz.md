@@ -4,7 +4,7 @@
 
 **Windows.** Run Setup for the app, Start menu shortcut and terminal scanner on your user PATH. The portable ZIP runs from its extracted folder.
 
-**macOS.** Open the DMG and drag SpaceWiz into Applications, or run the PKG, which also puts `swz` and `spacewiz-scan` on your PATH. To install for your account only, download and verify the [shell installer](https://github.com/BatchRouter/SpaceWiz/releases/download/v0.7.0/install.sh), then run `sh ./install.sh --version v0.7.0`.
+**macOS.** Open the DMG and drag SpaceWiz into Applications, or run the PKG, which also puts `swz` and `spacewiz-scan` on your PATH. To install for your account only, download and verify the [shell installer](https://github.com/BatchRouter/SpaceWiz/releases/download/v0.7.1/install.sh), then run `sh ./install.sh --version v0.7.1`.
 
 **Linux.** Use `sudo apt install ./spacewiz-linux-x64.deb` on Debian or Ubuntu or `sudo dnf install ./spacewiz-linux-x64.rpm` on Fedora. On ARM64, use the package with `arm64` in its name. The archive includes the desktop executable and scanner. The Linux files need glibc 2.35 or later.
 

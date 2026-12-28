@@ -11,8 +11,8 @@ The programs are not signed by Microsoft or Apple, so your system can warn when 
 To benchmark your PC, open **BenchWiz** from the Windows Start menu or run `bwiz desktop`.
 
 1. Close busy programs. Type a **Profile** name if you like, such as "Studio PC".
-2. Choose **1080p**, **1440p** or **4K** for the 3D scenes, and 1, 3 or 5 passes. The defaults are 1440p and one pass.
-3. Choose **Run full test**. It runs all ten tests. A pass can take about a minute, depending on your graphics card and screen. Keep the window visible during the GPU tests.
+2. Choose **1080p**, **1440p**, **4K** or **Extreme** for the 3D scenes, and 1, 3 or 5 passes. The defaults are 1440p and one pass.
+3. Choose **Run all 27** for the ten standard tests and 17 advanced tests. Allow about three minutes per pass, or four with Extreme. **Standard 10** runs the original suite. Keep the window visible during GPU tests.
 4. Read the report. **Esc** cancels a run, and a cancelled run is not saved.
 
 To time a command in the terminal, run two warmups followed by ten timed samples of a native executable. This command includes process startup and exit in its timing.
@@ -27,15 +27,15 @@ For meaningful comparisons, substitute a representative program and its real arg
 
 ### Run part of the hardware suite {#hardware}
 
-On **Benchmarks**, use the button for CPU, memory, storage or GPU to run those tests only. Choose **Customize** to pick any tests, including a single 3D scene. A complete component gets its own score. Only a run with all ten tests in every pass gets a system score.
+On **Benchmarks**, choose CPU, memory, storage or GPU to run that group. Choose **Customize** to select standard tests or **Advanced** to pick individual advanced tests. A complete component gets its own score. Complete all ten standard tests for a system score. The combined score also needs all 17 advanced results.
 
 With three or five passes, each result is the median. Consistency is the slowest rate divided by the fastest. It does not prove that a PC is stable over long periods.
 
 ### Compare and share results {#share}
 
-**History** lists your runs. Open one and use **Compare with** to set it against another run with the same tests, resolution and pass count. **Leaderboard** ranks complete runs for the chosen resolution and pass count.
+**History** lists your runs. Choose **Standard** to open a standard report and use **Compare with** to set it against another run with the same tests, resolution and pass count. **Leaderboard** filters complete runs by score type and pass count. Select the same preset when comparing standard or combined scores.
 
-Choose **Export JSON** in a report and send the file to a friend. They use **Import run** to add it, with no upload or account. Imported results are marked unverified, since anyone can edit a file. **Local only** hides them. The file holds the profile name, date, processor and graphics names, memory size and measurements.
+For standard runs, choose **Export JSON** in a report and send the file to a friend. They use **Import run** to add it, with no upload or account. Imported results are marked unverified, since anyone can edit a file. **Local only** hides them. The file holds the profile name, date, processor and graphics names, memory size and measurements.
 
 ### Time file I/O in the desktop app {#desktop}
 
@@ -67,6 +67,12 @@ bwiz io --directory . --size-mib 16 --repeat 5 --json
 
 ### Hardware tests {#tests}
 
+The standard scenes use a fixed render target for your chosen preset. Resizing the window changes the preview size. The advanced scenes render at 2560 × 1440. Compare DirectX 12 and Vulkan on the same city, or try hardware ray tracing and mesh shaders on a compatible GPU. Other tests cover VRAM, GPU compute, video, matrix operations, image inference and CPU workloads.
+
+Full coverage needs compatible NVIDIA hardware on Windows x64 and FFmpeg. A skipped test shows a reason. Open **History → Advanced & combined** to see those reports. You can export their JSON. Import supports standard reports.
+
+**Standard tests**
+
 - **CPU.** Single-core compute, multi-core compute (up to 64 logical processors) and image filtering.
 - **Memory.** Bandwidth and random access.
 - **Storage.** Synced write and buffered read.
@@ -74,7 +80,7 @@ bwiz io --directory . --size-mib 16 --repeat 5 --json
 
 Higher is better for every test. Scores compare your rates with fixed reference rates. They are not percentiles, and drivers, load, cache and power limits change them. The GPU tests need hardware-accelerated OpenGL 3.3 or OpenGL ES 3.0. Storage tests use the OS temporary folder and write up to 320 MiB per pass. A buffered read can reflect memory speed. To measure another drive, use **Tools** and **File I/O**.
 
-History is saved in `%LOCALAPPDATA%\BenchWiz\history-v2.json` on Windows, `~/Library/Application Support/BenchWiz/history-v2.json` on macOS and `~/.local/share/BenchWiz/history-v2.json` on Linux, or under `$XDG_DATA_HOME`. It holds up to 1,000 runs. [Hardware guide and scoring](https://github.com/BatchRouter/BenchWiz/blob/v0.4.0/HARDWARE.md)
+History is saved in `%LOCALAPPDATA%\BenchWiz\history-v3.json` on Windows, `~/Library/Application Support/BenchWiz/history-v3.json` on macOS and `~/.local/share/BenchWiz/history-v3.json` on Linux, or under `$XDG_DATA_HOME`. BenchWiz copies earlier standard results from `history-v2.json` the first time you save a run. It stores up to 1,000 standard reports and up to 100 advanced or combined reports in the adjacent `advanced-v1.json` file. [Hardware guide and scoring](https://github.com/BatchRouter/BenchWiz/blob/v0.5.1/HARDWARE.md)
 
 ### Commands {#commands}
 

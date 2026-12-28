@@ -118,7 +118,7 @@ fn zipwiz_files() -> Files {
 pub fn online_installer(tool: &Tool) -> String {
     let details = match tool.slug {
         "startwiz" => "Select one or more compatible tools and confirm the versions shown in the review screen.".to_owned(),
-        "filewiz" | "keywiz" | "shellwiz" => format!("Select {} on Windows 11 x64 and review the preview version before confirming.", tool.name),
+        "filewiz" | "keywiz" | "shellwiz" => format!("Select {} if it appears for your system. Check the preview version before confirming.", tool.name),
         _ => format!("Select {} and review the version before confirming. For the specific release documented here, use the direct downloads below.", tool.name),
     };
     let setup = crate::catalog::TOOLS
@@ -143,12 +143,6 @@ Verify the setup file against the checksums, then open it in [ExeWiz](../exewiz/
 }
 
 pub fn released(tool: &Tool) -> String {
-    if !tool.is_public() {
-        return format!(
-            "{} has no public release yet, so there is nothing to download.\n",
-            tool.name
-        );
-    }
     let version = tool.release.trim_start_matches('v');
     let files = match tool.slug {
         "spacewiz" => built_files(tool.name, |_, target| format!("spacewiz-{target}")),
@@ -174,7 +168,7 @@ pub fn released(tool: &Tool) -> String {
         "copywiz" | "storewiz" | "sortwiz" | "bootwiz" => {
             built_files(tool.name, |system, _| format!("{}-{system}", tool.slug))
         }
-        "shellwiz" | "filewiz" | "keywiz" => return windows_preview(tool),
+        "shellwiz" | "filewiz" | "keywiz" => return desktop_preview(tool),
         "designwiz" => return design_downloads(tool),
         "corewiz" | "startwiz" | "docwiz" | "exewiz" => return String::new(),
         _ => return with_commands(tool),
@@ -182,7 +176,7 @@ pub fn released(tool: &Tool) -> String {
     download_table(tool, &files)
 }
 
-fn windows_preview(tool: &Tool) -> String {
+fn desktop_preview(tool: &Tool) -> String {
     let tag = tool.release;
     let source = tool.source();
     let base = format!("{source}/releases/download/{tag}");
@@ -192,6 +186,14 @@ fn windows_preview(tool: &Tool) -> String {
     let mut files = vec![ewz(name)];
     if slug == "shellwiz" {
         files.push(("Windows 11 x64", vec![("ZIP", archive.clone())]));
+        files.push((
+            "Linux x64",
+            vec![
+                ("DEB", "shellwiz-linux-x64.deb".into()),
+                ("RPM", "shellwiz-linux-x64.rpm".into()),
+                ("Arch Linux", "shellwiz-linux-x64.pkg.tar.zst".into()),
+            ],
+        ));
     } else {
         for (platform, cpu) in [("Windows 11 x64", "x64"), ("Windows 11 ARM64", "arm64")] {
             files.push((
@@ -202,11 +204,20 @@ fn windows_preview(tool: &Tool) -> String {
                 ],
             ));
         }
+        files.push((
+            "Linux x64",
+            vec![
+                ("DEB", format!("{slug}-linux-x64.deb")),
+                ("RPM", format!("{slug}-linux-x64.rpm")),
+                ("AppImage", format!("{slug}-linux-x64.AppImage")),
+                ("Archive", format!("{name}-linux-x64.tar.gz")),
+            ],
+        ));
     }
     let table = table(&base, &files);
     format!(
         "[Preview {tag}]({source}/releases/tag/{tag}) · [SHA-256 manifest]({base}/SHA256SUMS)\n\n{table}\n\
-         In PowerShell, compare the result with the entry of your file in the manifest. If you chose the ZIP, extract the entire archive.\n\n\
+         On Linux, use `sha256sum` with the downloaded filename. On Windows, compare the PowerShell result with the entry for your file in the manifest. Extract the entire ZIP.\n\n\
          ```powershell\nGet-FileHash -Algorithm SHA256 -LiteralPath .\\{archive}\n```\n"
     )
 }
@@ -333,7 +344,7 @@ mod tests {
             "keywiz",
             "termwiz",
         ];
-        let base = "https://github.com/BatchRouter/StartWiz/releases/download/v0.2.19";
+        let base = "https://github.com/BatchRouter/StartWiz/releases/download/v0.2.20";
         for tool in TOOLS {
             let guide = fs::read_to_string(format!("guides/{}.md", tool.slug)).unwrap();
             let online = tool.slug == "startwiz" || installable.contains(&tool.slug);
@@ -356,7 +367,7 @@ mod tests {
     fn termwiz_offers_only_its_published_files() {
         let tool = TOOLS.iter().find(|tool| tool.slug == "termwiz").unwrap();
         let packages = released(tool);
-        let base = "https://github.com/BatchRouter/TermWiz/releases/download/v0.1.1/";
+        let base = "https://github.com/BatchRouter/TermWiz/releases/download/v0.1.2/";
         let files = packages
             .split(base)
             .skip(1)
@@ -379,13 +390,13 @@ mod tests {
     #[test]
     fn short_commands_keep_the_published_archive_names() {
         for (slug, version) in [
-            ("benchwiz", "0.4.0"),
-            ("taskwiz", "0.3.0"),
-            ("diskwiz", "0.2.1"),
-            ("grepwiz", "0.3.0"),
-            ("hashwiz", "0.3.0"),
-            ("watchwiz", "0.3.0"),
-            ("apiwiz", "0.3.0"),
+            ("benchwiz", "0.5.1"),
+            ("taskwiz", "0.3.1"),
+            ("diskwiz", "0.2.2"),
+            ("grepwiz", "0.3.1"),
+            ("hashwiz", "0.3.1"),
+            ("watchwiz", "0.3.1"),
+            ("apiwiz", "0.3.1"),
         ] {
             let tool = TOOLS.iter().find(|tool| tool.slug == slug).unwrap();
             let packages = released(tool);
