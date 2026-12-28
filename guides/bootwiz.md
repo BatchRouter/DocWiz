@@ -1,5 +1,7 @@
 ## Install {#install}
 
+{{online-installer}}
+
 BootWiz runs on Windows, macOS 11 or later and Linux with glibc 2.35 or later, on x64 and ARM64 computers. The installers check the download against its release checksum and add BootWiz to your menu. Read the installer and compare it with the SHA-256 manifest below before running it.
 
 On macOS and Linux, in a terminal:
