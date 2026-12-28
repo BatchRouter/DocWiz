@@ -1,6 +1,6 @@
 ## Install {#install}
 
-[Get the latest StartWiz release](https://github.com/BatchRouter/StartWiz/releases/latest). The offline examples in this guide use v0.2.21. Always use the checksums from the release you download.
+[Get the latest StartWiz release](https://github.com/BatchRouter/StartWiz/releases/latest). The offline examples in this guide use v0.2.22. Always use the checksums from the release you download.
 
 {{online-installer}}
 
@@ -20,19 +20,23 @@ curl -fsSL https://batchrouter.github.io/StartWiz/install.sh | sh
 
 Use the arrow keys to move and **Space** to select tools. Press **Enter** to review and **Y** to install. **Esc** returns from review or exits the picker. **Ctrl+C** cancels from either view. The picker shows compatible builds for your system and labels previews.
 
+The picker offers 17 stable apps on Windows, Linux and macOS for both x64 and ARM64. On Windows 11, FileWiz and KeyWiz previews support both processors and ShellWiz supports x64. On Linux x64, the picker can install FileWiz and KeyWiz for your account. Follow the [Linux desktop instructions](../shellwiz/#install) to set up ShellWiz separately.
+
+For a standalone Linux picker, download the [x64 AppImage](https://github.com/BatchRouter/StartWiz/releases/download/v0.2.22/startwiz-linux-x64.AppImage) or [ARM64 AppImage](https://github.com/BatchRouter/StartWiz/releases/download/v0.2.22/startwiz-linux-arm64.AppImage). Check the file against the release manifest, make it executable and open it to select apps.
+
 [Read the PowerShell launcher](https://batchrouter.github.io/StartWiz/install.ps1) · [Read the shell launcher](https://batchrouter.github.io/StartWiz/install.sh) · [Browse individual downloads](https://batchrouter.github.io/StartWiz/#downloads)
 
-To run the portal offline, download the [v0.2.21 site archive](https://github.com/BatchRouter/StartWiz/releases/download/v0.2.21/startwiz-v0.2.21.tar.gz) and its [SHA-256 manifest](https://github.com/BatchRouter/StartWiz/releases/download/v0.2.21/SHA256SUMS). Compare the output for your platform with the manifest, then extract the archive and open its `index.html`.
+To run the portal offline, download the [v0.2.22 site archive](https://github.com/BatchRouter/StartWiz/releases/download/v0.2.22/startwiz-v0.2.22.tar.gz) and its [SHA-256 manifest](https://github.com/BatchRouter/StartWiz/releases/download/v0.2.22/SHA256SUMS). Compare the output for your platform with the manifest, then extract the archive and open its `index.html`.
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\startwiz-v0.2.21.tar.gz
+Get-FileHash -Algorithm SHA256 .\startwiz-v0.2.22.tar.gz
 ```
 
 ```sh
 # macOS
-shasum -a 256 ./startwiz-v0.2.21.tar.gz
+shasum -a 256 ./startwiz-v0.2.22.tar.gz
 # Linux
-sha256sum ./startwiz-v0.2.21.tar.gz
+sha256sum ./startwiz-v0.2.22.tar.gz
 ```
 
 ## Quick start {#quick-start}
@@ -45,7 +49,7 @@ If you prefer individual downloads, choose your operating system in the [web cat
 
 ### Choose StartWiz setup or an offline download {#ewz-packages}
 
-**StartWiz-Setup.ewz** opens a picker. The 0.2.21 release needs an internet connection to download and verify each tool after you confirm. Its catalog can include earlier versions.
+**StartWiz-Setup.ewz** opens a picker. The 0.2.22 release needs an internet connection to download and verify each tool after you confirm. Its catalog can include earlier versions.
 
 To prepare an offline installation, download the native archive for the target operating system and CPU from the tool's guide. Verify it against the matching release checksum before transferring it. Keep the installation instructions with the archive.
 
@@ -64,7 +68,7 @@ For McpWiz, use the printed absolute `mwz.exe` path as the executable in your MC
 
 ### Review a plan without installing {#dry-run}
 
-Download and verify the [standalone picker](https://github.com/BatchRouter/StartWiz/releases/tag/v0.2.21) for your system. On Linux and macOS, mark it executable with `chmod +x`. With the binary on PATH as `startwiz`, run:
+Download and verify the [standalone picker](https://github.com/BatchRouter/StartWiz/releases/tag/v0.2.22) for your system. On Linux and macOS, mark it executable with `chmod +x`. With the binary on PATH as `startwiz`, run:
 
 ```sh
 startwiz --list

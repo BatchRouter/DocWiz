@@ -67,27 +67,6 @@ fn ewz(name: &str) -> (&'static str, Vec<(&'static str, String)>) {
     )
 }
 
-/// TermWiz has no setup programs and no ARM64 builds for Windows or Linux.
-fn termwiz_files() -> Files {
-    let file = |label, name: &str| (label, format!("termwiz-{name}"));
-    vec![
-        ewz("TermWiz"),
-        ("Windows x64", vec![file("ZIP", "windows-x64.zip")]),
-        (
-            "macOS",
-            vec![
-                file("Apple silicon archive", "macos-apple-silicon.tar.gz"),
-                file("Intel archive", "macos-intel.tar.gz"),
-            ],
-        ),
-        ("Linux x64", vec![file("Archive", "linux-x64.tar.gz")]),
-        (
-            "Install script for macOS and Linux",
-            vec![("install.sh", "install.sh".to_owned())],
-        ),
-    ]
-}
-
 /// ZipWiz also has the command alone, and calls its Windows ZIP portable.
 fn zipwiz_files() -> Files {
     let mut files = built_files("ZipWiz", |system, _| match system.strip_prefix("windows") {
@@ -155,7 +134,18 @@ pub fn released(tool: &Tool) -> String {
             format!("searchwiz-{system}{portable}")
         }),
         "zipwiz" => zipwiz_files(),
-        "termwiz" => termwiz_files(),
+        "termwiz" => {
+            let mut files = built_files(tool.name, |system, _| format!("termwiz-{system}"));
+            files.push((
+                "Windows PowerShell",
+                vec![("install.ps1", "install.ps1".into())],
+            ));
+            files.push((
+                "macOS and Linux shell",
+                vec![("install.sh", "install.sh".into())],
+            ));
+            files
+        }
         "mcpwiz" => {
             let mut files =
                 built_files(tool.name, |_, target| format!("mcpwiz-{version}-{target}"));
@@ -347,7 +337,7 @@ mod tests {
             "keywiz",
             "termwiz",
         ];
-        let base = "https://github.com/BatchRouter/StartWiz/releases/download/v0.2.21";
+        let base = "https://github.com/BatchRouter/StartWiz/releases/download/v0.2.22";
         for tool in TOOLS {
             let guide = fs::read_to_string(format!("guides/{}.md", tool.slug)).unwrap();
             let online = tool.slug == "startwiz" || installable.contains(&tool.slug);
@@ -370,7 +360,7 @@ mod tests {
     fn termwiz_offers_only_its_published_files() {
         let tool = TOOLS.iter().find(|tool| tool.slug == "termwiz").unwrap();
         let packages = released(tool);
-        let base = "https://github.com/BatchRouter/TermWiz/releases/download/v0.1.2/";
+        let base = "https://github.com/BatchRouter/TermWiz/releases/download/v0.1.3/";
         let files = packages
             .split(base)
             .skip(1)
@@ -381,10 +371,23 @@ mod tests {
             [
                 "SHA256SUMS",
                 "TermWiz-Setup.ewz",
+                "install.ps1",
                 "install.sh",
+                "termwiz-linux-arm64.AppImage",
+                "termwiz-linux-arm64.deb",
+                "termwiz-linux-arm64.rpm",
+                "termwiz-linux-arm64.tar.gz",
+                "termwiz-linux-x64.AppImage",
+                "termwiz-linux-x64.deb",
+                "termwiz-linux-x64.rpm",
                 "termwiz-linux-x64.tar.gz",
                 "termwiz-macos-apple-silicon.tar.gz",
                 "termwiz-macos-intel.tar.gz",
+                "termwiz-macos-universal.dmg",
+                "termwiz-macos-universal.pkg",
+                "termwiz-windows-arm64-setup.exe",
+                "termwiz-windows-arm64.zip",
+                "termwiz-windows-x64-setup.exe",
                 "termwiz-windows-x64.zip",
             ]
         );
