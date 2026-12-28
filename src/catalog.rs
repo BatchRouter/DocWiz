@@ -326,7 +326,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Run shells side by side",
         summary: "Open PowerShell, WSL, Bash and your own shell profiles in tabs and split panes, search the scrollback and save workspace layouts.",
         command: "termwiz",
-        release: "v0.1.2",
+        release: "v0.1.3",
     },
     Tool {
         slug: "bootwiz",
@@ -353,7 +353,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Download the Wiz tools",
         summary: "Choose an operating system, find the right installer and verify it against the release checksum.",
         command: "Installer catalog",
-        release: "v0.2.21",
+        release: "v0.2.22",
     },
     Tool {
         slug: "corewiz",
