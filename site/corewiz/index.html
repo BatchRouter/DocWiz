@@ -102,7 +102,7 @@ node scripts/bootstrap.mjs --update CopyWiz
 <h3 id="shared-crates">Use the shared Rust crates <a class="permalink" href="#shared-crates" aria-label="Link to Use the shared Rust crates">#</a></h3>
 <p>Choose the entries you need in <code>Cargo.toml</code> from the published tags.</p>
 <pre><code class="language-toml">[dependencies]
-wiz-ui = { git = "https://github.com/BatchRouter/DesignWiz.git", tag = "v0.8.0" }
+wiz-ui = { git = "https://github.com/BatchRouter/DesignWiz.git", tag = "v0.9.0" }
 wiz-mounts = { git = "https://github.com/BatchRouter/CoreWiz.git", tag = "v0.4.0" }
 </code></pre>
 <p>Initialize egui with <code>wiz_ui::configure</code>, and use <code>wiz_mounts::decode_mount_field</code> when parsing raw Linux mountinfo paths. Keep each product's Cargo lockfile and branch separate.</p>

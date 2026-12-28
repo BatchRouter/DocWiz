@@ -2,11 +2,11 @@
 
 {{online-installer}}
 
-ShellWiz is a preview for Windows 11 x64 and Linux x64. On Windows, keep Explorer running and extract the entire ZIP into its own folder. The bundle includes FileWiz and KeyWiz. The preview executables are unsigned.
+ShellWiz runs on Windows 11 x64 and has a Linux x64 preview. Exit any running ShellWiz taskbar before updating. On Windows, keep Explorer running and extract the entire ZIP into its own folder. The bundle includes FileWiz and KeyWiz. The Windows executables are unsigned.
 
 {{packages}}
 
-**Linux x64.** Choose the DEB, RPM or Arch package for your distribution. Try `shellwiz --try` in an X11 session for 15 minutes. The Linux preview was tested on Linux Mint 22.3. Wayland has only run in tests. See the [Linux instructions and limitations](https://github.com/BatchRouter/ShellWiz/blob/v0.1.18/docs/linux.md) before signing in. The .ewz package runs the Windows preview in its own window.
+**Linux x64.** Choose the DEB, RPM or Arch package for your distribution. Try `shellwiz --try` in an X11 session for 15 minutes. The Linux preview was tested on Linux Mint 22.3. Wayland has only run in tests. See the [Linux instructions and limitations](https://github.com/BatchRouter/ShellWiz/blob/v0.1.19/docs/linux.md) before signing in. The .ewz package runs the Windows preview in its own window.
 
 **Windows.** From the extracted folder, open the portable shell or run Setup for a per-user installation.
 
@@ -39,11 +39,21 @@ Open the chevron next to Network and choose **Tray apps** for icons exposed by W
 
 Open **Settings → Themes** and select a palette. Compatible Wiz apps follow it as they run. Choose **Use each app’s original colors** to restore each product’s default. [Try the web palettes in DesignWiz](../designwiz/#quick-start).
 
+### Show or hide settings borders {#settings-borders}
+
+Open **Settings → Themes → Settings layout**. Turn off **Show settings borders** for a flatter sidebar, groups and Home tiles. Turn it back on to restore the default outlines. Search Settings for `borders` if you have trouble finding the switch.
+
+Open [FileWiz](../filewiz/#settings-search) and compare the groups in its Settings window. Compatible apps follow this preference. An older build can keep its own style until you update it.
+
 ### Choose the icons ShellWiz displays {#icons}
 
 Open **Settings → Icons** to switch between Wiz Sunset and Windows defaults. Wiz Sunset is the default and applies to recognized apps, files and folders in Start, taskbar groups, search and Wiz desktop shortcuts. Other apps use their native icons where available. To use an ICO on a Windows shortcut, see [Wiz Sunset icons in DesignWiz](../designwiz/#wiz-sunset).
 
-ShellWiz 0.1.18 matches running taskbar apps by their executable or Windows package identity. It checks Start menu shortcuts using the stored target or app ID. This allows apps such as Steam and packaged ChatGPT to use their matching Wiz Sunset icon when ShellWiz recognizes the installed app.
+ShellWiz matches running taskbar apps by their executable or Windows package identity. It checks Start menu shortcuts using the stored target or app ID. This allows apps such as Steam and packaged ChatGPT to use their matching Wiz Sunset icon when ShellWiz recognizes the installed app.
+
+### Customize the right-click menu {#file-menus}
+
+Right-click a file or folder in Start search, pinned items or recent results. ShellWiz and [FileWiz](../filewiz/#file-menus) read the same [ContextWiz profile](../contextwiz/#quick-start). Customize it in ContextWiz Studio and save. The commands you see depend on the platform, selection and installed programs.
 
 ### Open the process monitor from Desktop shortcuts {#taskwiz}
 
@@ -52,7 +62,6 @@ In **ShellWiz Setup**, select the optional **TaskWiz** download. Setup verifies 
 ### Search the settings {#settings-search}
 
 Right-click Start to open **Settings**, or press Ctrl+, when a ShellWiz window has focus. Press Ctrl+F and search for `clock`, `wallpaper` or `launcher`. Use the arrow keys to move through the matches. To change keyboard shortcuts, open **Shortcuts** and choose **Open KeyWiz**. The search in Start finds the same pages.
-
 
 ### Snap one window {#snap}
 

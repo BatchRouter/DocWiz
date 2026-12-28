@@ -69,15 +69,15 @@
     </nav>
     <div class="doc-content"><h2 id="install">Install <a class="permalink" href="#install" aria-label="Link to Install">#</a></h2>
 <div class="online-installer">
-<p><strong>Install with StartWiz</strong></p>
-<p>Verify the setup file against the checksums, then open it in <a href="../exewiz/#install">ExeWiz</a>. StartWiz needs internet access to install the selected apps. Select McpWiz and review the version before confirming. For the specific release documented here, use the direct downloads below.</p>
+<p><strong>Install with StoreWiz</strong></p>
+<p>Use the <a href="../storewiz/#install">native StoreWiz installer</a> or verify the setup package below and open it in <a href="../exewiz/#install">ExeWiz</a>. StoreWiz needs internet access to install the selected apps. Find McpWiz in the library and review the version. For the specific release documented here, use the direct downloads below.</p>
 <p class="actions">
-  <a class="primary" href="https://github.com/BatchRouter/StartWiz/releases/download/v0.2.22/StartWiz-Setup.ewz">Download StartWiz Setup .ewz</a>
-  <a href="https://github.com/BatchRouter/StartWiz/releases/download/v0.2.22/SHA256SUMS">SHA-256 checksums</a>
+  <a class="primary" href="https://github.com/BatchRouter/StoreWiz/releases/download/v0.2.0/StoreWiz-Setup.ewz">Download StoreWiz Setup .ewz</a>
+  <a href="https://github.com/BatchRouter/StoreWiz/releases/download/v0.2.0/SHA256SUMS">SHA-256 checksums</a>
 </p>
 </div>
-<p>Install McpWiz and the command-line tools for the jobs you want the agent to do. The <a href="../startwiz/#install">StartWiz terminal picker</a> can install both. Check <code>mwz --version</code> and use the matching release downloads on this page if your picker ships an older version.</p>
-<p><strong>Windows.</strong> Run Setup. It adds McpWiz to the Start menu and puts <code>mwz</code> on your PATH. You can also verify and extract the ZIP, then use the absolute path to <code>mwz.exe</code> in your MCP client. The <a href="../startwiz/#windows-portable">StartWiz portable folder</a> is another place to find it.</p>
+<p>Install McpWiz and the command-line tools for the jobs you want the agent to do. Use the <a href="../storewiz/#terminal-picker">StoreWiz terminal picker</a> to review a selection or choose the matching downloads on this page. Verify the installed version with <code>mwz --version</code>.</p>
+<p><strong>Windows.</strong> Run Setup. It adds McpWiz to the Start menu and puts <code>mwz</code> on your PATH. You can also verify and extract the ZIP, then use the absolute path to <code>mwz.exe</code> in your MCP client. For a previous installation, the <a href="../startwiz/#windows-portable">archived StartWiz portable folder</a> is another place to find it.</p>
 <p><strong>macOS 11+ and Linux.</strong> The PKG, DEB and RPM put <code>mwz</code> on your PATH. To install only the commands for your account, verify <a href="https://github.com/BatchRouter/McpWiz/releases/download/v0.5.1/install.sh">install.sh</a> against the release manifest. Run <code>sh ./install.sh v0.5.1</code> and ensure <code>${XDG_BIN_HOME:-$HOME/.local/bin}</code> is on PATH. The Linux releases require glibc 2.35 or later.</p>
 <p>For Claude Desktop, double-click the MCP Bundle from the release and choose the workspace folder.</p>
 <p><a href="https://github.com/BatchRouter/McpWiz/releases/tag/v0.5.1">Release v0.5.1</a> · <a href="https://github.com/BatchRouter/McpWiz/releases/download/v0.5.1/SHA256SUMS">SHA-256 manifest</a></p>
@@ -137,7 +137,7 @@ codex mcp list
 </code></pre>
 <h3 id="backend-status">Check what the client can use <a class="permalink" href="#backend-status" aria-label="Link to Check what the client can use">#</a></h3>
 <p>Call <code>wiz_status</code> with <code>{}</code> to inspect the suite and available backends. Call <code>wiz_guide</code> with <code>{"project":"FileWiz"}</code> for install links and help with that product. Documentation and browser resources are listed alongside executable tools.</p>
-<p>Use the standalone <a href="../startwiz/#dry-run">StartWiz picker</a> with <code>startwiz_plan</code> and <code>{"tools":["CopyWiz","ZipWiz"]}</code> to review an install plan. The call only plans the actions. Use the picker to confirm and install yourself.</p>
+<p>Use the archived <a href="../startwiz/#dry-run">StartWiz picker</a> with <code>startwiz_plan</code> and <code>{"tools":["CopyWiz","ZipWiz"]}</code> to review an install plan. The call previews the archived catalog without installing anything. Review current versions separately in <a href="../storewiz/#terminal-picker">StoreWiz</a>.</p>
 <h3 id="read-only">Inspect a workspace with read-only tools <a class="permalink" href="#read-only" aria-label="Link to Inspect a workspace with read-only tools">#</a></h3>
 <table><thead><tr><th>Job</th><th>Tool call</th><th>Example arguments</th></tr></thead><tbody>
 <tr><td>Find text</td><td><code>grepwiz_search</code></td><td><code>{"pattern":"TODO","path":"src"}</code></td></tr>
@@ -173,7 +173,7 @@ codex mcp list
 <tr><td>DiskWiz</td><td>Plan a hypothetical GPT image with <code>diskwiz_plan</code> using <code>image_size_bytes</code> and <code>operations</code>. Physical drives remain untouched.</td></tr>
 <tr><td>BenchWiz</td><td>Run a bounded temporary-file I/O measurement with writes enabled.</td></tr>
 <tr><td>ApiWiz</td><td>Send an opt-in GET to an exact allowed URL.</td></tr>
-<tr><td>StartWiz</td><td>Show a dry-run plan using the standalone picker.</td></tr>
+<tr><td>StartWiz</td><td>Show a dry-run plan using the archived standalone picker.</td></tr>
 <tr><td>ShellWiz, FileWiz and KeyWiz</td><td>Open a Windows preview window when opted in.</td></tr>
 <tr><td>CoreWiz, DesignWiz, DocWiz and McpWiz</td><td>Find project information and documented next steps.</td></tr>
 </tbody></table>

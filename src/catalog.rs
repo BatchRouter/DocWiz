@@ -36,22 +36,26 @@ impl Tool {
             "mcpwiz" => "Let an AI assistant use the Wiz tools, with your permission.",
             "diskwiz" => "See your disks and partitions, plan changes and make new disk images.",
             "shellwiz" => "Replace the Windows taskbar with one you can arrange yourself.",
-            "filewiz" => "Open folders in tabs, preview files and stay on the keyboard.",
+            "filewiz" => "Compare folders side by side, preview files and follow transfers.",
             "keywiz" => "Give the ShellWiz actions you use most a shortcut of their own.",
             "exewiz" => "Run, install and build apps packed in one .ewz file.",
             "contextwiz" => "Try a right-click menu on sample files before you save it.",
             "notewiz" => "Write Markdown notes offline and follow the links between them.",
             "termwiz" => "Run PowerShell, WSL, Bash and other shells in tabs and split panes.",
-            "storewiz" => "Find an app, install it with one click and keep it up to date.",
-            "startwiz" => "Choose several Wiz tools and install them in one go.",
+            "storewiz" => {
+                "Choose several Wiz tools, install them together and keep them up to date."
+            }
+            "startwiz" => "Find a Wiz app for a task and download it for your computer.",
             // No shared sentence for these.
             _ => self.title,
         }
     }
 
     pub fn status(&self) -> String {
-        if matches!(self.slug, "shellwiz" | "filewiz" | "keywiz") {
+        if self.slug == "keywiz" {
             format!("Windows and Linux preview {}", self.release)
+        } else if self.slug == "startwiz" {
+            format!("Offline archive {}", self.release)
         } else if self.slug == "exewiz" {
             format!("Developer preview {}", self.release)
         } else {
@@ -93,7 +97,7 @@ pub const TASKS: &[(&str, &str, &str)] = &[
     (
         "startwiz",
         "install",
-        "Pick and install Wiz tools with StartWiz",
+        "Choose the right installer in StartWiz",
     ),
     (
         "docwiz",
@@ -137,7 +141,7 @@ pub const TASKS: &[(&str, &str, &str)] = &[
     (
         "startwiz",
         "ewz-packages",
-        "Choose StartWiz setup or an offline download",
+        "Choose StoreWiz or an offline download",
     ),
     (
         "apiwiz",
@@ -253,7 +257,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Inspect disks and stage partitions",
         summary: "Read inventory and partition geometry, rehearse a change, and write a fresh GPT image to inspect.",
         command: "dwz",
-        release: "v0.2.2",
+        release: "v0.3.0",
     },
     Tool {
         slug: "apiwiz",
@@ -279,17 +283,17 @@ pub const TOOLS: &[Tool] = &[
         color: "#82c9ff",
         title: "Try the ShellWiz desktop",
         summary: "Find and pin apps, arrange the taskbar, and choose a shared theme on Windows or Linux.",
-        command: "Windows and Linux preview",
-        release: "v0.1.18",
+        command: "Windows and Linux",
+        release: "v0.1.19",
     },
     Tool {
         slug: "filewiz",
         name: "FileWiz",
         color: "#78e7bb",
         title: "Browse and preview files in tabs",
-        summary: "Use a tabbed file manager with local folder filters, familiar shortcuts and a preview pane.",
-        command: "Windows and Linux preview",
-        release: "v0.2.2",
+        summary: "Arrange two folders in split panes, tag files, preview batch renames and track copies.",
+        command: "Windows and Linux",
+        release: "v0.3.0",
     },
     Tool {
         slug: "keywiz",
@@ -298,7 +302,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Set shortcuts for Wiz actions",
         summary: "Edit the keys ShellWiz uses to open the launcher, folders and desktop controls.",
         command: "Windows and Linux preview",
-        release: "v0.2.2",
+        release: "v0.2.3",
     },
     Tool {
         slug: "designwiz",
@@ -307,16 +311,16 @@ pub const TOOLS: &[Tool] = &[
         title: "Reuse the Wiz web styles",
         summary: "Try the shared colors, icons, controls and settings patterns in an interactive gallery.",
         command: "Design gallery",
-        release: "v0.8.0",
+        release: "v0.9.0",
     },
     Tool {
         slug: "storewiz",
         name: "StoreWiz",
         color: "#82c9ff",
         title: "Find, install and update apps",
-        summary: "Browse a public library of .ewz apps, install one with a click and keep it up to date on Windows, macOS and Linux.",
+        summary: "Review several apps, install them from a window or terminal and check for updates on Windows, macOS and Linux.",
         command: "storewiz",
-        release: "v0.1.1",
+        release: "v0.2.0",
     },
     Tool {
         slug: "sortwiz",
@@ -377,8 +381,8 @@ pub const TOOLS: &[Tool] = &[
         name: "StartWiz",
         color: "#f7d56f",
         title: "Download the Wiz tools",
-        summary: "Choose an operating system, find the right installer and verify it against the release checksum.",
-        command: "Installer catalog",
+        summary: "Find a tool by task, compare platform downloads and check a file against its release checksum.",
+        command: "Web directory",
         release: "v0.2.22",
     },
     Tool {

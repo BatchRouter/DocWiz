@@ -2,6 +2,8 @@
 
 ContextWiz opens a standalone editor where you can test a menu with sample files. Saving a profile affects apps that read the ContextWiz 0.2 profile API. The editor leaves the menus in Windows Explorer and Finder alone.
 
+{{online-installer}}
+
 {{packages}}
 
 Download the editor archive for Windows x64, Linux x64 or macOS 12 or later on Apple silicon or Intel. Extract the whole archive and open ContextWiz. You can also open `ContextWiz-Setup.ewz` with [ExeWiz](../exewiz/#install). The builds are unsigned or ad hoc signed. Apple has not notarized the Mac app.

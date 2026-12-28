@@ -60,7 +60,7 @@
         <a class="quiet-action" href="#quick-start">Quick start</a>
         <a class="quiet-action" href="https://batchrouter.github.io/DiskWiz/">Product website <span aria-hidden="true">↗</span></a>
         <a class="quiet-action" href="https://github.com/BatchRouter/DiskWiz">Source <span aria-hidden="true">↗</span></a>
-        <span class="release-label">v0.2.2</span>
+        <span class="release-label">v0.3.0</span>
       </div>
     </div>
     <nav class="mobile-sections" aria-label="On this page">
@@ -69,39 +69,39 @@
     </nav>
     <div class="doc-content"><h2 id="install">Install <a class="permalink" href="#install" aria-label="Link to Install">#</a></h2>
 <div class="online-installer">
-<p><strong>Install with StartWiz</strong></p>
-<p>Verify the setup file against the checksums, then open it in <a href="../exewiz/#install">ExeWiz</a>. StartWiz needs internet access to install the selected apps. Select DiskWiz and review the version before confirming. For the specific release documented here, use the direct downloads below.</p>
+<p><strong>Install with StoreWiz</strong></p>
+<p>Use the <a href="../storewiz/#install">native StoreWiz installer</a> or verify the setup package below and open it in <a href="../exewiz/#install">ExeWiz</a>. StoreWiz needs internet access to install the selected apps. Find DiskWiz in the library and review the version. For the specific release documented here, use the direct downloads below.</p>
 <p class="actions">
-  <a class="primary" href="https://github.com/BatchRouter/StartWiz/releases/download/v0.2.22/StartWiz-Setup.ewz">Download StartWiz Setup .ewz</a>
-  <a href="https://github.com/BatchRouter/StartWiz/releases/download/v0.2.22/SHA256SUMS">SHA-256 checksums</a>
+  <a class="primary" href="https://github.com/BatchRouter/StoreWiz/releases/download/v0.2.0/StoreWiz-Setup.ewz">Download StoreWiz Setup .ewz</a>
+  <a href="https://github.com/BatchRouter/StoreWiz/releases/download/v0.2.0/SHA256SUMS">SHA-256 checksums</a>
 </p>
 </div>
 <p>The Windows setup, DEB and RPM put DiskWiz in the app menu and <code>dwz</code> on your PATH. On macOS, the disk image and the package have the app, and the package also puts the commands on your PATH. The archives have <code>DiskWiz.app</code> with the commands inside.</p>
-<p>To install only the commands, use a script. It selects the files for your system and verifies their SHA-256. Download <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.2.2/install.ps1">install.ps1</a> for Windows or <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.2.2/install.sh">install.sh</a> for macOS and Linux. Compare the script's checksum with the release manifest before running it.</p>
+<p>To install only the commands, use a script. It selects the files for your system and verifies their SHA-256. Download <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.3.0/install.ps1">install.ps1</a> for Windows or <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.3.0/install.sh">install.sh</a> for macOS and Linux. Compare the script's checksum with the release manifest before running it.</p>
 <p><strong>Windows (PowerShell)</strong></p>
 <div data-install-command data-wiz-product="diskwiz" data-wiz-os="windows" data-wiz-method="script">
-<pre><code class="language-powershell">powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 v0.2.2
+<pre><code class="language-powershell">powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 v0.3.0
 &amp; "$env:LOCALAPPDATA\DiskWiz\dwz.exe" --version
 $env:PATH = "$env:LOCALAPPDATA\DiskWiz;$env:PATH"
 </code></pre>
 </div>
 <p><strong>macOS or Linux (terminal)</strong></p>
 <div data-install-command data-wiz-product="diskwiz" data-wiz-os="cross-platform" data-wiz-method="script">
-<pre><code class="language-sh">sh ./install.sh v0.2.2
+<pre><code class="language-sh">sh ./install.sh v0.3.0
 "${XDG_BIN_HOME:-$HOME/.local/bin}/dwz" --version
 export PATH="${XDG_BIN_HOME:-$HOME/.local/bin}:$PATH"
 </code></pre>
 </div>
 <p>The last line adds the installation directory to PATH for the current terminal.</p>
 <p>Launch <code>dwz desktop</code> from a graphical session. Keep companion files with the executable when using an archive.</p>
-<p><a href="https://github.com/BatchRouter/DiskWiz/releases/tag/v0.2.2">Release v0.2.2</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.2.2/SHA256SUMS">SHA-256 manifest</a></p>
+<p><a href="https://github.com/BatchRouter/DiskWiz/releases/tag/v0.3.0">Release v0.3.0</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.3.0/SHA256SUMS">SHA-256 manifest</a></p>
 <table><thead><tr><th>Platform</th><th>Downloads</th></tr></thead><tbody>
-<tr><td>Every system, with <a href="../exewiz/#install">ExeWiz</a></td><td><a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.2.2/DiskWiz-Setup.ewz">Setup .ewz</a></td></tr>
-<tr><td>Windows x64</td><td><a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.2.2/diskwiz-windows-x64-setup.exe">Setup</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.2.2/diskwiz-0.2.2-x86_64-pc-windows-msvc.zip">ZIP</a></td></tr>
-<tr><td>Windows ARM64</td><td><a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.2.2/diskwiz-windows-arm64-setup.exe">Setup</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.2.2/diskwiz-0.2.2-aarch64-pc-windows-msvc.zip">ZIP</a></td></tr>
-<tr><td>macOS</td><td><a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.2.2/diskwiz-macos-universal.dmg">DMG</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.2.2/diskwiz-macos-universal.pkg">PKG</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.2.2/diskwiz-0.2.2-aarch64-apple-darwin.tar.gz">Apple silicon archive</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.2.2/diskwiz-0.2.2-x86_64-apple-darwin.tar.gz">Intel archive</a></td></tr>
-<tr><td>Linux x64</td><td><a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.2.2/diskwiz-linux-x64.deb">DEB</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.2.2/diskwiz-linux-x64.rpm">RPM</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.2.2/diskwiz-linux-x64.AppImage">AppImage</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.2.2/diskwiz-0.2.2-x86_64-unknown-linux-gnu.tar.gz">Archive</a></td></tr>
-<tr><td>Linux ARM64</td><td><a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.2.2/diskwiz-linux-arm64.deb">DEB</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.2.2/diskwiz-linux-arm64.rpm">RPM</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.2.2/diskwiz-linux-arm64.AppImage">AppImage</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.2.2/diskwiz-0.2.2-aarch64-unknown-linux-gnu.tar.gz">Archive</a></td></tr>
+<tr><td>Every system, with <a href="../exewiz/#install">ExeWiz</a></td><td><a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.3.0/DiskWiz-Setup.ewz">Setup .ewz</a></td></tr>
+<tr><td>Windows x64</td><td><a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.3.0/diskwiz-windows-x64-setup.exe">Setup</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.3.0/diskwiz-0.3.0-x86_64-pc-windows-msvc.zip">ZIP</a></td></tr>
+<tr><td>Windows ARM64</td><td><a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.3.0/diskwiz-windows-arm64-setup.exe">Setup</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.3.0/diskwiz-0.3.0-aarch64-pc-windows-msvc.zip">ZIP</a></td></tr>
+<tr><td>macOS</td><td><a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.3.0/diskwiz-macos-universal.dmg">DMG</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.3.0/diskwiz-macos-universal.pkg">PKG</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.3.0/diskwiz-0.3.0-aarch64-apple-darwin.tar.gz">Apple silicon archive</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.3.0/diskwiz-0.3.0-x86_64-apple-darwin.tar.gz">Intel archive</a></td></tr>
+<tr><td>Linux x64</td><td><a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.3.0/diskwiz-linux-x64.deb">DEB</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.3.0/diskwiz-linux-x64.rpm">RPM</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.3.0/diskwiz-linux-x64.AppImage">AppImage</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.3.0/diskwiz-0.3.0-x86_64-unknown-linux-gnu.tar.gz">Archive</a></td></tr>
+<tr><td>Linux ARM64</td><td><a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.3.0/diskwiz-linux-arm64.deb">DEB</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.3.0/diskwiz-linux-arm64.rpm">RPM</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.3.0/diskwiz-linux-arm64.AppImage">AppImage</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.3.0/diskwiz-0.3.0-aarch64-unknown-linux-gnu.tar.gz">Archive</a></td></tr>
 </tbody></table>
 <h3 id="verify-download">Verify a download <a class="permalink" href="#verify-download" aria-label="Link to Verify a download">#</a></h3>
 <p>Run the line for your OS in the download folder, using the filename you actually downloaded. Compare the full result with the entry for that filename in the manifest. Re-download any file whose checksum differs.</p>
@@ -134,6 +134,14 @@ dwz list --json
 <h3 id="terminal-draft">Stage a terminal image draft <a class="permalink" href="#terminal-draft" aria-label="Link to Stage a terminal image draft">#</a></h3>
 <p>Open <code>dwz tui</code> and press <strong>n</strong> to add a draft. Enter a capacity such as <code>32 MiB</code> and confirm. Use <strong>2</strong> to view <strong>Regions</strong>, select a free range with the arrow keys, then press <strong>c</strong>. Enter a partition name such as <code>Data</code> and a size such as <code>8 MiB</code>. Use Tab to move between fields and Enter to stage the operation.</p>
 <p>Press <strong>4</strong> to review <strong>Queue</strong>. Press <strong>u</strong> to undo the last change or <strong>e</strong> to export the projected layout and operation list to a new JSON file. When the draft matches the intended geometry, press <strong>w</strong>, give it a fresh <code>.img</code> filename and confirm. Use <strong>?</strong> for shortcuts and <strong>q</strong> to quit. Use <strong>s</strong> for settings or <strong>f</strong> to refresh the physical inventory.</p>
+<h3 id="inspect-image">Inspect an existing image without mounting it <a class="permalink" href="#inspect-image" aria-label="Link to Inspect an existing image without mounting it">#</a></h3>
+<p>In the desktop editor, choose <strong>Open image</strong> or press <strong>Ctrl+O</strong> (<strong>Command+O</strong> on macOS). In the terminal editor, press <strong>o</strong>. You can also read a local file from a script. Try the <a href="#gpt-image">sample image</a> after creating it.</p>
+<pre><code class="language-sh">dwz inspect demo.img --json
+</code></pre>
+<p>DiskWiz reads partition metadata from raw IMG files and fixed or dynamic VHDX images. It leaves the source file untouched. A readable partition table tells you where the partitions begin and end. To verify the contents, check the filesystem separately.</p>
+<h3 id="review-plan">Compare and recover a layout <a class="permalink" href="#review-plan" aria-label="Link to Compare and recover a layout">#</a></h3>
+<p>Compare the original and proposed partitions on the same scale. Choose <strong>Expand map</strong> to select a tiny region. Read the exact size in the details panel because the expanded widths are illustrative.</p>
+<p>After a restart, <strong>Restore</strong> opens a saved draft for review. For a physical plan, check the device yourself. Two devices can report the same model and geometry. If the inventory has changed, refresh it and inspect the drive again.</p>
 <h3 id="settings-search">Change map labels or the starting image size <a class="permalink" href="#settings-search" aria-label="Link to Change map labels or the starting image size">#</a></h3>
 <p>In the desktop app, open <strong>Settings</strong> or press Ctrl+, (Cmd+, on macOS). Press Ctrl+F (Cmd+F on macOS) and search for <code>labels</code> or <code>capacity</code>. Use <strong>Partition map</strong> to show or hide labels on regions large enough to fit them. Use <strong>Disk images</strong> to set the initial capacity of new drafts during the current session.</p>
 <h3 id="gpt-image">Plan and create a disposable GPT image <a class="permalink" href="#gpt-image" aria-label="Link to Plan and create a disposable GPT image">#</a></h3>
@@ -160,6 +168,7 @@ dwz create-image --output demo.img --image-size 33554432 --operations operations
 <h2 id="reference">Reference <a class="permalink" href="#reference" aria-label="Link to Reference">#</a></h2>
 <table><thead><tr><th>Command or operation</th><th>Purpose</th></tr></thead><tbody>
 <tr><td><code>dwz list [--json]</code></td><td>Read physical disk and partition inventory.</td></tr>
+<tr><td><code>dwz inspect IMAGE [--json]</code></td><td>Read partition metadata from an existing IMG or VHDX file.</td></tr>
 <tr><td><code>dwz plan --disk ID --operations FILE [--output FILE]</code></td><td>Validate a plan against a physical disk's current layout.</td></tr>
 <tr><td><code>dwz plan --image-size BYTES --operations FILE [--output FILE]</code></td><td>Validate proposed operations for a new GPT image.</td></tr>
 <tr><td><code>dwz create-image --output FILE.img --image-size BYTES --operations FILE</code></td><td>Write a new GPT image with the planned geometry.</td></tr>
@@ -172,6 +181,7 @@ dwz create-image --output demo.img --image-size 33554432 --operations operations
 <p>With <a href="../mcpwiz/#mcp">McpWiz</a> and the DiskWiz CLI, use <code>diskwiz_plan</code> to preview a hypothetical GPT image. For the 32 MiB example above, send <code>{"image_size_bytes":33554432,"operations":[{"kind":"create","start_bytes":1048576,"size_bytes":8388608,"name":"Data"}]}</code>. The call neither writes an image nor touches a physical disk.</p>
 <h2 id="troubleshooting">Troubleshooting <a class="permalink" href="#troubleshooting" aria-label="Link to Troubleshooting">#</a></h2>
 <ul>
+<li><strong>DiskWiz cannot inspect an image.</strong> Check the image format. Extended MBR partitions, differencing VHDX files and VHDX logs that need replay fall outside the supported layouts.</li>
 <li><strong>A drive is missing or has incomplete geometry.</strong> Refresh the inventory, verify that the operating system reports the drive and partitions, and review inventory warnings. Use a new image draft for a self-contained practice case.</li>
 <li><strong>A proposed range fails validation.</strong> Check logical sector alignment, reserved table regions, disk bounds and existing partitions.</li>
 <li><strong>The output exists.</strong> Pick a new filename. DiskWiz writes images and exports to new paths.</li>

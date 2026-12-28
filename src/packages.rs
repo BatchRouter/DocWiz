@@ -96,24 +96,29 @@ fn zipwiz_files() -> Files {
 
 pub fn online_installer(tool: &Tool) -> String {
     let details = match tool.slug {
-        "startwiz" => "Select one or more compatible tools and confirm the versions shown in the review screen.".to_owned(),
-        "filewiz" | "keywiz" | "shellwiz" => format!("Select {} if it appears for your system. Check the preview version before confirming.", tool.name),
-        _ => format!("Select {} and review the version before confirming. For the specific release documented here, use the direct downloads below.", tool.name),
+        "startwiz" => {
+            "Choose one or more apps and review the packages before installing.".to_owned()
+        }
+        "keywiz" => "Search for KeyWiz and check the preview version before confirming.".to_owned(),
+        _ => format!(
+            "Find {} in the library and review the version. For the specific release documented here, use the direct downloads below.",
+            tool.name
+        ),
     };
     let setup = crate::catalog::TOOLS
         .iter()
-        .find(|entry| entry.slug == "startwiz")
-        .expect("StartWiz belongs in the installer catalog");
+        .find(|entry| entry.slug == "storewiz")
+        .expect("StoreWiz belongs in the installer catalog");
     let base = format!("{}/releases/download/{}", setup.source(), setup.release);
     format!(
         r#"<div class="online-installer">
 
-<strong>Install with StartWiz</strong>
+<strong>Install with StoreWiz</strong>
 
-Verify the setup file against the checksums, then open it in [ExeWiz](../exewiz/#install). StartWiz needs internet access to install the selected apps. {details}
+Use the [native StoreWiz installer](../storewiz/#install) or verify the setup package below and open it in [ExeWiz](../exewiz/#install). StoreWiz needs internet access to install the selected apps. {details}
 
 <p class="actions">
-  <a class="primary" href="{base}/StartWiz-Setup.ewz">Download StartWiz Setup .ewz</a>
+  <a class="primary" href="{base}/StoreWiz-Setup.ewz">Download StoreWiz Setup .ewz</a>
   <a href="{base}/SHA256SUMS">SHA-256 checksums</a>
 </p>
 
@@ -186,7 +191,7 @@ pub fn released(tool: &Tool) -> String {
         "copywiz" | "storewiz" | "sortwiz" | "bootwiz" => {
             built_files(tool.name, |system, _| format!("{}-{system}", tool.slug))
         }
-        "shellwiz" | "filewiz" | "keywiz" => return desktop_preview(tool),
+        "shellwiz" | "filewiz" | "keywiz" => return desktop_packages(tool),
         "designwiz" => return design_downloads(tool),
         "corewiz" | "startwiz" | "docwiz" | "exewiz" => return String::new(),
         _ => return with_commands(tool),
@@ -194,7 +199,7 @@ pub fn released(tool: &Tool) -> String {
     download_table(tool, &files)
 }
 
-fn desktop_preview(tool: &Tool) -> String {
+fn desktop_packages(tool: &Tool) -> String {
     let tag = tool.release;
     let source = tool.source();
     let base = format!("{source}/releases/download/{tag}");
@@ -232,9 +237,14 @@ fn desktop_preview(tool: &Tool) -> String {
             ],
         ));
     }
+    let label = if slug == "keywiz" {
+        "Preview"
+    } else {
+        "Release"
+    };
     let table = table(&base, &files);
     format!(
-        "[Preview {tag}]({source}/releases/tag/{tag}) · [SHA-256 manifest]({base}/SHA256SUMS)\n\n{table}\n\
+        "[{label} {tag}]({source}/releases/tag/{tag}) · [SHA-256 manifest]({base}/SHA256SUMS)\n\n{table}\n\
          On Linux, use `sha256sum` with the downloaded filename. On Windows, compare the PowerShell result with the entry for your file in the manifest. Extract the entire ZIP.\n\n\
          ```powershell\nGet-FileHash -Algorithm SHA256 -LiteralPath .\\{archive}\n```\n"
     )
@@ -246,7 +256,7 @@ fn design_downloads(tool: &Tool) -> String {
     let source = tool.source();
     let base = format!("{source}/releases/download/{tag}");
     format!(
-        "[Offline gallery ZIP]({base}/DesignWiz-gallery-{version}.zip) · \
+        "[Setup with ExeWiz]({base}/DesignWiz-Setup.ewz) · [Offline gallery ZIP]({base}/DesignWiz-gallery-{version}.zip) · \
          [npm package]({base}/batchrouter-designwiz-{version}.tgz) · \
          [Wiz Sunset icon pack]({base}/Wiz-Sunset-{version}.zip) · \
          [SHA-256 manifest]({base}/SHA256SUMS) · [Release notes]({source}/releases/tag/{tag})\n"
@@ -343,7 +353,7 @@ mod tests {
     use std::fs;
 
     #[test]
-    fn guides_only_offer_the_published_picker_for_supported_apps() {
+    fn guides_offer_the_store_installer_for_supported_apps() {
         let installable = [
             "spacewiz",
             "searchwiz",
@@ -356,7 +366,8 @@ mod tests {
             "taskwiz",
             "diskwiz",
             "bootwiz",
-            "storewiz",
+            "contextwiz",
+            "notewiz",
             "sortwiz",
             "apiwiz",
             "mcpwiz",
@@ -365,7 +376,7 @@ mod tests {
             "keywiz",
             "termwiz",
         ];
-        let base = "https://github.com/BatchRouter/StartWiz/releases/download/v0.2.22";
+        let base = "https://github.com/BatchRouter/StoreWiz/releases/download/v0.2.0";
         for tool in TOOLS {
             let guide = fs::read_to_string(format!("guides/{}.md", tool.slug)).unwrap();
             let online = tool.slug == "startwiz" || installable.contains(&tool.slug);
@@ -378,7 +389,8 @@ mod tests {
             if online {
                 let installer = online_installer(tool);
                 assert_eq!(installer.matches(".ewz\"").count(), 1);
-                assert!(installer.contains(&format!("{base}/StartWiz-Setup.ewz")));
+                assert!(installer.contains(&format!("{base}/StoreWiz-Setup.ewz")));
+                assert!(!installer.contains("StartWiz-Setup"));
                 assert!(installer.contains(&format!("{base}/SHA256SUMS")));
             }
         }
@@ -451,7 +463,7 @@ mod tests {
         for (slug, version) in [
             ("benchwiz", "0.5.1"),
             ("taskwiz", "0.3.1"),
-            ("diskwiz", "0.2.2"),
+            ("diskwiz", "0.3.0"),
             ("grepwiz", "0.3.1"),
             ("hashwiz", "0.3.1"),
             ("watchwiz", "0.3.1"),

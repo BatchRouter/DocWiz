@@ -6,13 +6,13 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#101820">
   <title>FileWiz | Browse and preview files in tabs | DocWiz</title>
-  <meta name="description" content="Use a tabbed file manager with local folder filters, familiar shortcuts and a preview pane.">
+  <meta name="description" content="Arrange two folders in split panes, tag files, preview batch renames and track copies.">
   <link rel="canonical" href="https://batchrouter.github.io/DocWiz/filewiz/">
   <link rel="icon" href="../assets/docwiz.svg?v=0.2.4" type="image/svg+xml">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="DocWiz">
   <meta property="og:title" content="FileWiz | Browse and preview files in tabs | DocWiz">
-  <meta property="og:description" content="Use a tabbed file manager with local folder filters, familiar shortcuts and a preview pane.">
+  <meta property="og:description" content="Arrange two folders in split panes, tag files, preview batch renames and track copies.">
   <meta property="og:url" content="https://batchrouter.github.io/DocWiz/filewiz/">
   <meta property="og:image" content="https://batchrouter.github.io/DocWiz/assets/social-card.png">
   <meta property="og:image:width" content="1200">
@@ -20,9 +20,9 @@
   <meta property="og:image:alt" content="DocWiz documentation for the Wiz file tools">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="FileWiz | Browse and preview files in tabs | DocWiz">
-  <meta name="twitter:description" content="Use a tabbed file manager with local folder filters, familiar shortcuts and a preview pane.">
+  <meta name="twitter:description" content="Arrange two folders in split panes, tag files, preview batch renames and track copies.">
   <meta name="twitter:image" content="https://batchrouter.github.io/DocWiz/assets/social-card.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","about":{"@type":"SoftwareApplication","name":"FileWiz"},"description":"Use a tabbed file manager with local folder filters, familiar shortcuts and a preview pane.","headline":"FileWiz: Browse and preview files in tabs","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"DocWiz","url":"https://batchrouter.github.io/DocWiz/"},"mainEntityOfPage":"https://batchrouter.github.io/DocWiz/filewiz/","publisher":{"@type":"Organization","name":"BatchRouter","url":"https://batchrouter.com"},"url":"https://batchrouter.github.io/DocWiz/filewiz/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","about":{"@type":"SoftwareApplication","name":"FileWiz"},"description":"Arrange two folders in split panes, tag files, preview batch renames and track copies.","headline":"FileWiz: Browse and preview files in tabs","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"DocWiz","url":"https://batchrouter.github.io/DocWiz/"},"mainEntityOfPage":"https://batchrouter.github.io/DocWiz/filewiz/","publisher":{"@type":"Organization","name":"BatchRouter","url":"https://batchrouter.com"},"url":"https://batchrouter.github.io/DocWiz/filewiz/"}</script>
   <link rel="stylesheet" href="../assets/wiz-shell.css?v=0.2.4">
   <link rel="stylesheet" href="../assets/docwiz.css?v=0.2.4">
   <script src="../assets/docwiz.js?v=0.2.4" defer></script>
@@ -54,13 +54,13 @@
     <div class="guide-heading">
       <p class="product-line"><span class="product-mark" aria-hidden="true"><img class="tool-mark" src="../assets/filewiz.svg?v=0.2.4" width="48" height="48" alt=""></span>FileWiz</p>
       <h1>Browse and preview files in tabs</h1>
-      <p class="lede">Use a tabbed file manager with local folder filters, familiar shortcuts and a preview pane.</p>
+      <p class="lede">Arrange two folders in split panes, tag files, preview batch renames and track copies.</p>
       <div class="actions">
         <a class="primary" href="#install">Install</a>
         <a class="quiet-action" href="#quick-start">Quick start</a>
         <a class="quiet-action" href="https://batchrouter.github.io/FileWiz/">Product website <span aria-hidden="true">↗</span></a>
         <a class="quiet-action" href="https://github.com/BatchRouter/FileWiz">Source <span aria-hidden="true">↗</span></a>
-        <span class="release-label">Windows and Linux preview v0.2.2</span>
+        <span class="release-label">v0.3.0</span>
       </div>
     </div>
     <nav class="mobile-sections" aria-label="On this page">
@@ -69,29 +69,29 @@
     </nav>
     <div class="doc-content"><h2 id="install">Install <a class="permalink" href="#install" aria-label="Link to Install">#</a></h2>
 <div class="online-installer">
-<p><strong>Install with StartWiz</strong></p>
-<p>Verify the setup file against the checksums, then open it in <a href="../exewiz/#install">ExeWiz</a>. StartWiz needs internet access to install the selected apps. Select FileWiz if it appears for your system. Check the preview version before confirming.</p>
+<p><strong>Install with StoreWiz</strong></p>
+<p>Use the <a href="../storewiz/#install">native StoreWiz installer</a> or verify the setup package below and open it in <a href="../exewiz/#install">ExeWiz</a>. StoreWiz needs internet access to install the selected apps. Find FileWiz in the library and review the version. For the specific release documented here, use the direct downloads below.</p>
 <p class="actions">
-  <a class="primary" href="https://github.com/BatchRouter/StartWiz/releases/download/v0.2.22/StartWiz-Setup.ewz">Download StartWiz Setup .ewz</a>
-  <a href="https://github.com/BatchRouter/StartWiz/releases/download/v0.2.22/SHA256SUMS">SHA-256 checksums</a>
+  <a class="primary" href="https://github.com/BatchRouter/StoreWiz/releases/download/v0.2.0/StoreWiz-Setup.ewz">Download StoreWiz Setup .ewz</a>
+  <a href="https://github.com/BatchRouter/StoreWiz/releases/download/v0.2.0/SHA256SUMS">SHA-256 checksums</a>
 </p>
 </div>
-<p>FileWiz is a preview for Windows 11 on x64 and ARM64 and for Linux x64. Run Setup to add it to the Start menu, or verify and extract the ZIP. It also comes in the <a href="../shellwiz/#install">ShellWiz bundle</a>.</p>
-<p><a href="https://github.com/BatchRouter/FileWiz/releases/tag/v0.2.2">Preview v0.2.2</a> · <a href="https://github.com/BatchRouter/FileWiz/releases/download/v0.2.2/SHA256SUMS">SHA-256 manifest</a></p>
+<p>FileWiz runs on Windows 11 (x64 or ARM64) and Linux x64. Run Setup to add it to the Start menu, or verify and extract the ZIP. It also comes in the <a href="../shellwiz/#install">ShellWiz bundle</a>.</p>
+<p><a href="https://github.com/BatchRouter/FileWiz/releases/tag/v0.3.0">Release v0.3.0</a> · <a href="https://github.com/BatchRouter/FileWiz/releases/download/v0.3.0/SHA256SUMS">SHA-256 manifest</a></p>
 <table><thead><tr><th>Platform</th><th>Downloads</th></tr></thead><tbody>
-<tr><td>Every system, with <a href="../exewiz/#install">ExeWiz</a></td><td><a href="https://github.com/BatchRouter/FileWiz/releases/download/v0.2.2/FileWiz-Setup.ewz">Setup .ewz</a></td></tr>
-<tr><td>Windows 11 x64</td><td><a href="https://github.com/BatchRouter/FileWiz/releases/download/v0.2.2/filewiz-windows-x64-setup.exe">Setup</a> · <a href="https://github.com/BatchRouter/FileWiz/releases/download/v0.2.2/FileWiz-windows-x64.zip">ZIP</a></td></tr>
-<tr><td>Windows 11 ARM64</td><td><a href="https://github.com/BatchRouter/FileWiz/releases/download/v0.2.2/filewiz-windows-arm64-setup.exe">Setup</a> · <a href="https://github.com/BatchRouter/FileWiz/releases/download/v0.2.2/FileWiz-windows-arm64.zip">ZIP</a></td></tr>
-<tr><td>Linux x64</td><td><a href="https://github.com/BatchRouter/FileWiz/releases/download/v0.2.2/filewiz-linux-x64.deb">DEB</a> · <a href="https://github.com/BatchRouter/FileWiz/releases/download/v0.2.2/filewiz-linux-x64.rpm">RPM</a> · <a href="https://github.com/BatchRouter/FileWiz/releases/download/v0.2.2/filewiz-linux-x64.AppImage">AppImage</a> · <a href="https://github.com/BatchRouter/FileWiz/releases/download/v0.2.2/FileWiz-linux-x64.tar.gz">Archive</a></td></tr>
+<tr><td>Every system, with <a href="../exewiz/#install">ExeWiz</a></td><td><a href="https://github.com/BatchRouter/FileWiz/releases/download/v0.3.0/FileWiz-Setup.ewz">Setup .ewz</a></td></tr>
+<tr><td>Windows 11 x64</td><td><a href="https://github.com/BatchRouter/FileWiz/releases/download/v0.3.0/filewiz-windows-x64-setup.exe">Setup</a> · <a href="https://github.com/BatchRouter/FileWiz/releases/download/v0.3.0/FileWiz-windows-x64.zip">ZIP</a></td></tr>
+<tr><td>Windows 11 ARM64</td><td><a href="https://github.com/BatchRouter/FileWiz/releases/download/v0.3.0/filewiz-windows-arm64-setup.exe">Setup</a> · <a href="https://github.com/BatchRouter/FileWiz/releases/download/v0.3.0/FileWiz-windows-arm64.zip">ZIP</a></td></tr>
+<tr><td>Linux x64</td><td><a href="https://github.com/BatchRouter/FileWiz/releases/download/v0.3.0/filewiz-linux-x64.deb">DEB</a> · <a href="https://github.com/BatchRouter/FileWiz/releases/download/v0.3.0/filewiz-linux-x64.rpm">RPM</a> · <a href="https://github.com/BatchRouter/FileWiz/releases/download/v0.3.0/filewiz-linux-x64.AppImage">AppImage</a> · <a href="https://github.com/BatchRouter/FileWiz/releases/download/v0.3.0/FileWiz-linux-x64.tar.gz">Archive</a></td></tr>
 </tbody></table>
 <p>On Linux, use <code>sha256sum</code> with the downloaded filename. On Windows, compare the PowerShell result with the entry for your file in the manifest. Extract the entire ZIP.</p>
 <pre><code class="language-powershell">Get-FileHash -Algorithm SHA256 -LiteralPath .\FileWiz-windows-x64.zip
 </code></pre>
-<p>On Linux x64, install the DEB or RPM or extract the portable archive. Check the file against the SHA-256 manifest with <code>sha256sum</code>. Run <code>filewiz ~/Downloads</code> to open your downloads.</p>
+<p>On Linux x64, install the DEB or RPM, make the AppImage executable or extract the portable archive. Check the file against the SHA-256 manifest with <code>sha256sum</code>. Run <code>filewiz ~/Downloads</code> to open your downloads.</p>
 <p>Open FileWiz from the Start menu. From the extracted ZIP, run it in your home folder or pass another folder by path.</p>
 <pre><code class="language-powershell">.\FileWiz.exe "$env:USERPROFILE\Downloads"
 </code></pre>
-<p>The Windows executable is unsigned.</p>
+<p>Windows builds are unsigned.</p>
 <h2 id="quick-start">Quick start <a class="permalink" href="#quick-start" aria-label="Link to Quick start">#</a></h2>
 <p>Use <strong>Ctrl+T</strong> to open a tab or <strong>Ctrl+L</strong> to enter a folder path. Browse with independent Back and Forward history in each tab. Use <strong>Ctrl+F</strong> to filter names in the current folder.</p>
 <h2 id="recipes">Recipes <a class="permalink" href="#recipes" aria-label="Link to Recipes">#</a></h2>
@@ -103,18 +103,38 @@ Set-Content -Path (Join-Path $demo 'note.txt') -Value 'FileWiz preview example'
 .\FileWiz.exe $demo
 </code></pre>
 <p>Select <code>note.txt</code>, press Alt+P and read the text in the preview. Copy it with Ctrl+C. Open <code>Copied</code>, paste with Ctrl+V and press F5 if the new row has yet to appear. Use Alt+Up to return to the parent. Use Ctrl+T to compare the two folders in separate tabs and Ctrl+Tab to switch between them.</p>
+<h3 id="dual-panes">Compare folders and track a copy <a class="permalink" href="#dual-panes" aria-label="Link to Compare folders and track a copy">#</a></h3>
+<ol>
+<li>Press <strong>Ctrl+Shift+S</strong> to show both panes. Open a different folder in each pane and use <strong>F6</strong> to switch focus.</li>
+<li>Drag a sample file into the other pane. Check the destination before confirming the copy.</li>
+<li>Press <strong>Ctrl+J</strong> to follow the transfer. Check the copy before removing the original. Press <strong>Ctrl+Shift+S</strong> again to return to a single pane.</li>
+</ol>
+<h3 id="file-menus">Customize a file’s right-click menu <a class="permalink" href="#file-menus" aria-label="Link to Customize a file’s right-click menu">#</a></h3>
+<p>Right-click a file or folder to see the actions for that selection. On Windows, choose <strong>More actions</strong> for shell extensions. To change the layout, test and save a <a href="../contextwiz/#quick-start">ContextWiz profile</a>. FileWiz includes the menu engine. The standalone editor is optional.</p>
 <h3 id="settings-search">Set up your folder view <a class="permalink" href="#settings-search" aria-label="Link to Set up your folder view">#</a></h3>
 <p>Choose <strong>Settings</strong> or press Ctrl+,. Press Ctrl+F while Settings is open and search for <code>compact rows</code> or <code>hidden items</code>. <strong>Appearance</strong> controls the preview pane and row density. <strong>Folders</strong> has hidden items and the new-window action. Outside Settings, Ctrl+F filters filenames in the current folder.</p>
+<p>In <a href="../shellwiz/#settings-borders">ShellWiz → Themes</a>, turn <strong>Show settings borders</strong> on or off to change the outlines around groups in FileWiz settings.</p>
 <h3 id="preview">Preview a file while browsing <a class="permalink" href="#preview" aria-label="Link to Preview a file while browsing">#</a></h3>
 <p>Open the folder in a tab. Select a supported text or image file and press <strong>Alt+P</strong> to show the preview pane. Sort by name, type, modified date or size by clicking its column. Use the <strong>View</strong> menu to adjust row density and visibility of hidden items.</p>
 <h3 id="places">Move between common locations <a class="permalink" href="#places" aria-label="Link to Move between common locations">#</a></h3>
 <p>Use the left sidebar to jump to Windows folders, drives and favorites. Press <strong>Alt+Up</strong> for the parent folder, <strong>Alt+Left</strong> to go back and <strong>Alt+Right</strong> to go forward.</p>
 <h2 id="reference">Reference <a class="permalink" href="#reference" aria-label="Link to Reference">#</a></h2>
 <ul>
-<li><strong>Ctrl+W</strong> closes a tab. <strong>Ctrl+N</strong> opens a new FileWiz window. <strong>F5</strong> refreshes a folder.</li>
-<li><strong>F2</strong> renames the selected item. <strong>Ctrl+Shift+N</strong> creates a folder. <strong>Delete</strong> asks before sending the selection to the Recycle Bin.</li>
-<li>Preferences are in <code>%LOCALAPPDATA%\FileWiz</code>. <a href="https://github.com/BatchRouter/FileWiz#features">Product documentation</a>.</li>
-<li>For a source build, use Rust 1.92 or newer and the Windows SDK resource compiler.</li>
+<li>
+<p><strong>F3</strong> searches files. <strong>Ctrl+Shift+P</strong> opens the command palette. <strong>Ctrl+Shift+T</strong> tags the selection.</p>
+</li>
+<li>
+<p><strong>Ctrl+W</strong> closes a tab. <strong>Ctrl+N</strong> opens a new FileWiz window. <strong>F5</strong> refreshes a folder.</p>
+</li>
+<li>
+<p><strong>F2</strong> renames the selected item. <strong>Ctrl+Shift+N</strong> creates a folder. <strong>Delete</strong> asks before sending the selection to the Recycle Bin.</p>
+</li>
+<li>
+<p>Preferences are in <code>%LOCALAPPDATA%\FileWiz</code>. <a href="https://github.com/BatchRouter/FileWiz#features">Product documentation</a>.</p>
+</li>
+<li>
+<p>For a source build, use Rust 1.92 or newer and the Windows SDK resource compiler.</p>
+</li>
 </ul>
 <pre><code class="language-powershell">git clone https://github.com/BatchRouter/FileWiz.git
 Set-Location FileWiz
