@@ -1,6 +1,8 @@
 ## Install {#install}
 
-[Get the latest StoreWiz release](https://github.com/BatchRouter/StoreWiz/releases/latest). The offline examples in this guide use v0.1.0. Always use the checksums from the release you download.
+{{online-installer}}
+
+[Get the latest StoreWiz release](https://github.com/BatchRouter/StoreWiz/releases/latest). The offline examples in this guide use v0.1.1. Always use the checksums from the release you download.
 
 StoreWiz runs on Windows, macOS 11 or later and Linux with glibc 2.35 or later, on x64 and ARM64 computers. The install commands need no administrator rights. They get the newest version, compare it with the SHA-256 list of its release and add StoreWiz to your app menu.
 
@@ -9,7 +11,7 @@ On macOS and Linux, in a terminal:
 <div data-install-command data-wiz-product="storewiz" data-wiz-os="cross-platform" data-wiz-method="script">
 
 ```sh
-curl -fsSL https://github.com/BatchRouter/StoreWiz/releases/download/v0.1.0/install.sh | sh
+curl -fsSL https://github.com/BatchRouter/StoreWiz/releases/download/v0.1.1/install.sh | sh
 ```
 
 </div>
@@ -19,7 +21,7 @@ On Windows, in PowerShell:
 <div data-install-command data-wiz-product="storewiz" data-wiz-os="windows" data-wiz-method="script">
 
 ```powershell
-irm https://github.com/BatchRouter/StoreWiz/releases/download/v0.1.0/install.ps1 | iex
+irm https://github.com/BatchRouter/StoreWiz/releases/download/v0.1.1/install.ps1 | iex
 ```
 
 </div>
@@ -81,7 +83,7 @@ A listing means that the file is the one that was reviewed. It is not a promise 
 
 StoreWiz updates the ExeWiz that it set up. It leaves an ExeWiz from a Linux package alone and tells you about the new version. StoreWiz offers an update of itself when you installed it with ExeWiz. In all other cases, run the install command again.
 
-[StoreWiz source and release notes](https://github.com/BatchRouter/StoreWiz/releases/tag/v0.1.0)
+[StoreWiz source and release notes](https://github.com/BatchRouter/StoreWiz/releases/tag/v0.1.1)
 
 ## Troubleshooting {#troubleshooting}
 

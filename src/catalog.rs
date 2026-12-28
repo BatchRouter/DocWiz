@@ -308,7 +308,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Find, install and update apps",
         summary: "Browse a public library of .ewz apps, install one with a click and keep it up to date on Windows, macOS and Linux.",
         command: "storewiz",
-        release: "v0.1.0",
+        release: "v0.1.1",
     },
     Tool {
         slug: "sortwiz",
@@ -353,7 +353,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Download the Wiz tools",
         summary: "Choose an operating system, find the right installer and verify it against the release checksum.",
         command: "Installer catalog",
-        release: "v0.2.20",
+        release: "v0.2.21",
     },
     Tool {
         slug: "corewiz",

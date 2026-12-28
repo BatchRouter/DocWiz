@@ -1,5 +1,7 @@
 ## Install {#install}
 
+{{online-installer}}
+
 SortWiz runs on Windows, macOS 11 or later and Linux with glibc 2.35 or later, on x64 and ARM64 computers. The install commands need no administrator rights. They get the newest version, compare it with the SHA-256 list of its release and add SortWiz to your menu.
 
 On macOS and Linux, in a terminal:

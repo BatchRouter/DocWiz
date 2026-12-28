@@ -337,6 +337,9 @@ mod tests {
             "benchwiz",
             "taskwiz",
             "diskwiz",
+            "bootwiz",
+            "storewiz",
+            "sortwiz",
             "apiwiz",
             "mcpwiz",
             "shellwiz",
@@ -344,7 +347,7 @@ mod tests {
             "keywiz",
             "termwiz",
         ];
-        let base = "https://github.com/BatchRouter/StartWiz/releases/download/v0.2.20";
+        let base = "https://github.com/BatchRouter/StartWiz/releases/download/v0.2.21";
         for tool in TOOLS {
             let guide = fs::read_to_string(format!("guides/{}.md", tool.slug)).unwrap();
             let online = tool.slug == "startwiz" || installable.contains(&tool.slug);
