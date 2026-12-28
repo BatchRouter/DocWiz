@@ -42,7 +42,7 @@ Open `site/index.html`, exercise the updated example, and check its search resul
 ## Reference {#reference}
 
 - [Guide directory](../) · [Contributor instructions](https://github.com/BatchRouter/DocWiz/blob/dev/CONTRIBUTING.md) · [Release history](https://github.com/BatchRouter/DocWiz/releases)
-- [Choose and install tools with StartWiz](../startwiz/#install)
+- [Compare downloads with StartWiz](../startwiz/#install) · [Install apps with StoreWiz](../storewiz/#install)
 - [Website privacy and analytics notice](../privacy/). The offline archive runs without analytics.
 
 ## Troubleshooting {#troubleshooting}

@@ -39,9 +39,9 @@ After the hash matches, run the installer. If you chose the kit, extract it to a
 
 ## Quick start {#quick-start}
 
-Select **Open package** and open the kit's `Orbit.ewz` example. Choose **Enable double-click** if you want to open packages with this launcher from your file manager. To install Wiz tools, use the same **Open package** action with the [StartWiz setup file](../startwiz/#install), then review and confirm the selection in StartWiz.
+Select **Open package** and open the kit's `Orbit.ewz` example. Choose **Enable double-click** if you want to open packages with this launcher from your file manager. To install several Wiz tools together, open the verified [StoreWiz setup package](../storewiz/#install) with **Open package**. Check each publisher and version before approving your selection.
 
-The same online setup file can open StartWiz from any of the six launcher kits. StartWiz installs each tool only where that tool has a compatible build. Check the tool's guide for platform availability.
+StoreWiz shows compatible apps for your system. It can also set up the ExeWiz launcher when you use a native StoreWiz installer.
 
 ## Recipes {#recipes}
 
@@ -54,7 +54,7 @@ Use the `Orbit.ewz` example in the verified launcher kit. From the extracted kit
 ./ewiz test Orbit.ewz
 ```
 
-Open the file with the ExeWiz desktop launcher, review the package and approve the launch. The example runs offline. [StartWiz setup](../startwiz/#install) downloads the native tools you choose and needs a network connection.
+Open the file with the ExeWiz desktop launcher, review the package and approve the launch. The example runs offline. [StoreWiz](../storewiz/#install) needs a network connection to download new apps.
 
 ### Package native builds for supported targets {#platform-specific}
 

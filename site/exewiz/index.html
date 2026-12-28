@@ -91,15 +91,15 @@
 </code></pre>
 <p>After the hash matches, run the installer. If you chose the kit, extract it to a new folder. In that folder, open <code>ExeWiz.exe</code> on Windows, run <code>./ExeWiz</code> in a graphical Linux session, or open <code>ExeWiz.app</code> on macOS.</p>
 <h2 id="quick-start">Quick start <a class="permalink" href="#quick-start" aria-label="Link to Quick start">#</a></h2>
-<p>Select <strong>Open package</strong> and open the kit's <code>Orbit.ewz</code> example. Choose <strong>Enable double-click</strong> if you want to open packages with this launcher from your file manager. To install Wiz tools, use the same <strong>Open package</strong> action with the <a href="../startwiz/#install">StartWiz setup file</a>, then review and confirm the selection in StartWiz.</p>
-<p>The same online setup file can open StartWiz from any of the six launcher kits. StartWiz installs each tool only where that tool has a compatible build. Check the tool's guide for platform availability.</p>
+<p>Select <strong>Open package</strong> and open the kit's <code>Orbit.ewz</code> example. Choose <strong>Enable double-click</strong> if you want to open packages with this launcher from your file manager. To install several Wiz tools together, open the verified <a href="../storewiz/#install">StoreWiz setup package</a> with <strong>Open package</strong>. Check each publisher and version before approving your selection.</p>
+<p>StoreWiz shows compatible apps for your system. It can also set up the ExeWiz launcher when you use a native StoreWiz installer.</p>
 <h2 id="recipes">Recipes <a class="permalink" href="#recipes" aria-label="Link to Recipes">#</a></h2>
 <h3 id="offline-app">Verify and open an offline Wiz app <a class="permalink" href="#offline-app" aria-label="Link to Verify and open an offline Wiz app">#</a></h3>
 <p>Use the <code>Orbit.ewz</code> example in the verified launcher kit. From the extracted kit directory, inspect the manifest and check the package without launching it. In PowerShell, use <code>.\ewiz.exe</code> in place of <code>./ewiz</code>.</p>
 <pre><code class="language-sh">./ewiz inspect Orbit.ewz
 ./ewiz test Orbit.ewz
 </code></pre>
-<p>Open the file with the ExeWiz desktop launcher, review the package and approve the launch. The example runs offline. <a href="../startwiz/#install">StartWiz setup</a> downloads the native tools you choose and needs a network connection.</p>
+<p>Open the file with the ExeWiz desktop launcher, review the package and approve the launch. The example runs offline. <a href="../storewiz/#install">StoreWiz</a> needs a network connection to download new apps.</p>
 <h3 id="platform-specific">Package native builds for supported targets <a class="permalink" href="#platform-specific" aria-label="Link to Package native builds for supported targets">#</a></h3>
 <p>For your own native app, use <code>ewiz init recipe.json --native</code> to create a template. Fill in an existing build folder and executable entry for each architecture you support. Remove template rows that you cannot supply. Pack the app with extraction testing, then inspect the resulting archive.</p>
 <pre><code class="language-sh">./ewiz pack recipe.json -o MyApp.ewz --platform-specific --test

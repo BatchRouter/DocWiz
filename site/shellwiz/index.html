@@ -60,7 +60,7 @@
         <a class="quiet-action" href="#quick-start">Quick start</a>
         <a class="quiet-action" href="https://batchrouter.github.io/ShellWiz/">Product website <span aria-hidden="true">↗</span></a>
         <a class="quiet-action" href="https://github.com/BatchRouter/ShellWiz">Source <span aria-hidden="true">↗</span></a>
-        <span class="release-label">Windows and Linux preview v0.1.18</span>
+        <span class="release-label">v0.1.19</span>
       </div>
     </div>
     <nav class="mobile-sections" aria-label="On this page">
@@ -69,24 +69,24 @@
     </nav>
     <div class="doc-content"><h2 id="install">Install <a class="permalink" href="#install" aria-label="Link to Install">#</a></h2>
 <div class="online-installer">
-<p><strong>Install with StartWiz</strong></p>
-<p>Verify the setup file against the checksums, then open it in <a href="../exewiz/#install">ExeWiz</a>. StartWiz needs internet access to install the selected apps. Select ShellWiz if it appears for your system. Check the preview version before confirming.</p>
+<p><strong>Install with StoreWiz</strong></p>
+<p>Use the <a href="../storewiz/#install">native StoreWiz installer</a> or verify the setup package below and open it in <a href="../exewiz/#install">ExeWiz</a>. StoreWiz needs internet access to install the selected apps. Find ShellWiz in the library and review the version. For the specific release documented here, use the direct downloads below.</p>
 <p class="actions">
-  <a class="primary" href="https://github.com/BatchRouter/StartWiz/releases/download/v0.2.22/StartWiz-Setup.ewz">Download StartWiz Setup .ewz</a>
-  <a href="https://github.com/BatchRouter/StartWiz/releases/download/v0.2.22/SHA256SUMS">SHA-256 checksums</a>
+  <a class="primary" href="https://github.com/BatchRouter/StoreWiz/releases/download/v0.2.0/StoreWiz-Setup.ewz">Download StoreWiz Setup .ewz</a>
+  <a href="https://github.com/BatchRouter/StoreWiz/releases/download/v0.2.0/SHA256SUMS">SHA-256 checksums</a>
 </p>
 </div>
-<p>ShellWiz is a preview for Windows 11 x64 and Linux x64. On Windows, keep Explorer running and extract the entire ZIP into its own folder. The bundle includes FileWiz and KeyWiz. The preview executables are unsigned.</p>
-<p><a href="https://github.com/BatchRouter/ShellWiz/releases/tag/v0.1.18">Preview v0.1.18</a> · <a href="https://github.com/BatchRouter/ShellWiz/releases/download/v0.1.18/SHA256SUMS">SHA-256 manifest</a></p>
+<p>ShellWiz runs on Windows 11 x64 and has a Linux x64 preview. Exit any running ShellWiz taskbar before updating. On Windows, keep Explorer running and extract the entire ZIP into its own folder. The bundle includes FileWiz and KeyWiz. The Windows executables are unsigned.</p>
+<p><a href="https://github.com/BatchRouter/ShellWiz/releases/tag/v0.1.19">Release v0.1.19</a> · <a href="https://github.com/BatchRouter/ShellWiz/releases/download/v0.1.19/SHA256SUMS">SHA-256 manifest</a></p>
 <table><thead><tr><th>Platform</th><th>Downloads</th></tr></thead><tbody>
-<tr><td>Every system, with <a href="../exewiz/#install">ExeWiz</a></td><td><a href="https://github.com/BatchRouter/ShellWiz/releases/download/v0.1.18/ShellWiz-Setup.ewz">Setup .ewz</a></td></tr>
-<tr><td>Windows 11 x64</td><td><a href="https://github.com/BatchRouter/ShellWiz/releases/download/v0.1.18/ShellWiz-windows-x64.zip">ZIP</a></td></tr>
-<tr><td>Linux x64</td><td><a href="https://github.com/BatchRouter/ShellWiz/releases/download/v0.1.18/shellwiz-linux-x64.deb">DEB</a> · <a href="https://github.com/BatchRouter/ShellWiz/releases/download/v0.1.18/shellwiz-linux-x64.rpm">RPM</a> · <a href="https://github.com/BatchRouter/ShellWiz/releases/download/v0.1.18/shellwiz-linux-x64.pkg.tar.zst">Arch Linux</a></td></tr>
+<tr><td>Every system, with <a href="../exewiz/#install">ExeWiz</a></td><td><a href="https://github.com/BatchRouter/ShellWiz/releases/download/v0.1.19/ShellWiz-Setup.ewz">Setup .ewz</a></td></tr>
+<tr><td>Windows 11 x64</td><td><a href="https://github.com/BatchRouter/ShellWiz/releases/download/v0.1.19/ShellWiz-windows-x64.zip">ZIP</a></td></tr>
+<tr><td>Linux x64</td><td><a href="https://github.com/BatchRouter/ShellWiz/releases/download/v0.1.19/shellwiz-linux-x64.deb">DEB</a> · <a href="https://github.com/BatchRouter/ShellWiz/releases/download/v0.1.19/shellwiz-linux-x64.rpm">RPM</a> · <a href="https://github.com/BatchRouter/ShellWiz/releases/download/v0.1.19/shellwiz-linux-x64.pkg.tar.zst">Arch Linux</a></td></tr>
 </tbody></table>
 <p>On Linux, use <code>sha256sum</code> with the downloaded filename. On Windows, compare the PowerShell result with the entry for your file in the manifest. Extract the entire ZIP.</p>
 <pre><code class="language-powershell">Get-FileHash -Algorithm SHA256 -LiteralPath .\ShellWiz-windows-x64.zip
 </code></pre>
-<p><strong>Linux x64.</strong> Choose the DEB, RPM or Arch package for your distribution. Try <code>shellwiz --try</code> in an X11 session for 15 minutes. The Linux preview was tested on Linux Mint 22.3. Wayland has only run in tests. See the <a href="https://github.com/BatchRouter/ShellWiz/blob/v0.1.18/docs/linux.md">Linux instructions and limitations</a> before signing in. The .ewz package runs the Windows preview in its own window.</p>
+<p><strong>Linux x64.</strong> Choose the DEB, RPM or Arch package for your distribution. Try <code>shellwiz --try</code> in an X11 session for 15 minutes. The Linux preview was tested on Linux Mint 22.3. Wayland has only run in tests. See the <a href="https://github.com/BatchRouter/ShellWiz/blob/v0.1.19/docs/linux.md">Linux instructions and limitations</a> before signing in. The .ewz package runs the Windows preview in its own window.</p>
 <p><strong>Windows.</strong> From the extracted folder, open the portable shell or run Setup for a per-user installation.</p>
 <pre><code class="language-powershell">.\ShellWiz.exe
 # For a per-user installation, run this instead.
@@ -107,9 +107,14 @@
 <p>Open the chevron next to Network and choose <strong>Tray apps</strong> for icons exposed by Windows or <strong>Services</strong> to search active services by name or process ID. Click the clock for the calendar, or the bell for Windows Notification Center. Windows automation availability and the current desktop determine which tray icons and previews can appear.</p>
 <h3 id="theme">Give compatible Wiz apps one palette <a class="permalink" href="#theme" aria-label="Link to Give compatible Wiz apps one palette">#</a></h3>
 <p>Open <strong>Settings → Themes</strong> and select a palette. Compatible Wiz apps follow it as they run. Choose <strong>Use each app’s original colors</strong> to restore each product’s default. <a href="../designwiz/#quick-start">Try the web palettes in DesignWiz</a>.</p>
+<h3 id="settings-borders">Show or hide settings borders <a class="permalink" href="#settings-borders" aria-label="Link to Show or hide settings borders">#</a></h3>
+<p>Open <strong>Settings → Themes → Settings layout</strong>. Turn off <strong>Show settings borders</strong> for a flatter sidebar, groups and Home tiles. Turn it back on to restore the default outlines. Search Settings for <code>borders</code> if you have trouble finding the switch.</p>
+<p>Open <a href="../filewiz/#settings-search">FileWiz</a> and compare the groups in its Settings window. Compatible apps follow this preference. An older build can keep its own style until you update it.</p>
 <h3 id="icons">Choose the icons ShellWiz displays <a class="permalink" href="#icons" aria-label="Link to Choose the icons ShellWiz displays">#</a></h3>
 <p>Open <strong>Settings → Icons</strong> to switch between Wiz Sunset and Windows defaults. Wiz Sunset is the default and applies to recognized apps, files and folders in Start, taskbar groups, search and Wiz desktop shortcuts. Other apps use their native icons where available. To use an ICO on a Windows shortcut, see <a href="../designwiz/#wiz-sunset">Wiz Sunset icons in DesignWiz</a>.</p>
-<p>ShellWiz 0.1.18 matches running taskbar apps by their executable or Windows package identity. It checks Start menu shortcuts using the stored target or app ID. This allows apps such as Steam and packaged ChatGPT to use their matching Wiz Sunset icon when ShellWiz recognizes the installed app.</p>
+<p>ShellWiz matches running taskbar apps by their executable or Windows package identity. It checks Start menu shortcuts using the stored target or app ID. This allows apps such as Steam and packaged ChatGPT to use their matching Wiz Sunset icon when ShellWiz recognizes the installed app.</p>
+<h3 id="file-menus">Customize the right-click menu <a class="permalink" href="#file-menus" aria-label="Link to Customize the right-click menu">#</a></h3>
+<p>Right-click a file or folder in Start search, pinned items or recent results. ShellWiz and <a href="../filewiz/#file-menus">FileWiz</a> read the same <a href="../contextwiz/#quick-start">ContextWiz profile</a>. Customize it in ContextWiz Studio and save. The commands you see depend on the platform, selection and installed programs.</p>
 <h3 id="taskwiz">Open the process monitor from Desktop shortcuts <a class="permalink" href="#taskwiz" aria-label="Link to Open the process monitor from Desktop shortcuts">#</a></h3>
 <p>In <strong>ShellWiz Setup</strong>, select the optional <strong>TaskWiz</strong> download. Setup verifies the Windows x64 archive against its GitHub release digest before installing it alongside ShellWiz. Restart ShellWiz and choose <strong>Desktop shortcuts → TaskWiz</strong>. When TaskWiz is unavailable, the shortcut opens Windows Task Manager. <a href="../taskwiz/#quick-start">Launch and use TaskWiz</a></p>
 <h3 id="settings-search">Search the settings <a class="permalink" href="#settings-search" aria-label="Link to Search the settings">#</a></h3>

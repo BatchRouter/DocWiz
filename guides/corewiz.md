@@ -59,7 +59,7 @@ Choose the entries you need in `Cargo.toml` from the published tags.
 
 ```toml
 [dependencies]
-wiz-ui = { git = "https://github.com/BatchRouter/DesignWiz.git", tag = "v0.8.0" }
+wiz-ui = { git = "https://github.com/BatchRouter/DesignWiz.git", tag = "v0.9.0" }
 wiz-mounts = { git = "https://github.com/BatchRouter/CoreWiz.git", tag = "v0.4.0" }
 ```
 

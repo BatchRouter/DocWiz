@@ -2,6 +2,8 @@
 
 NoteWiz works offline. You can try the [browser demo](https://batchrouter.github.io/NoteWiz/) first. Reloading the demo clears your edits. The desktop app saves Markdown files in a folder on your computer.
 
+{{online-installer}}
+
 {{packages}}
 
 - **Windows x64 or ARM64.** Run Setup for your processor and open **NoteWiz** from Start. For a portable copy, extract the ZIP and open `notewiz.exe`.
