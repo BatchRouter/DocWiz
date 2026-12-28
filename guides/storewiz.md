@@ -28,6 +28,8 @@ irm https://github.com/BatchRouter/StoreWiz/releases/download/v0.1.1/install.ps1
 
 StoreWiz opens and installs apps with [ExeWiz](../exewiz/). If ExeWiz is missing, StoreWiz gets the newest one by itself.
 
+The [online library](https://batchrouter.github.io/StoreWiz/) links each app to its exact release and the installation options in StartWiz. Choose a native installer there if you prefer a system package. The ExeWiz listing provides a separate copy of the development tools. StoreWiz manages its own launcher automatically. The CoreWiz package opens an offline source viewer.
+
 {{packages}}
 
 The files are not signed by Microsoft or Apple, so your system can warn about one that you downloaded with a browser. On Linux you also need OpenGL and `curl`.

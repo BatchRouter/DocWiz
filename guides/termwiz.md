@@ -1,6 +1,6 @@
 ## Install {#install}
 
-TermWiz runs PowerShell, WSL, Bash and other command-line programs in one window. It runs on x64 Windows, x64 Linux and on Apple silicon and Intel Macs. There is no ARM64 build for Windows or Linux.
+TermWiz runs PowerShell, WSL, Bash and other command-line programs in one window. Choose x64 or ARM64 on Windows and Linux. The Mac installers work on both Apple silicon and Intel Macs.
 
 {{online-installer}}
 
@@ -8,20 +8,22 @@ TermWiz runs PowerShell, WSL, Bash and other command-line programs in one window
 
 The Windows and Linux files are unsigned. The Mac app is ad hoc signed and not notarized by Apple, so Gatekeeper may block it. Compare the checksum before you open a file.
 
-- **Windows.** Extract the ZIP and open `termwiz.exe`. You need a current Windows 10 or Windows 11 with ConPTY.
-- **Linux.** Extract the archive and run `./termwiz` in the extracted folder. You need glibc 2.39 or later, a graphical session and OpenGL. It was tested on Ubuntu 24.04 with X11.
-- **macOS.** Extract the archive for your processor and move `TermWiz.app` to Applications.
+- **Windows.** Use Setup for your processor, or extract the ZIP and open `termwiz.exe`. You need a current Windows 10 or Windows 11 with ConPTY.
+- **Linux.** Install the DEB or RPM for your distribution, make the AppImage executable, or extract the archive and run `./termwiz` in the extracted folder. You need glibc 2.35 or later, a graphical session and OpenGL.
+- **macOS.** Open the DMG or PKG, or extract the archive for your processor and move `TermWiz.app` to Applications.
 - **ExeWiz.** `TermWiz-Setup.ewz` needs ExeWiz 0.5.0 or later. You can also run `ewiz install TermWiz-Setup.ewz`.
 
-### Install with the script on macOS or Linux {#install-script}
+### Install with a script {#install-script}
 
-The script downloads the archive for your system and checks its SHA-256. It installs to `~/.local/bin/termwiz` on Linux or `~/Applications/TermWiz.app` on a Mac. It stops if TermWiz is already there. Download it, compare it with the checksum list, then run it.
+On Windows, download `install.ps1` from the table above. Check its SHA-256 against the release manifest. From that folder run `.\install.ps1 -Version v0.1.3` in PowerShell.
+
+On macOS and Linux, the script downloads the archive for your system and checks its SHA-256. It installs to `~/.local/bin/termwiz` on Linux or `~/Applications/TermWiz.app` on a Mac. It stops if TermWiz is already there. Download it, compare it with the checksum list, then run it.
 
 <div data-install-command data-wiz-product="termwiz" data-wiz-os="cross-platform" data-wiz-method="script">
 
 ```sh
-curl -fsSLO https://github.com/BatchRouter/TermWiz/releases/download/v0.1.2/install.sh
-sh install.sh --version v0.1.2
+curl -fsSLO https://github.com/BatchRouter/TermWiz/releases/download/v0.1.3/install.sh
+sh install.sh --version v0.1.3
 ```
 
 </div>
@@ -101,9 +103,9 @@ Put a name with spaces in quotes, as in `termwiz --profile "Command Prompt"`. Th
 
 ### Data and safety {#data}
 
-TermWiz has no telemetry and no account, and it does not write transcripts by itself. Your shell can still keep its own history. Settings, profiles, snippets and workspaces are stored on your computer as plain text. **Settings → About** shows the file. A shell runs with your own permissions. TermWiz asks before a paste with several lines or control characters, unless you turn that off. [Security notes](https://github.com/BatchRouter/TermWiz/blob/v0.1.2/SECURITY.md)
+TermWiz has no telemetry and no account, and it does not write transcripts by itself. Your shell can still keep its own history. Settings, profiles, snippets and workspaces are stored on your computer as plain text. **Settings → About** shows the file. A shell runs with your own permissions. TermWiz asks before a paste with several lines or control characters, unless you turn that off. [Security notes](https://github.com/BatchRouter/TermWiz/blob/v0.1.3/SECURITY.md)
 
-[TermWiz features](https://github.com/BatchRouter/TermWiz/blob/v0.1.2/docs/features.md) · [TermWiz source and release notes](https://github.com/BatchRouter/TermWiz/releases/tag/v0.1.2)
+[TermWiz features](https://github.com/BatchRouter/TermWiz/blob/v0.1.3/docs/features.md) · [TermWiz source and release notes](https://github.com/BatchRouter/TermWiz/releases/tag/v0.1.3)
 
 ## Troubleshooting {#troubleshooting}
 
