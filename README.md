@@ -88,7 +88,7 @@ cargo fmt --all -- --check
 cargo clippy --locked --all-targets -- -D warnings
 ```
 
-The footer lists the Wiz projects from `templates/projects.json`, and `site/assets/wiz-shell.css` holds the shared header, footer and sizes. Both are copies from [DesignWiz](https://github.com/BatchRouter/DesignWiz/tree/main/website).
+The footer lists the Wiz projects from `templates/projects.json`, and `site/assets/wiz-shell.css` holds the shared header, footer and sizes. Both are copies from [DesignWiz](https://github.com/BatchRouter/DesignWiz/tree/main/website). When a new manual goes live, check that the product’s Docs link opens the guide. TermWiz, NoteWiz and ContextWiz use their DocWiz pages through the shared navigation. Keep the [project list](templates/projects.json) in sync with DesignWiz when a manual replaces a temporary documentation link.
 
 Keep the explicit `{#anchor}` on each heading to preserve inbound links. Release tables and status labels live in [the Rust catalog](src/). Commit the resulting `site/` output alongside any source change. Select **GitHub Actions** as the Pages source. The workflow serves `site/` with relative links under `/DocWiz/`.
 
