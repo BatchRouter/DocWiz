@@ -65,6 +65,8 @@ The **Install** section lists direct downloads for the documented version. For a
 | [StoreWiz](https://batchrouter.github.io/DocWiz/storewiz/) | Find, install and update apps from a public library. |
 | [SortWiz](https://batchrouter.github.io/DocWiz/sortwiz/) | Sort a folder full of files by what is in them. |
 | [TermWiz](https://batchrouter.github.io/DocWiz/termwiz/) | Run shells in tabs and split panes. |
+| [NoteWiz](https://batchrouter.github.io/DocWiz/notewiz/) | Link Markdown notes, restore a copy and sync a vault. |
+| [ContextWiz](https://batchrouter.github.io/DocWiz/contextwiz/) | Preview a right-click menu and save a profile for compatible apps. |
 | [BootWiz](https://batchrouter.github.io/DocWiz/bootwiz/) | Write Linux, Windows and Raspberry Pi images to USB sticks. |
 | [ExeWiz](https://batchrouter.github.io/DocWiz/exewiz/) | Download a native launcher kit to open online installers and portable app packages. |
 | [StartWiz](https://batchrouter.github.io/DocWiz/startwiz/) | Choose the correct download and compare its checksum. |
