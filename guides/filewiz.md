@@ -18,7 +18,7 @@ Windows builds are unsigned.
 
 ### Verified installation scripts {#other-packages}
 
-[Windows PowerShell](https://github.com/BatchRouter/FileWiz/releases/download/v0.3.1/install.ps1) · [Linux shell](https://github.com/BatchRouter/FileWiz/releases/download/v0.3.1/install.sh)
+[Windows PowerShell](https://github.com/BatchRouter/FileWiz/releases/download/v0.3.2/install.ps1) · [Linux shell](https://github.com/BatchRouter/FileWiz/releases/download/v0.3.2/install.sh)
 
 ## Quick start {#quick-start}
 

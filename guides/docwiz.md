@@ -2,15 +2,15 @@
 
 For offline reading, open the [latest DocWiz release](https://github.com/BatchRouter/DocWiz/releases/latest) and download `SHA256SUMS` with the file you choose. If the release includes `DocWiz-Setup.ewz`, verify it and open it with [ExeWiz](https://batchrouter.github.io/DocWiz/exewiz/#install). The viewer uses your browser. You can also verify and extract the site ZIP, then open `site/index.html`.
 
-Check the downloaded file against its entry in `SHA256SUMS`. These examples use the ZIP from [v0.2.5](https://github.com/BatchRouter/DocWiz/releases/tag/v0.2.5). Substitute the filename from your release.
+Check the downloaded file against its entry in `SHA256SUMS`. These examples use the ZIP from [v0.2.6](https://github.com/BatchRouter/DocWiz/releases/tag/v0.2.6). Substitute the filename from your release.
 
 | Platform | Check the download |
 | --- | --- |
-| Windows PowerShell | `Get-FileHash -Algorithm SHA256 .\docwiz-v0.2.5.zip` |
-| macOS | `shasum -a 256 ./docwiz-v0.2.5.zip` |
-| Linux | `sha256sum ./docwiz-v0.2.5.zip` |
+| Windows PowerShell | `Get-FileHash -Algorithm SHA256 .\docwiz-v0.2.6.zip` |
+| macOS | `shasum -a 256 ./docwiz-v0.2.6.zip` |
+| Linux | `sha256sum ./docwiz-v0.2.6.zip` |
 
-[Offline ZIP](https://github.com/BatchRouter/DocWiz/releases/download/v0.2.5/docwiz-v0.2.5.zip) · [Offline viewer for ExeWiz](https://github.com/BatchRouter/DocWiz/releases/download/v0.2.5/DocWiz-Setup.ewz) · [SHA-256 manifest](https://github.com/BatchRouter/DocWiz/releases/download/v0.2.5/SHA256SUMS)
+[Offline ZIP](https://github.com/BatchRouter/DocWiz/releases/download/v0.2.6/docwiz-v0.2.6.zip) · [Offline viewer for ExeWiz](https://github.com/BatchRouter/DocWiz/releases/download/v0.2.6/DocWiz-Setup.ewz) · [SHA-256 manifest](https://github.com/BatchRouter/DocWiz/releases/download/v0.2.6/SHA256SUMS)
 
 ## Quick start {#quick-start}
 
