@@ -84,6 +84,8 @@ Both interactive monitors recheck the selected process's identity. TaskWiz block
 
 ## Troubleshooting {#troubleshooting}
 
+- **Unreleased 0.3.4** · **A process name contains escape sequences.** The terminal escapes control and text direction characters and ignores them in search. Decoding the JSON output preserves the original process name.
+
 - **The terminal monitor asks for an interactive terminal.** Run it in a terminal with keyboard input and screen output. Use `twz list --json` for pipes, redirected output or scripts.
 - **The desktop window does not open.** Use a graphical session and the matching portable archive. On Linux, check that X11 or Wayland and the OpenGL/EGL runtime are available. For a terminal-only source build, use `twz tui` or `twz list`.
 - **A process path or resource field is missing.** The operating system controls which details TaskWiz can read. A process may have exited between samples. Clear the filter and let the view refresh.

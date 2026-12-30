@@ -97,7 +97,9 @@ Open **Empty**, choose exFAT for all computers and large files, or FAT32 for old
 
 ## Troubleshooting {#troubleshooting}
 
-- **A drive disappears during a refresh.** Wait for the drive list to load, then select the USB drive again and check its name and capacity. If you change the source image, review both paths again before confirming the erase.
+- **Unreleased 0.1.4** · **Save as closes without saving.** If the stick, task or amount to copy changes while the dialog is open, BootWiz discards the old request. Check the settings and choose **Save as** again.
+
+- **A drive disappears during a refresh.** Wait for the drive list to load, then select the USB drive again and check its name and capacity. Losing the drive list or changing the source image cancels the pending erase confirmation in 0.1.4. Check the image and destination before choosing **Write** again.
 
 - **The computer does not start from the stick.** Open its boot menu while it starts, often with **F12**, **F9** or **Esc**, and choose the stick. A Windows stick needs a computer with UEFI. Computers with only an old BIOS, mostly from before 2012, do not start from it.
 - **The stick is not in the list.** Plug it in again. If it is larger than 256 GB, turn on **Show large disks too**.

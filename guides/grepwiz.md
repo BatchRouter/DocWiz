@@ -85,6 +85,8 @@ On a Ryzen 5 3600 running Windows 11 with an NVMe SSD, the 128 MiB log workload 
 
 ## Troubleshooting {#troubleshooting}
 
+- **Unreleased 0.3.4** · **Input and output point to the same file.** GrepWiz exits with status 2 and reports the conflict on standard error, even with `--json`. Redirect to a separate file. Your shell can truncate a file with `>` before GrepWiz starts.
+
 - **A file was skipped.** Check whether it is hidden, ignored or a symlink. Start with an explicit ordinary file, then review the glob and ignore settings.
 - **A script treats no matches as a failure.** Handle status 1 as the empty case and status 2 as an error. When using JSON, read each output line as a separate value.
 - **The shell changed a pattern.** Quote globs and expressions, and use `--` when a positional argument starts with a dash.

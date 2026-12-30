@@ -165,10 +165,21 @@ twz desktop --demo
 <p><a href="https://github.com/BatchRouter/TaskWiz/releases/tag/v0.3.3">TaskWiz source and release notes</a></p>
 <h2 id="troubleshooting">Troubleshooting <a class="permalink" href="#troubleshooting" aria-label="Link to Troubleshooting">#</a></h2>
 <ul>
-<li><strong>The terminal monitor asks for an interactive terminal.</strong> Run it in a terminal with keyboard input and screen output. Use <code>twz list --json</code> for pipes, redirected output or scripts.</li>
-<li><strong>The desktop window does not open.</strong> Use a graphical session and the matching portable archive. On Linux, check that X11 or Wayland and the OpenGL/EGL runtime are available. For a terminal-only source build, use <code>twz tui</code> or <code>twz list</code>.</li>
-<li><strong>A process path or resource field is missing.</strong> The operating system controls which details TaskWiz can read. A process may have exited between samples. Clear the filter and let the view refresh.</li>
-<li><strong>End process is unavailable or the request fails.</strong> On the desktop, resume updates first. Exit demo mode on Windows or Linux, and check <a href="#end-eligibility">process eligibility</a>. If a process has exited or its PID has been reused, select and review the current row. On Linux, use your normal user account and check that pidfds are available in your environment.</li>
+<li>
+<p><strong>Unreleased 0.3.4</strong> · <strong>A process name contains escape sequences.</strong> The terminal escapes control and text direction characters and ignores them in search. Decoding the JSON output preserves the original process name.</p>
+</li>
+<li>
+<p><strong>The terminal monitor asks for an interactive terminal.</strong> Run it in a terminal with keyboard input and screen output. Use <code>twz list --json</code> for pipes, redirected output or scripts.</p>
+</li>
+<li>
+<p><strong>The desktop window does not open.</strong> Use a graphical session and the matching portable archive. On Linux, check that X11 or Wayland and the OpenGL/EGL runtime are available. For a terminal-only source build, use <code>twz tui</code> or <code>twz list</code>.</p>
+</li>
+<li>
+<p><strong>A process path or resource field is missing.</strong> The operating system controls which details TaskWiz can read. A process may have exited between samples. Clear the filter and let the view refresh.</p>
+</li>
+<li>
+<p><strong>End process is unavailable or the request fails.</strong> On the desktop, resume updates first. Exit demo mode on Windows or Linux, and check <a href="#end-eligibility">process eligibility</a>. If a process has exited or its PID has been reused, select and review the current row. On Linux, use your normal user account and check that pidfds are available in your environment.</p>
+</li>
 </ul>
 </div>
   </main>

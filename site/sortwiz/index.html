@@ -120,6 +120,7 @@
 <li>Choose the <strong>Sort</strong> button at the bottom.</li>
 </ol>
 <h2 id="recipes">Recipes <a class="permalink" href="#recipes" aria-label="Link to Recipes">#</a></h2>
+<p><strong>Unreleased 0.1.4</strong> · SortWiz adds a leading underscore to generated names that would match the Windows console devices <code>CONIN$</code> or <code>CONOUT$</code>, even on other systems.</p>
 <h3 id="undo">Put everything back <a class="permalink" href="#undo" aria-label="Link to Put everything back">#</a></h3>
 <p>Choose <strong>Put everything back</strong> when the sorting is done. Later, open <strong>History</strong>, find the run and choose <strong>Put the files back</strong>. A file that you changed after sorting stays where it is.</p>
 <p>If the computer stops in the middle of a run, SortWiz tells you at the next start and offers to go on or to put back what was moved.</p>
@@ -164,7 +165,7 @@
 <h2 id="troubleshooting">Troubleshooting <a class="permalink" href="#troubleshooting" aria-label="Link to Troubleshooting">#</a></h2>
 <ul>
 <li>
-<p><strong>Unreleased 0.1.4</strong> · <strong>Undo stops at a redirected folder.</strong> Check whether a subfolder now links outside the sorted folders. Restore the original folder and retry <strong>Put the files back</strong>.</p>
+<p><strong>Unreleased 0.1.4</strong> · <strong>Undo stops at a redirected folder.</strong> Check whether a selected folder or its parent leads elsewhere, or a subfolder links outside the sorted folders. Restore the original location and retry <strong>Put the files back</strong>. Older runs did not record link destinations. For an older run that used a link deliberately, check the original location and restore the files manually.</p>
 </li>
 <li>
 <p><strong>A photo has the wrong date.</strong> Photos sent through chat apps often lose their data. SortWiz then uses the file name, or the date the file was changed, and says so under <strong>Every file</strong>.</p>

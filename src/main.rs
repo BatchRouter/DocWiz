@@ -419,7 +419,7 @@ fn page(
                 if tool.is_some() {
                     "#install"
                 } else {
-                    "$rootstartwiz/#install"
+                    "$rootstorewiz/#install"
                 },
             ),
             ("accent", tool.map_or("#82c9ff", |item| item.color)),
@@ -545,13 +545,13 @@ mod tests {
     fn missing_pages_have_no_privacy_schema_or_canonical() {
         let html = page("404.html", None, "Missing", "", "", "");
         assert!(html.contains(r#"name="robots" content="noindex""#));
-        assert!(html.contains(r#"href="/DocWiz/startwiz/#install""#));
+        assert!(html.contains(r#"href="/DocWiz/storewiz/#install""#));
         assert!(!html.contains("application/ld+json"));
         assert!(!html.contains(r#"rel="canonical""#));
         let privacy = page("privacy/", None, PRIVACY_TITLE, PRIVACY_DESCRIPTION, "", "");
         assert!(privacy.contains(r#""@type":"WebPage""#));
-        assert!(privacy.contains(r#"href="../startwiz/#install""#));
-        assert!(page("", None, "", "", "", "").contains(r#"href="./startwiz/#install""#));
+        assert!(privacy.contains(r#"href="../storewiz/#install""#));
+        assert!(page("", None, "", "", "", "").contains(r#"href="./storewiz/#install""#));
     }
 
     #[test]

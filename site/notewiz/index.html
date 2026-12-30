@@ -163,10 +163,21 @@
 <p>The <a href="https://github.com/BatchRouter/NoteWiz/blob/v0.2.3/docs/features.md">feature guide</a> covers attachments, link updates and keyboard shortcuts.</p>
 <h2 id="troubleshooting">Troubleshooting <a class="permalink" href="#troubleshooting" aria-label="Link to Troubleshooting">#</a></h2>
 <ul>
-<li><strong>A link opens the wrong note.</strong> Use a path from the vault root. Check the preview under <strong>Rename or move</strong> before changing a filename.</li>
-<li><strong>Another program edited the same note.</strong> Save a separate copy of your edits before reloading the vault.</li>
-<li><strong>Two devices changed a note.</strong> Open <strong>Review sync conflicts</strong> from the command palette. Compare both copies under <code>Conflicts/</code> before choosing <strong>Edit a merge</strong> and <strong>Save merged note</strong>.</li>
-<li><strong>Sync paused.</strong> Open <strong>Settings → Accounts &amp; sync</strong>. Check the provider, vault folder and every note name marked for removal. A single missing note can pause sync. Choose <strong>Keep cloud notes</strong> to cancel and turn off automatic sync. If the file is missing by mistake, restore your backup into a fresh folder and inspect it there. Confirm removals only after opening the backup and checking each name. If the plan changes, review the list again.</li>
+<li>
+<p><strong>Unreleased 0.2.4</strong> · <strong>Sync asks about a restored note.</strong> After a successful sync, an older Trash entry no longer authorizes removal of the restored note, even if its contents stayed the same. If Trash and the previous sync have the same timestamp, NoteWiz asks you to review the removal. Check for a disconnected or missing folder before approving any change.</p>
+</li>
+<li>
+<p><strong>A link opens the wrong note.</strong> Use a path from the vault root. Check the preview under <strong>Rename or move</strong> before changing a filename.</p>
+</li>
+<li>
+<p><strong>Another program edited the same note.</strong> Save a separate copy of your edits before reloading the vault.</p>
+</li>
+<li>
+<p><strong>Two devices changed a note.</strong> Open <strong>Review sync conflicts</strong> from the command palette. Compare both copies under <code>Conflicts/</code> before choosing <strong>Edit a merge</strong> and <strong>Save merged note</strong>.</p>
+</li>
+<li>
+<p><strong>Sync paused.</strong> Open <strong>Settings → Accounts &amp; sync</strong>. Check the provider, vault folder and every note name marked for removal. A single missing note can pause sync. Choose <strong>Keep cloud notes</strong> to cancel and turn off automatic sync. If the file is missing by mistake, restore your backup into a fresh folder and inspect it there. Confirm removals only after opening the backup and checking each name. If the plan changes, review the list again.</p>
+</li>
 </ul>
 </div>
   </main>

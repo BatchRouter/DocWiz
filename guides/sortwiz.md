@@ -39,6 +39,8 @@ The files are not signed by Microsoft or Apple, so your system can warn about on
 
 ## Recipes {#recipes}
 
+**Unreleased 0.1.4** · SortWiz adds a leading underscore to generated names that would match the Windows console devices `CONIN$` or `CONOUT$`, even on other systems.
+
 ### Put everything back {#undo}
 
 Choose **Put everything back** when the sorting is done. Later, open **History**, find the run and choose **Put the files back**. A file that you changed after sorting stays where it is.
@@ -109,7 +111,7 @@ You can also start it with a folder: `sortwiz ~/Downloads`.
 
 ## Troubleshooting {#troubleshooting}
 
-- **Unreleased 0.1.4** · **Undo stops at a redirected folder.** Check whether a subfolder now links outside the sorted folders. Restore the original folder and retry **Put the files back**.
+- **Unreleased 0.1.4** · **Undo stops at a redirected folder.** Check whether a selected folder or its parent leads elsewhere, or a subfolder links outside the sorted folders. Restore the original location and retry **Put the files back**. Older runs did not record link destinations. For an older run that used a link deliberately, check the original location and restore the files manually.
 
 - **A photo has the wrong date.** Photos sent through chat apps often lose their data. SortWiz then uses the file name, or the date the file was changed, and says so under **Every file**.
 - **A file is listed under Staying.** The reason is next to it. Pick another way to sort for that kind, or add text in quotes to your pattern.

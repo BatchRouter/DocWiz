@@ -103,6 +103,10 @@ sha256sum ./searchwiz-linux-x64.deb
 
 Open the [Wiz report](https://batchrouter.github.io/StartWiz/report/). Check its snapshot time first. Compare the **Main** and **Dev** columns, then check whether the release contains the same files as main. A merge can add a commit and still have identical file contents.
 
+Select [Release differs](https://batchrouter.github.io/StartWiz/report/?view=branches&state=Release+differs) under **Dev vs main**. **Docs/site only** means the complete comparison contains only recognized documentation and static website paths. **Other paths** includes code, scripts, packaging, workflows and unrecognized paths. **Scope unknown** covers missing evidence, older snapshots and comparisons that reach the file limit.
+
+Use **Details** to compare the exact commits. A difference alone cannot tell you whether a new build is needed. The scope filters also work in the offline report and the **Release change scope** column appears in the CSV export.
+
 Choose **Other branches** for open work and unmerged changes. Select **All branches** if you also want merged branches. Save an offline copy of the complete public snapshot, or choose **CSV** to export the matching rows. A scheduled build checks twice an hour. **Refresh** looks for a newer published snapshot.
 
 To try a new mail app, search the web directory for [MailWiz](../mailwiz/#quick-start). Check the developer preview warning. Use the temporary demo to open a local message before connecting an account. The archived StartWiz command still uses the version list that came with it.

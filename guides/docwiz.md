@@ -48,7 +48,7 @@ Enter `Undo send` in the search bar and open the MailWiz result. The preview lab
 ## Reference {#reference}
 
 - [Guide directory](../) · [Contributor instructions](https://github.com/BatchRouter/DocWiz/blob/dev/CONTRIBUTING.md) · [Release history](https://github.com/BatchRouter/DocWiz/releases)
-- [Compare downloads with StartWiz](../startwiz/#install) · [Install apps with StoreWiz](../storewiz/#install)
+- [Compare downloads with StartWiz](../startwiz/#quick-start) · [Install apps with StoreWiz](../storewiz/#install)
 - [Website privacy and analytics notice](../privacy/). The offline archive runs without analytics.
 
 ## Troubleshooting {#troubleshooting}

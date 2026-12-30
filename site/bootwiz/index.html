@@ -162,7 +162,10 @@ sh ./install.sh
 <h2 id="troubleshooting">Troubleshooting <a class="permalink" href="#troubleshooting" aria-label="Link to Troubleshooting">#</a></h2>
 <ul>
 <li>
-<p><strong>A drive disappears during a refresh.</strong> Wait for the drive list to load, then select the USB drive again and check its name and capacity. If you change the source image, review both paths again before confirming the erase.</p>
+<p><strong>Unreleased 0.1.4</strong> · <strong>Save as closes without saving.</strong> If the stick, task or amount to copy changes while the dialog is open, BootWiz discards the old request. Check the settings and choose <strong>Save as</strong> again.</p>
+</li>
+<li>
+<p><strong>A drive disappears during a refresh.</strong> Wait for the drive list to load, then select the USB drive again and check its name and capacity. Losing the drive list or changing the source image cancels the pending erase confirmation in 0.1.4. Check the image and destination before choosing <strong>Write</strong> again.</p>
 </li>
 <li>
 <p><strong>The computer does not start from the stick.</strong> Open its boot menu while it starts, often with <strong>F12</strong>, <strong>F9</strong> or <strong>Esc</strong>, and choose the stick. A Windows stick needs a computer with UEFI. Computers with only an old BIOS, mostly from before 2012, do not start from it.</p>

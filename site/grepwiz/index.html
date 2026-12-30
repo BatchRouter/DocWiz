@@ -163,9 +163,18 @@ gwz -g '*.rs' 'fn\s+main' .
 <p><a href="../mcpwiz/#mcp">McpWiz</a> can expose <code>grepwiz_search</code> when it finds the GrepWiz executable. Try <code>{"pattern":"TODO","path":"src"}</code> to return a bounded set of read-only search records.</p>
 <h2 id="troubleshooting">Troubleshooting <a class="permalink" href="#troubleshooting" aria-label="Link to Troubleshooting">#</a></h2>
 <ul>
-<li><strong>A file was skipped.</strong> Check whether it is hidden, ignored or a symlink. Start with an explicit ordinary file, then review the glob and ignore settings.</li>
-<li><strong>A script treats no matches as a failure.</strong> Handle status 1 as the empty case and status 2 as an error. When using JSON, read each output line as a separate value.</li>
-<li><strong>The shell changed a pattern.</strong> Quote globs and expressions, and use <code>--</code> when a positional argument starts with a dash.</li>
+<li>
+<p><strong>Unreleased 0.3.4</strong> · <strong>Input and output point to the same file.</strong> GrepWiz exits with status 2 and reports the conflict on standard error, even with <code>--json</code>. Redirect to a separate file. Your shell can truncate a file with <code>&gt;</code> before GrepWiz starts.</p>
+</li>
+<li>
+<p><strong>A file was skipped.</strong> Check whether it is hidden, ignored or a symlink. Start with an explicit ordinary file, then review the glob and ignore settings.</p>
+</li>
+<li>
+<p><strong>A script treats no matches as a failure.</strong> Handle status 1 as the empty case and status 2 as an error. When using JSON, read each output line as a separate value.</p>
+</li>
+<li>
+<p><strong>The shell changed a pattern.</strong> Quote globs and expressions, and use <code>--</code> when a positional argument starts with a dash.</p>
+</li>
 </ul>
 </div>
   </main>

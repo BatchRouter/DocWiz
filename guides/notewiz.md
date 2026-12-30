@@ -90,6 +90,8 @@ The [feature guide](https://github.com/BatchRouter/NoteWiz/blob/v0.2.3/docs/feat
 
 ## Troubleshooting {#troubleshooting}
 
+- **Unreleased 0.2.4** · **Sync asks about a restored note.** After a successful sync, an older Trash entry no longer authorizes removal of the restored note, even if its contents stayed the same. If Trash and the previous sync have the same timestamp, NoteWiz asks you to review the removal. Check for a disconnected or missing folder before approving any change.
+
 - **A link opens the wrong note.** Use a path from the vault root. Check the preview under **Rename or move** before changing a filename.
 - **Another program edited the same note.** Save a separate copy of your edits before reloading the vault.
 - **Two devices changed a note.** Open **Review sync conflicts** from the command palette. Compare both copies under `Conflicts/` before choosing **Edit a merge** and **Save merged note**.
