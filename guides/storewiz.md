@@ -28,7 +28,7 @@ StoreWiz opens and installs apps with [ExeWiz](../exewiz/). If ExeWiz is missing
 
 The [online library](https://batchrouter.github.io/StoreWiz/) links each app to its exact release and the installation options in StartWiz. Choose a native installer there if you prefer a system package. The ExeWiz listing provides a separate copy of the development tools. StoreWiz manages its own launcher automatically. The CoreWiz package opens an offline source viewer.
 
-Try [MailWiz](../mailwiz/#quick-start) with the sample inbox before connecting any accounts. Look for its developer preview label. The [LoginWiz recovery guide](../loginwiz/#recovery) covers isolated virtual machines. A sign-in prototype can lock out a computer.
+Try [MailWiz](../mailwiz/#quick-start) in an empty demo session before connecting any accounts. Look for its developer preview label. The [LoginWiz recovery guide](../loginwiz/#recovery) covers isolated virtual machines. A sign-in prototype can lock out a computer.
 
 {{packages}}
 

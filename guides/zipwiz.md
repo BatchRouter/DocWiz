@@ -8,11 +8,11 @@
 
 **Linux.** Use `sudo apt install ./zipwiz-linux-x64.deb` or `sudo dnf install ./zipwiz-linux-x64.rpm`, substituting the ARM64 filename as needed. The standalone CLI archives contain `zwz` and the notices.
 
-On macOS and Linux, the verified [user installer](https://github.com/BatchRouter/ZipWiz/releases/download/v0.3.14/install.sh) supports `sh ./install.sh --version v0.3.14` or `sh ./install.sh --cli --version v0.3.14`. See the [complete platform requirements](https://github.com/BatchRouter/ZipWiz/blob/main/docs/install.md).
+On macOS and Linux, the verified [user installer](https://github.com/BatchRouter/ZipWiz/releases/download/v0.3.15/install.sh) supports `sh ./install.sh --version v0.3.15` or `sh ./install.sh --cli --version v0.3.15`. See the [complete platform requirements](https://github.com/BatchRouter/ZipWiz/blob/main/docs/install.md).
 
 {{packages}}
 
-[Windows install script](https://github.com/BatchRouter/ZipWiz/releases/download/v0.3.14/install.ps1) · [Apple silicon DMG](https://github.com/BatchRouter/ZipWiz/releases/download/v0.3.14/zipwiz-macos-apple-silicon.dmg) · [Intel DMG](https://github.com/BatchRouter/ZipWiz/releases/download/v0.3.14/zipwiz-macos-intel.dmg)
+[Windows install script](https://github.com/BatchRouter/ZipWiz/releases/download/v0.3.15/install.ps1) · [Apple silicon DMG](https://github.com/BatchRouter/ZipWiz/releases/download/v0.3.15/zipwiz-macos-apple-silicon.dmg) · [Intel DMG](https://github.com/BatchRouter/ZipWiz/releases/download/v0.3.15/zipwiz-macos-intel.dmg)
 
 ## Quick start {#quick-start}
 

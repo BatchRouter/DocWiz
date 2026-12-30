@@ -1,6 +1,6 @@
 ## Install {#install}
 
-**Developer preview for Windows, macOS and Linux.** Start with the sample inbox or a disposable account. Keep a backup of your messages and mailbox profile. The preview has unsigned packages and lacks Apple notarization. Verify each download before opening it.
+**Developer preview for Windows, macOS and Linux.** Start with a temporary session or a disposable account. Keep a backup of your messages and mailbox profile. The preview has unsigned packages and lacks Apple notarization. Verify each download before opening it.
 
 {{online-installer}}
 
@@ -12,25 +12,42 @@
 
 ## Quick start {#quick-start}
 
-Open a terminal in the folder containing the executable. Run `.\mailwiz.exe --demo` on Windows or `./mailwiz --demo` on Linux. On macOS use `open -na MailWiz --args --demo` with the installed application. The sample inbox and calendar run in memory with sign-in and sending disabled.
+Open a terminal in the folder containing the executable. Run `.\mailwiz.exe --demo` on Windows or `./mailwiz --demo` on Linux. On macOS use `open -na MailWiz --args --demo` with the installed application. The demo opens an empty inbox and calendar in memory with sign-in and sending disabled.
 
-Search for `from:mira subject:coast` and open **A quiet weekend on the coast**. Choose **Calendar** to look at the sample events. Close the demo before connecting a mailbox.
+Try [opening a local message](#open-file) or [reviewing calendar events](#calendar). Close the demo before connecting a mailbox. A normal first launch also starts with an empty inbox.
 
 ## Recipes {#recipes}
 
 ### Connect a test account {#accounts}
 
 1. Launch MailWiz normally. Choose a saved or temporary profile. Temporary sessions lose mail and calendar changes on exit. On Linux and macOS, keep your encryption passphrase safe. On Windows, profile protection is tied to your user account.
-2. Open **Accounts** and enter the email address. Check the suggested provider. For Gmail, an app password requires two-step verification and an eligible account. For browser sign-in, the public preview requires a Google or Microsoft desktop registration. Follow the [provider setup guide](https://github.com/BatchRouter/MailWiz/blob/v0.2.1/docs/providers.md). Enter the account password only on the provider’s website.
+2. Open **Accounts** and enter the email address. Check the suggested provider. For Gmail, an app password requires two-step verification and an eligible account. For browser sign-in, the public preview requires a Google or Microsoft desktop registration. Follow the [provider setup guide](https://github.com/BatchRouter/MailWiz/blob/v0.2.2/docs/providers.md). Enter the account password only on the provider’s website.
 3. Choose **Check inbox** after connecting. Select a single account and use **Filter and sort → Load older inbox mail** to page back. Open **All mail** to search archived copies.
+
+### Import Thunderbird settings {#thunderbird}
+
+1. Start MailWiz with a writable saved profile. Choose **Import from Thunderbird** on the empty inbox or under **Accounts**.
+2. Select **Find profiles**, or use **Choose folder…** to select a Thunderbird profile folder containing `prefs.js`. In Thunderbird, find it under **Help → Troubleshooting Information → Profile Folder**.
+3. Choose a profile. Check the email addresses, IMAP and SMTP hosts, ports and TLS settings. No accounts start selected. A disabled row explains why MailWiz skipped an address, for example a duplicate or an unsupported server combination.
+4. Check each account you want. Confirm the count on **Import selected**, then open **Accounts** and choose **Connect** for each address to review the provider and sign in.
+
+Only account settings transfer. Passwords, OAuth tokens, messages, events, contacts and signatures stay in Thunderbird. Importing settings starts no provider connections.
 
 ### Find a conversation {#search}
 
 Search for `subject:"project notes" OR has:followup`. Enable **Group conversations** in the filter menu to read nearby replies. Open **Mail rules** to preview a rule before giving matching new messages a local label. Choose **Follow up** to set a reminder, then **Mark done** to clear it. Check each sender before replying.
 
+### Open a local message {#open-file}
+
+Choose **Open** or press **Ctrl+O** and select one local EML, EMLX or MBOX file. You can also drop one file onto the window. Dropping several files together opens none of them. Wait until you have chosen a profile or temporary session before dropping it. Mail files can contain up to 256 messages and must fit within 4 MiB. Use the same controls for a [supported calendar file](#calendar).
+
+If a draft is waiting to send, MailWiz blocks the file picker and rejects drops. Your draft, recipients and timer stay intact. To keep editing, choose **Undo send** or **Cancel schedule**, or press **Esc** before the deadline. Then open the file again. If another task is running, wait for it to finish and retry.
+
+In the demo, open or drop files explicitly. MailWiz ignores startup files in demo mode and discards imported data when you close the demo.
+
 ### Review a calendar file {#calendar}
 
-Open **Calendar** and import an ICS file. Use **Open** for a comma-separated Google Calendar spreadsheet or a supported English Outlook export. Review every proposed date and location before adding the events. Cancel to discard the batch. Importing sends no RSVP. Review [file formats](https://github.com/BatchRouter/MailWiz/blob/v0.2.1/docs/calendar-files.md) and [calendar permissions](https://github.com/BatchRouter/MailWiz/blob/v0.2.1/docs/calendar-sync.md).
+Open **Calendar** and import an ICS file. Use **Open** for a comma-separated Google Calendar spreadsheet or a supported English Outlook export. Review every proposed date and location before adding the events. Cancel to discard the batch. Importing sends no RSVP. Review [file formats](https://github.com/BatchRouter/MailWiz/blob/v0.2.2/docs/calendar-files.md) and [calendar permissions](https://github.com/BatchRouter/MailWiz/blob/v0.2.2/docs/calendar-sync.md).
 
 ### Undo a send {#undo}
 
@@ -44,16 +61,16 @@ Open **Calendar → Sync** and check the requested read permission for the chose
 
 | Command or search | Result |
 | --- | --- |
-| `mailwiz --demo` | Opens sample messages in memory |
+| `mailwiz --demo` | Opens an empty session in memory |
 | `mailwiz --self-check` | Checks the reader, calendar and attachment metadata locally |
 | `is:unread -has:attachment` | Finds unread mail without an attachment |
 | `on:2030-03` | Finds messages dated in March 2030 |
 
-[User guide](https://github.com/BatchRouter/MailWiz/blob/v0.2.1/docs/guide.md) · [Message formats](https://github.com/BatchRouter/MailWiz/blob/v0.2.1/docs/reader.md) · [Profiles](https://github.com/BatchRouter/MailWiz/blob/v0.2.1/docs/storage.md)
+[User guide](https://github.com/BatchRouter/MailWiz/blob/v0.2.2/docs/guide.md) · [Message formats](https://github.com/BatchRouter/MailWiz/blob/v0.2.2/docs/reader.md) · [Profiles](https://github.com/BatchRouter/MailWiz/blob/v0.2.2/docs/storage.md)
 
 ## Troubleshooting {#troubleshooting}
 
-- **Sign-in stops.** Check the desktop registration and your organization’s account policy. Try the sample inbox independently of your account settings.
+- **Sign-in stops.** Check the desktop registration and your organization’s account policy. Try opening a local message in the demo to check the reader separately.
 - **A message disappears from the list.** Clear filters, select **All accounts** and check **All mail**. Trash is separate.
 - **Submission was interrupted.** Check your provider's Sent folder and delivery status before retrying. A missing local copy alone cannot tell you whether the server accepted the message.
 - **An unexpected link or file appears.** Inspect the full address and confirm its source independently. The reader displays untrusted mail with local controls. Its sandbox cannot verify the sender or detect every malicious attachment.
