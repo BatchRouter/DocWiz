@@ -40,7 +40,7 @@ Check the downloaded file against its entry in `SHA256SUMS`. These examples use 
 
 Choose from the [Wiz tools directory](https://batchrouter.github.io/DocWiz/#tools), browse [common tasks](https://batchrouter.github.io/DocWiz/#tasks), or press `/` to search. Try `verify archive` or `SHA-256`. Use the arrow keys to select a result, Enter to open it and Escape to close the search. Use **Copy** beside a command block to copy it.
 
-The **Install** section lists direct downloads for the documented version. Use [StartWiz](https://batchrouter.github.io/StartWiz/) to compare platform options or [StoreWiz](https://batchrouter.github.io/DocWiz/storewiz/#quick-start) to review and install several apps together.
+In a guide, the header’s **Install** link opens that tool’s local installation section. Use [Compare file tools](https://batchrouter.github.io/DocWiz/startwiz/#choose-a-tool) to choose between filename and text search, storage scans and duplicate checks, or copying and archive recovery. Use [StartWiz](https://batchrouter.github.io/StartWiz/) to compare platform options or [StoreWiz](https://batchrouter.github.io/DocWiz/storewiz/#quick-start) to review and install several apps together.
 
 ## Features
 
@@ -87,11 +87,14 @@ Use Rust and Cargo 1.85+ with your platform's native linker. Edit the Markdown f
 ```sh
 cargo run --locked
 cargo run --locked -- --check
+cargo test --locked --all-targets
 cargo fmt --all -- --check
 cargo clippy --locked --all-targets -- -D warnings
 ```
 
 The footer lists the Wiz projects from `templates/projects.json`, and `site/assets/wiz-shell.css` holds the shared header, footer and sizes. Both are copies from [DesignWiz](https://github.com/BatchRouter/DesignWiz/tree/main/website). When a new manual goes live, check that the product’s Docs link opens the guide. TermWiz, NoteWiz and ContextWiz use their DocWiz pages through the shared navigation. Keep the [project list](templates/projects.json) in sync with DesignWiz when a manual replaces a temporary documentation link.
+
+Guide pages publish the visible **All tools** breadcrumb and a canonical link to the public manual, including in the offline copy. The missing-page template stays out of the index and omits structured data. Check those cases with the Rust tests after changing page templates.
 
 Keep the explicit `{#anchor}` on each heading to preserve inbound links. Release tables and status labels live in [the Rust catalog](src/). Commit the resulting `site/` output alongside any source change. Select **GitHub Actions** as the Pages source. The workflow serves `site/` with relative links under `/DocWiz/`.
 

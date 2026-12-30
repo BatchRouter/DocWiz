@@ -14,7 +14,7 @@ Check the downloaded file against its entry in `SHA256SUMS`. These examples use 
 
 ## Quick start {#quick-start}
 
-Press **/** to open search or choose **Search docs**. Try `verify download`, `preview files` or `McpWiz`. Use the arrow keys to select a result, Enter to open it and Escape to close search. The same index works in the offline archive.
+Press **/** to open search or choose **Search guides** in the directory or **Search** in a guide. Try `verify download`, `preview files` or `McpWiz`. Use the arrow keys to select a result, Enter to open it and Escape to close search. The same index works in the offline archive. In a product guide, choose **Install** in the header to jump to that tool’s installation instructions. Use **All tools** to compare guides.
 
 ## Recipes {#recipes}
 

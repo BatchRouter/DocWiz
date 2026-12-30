@@ -208,13 +208,7 @@ fn main() -> Result<(), Box<dyn Error>> {
         include_str!("../templates/404.html"),
         &footer,
     );
-    output.write(
-        "404.html",
-        &missing.replace(
-            &format!(r#"<link rel="canonical" href="{BASE}404.html">"#),
-            r#"<meta name="robots" content="noindex">"#,
-        ),
-    )?;
+    output.write("404.html", &missing)?;
     output.write("sitemap.xml", &sitemap)?;
     output.write("robots.txt", &format!("Sitemap: {BASE}sitemap.xml\n"))?;
     output.write(
@@ -354,12 +348,19 @@ fn page(
     };
     let canonical = format!("{BASE}{route}");
     let source = tool.map_or_else(|| SOURCE.to_owned(), Tool::source);
+    let indexing = if route == "404.html" {
+        r#"<meta name="robots" content="noindex">"#.to_owned()
+    } else {
+        format!(r#"<link rel="canonical" href="{canonical}">"#)
+    };
     let schema = tool.map_or_else(
         || {
             if route.is_empty() {
                 json!({"@context": "https://schema.org", "@type": "WebSite", "name": "DocWiz", "url": BASE, "description": description, "inLanguage": "en"})
-            } else {
+            } else if route == "privacy/" {
                 json!({"@context": "https://schema.org", "@type": "WebPage", "name": "Wiz website privacy and analytics", "url": canonical, "description": description, "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "DocWiz", "url": BASE}})
+            } else {
+                Value::Null
             }
         },
         |tool| json!({
@@ -371,11 +372,32 @@ fn page(
             "mainEntityOfPage": canonical,
             "inLanguage": "en",
             "isPartOf": {"@type": "WebSite", "name": "DocWiz", "url": BASE},
-            "about": {"@type": "SoftwareApplication", "name": tool.name},
+            "about": {"@type": match tool.slug {
+                "corewiz" | "buildwiz" => "SoftwareSourceCode",
+                "startwiz" | "docwiz" => "WebSite",
+                _ => "SoftwareApplication"
+            }, "name": tool.name, "url": tool.website()},
             "publisher": {"@type": "Organization", "name": "BatchRouter", "url": "https://batchrouter.com"}
         }),
     );
-    let schema = schema.to_string().replace('<', "\\u003c");
+    let mut structured_data = String::new();
+    if !schema.is_null() {
+        structured_data.push_str("  ");
+        structured_data.push_str(&json_ld(&schema));
+    }
+    if let Some(tool) = tool {
+        // Match the visible "All tools / Product" trail, using public guide URLs offline too.
+        let breadcrumb = json!({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "All tools", "item": BASE},
+                {"@type": "ListItem", "position": 2, "name": tool.name, "item": canonical}
+            ]
+        });
+        structured_data.push_str("\n  ");
+        structured_data.push_str(&json_ld(&breadcrumb));
+    }
     fill(
         include_str!("../templates/page.html"),
         &[
@@ -386,7 +408,20 @@ fn page(
                 "og_type",
                 if tool.is_some() { "article" } else { "website" },
             ),
-            ("schema", &schema),
+            ("indexing", &indexing),
+            ("structured_data", &structured_data),
+            (
+                "image_alt",
+                "DocWiz guides for Windows, macOS and Linux with a CopyWiz example that verifies a backup.",
+            ),
+            (
+                "install_url",
+                if tool.is_some() {
+                    "#install"
+                } else {
+                    "$rootstartwiz/#install"
+                },
+            ),
             ("accent", tool.map_or("#82c9ff", |item| item.color)),
             ("source", &source),
             ("body", body),
@@ -412,6 +447,11 @@ fn page(
     )
 }
 
+fn json_ld(value: &Value) -> String {
+    let escaped = value.to_string().replace('<', "\\u003c");
+    format!(r#"<script type="application/ld+json">{escaped}</script>"#)
+}
+
 fn card(tool: &Tool) -> String {
     format!(
         r#"<li><a class="tool-card" href="./{slug}/" style="--tool: {color}">{mark}<span class="card-text"><span class="card-name">{name}</span><span class="card-summary">{summary}</span><span class="card-detail">{command}</span></span><span class="card-arrow" aria-hidden="true">→</span></a></li>"#,
@@ -433,8 +473,9 @@ fn website_link(tool: &Tool) -> String {
         );
     }
     format!(
-        r#"<a class="quiet-action" href="{}">Product website <span aria-hidden="true">↗</span></a>"#,
-        tool.website()
+        r#"<a class="quiet-action" href="{}">{} website <span aria-hidden="true">↗</span></a>"#,
+        tool.website(),
+        tool.name
     )
 }
 
@@ -475,6 +516,43 @@ fn escape(text: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn guide_links_and_breadcrumbs_follow_the_visible_product() {
+        for tool in TOOLS {
+            let route = format!("{}/", tool.slug);
+            let html = page(&route, Some(tool), tool.title, tool.summary, "", "");
+            let url = format!("{BASE}{route}");
+            assert!(html.contains(r##"class="wiz-action" href="#install""##));
+            assert!(html.contains(&format!(r#"<link rel="canonical" href="{url}">"#)));
+            let data: Vec<Value> = html
+                .split(r#"<script type="application/ld+json">"#)
+                .skip(1)
+                .map(|part| serde_json::from_str(part.split_once("</script>").unwrap().0).unwrap())
+                .collect();
+            assert_eq!(data.len(), 2);
+            assert_eq!(data[0]["mainEntityOfPage"], url);
+            assert_eq!(data[0]["about"]["url"], tool.website());
+            assert_eq!(data[1]["@type"], "BreadcrumbList");
+            assert_eq!(data[1]["itemListElement"][0]["item"], BASE);
+            assert_eq!(data[1]["itemListElement"][1]["item"], url);
+            assert_eq!(data[1]["itemListElement"][1]["name"], tool.name);
+            assert!(html.contains(r#"name="twitter:image:alt""#));
+        }
+    }
+
+    #[test]
+    fn missing_pages_have_no_privacy_schema_or_canonical() {
+        let html = page("404.html", None, "Missing", "", "", "");
+        assert!(html.contains(r#"name="robots" content="noindex""#));
+        assert!(html.contains(r#"href="/DocWiz/startwiz/#install""#));
+        assert!(!html.contains("application/ld+json"));
+        assert!(!html.contains(r#"rel="canonical""#));
+        let privacy = page("privacy/", None, PRIVACY_TITLE, PRIVACY_DESCRIPTION, "", "");
+        assert!(privacy.contains(r#""@type":"WebPage""#));
+        assert!(privacy.contains(r#"href="../startwiz/#install""#));
+        assert!(page("", None, "", "", "", "").contains(r#"href="./startwiz/#install""#));
+    }
 
     #[test]
     fn analytics_covers_the_projects_the_privacy_notice_names() {

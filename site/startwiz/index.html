@@ -17,12 +17,14 @@
   <meta property="og:image" content="https://batchrouter.github.io/DocWiz/assets/social-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="DocWiz documentation for the Wiz file tools">
+  <meta property="og:image:alt" content="DocWiz guides for Windows, macOS and Linux with a CopyWiz example that verifies a backup.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="StartWiz | Download the Wiz tools | DocWiz">
   <meta name="twitter:description" content="Find a tool by task, compare platform downloads and check a file against its release checksum.">
   <meta name="twitter:image" content="https://batchrouter.github.io/DocWiz/assets/social-card.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","about":{"@type":"SoftwareApplication","name":"StartWiz"},"description":"Find a tool by task, compare platform downloads and check a file against its release checksum.","headline":"StartWiz: Download the Wiz tools","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"DocWiz","url":"https://batchrouter.github.io/DocWiz/"},"mainEntityOfPage":"https://batchrouter.github.io/DocWiz/startwiz/","publisher":{"@type":"Organization","name":"BatchRouter","url":"https://batchrouter.com"},"url":"https://batchrouter.github.io/DocWiz/startwiz/"}</script>
+  <meta name="twitter:image:alt" content="DocWiz guides for Windows, macOS and Linux with a CopyWiz example that verifies a backup.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","about":{"@type":"WebSite","name":"StartWiz","url":"https://batchrouter.github.io/StartWiz/"},"description":"Find a tool by task, compare platform downloads and check a file against its release checksum.","headline":"StartWiz: Download the Wiz tools","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"DocWiz","url":"https://batchrouter.github.io/DocWiz/"},"mainEntityOfPage":"https://batchrouter.github.io/DocWiz/startwiz/","publisher":{"@type":"Organization","name":"BatchRouter","url":"https://batchrouter.com"},"url":"https://batchrouter.github.io/DocWiz/startwiz/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://batchrouter.github.io/DocWiz/","name":"All tools","position":1},{"@type":"ListItem","item":"https://batchrouter.github.io/DocWiz/startwiz/","name":"StartWiz","position":2}]}</script>
   <link rel="stylesheet" href="../assets/wiz-shell.css?v=0.2.6">
   <link rel="stylesheet" href="../assets/docwiz.css?v=0.2.6">
   <script src="../assets/docwiz.js?v=0.2.6" defer></script>
@@ -39,7 +41,7 @@
         <a href="https://batchrouter.github.io/StartWiz/#downloads">Wiz tools</a>
         <a href="../" aria-current="true">Docs</a>
         <a href="https://github.com/BatchRouter/DocWiz">GitHub</a>
-        <a class="wiz-action" href="../startwiz/#install">Install</a>
+        <a class="wiz-action" href="#install">Install</a>
         <button class="search-launch" type="button" data-search-open hidden>Search <kbd aria-hidden="true">/</kbd></button>
       </div>
     </nav>
@@ -58,7 +60,7 @@
       <div class="actions">
         <a class="primary" href="#install">Install</a>
         <a class="quiet-action" href="#quick-start">Quick start</a>
-        <a class="quiet-action" href="https://batchrouter.github.io/StartWiz/">Product website <span aria-hidden="true">↗</span></a>
+        <a class="quiet-action" href="https://batchrouter.github.io/StartWiz/">StartWiz website <span aria-hidden="true">↗</span></a>
         <a class="quiet-action" href="https://github.com/BatchRouter/StartWiz">Source <span aria-hidden="true">↗</span></a>
         <span class="release-label">Offline archive v0.2.22</span>
       </div>
@@ -94,11 +96,17 @@ sha256sum ./startwiz-v0.2.22.tar.gz
 <h2 id="quick-start">Quick start <a class="permalink" href="#quick-start" aria-label="Link to Quick start">#</a></h2>
 <ol>
 <li>Search for <code>SearchWiz</code> under <a href="https://batchrouter.github.io/StartWiz/#downloads">Downloads</a> or browse the <a href="https://batchrouter.github.io/StartWiz/#find">Files and search section</a>.</li>
-<li>Select your operating system. Check the processor under <strong>Settings → System → About</strong> on Windows, <strong>About This Mac</strong> on macOS, or with <code>uname -m</code> on Linux.</li>
+<li>Select your operating system. Expand <strong>Downloads and checksums</strong> on the product card for direct links. <strong>Download SearchWiz</strong> opens its GitHub release. Check the processor under <strong>Settings → System → About</strong> on Windows, <strong>About This Mac</strong> on macOS, or with <code>uname -m</code> on Linux.</li>
 <li>Choose the correct package. Expand <strong>Other downloads and commands</strong> for additional architectures, package formats and terminal commands.</li>
 <li>Compare the file with the <a href="#verify-app">SHA-256 manifest</a> for its release. Follow the platform instructions or open an <code>.ewz</code> file with <a href="../exewiz/#install">ExeWiz</a>.</li>
 </ol>
 <h2 id="recipes">Recipes <a class="permalink" href="#recipes" aria-label="Link to Recipes">#</a></h2>
+<h3 id="choose-a-tool">Choose a file tool <a class="permalink" href="#choose-a-tool" aria-label="Link to Choose a file tool">#</a></h3>
+<ul>
+<li>If you remember part of a filename, <a href="../searchwiz/#quick-start">search the local index with SearchWiz</a>. If you remember a phrase in the file, <a href="../grepwiz/#context">look for matching lines with GrepWiz</a>.</li>
+<li>If your drive is nearly full, <a href="../spacewiz/#quick-start">locate large folders with SpaceWiz</a>. To compare files with different names, <a href="../hashwiz/#duplicate-files">check for identical contents with HashWiz</a>.</li>
+<li>To move a folder to another drive, <a href="../copywiz/#quick-start">verify the transfer with CopyWiz</a>. To recover just one document from a backup archive, <a href="../zipwiz/#extract-members">extract it with ZipWiz</a>.</li>
+</ul>
 <h3 id="ewz-packages">Choose StoreWiz or an offline download <a class="permalink" href="#ewz-packages" aria-label="Link to Choose StoreWiz or an offline download">#</a></h3>
 <p>With an internet connection, use <a href="../storewiz/#quick-start">StoreWiz</a> to install several apps at once. StoreWiz checks each package and displays its progress in the queue.</p>
 <p>To prepare an offline installation, download the native archive for the target operating system and CPU from the tool's guide. Verify it against the matching release checksum before transferring it. Keep the installation instructions with the archive.</p>
@@ -137,7 +145,7 @@ sha256sum ./searchwiz-linux-x64.deb
 <p>Choose <strong>Other branches</strong> for open work and unmerged changes. Select <strong>All branches</strong> if you also want merged branches. Save an offline copy of the complete public snapshot, or choose <strong>CSV</strong> to export the matching rows. A scheduled build checks twice an hour. <strong>Refresh</strong> looks for a newer published snapshot.</p>
 <p>To try a new mail app, search the web directory for <a href="../mailwiz/#quick-start">MailWiz</a>. Check the developer preview warning. Use the temporary demo to open a local message before connecting an account. The archived StartWiz command still uses the version list that came with it.</p>
 <h2 id="reference">Reference <a class="permalink" href="#reference" aria-label="Link to Reference">#</a></h2>
-<p>The catalog links to native packages and portable archives by architecture. Windows packages commonly include a Setup EXE and ZIP. macOS packages use DMG, PKG or tar archives. Linux packages use DEB, RPM or portable tar archives where supported. Availability is per product. <a href="https://batchrouter.github.io/StartWiz/">Portal</a> · <a href="https://github.com/BatchRouter/StartWiz/blob/main/src/products.mjs">Catalog source</a> · <a href="https://github.com/BatchRouter/StartWiz#build-from-source">Checkout and verification</a></p>
+<p>The catalog links to native packages and portable archives by architecture. Windows packages commonly include a Setup EXE and ZIP. macOS packages use DMG, PKG or tar archives. Linux packages use DEB, RPM or portable tar archives where supported. Availability is per product. <a href="https://batchrouter.github.io/StartWiz/">Portal</a> · <a href="https://github.com/BatchRouter/StartWiz/blob/main/src/products.mjs">Catalog source</a> · <a href="https://github.com/BatchRouter/StartWiz#build-the-website">Checkout and verification</a></p>
 <h2 id="troubleshooting">Troubleshooting <a class="permalink" href="#troubleshooting" aria-label="Link to Troubleshooting">#</a></h2>
 <ul>
 <li><strong>The catalog shows an older version.</strong> StartWiz checks release files and checksums before publishing newer download links. The offline archive keeps its original catalog. Check the product's GitHub Releases page for newer tags and use the checksum manifest from the same tag.</li>

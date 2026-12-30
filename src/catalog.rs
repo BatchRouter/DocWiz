@@ -86,6 +86,11 @@ pub const TASKS: &[(&str, &str, &str)] = &[
         "Find what is taking up disk space",
     ),
     ("searchwiz", "quick-start", "Find a file by name"),
+    (
+        "startwiz",
+        "choose-a-tool",
+        "Compare tools for finding, copying and recovering files",
+    ),
     ("mailwiz", "quick-start", "Try an inbox without signing in"),
     (
         "mailwiz",

@@ -32,11 +32,17 @@ These downloads reproduce the old picker and its bundled versions. For current r
 ## Quick start {#quick-start}
 
 1. Search for `SearchWiz` under [Downloads](https://batchrouter.github.io/StartWiz/#downloads) or browse the [Files and search section](https://batchrouter.github.io/StartWiz/#find).
-2. Select your operating system. Check the processor under **Settings → System → About** on Windows, **About This Mac** on macOS, or with `uname -m` on Linux.
+2. Select your operating system. Expand **Downloads and checksums** on the product card for direct links. **Download SearchWiz** opens its GitHub release. Check the processor under **Settings → System → About** on Windows, **About This Mac** on macOS, or with `uname -m` on Linux.
 3. Choose the correct package. Expand **Other downloads and commands** for additional architectures, package formats and terminal commands.
 4. Compare the file with the [SHA-256 manifest](#verify-app) for its release. Follow the platform instructions or open an `.ewz` file with [ExeWiz](../exewiz/#install).
 
 ## Recipes {#recipes}
+
+### Choose a file tool {#choose-a-tool}
+
+- If you remember part of a filename, [search the local index with SearchWiz](../searchwiz/#quick-start). If you remember a phrase in the file, [look for matching lines with GrepWiz](../grepwiz/#context).
+- If your drive is nearly full, [locate large folders with SpaceWiz](../spacewiz/#quick-start). To compare files with different names, [check for identical contents with HashWiz](../hashwiz/#duplicate-files).
+- To move a folder to another drive, [verify the transfer with CopyWiz](../copywiz/#quick-start). To recover just one document from a backup archive, [extract it with ZipWiz](../zipwiz/#extract-members).
 
 ### Choose StoreWiz or an offline download {#ewz-packages}
 
@@ -103,7 +109,7 @@ To try a new mail app, search the web directory for [MailWiz](../mailwiz/#quick-
 
 ## Reference {#reference}
 
-The catalog links to native packages and portable archives by architecture. Windows packages commonly include a Setup EXE and ZIP. macOS packages use DMG, PKG or tar archives. Linux packages use DEB, RPM or portable tar archives where supported. Availability is per product. [Portal](https://batchrouter.github.io/StartWiz/) · [Catalog source](https://github.com/BatchRouter/StartWiz/blob/main/src/products.mjs) · [Checkout and verification](https://github.com/BatchRouter/StartWiz#build-from-source)
+The catalog links to native packages and portable archives by architecture. Windows packages commonly include a Setup EXE and ZIP. macOS packages use DMG, PKG or tar archives. Linux packages use DEB, RPM or portable tar archives where supported. Availability is per product. [Portal](https://batchrouter.github.io/StartWiz/) · [Catalog source](https://github.com/BatchRouter/StartWiz/blob/main/src/products.mjs) · [Checkout and verification](https://github.com/BatchRouter/StartWiz#build-the-website)
 
 ## Troubleshooting {#troubleshooting}
 
