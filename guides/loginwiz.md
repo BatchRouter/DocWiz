@@ -34,6 +34,8 @@ Stop testing if the screen will not unlock or the original sign-in choice disapp
 
 ## Troubleshooting {#troubleshooting}
 
+- **Unreleased 0.1.2** · **A Windows sign-in tile disappears in a test VM.** A failed user list refresh clears the old tiles. Keep the existing sign-in method available and follow the recovery instructions in this guide.
+
 - **Missing system or architecture.** This preview supplies x64 Windows and Linux test files. Use the platform’s built-in sign-in system on other computers.
 - **Checksum differs.** Discard that copy and verify the tag and architecture before downloading another.
 - **VM cannot recover.** Recreate the disposable guest from trusted media. Keep personal files and credentials on your usual computer.

@@ -115,9 +115,18 @@ wiz-mounts = { git = "https://github.com/BatchRouter/CoreWiz.git", tag = "v0.4.2
 <p><a href="https://batchrouter.github.io/CoreWiz/">Developer website</a> · <a href="https://github.com/BatchRouter/CoreWiz/blob/main/repositories.json">Workspace inventory</a> · <a href="https://github.com/BatchRouter/CoreWiz/tree/main/AI/instructions">Shared development and release instructions</a> · <a href="https://github.com/BatchRouter/CoreWiz/tree/main/research/copywiz">File copy research</a> · <a href="https://github.com/BatchRouter/CoreWiz/tree/main/research/zipwiz">Compression research</a></p>
 <h2 id="troubleshooting">Troubleshooting <a class="permalink" href="#troubleshooting" aria-label="Link to Troubleshooting">#</a></h2>
 <ul>
-<li><strong>Bootstrap skips a checkout.</strong> Check its branch, upstream and local changes using <code>git status --short --branch</code> from that checkout. Preserve work before manually updating it.</li>
-<li><strong>A product is missing from <code>projects/</code>.</strong> Rerun bootstrap with the product name. Check the inventory and the Git error if the clone fails.</li>
-<li><strong>The Rust build cannot find a linker.</strong> Install Visual Studio C++ Build Tools on Windows, Xcode Command Line Tools on macOS, or the distribution's C toolchain on Linux.</li>
+<li>
+<p><strong>Unreleased 0.4.3</strong> · <strong>Windows rejects a path in <code>save::rename_new</code>.</strong> Check both paths for an embedded NUL character. Reject invalid input before passing the paths to the save helper.</p>
+</li>
+<li>
+<p><strong>Bootstrap skips a checkout.</strong> Check its branch, upstream and local changes using <code>git status --short --branch</code> from that checkout. Preserve work before manually updating it.</p>
+</li>
+<li>
+<p><strong>A product is missing from <code>projects/</code>.</strong> Rerun bootstrap with the product name. Check the inventory and the Git error if the clone fails.</p>
+</li>
+<li>
+<p><strong>The Rust build cannot find a linker.</strong> Install Visual Studio C++ Build Tools on Windows, Xcode Command Line Tools on macOS, or the distribution's C toolchain on Linux.</p>
+</li>
 </ul>
 </div>
   </main>

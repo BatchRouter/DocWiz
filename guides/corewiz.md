@@ -77,6 +77,8 @@ Initialize egui with `wiz_ui::configure`, and use `wiz_mounts::decode_mount_fiel
 
 ## Troubleshooting {#troubleshooting}
 
+- **Unreleased 0.4.3** · **Windows rejects a path in `save::rename_new`.** Check both paths for an embedded NUL character. Reject invalid input before passing the paths to the save helper.
+
 - **Bootstrap skips a checkout.** Check its branch, upstream and local changes using `git status --short --branch` from that checkout. Preserve work before manually updating it.
 - **A product is missing from `projects/`.** Rerun bootstrap with the product name. Check the inventory and the Git error if the clone fails.
 - **The Rust build cannot find a linker.** Install Visual Studio C++ Build Tools on Windows, Xcode Command Line Tools on macOS, or the distribution's C toolchain on Linux.
