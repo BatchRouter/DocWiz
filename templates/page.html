@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#101820">
   <title>$title</title>
   <meta name="description" content="$description">
-  <link rel="canonical" href="$canonical">
+  $indexing
   <link rel="icon" href="$rootassets/docwiz.svg?v=$asset_version" type="image/svg+xml">
   <meta property="og:type" content="$og_type">
   <meta property="og:site_name" content="DocWiz">
@@ -17,12 +17,13 @@
   <meta property="og:image" content="https://batchrouter.github.io/DocWiz/assets/social-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="DocWiz documentation for the Wiz file tools">
+  <meta property="og:image:alt" content="$image_alt">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="$title">
   <meta name="twitter:description" content="$description">
   <meta name="twitter:image" content="https://batchrouter.github.io/DocWiz/assets/social-card.png">
-  <script type="application/ld+json">$schema</script>
+  <meta name="twitter:image:alt" content="$image_alt">
+$structured_data
   <link rel="stylesheet" href="$rootassets/wiz-shell.css?v=$asset_version">
   <link rel="stylesheet" href="$rootassets/docwiz.css?v=$asset_version">
   <script src="$rootassets/docwiz.js?v=$asset_version" defer></script>
@@ -39,7 +40,7 @@
         <a href="https://batchrouter.github.io/StartWiz/#downloads">Wiz tools</a>
         <a href="$root" aria-current="$docs_current">Docs</a>
         <a href="https://github.com/BatchRouter/DocWiz">GitHub</a>
-        <a class="wiz-action" href="$rootstartwiz/#install">Install</a>
+        <a class="wiz-action" href="$install_url">Install</a>
 $header_search      </div>
     </nav>
   </header>

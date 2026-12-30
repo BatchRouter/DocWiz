@@ -103,6 +103,8 @@ For a verified service, configure [McpWiz](../mcpwiz/#api-get) with the exact no
 
 ## Troubleshooting {#troubleshooting}
 
+- **The expanded request is too large.** Remove repeated parameters or headers from the template and retry. ApiWiz checks the encoded URL (64 KiB), header count (1,024) and combined header names and values (32 MiB) before sending.
+
 - **No response is received.** Check the URL, whether the server is listening, and whether the request timed out. Raise `--timeout` only if the expected operation needs longer.
 - **A redirect or HTTP error appears.** Inspect the status and headers. Confirm the URL and method, and review the service's response before sending another request.
 - **A placeholder has no value.** Match its case in the loaded environment file or allow the process variable explicitly with `--allow-env`. ApiWiz resolves values before sending the request.

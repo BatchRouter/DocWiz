@@ -26,13 +26,13 @@ Open `http://127.0.0.1:8000/`. You can also open `site/index.html` directly. If 
 
 For offline reading, open the [latest DocWiz release](https://github.com/BatchRouter/DocWiz/releases/latest) and download `SHA256SUMS` with the file you choose. If the release includes `DocWiz-Setup.ewz`, verify it and open it with [ExeWiz](https://batchrouter.github.io/DocWiz/exewiz/#install). The viewer uses your browser. You can also verify and extract the site ZIP, then open `site/index.html`.
 
-Check the downloaded file against its entry in `SHA256SUMS`. These examples use the ZIP from [v0.2.6](https://github.com/BatchRouter/DocWiz/releases/tag/v0.2.6). Substitute the filename from your release.
+Check the downloaded file against its entry in `SHA256SUMS`. These examples use the ZIP from [v0.2.7](https://github.com/BatchRouter/DocWiz/releases/tag/v0.2.7). Substitute the filename from your release.
 
 | Platform | Check the download |
 | --- | --- |
-| Windows PowerShell | `Get-FileHash -Algorithm SHA256 .\docwiz-v0.2.6.zip` |
-| macOS | `shasum -a 256 ./docwiz-v0.2.6.zip` |
-| Linux | `sha256sum ./docwiz-v0.2.6.zip` |
+| Windows PowerShell | `Get-FileHash -Algorithm SHA256 .\docwiz-v0.2.7.zip` |
+| macOS | `shasum -a 256 ./docwiz-v0.2.7.zip` |
+| Linux | `sha256sum ./docwiz-v0.2.7.zip` |
 
 [Website](https://batchrouter.github.io/DocWiz/) · [Downloads](https://github.com/BatchRouter/DocWiz/releases) · [Docs](https://batchrouter.github.io/DocWiz/) · [Contribute](CONTRIBUTING.md)
 
@@ -40,7 +40,7 @@ Check the downloaded file against its entry in `SHA256SUMS`. These examples use 
 
 Choose from the [Wiz tools directory](https://batchrouter.github.io/DocWiz/#tools), browse [common tasks](https://batchrouter.github.io/DocWiz/#tasks), or press `/` to search. Try `verify archive` or `SHA-256`. Use the arrow keys to select a result, Enter to open it and Escape to close the search. Use **Copy** beside a command block to copy it.
 
-The **Install** section lists direct downloads for the documented version. Use [StartWiz](https://batchrouter.github.io/StartWiz/) to compare platform options or [StoreWiz](https://batchrouter.github.io/DocWiz/storewiz/#quick-start) to review and install several apps together.
+In a guide, the header’s **Install** link opens that tool’s local installation section. From the directory, **Install** opens StoreWiz setup. Use [Compare file tools](https://batchrouter.github.io/DocWiz/startwiz/#choose-a-tool) to choose between filename and text search, storage scans and duplicate checks, or copying and archive recovery. For a single app, compare its setup package against the linked SHA-256 manifest and open it in [ExeWiz](https://batchrouter.github.io/DocWiz/exewiz/#install). ShellWiz’s package opens the Windows 11 x64 preview. Use [StartWiz](https://batchrouter.github.io/StartWiz/) to compare platform options or [StoreWiz](https://batchrouter.github.io/DocWiz/storewiz/#quick-start) to review and install several apps together.
 
 ## Features
 
@@ -87,11 +87,14 @@ Use Rust and Cargo 1.85+ with your platform's native linker. Edit the Markdown f
 ```sh
 cargo run --locked
 cargo run --locked -- --check
+cargo test --locked --all-targets
 cargo fmt --all -- --check
 cargo clippy --locked --all-targets -- -D warnings
 ```
 
 The footer lists the Wiz projects from `templates/projects.json`, and `site/assets/wiz-shell.css` holds the shared header, footer and sizes. Both are copies from [DesignWiz](https://github.com/BatchRouter/DesignWiz/tree/main/website). When a new manual goes live, check that the product’s Docs link opens the guide. TermWiz, NoteWiz and ContextWiz use their DocWiz pages through the shared navigation. Keep the [project list](templates/projects.json) in sync with DesignWiz when a manual replaces a temporary documentation link.
+
+Guide pages publish the visible **All tools** breadcrumb and a canonical link to the public manual, including in the offline copy. The missing-page template stays out of the index and omits structured data. Check those cases with the Rust tests after changing page templates.
 
 Keep the explicit `{#anchor}` on each heading to preserve inbound links. Release tables and status labels live in [the Rust catalog](src/). Commit the resulting `site/` output alongside any source change. Select **GitHub Actions** as the Pages source. The workflow serves `site/` with relative links under `/DocWiz/`.
 

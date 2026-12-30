@@ -56,7 +56,7 @@ sh -c 'printf "%s\n" "$$"; exec sleep 300'
 Keep the test process's terminal available so you can stop it with **Ctrl+C** if needed.
 
 1. Use live mode and filter for the recorded PID. Check that the selected row has that exact PID and the expected process name. If the test process is missing, restart it and record the new PID before continuing.
-2. Select the row. In the desktop app, open **End process** from **Process details**. In the terminal monitor, close the details view and press **Delete** on the selected row to open **End Task**.
+2. Select the row. In the desktop app, open **End process** from **Process details**. In the terminal monitor, close the details view. If the list is paused, press **p** to resume. Check the selected process again and press **Delete** to open **End Task**.
 3. Check the name and PID in the prompt. Choose **Cancel** on the desktop or press **N** or **Esc** in the terminal to leave the test process running. To complete the test, reopen the prompt for that same disposable process and choose **End process** or press **Y**.
 4. Watch the process list and the original terminal. A successful request can take time to show up in the list. On Linux, TaskWiz sends SIGTERM and the process can handle or ignore it. On Windows, the end action force-stops the process and can lose unsaved work. Use an app's normal close action for work you want to keep.
 
@@ -80,9 +80,11 @@ JSON includes `cpu`, `memory_used`, `memory_total` and a `tasks` array. Each tas
 
 Both interactive monitors recheck the selected process's identity. TaskWiz blocks ending itself, system processes it recognizes as protected, and targets it cannot verify. Windows requires termination access and the same interactive session, and excludes critical and protected processes. Linux requires a matching `/proc` PID namespace, pidfd support and a process owned by the current non-root user. The end action applies to one process. `twz list`, `--demo` and macOS monitoring are read-only.
 
-[TaskWiz source and release notes](https://github.com/BatchRouter/TaskWiz/releases/tag/v0.3.3)
+[TaskWiz source and release notes](https://github.com/BatchRouter/TaskWiz/releases/tag/v0.3.4)
 
 ## Troubleshooting {#troubleshooting}
+
+- **A process name contains escape sequences.** The terminal escapes control and text direction characters and ignores them in search. Decoding the JSON output preserves the original process name.
 
 - **The terminal monitor asks for an interactive terminal.** Run it in a terminal with keyboard input and screen output. Use `twz list --json` for pipes, redirected output or scripts.
 - **The desktop window does not open.** Use a graphical session and the matching portable archive. On Linux, check that X11 or Wayland and the OpenGL/EGL runtime are available. For a terminal-only source build, use `twz tui` or `twz list`.

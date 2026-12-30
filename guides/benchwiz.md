@@ -80,7 +80,7 @@ Full coverage needs compatible NVIDIA hardware on Windows x64 and FFmpeg. A skip
 
 Higher is better for every test. Scores compare your rates with fixed reference rates. They are not percentiles, and drivers, load, cache and power limits change them. The GPU tests need hardware-accelerated OpenGL 3.3 or OpenGL ES 3.0. Storage tests use the OS temporary folder and write up to 320 MiB per pass. A buffered read can reflect memory speed. To measure another drive, use **Tools** and **File I/O**.
 
-History is saved in `%LOCALAPPDATA%\BenchWiz\history-v3.json` on Windows, `~/Library/Application Support/BenchWiz/history-v3.json` on macOS and `~/.local/share/BenchWiz/history-v3.json` on Linux, or under `$XDG_DATA_HOME`. BenchWiz copies earlier standard results from `history-v2.json` the first time you save a run. It stores up to 1,000 standard reports and up to 100 advanced or combined reports in the adjacent `advanced-v1.json` file. [Hardware guide and scoring](https://github.com/BatchRouter/BenchWiz/blob/v0.5.3/HARDWARE.md)
+History is saved in `%LOCALAPPDATA%\BenchWiz\history-v3.json` on Windows, `~/Library/Application Support/BenchWiz/history-v3.json` on macOS and `~/.local/share/BenchWiz/history-v3.json` on Linux, or under `$XDG_DATA_HOME`. BenchWiz copies earlier standard results from `history-v2.json` the first time you save a run. It stores up to 1,000 standard reports and up to 100 advanced or combined reports in the adjacent `advanced-v1.json` file. [Hardware guide and scoring](https://github.com/BatchRouter/BenchWiz/blob/v0.5.4/HARDWARE.md)
 
 ### Commands {#commands}
 
@@ -101,6 +101,8 @@ In one Windows 11 run on a Ryzen 5 3600 with a Kingston A2000 NVMe SSD, the medi
 [McpWiz](../mcpwiz/#mcp) exposes `benchwiz_read_report` to read a saved schema-1 report under 2 MiB. Pass `{"path":"benchmark.json"}`. To run a small temporary-file measurement, enable `--allow-write`, install the BenchWiz CLI and call `benchwiz_io` with `{"size_mib":1,"repeat":1,"warmup":0}`.
 
 ## Troubleshooting {#troubleshooting}
+
+- **A test is incomplete.** An invalid measurement leaves that test incomplete. Review the other results and rerun the affected test before comparing scores.
 
 - **A command cannot run.** Supply the actual executable and arguments. BenchWiz passes argv directly without interpreting redirects, pipes or shell built-ins. On Windows choose an EXE or COM executable. On Unix an executable script can specify its interpreter in a shebang.
 - **Run stops without a report.** Run the child directly first, since BenchWiz suppresses child output while timing it.

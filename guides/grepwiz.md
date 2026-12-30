@@ -12,7 +12,7 @@ Run from a project with a `src` folder. GrepWiz prints each matched line with it
 gwz --literal TODO ./src
 ```
 
-Pipe text as standard input with `-`, or omit paths when stdin is piped.
+Pipe text as standard input with `-`, or omit paths when stdin is piped. Send results to a different file. Redirecting output to your input file can truncate it before GrepWiz starts.
 
 ```powershell
 'INFO startup', 'ERROR device offline' | gwz --ignore-case error -
@@ -84,6 +84,8 @@ On a Ryzen 5 3600 running Windows 11 with an NVMe SSD, the 128 MiB log workload 
 [McpWiz](../mcpwiz/#mcp) can expose `grepwiz_search` when it finds the GrepWiz executable. Try `{"pattern":"TODO","path":"src"}` to return a bounded set of read-only search records.
 
 ## Troubleshooting {#troubleshooting}
+
+- **Input and output point to the same file.** GrepWiz exits with status 2 and reports the conflict on standard error, even with `--json`. Redirect to a separate file. Your shell can truncate a file with `>` before GrepWiz starts.
 
 - **A file was skipped.** Check whether it is hidden, ignored or a symlink. Start with an explicit ordinary file, then review the glob and ignore settings.
 - **A script treats no matches as a failure.** Handle status 1 as the empty case and status 2 as an error. When using JSON, read each output line as a separate value.

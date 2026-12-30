@@ -75,6 +75,8 @@ Across nine warm Windows 11 runs on a Ryzen 5 3600 with an NVMe drive, hashing a
 
 ## Troubleshooting {#troubleshooting}
 
+- **Two manifest entries resolve to one file.** Check whether the destination treats upper- and lowercase names as identical. Verify both entries on a filesystem that preserves them as distinct files.
+
 - **The check cannot find files after a move.** Use `--root` to point at the directory whose immediate entries match the paths in the manifest.
 - **The manifest already exists.** Keep it as a previous record and choose a new output filename.
 - **A checksum mismatch appears.** Inspect the reported path and compare it with the expected version. Verify a stable snapshot when the source is being edited.
