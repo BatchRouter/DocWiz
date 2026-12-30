@@ -58,9 +58,9 @@
       <div class="actions">
         <a class="primary" href="#install">Install</a>
         <a class="quiet-action" href="#quick-start">Quick start</a>
-        <a class="quiet-action" href="https://github.com/BatchRouter/BuildWiz/releases/tag/v1.8.2">Release notes <span aria-hidden="true">↗</span></a>
+        <a class="quiet-action" href="https://github.com/BatchRouter/BuildWiz/releases/tag/v1.8.3">Release notes <span aria-hidden="true">↗</span></a>
         <a class="quiet-action" href="https://github.com/BatchRouter/BuildWiz">Source <span aria-hidden="true">↗</span></a>
-        <span class="release-label">v1.8.2</span>
+        <span class="release-label">v1.8.3</span>
       </div>
     </div>
     <nav class="mobile-sections" aria-label="On this page">
@@ -68,18 +68,18 @@
       <ul><li><a href="#install">Install</a></li><li><a href="#quick-start">Quick start</a></li><li><a href="#recipes">Recipes</a></li><li><a href="#reference">Reference</a></li><li><a href="#troubleshooting">Troubleshooting</a></li></ul>
     </nav>
     <div class="doc-content"><h2 id="install">Install <a class="permalink" href="#install" aria-label="Link to Install">#</a></h2>
-<p>BuildWiz supplies GitHub Actions workflows and packaging scripts for maintainers. To inspect them offline, download the <a href="https://github.com/BatchRouter/BuildWiz/releases/download/v1.8.2/BuildWiz-1.8.2.zip">workflow ZIP</a> and <a href="https://github.com/BatchRouter/BuildWiz/releases/download/v1.8.2/SHA256SUMS">SHA-256 manifest</a> for the same version. Compare the full checksum before extracting it.</p>
-<pre><code class="language-powershell">Get-FileHash -Algorithm SHA256 .\BuildWiz-1.8.2.zip
+<p>BuildWiz supplies GitHub Actions workflows and packaging scripts for maintainers. To inspect them offline, download the <a href="https://github.com/BatchRouter/BuildWiz/releases/download/v1.8.3/BuildWiz-1.8.3.zip">workflow ZIP</a> and <a href="https://github.com/BatchRouter/BuildWiz/releases/download/v1.8.3/SHA256SUMS">SHA-256 manifest</a> for the same version. Compare the full checksum before extracting it.</p>
+<pre><code class="language-powershell">Get-FileHash -Algorithm SHA256 .\BuildWiz-1.8.3.zip
 </code></pre>
-<p>On Linux use <code>sha256sum ./BuildWiz-1.8.2.zip</code>. On macOS use <code>shasum -a 256 ./BuildWiz-1.8.2.zip</code>.</p>
+<p>On Linux use <code>sha256sum ./BuildWiz-1.8.3.zip</code>. On macOS use <code>shasum -a 256 ./BuildWiz-1.8.3.zip</code>.</p>
 <h2 id="quick-start">Quick start <a class="permalink" href="#quick-start" aria-label="Link to Quick start">#</a></h2>
-<p>Open <a href="https://github.com/BatchRouter/BuildWiz/tree/v1.8.2">BuildWiz at v1.8.2</a> and review the reusable app workflow and helper scripts. In a separate app checkout, inspect <code>packaging/app.toml</code> and <code>.github/workflows/build.yml</code>. The app ID, processor targets and package names must match the release plan. Keep an existing Windows upgrade ID unchanged across updates.</p>
+<p>Open <a href="https://github.com/BatchRouter/BuildWiz/tree/v1.8.3">BuildWiz at v1.8.3</a> and review the reusable app workflow and helper scripts. In a separate app checkout, inspect <code>packaging/app.toml</code> and <code>.github/workflows/build.yml</code>. The app ID, processor targets and package names must match the release plan. Keep an existing Windows upgrade ID unchanged across updates.</p>
 <h2 id="recipes">Recipes <a class="permalink" href="#recipes" aria-label="Link to Recipes">#</a></h2>
 <h3 id="workflow-pin">Verify a workflow pin <a class="permalink" href="#workflow-pin" aria-label="Link to Verify a workflow pin">#</a></h3>
 <p>In a verified BuildWiz checkout, resolve the selected tag to its full commit.</p>
-<pre><code class="language-sh">git rev-parse 'v1.8.2^{commit}'
+<pre><code class="language-sh">git rev-parse 'v1.8.3^{commit}'
 </code></pre>
-<p>Compare that result to the revision after <code>@</code> in the app’s reusable workflow reference. Check the website workflow separately. Use the <a href="https://github.com/BatchRouter/BuildWiz/blob/v1.8.2/README.md#add-an-app">versioned application setup guide</a> when adding a project.</p>
+<p>For a project adopting this release, compare that result to the revision after <code>@</code> in the app’s reusable workflow reference. Check the website workflow separately. Use the <a href="https://github.com/BatchRouter/BuildWiz/blob/v1.8.3/README.md#add-an-app">versioned application setup guide</a> when adding a project.</p>
 <h3 id="release-check">Check the packages before publishing <a class="permalink" href="#release-check" aria-label="Link to Check the packages before publishing">#</a></h3>
 <ol>
 <li>Confirm the application version, installer and archive names, upgrade IDs and release channel. Review the package plan for exclusions.</li>
@@ -88,10 +88,11 @@
 <li>Confirm the web directory and <a href="../storewiz/#quick-start">StoreWiz</a> display the intended release and channel. Update the <a href="../docwiz/#update-guide">DocWiz manual</a> and the project’s release notes.</li>
 </ol>
 <h2 id="reference">Reference <a class="permalink" href="#reference" aria-label="Link to Reference">#</a></h2>
-<p><a href="https://github.com/BatchRouter/BuildWiz/blob/v1.8.2/docs/releases/1.8.2.md">BuildWiz 1.8.2 changes</a> · <a href="https://github.com/BatchRouter/BuildWiz/blob/v1.8.2/.github/workflows/app.yml">Build, test and package workflow</a> · <a href="../corewiz/#quick-start">Developer workspace</a></p>
+<p><a href="https://github.com/BatchRouter/BuildWiz/blob/v1.8.3/docs/releases/1.8.3.md">BuildWiz 1.8.3 changes</a> · <a href="https://github.com/BatchRouter/BuildWiz/blob/v1.8.3/.github/workflows/app.yml">Build, test and package workflow</a> · <a href="../corewiz/#quick-start">Developer workspace</a></p>
 <h2 id="troubleshooting">Troubleshooting <a class="permalink" href="#troubleshooting" aria-label="Link to Troubleshooting">#</a></h2>
 <ul>
 <li><strong>No new build on a branch push.</strong> Check the app’s pull request, tag and manual dispatch triggers. A branch push by itself can leave the build waiting for review.</li>
+<li><strong>Windows packaging stops at the Inno Setup download.</strong> Check which workflow revision the job uses. BuildWiz v1.8.3 retries a temporary network or service failure after two seconds, then four seconds. A SHA-256 mismatch stops the build immediately. Projects on an older pin must review and adopt the new workflow commit to use its retries.</li>
 <li><strong>Missing format.</strong> Check the app's supported platforms, declared exclusions and custom packaging jobs.</li>
 <li><strong>Wrong download version.</strong> Compare the workflow revision, published tag, checksums and catalog entry. A release upload and a site deployment can finish at different times.</li>
 </ul>

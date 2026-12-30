@@ -69,7 +69,7 @@ Initialize egui with `wiz_ui::configure`, and use `wiz_mounts::decode_mount_fiel
 
 ### Package an app with BuildWiz {#buildwiz}
 
-[BuildWiz v1.8.2](https://github.com/BatchRouter/BuildWiz/releases/tag/v1.8.2) provides the shared packaging and website workflows. Keep each app's supported platforms and package options in `packaging/app.toml`. In GitHub Actions, pin the workflow to the release commit. For example, use `BatchRouter/BuildWiz/.github/workflows/app.yml@f6e109d73a501753570e944196ea7d7202eea833`. The [setup guide](https://github.com/BatchRouter/BuildWiz/blob/v1.8.2/README.md#add-an-app) covers the triggers and permissions.
+[BuildWiz v1.8.3](https://github.com/BatchRouter/BuildWiz/releases/tag/v1.8.3) provides the shared packaging and website workflows. Keep each app's supported platforms and package options in `packaging/app.toml`. Use the [workflow pin check](../buildwiz/#workflow-pin) to resolve the selected tag to its full commit before adopting it. Verify the app workflow and website separately. The [setup guide](https://github.com/BatchRouter/BuildWiz/blob/v1.8.3/README.md#add-an-app) covers the triggers and permissions.
 
 ## Reference {#reference}
 

@@ -366,7 +366,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Read email and plan your day",
         summary: "Try a sample inbox, connect an account and review calendar invitations before adding them.",
         command: "Desktop preview",
-        release: "v0.2.1",
+        release: "v0.2.2",
     },
     Tool {
         slug: "notewiz",
@@ -429,7 +429,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Build and test Wiz release packages",
         summary: "Pin the shared GitHub workflows, check the package list and inspect a release before publishing.",
         command: "GitHub Actions",
-        release: "v1.8.2",
+        release: "v1.8.3",
     },
     Tool {
         slug: "corewiz",

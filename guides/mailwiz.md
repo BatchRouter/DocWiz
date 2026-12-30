@@ -21,16 +21,24 @@ Search for `from:mira subject:coast` and open **A quiet weekend on the coast**. 
 ### Connect a test account {#accounts}
 
 1. Launch MailWiz normally. Choose a saved or temporary profile. Temporary sessions lose mail and calendar changes on exit. On Linux and macOS, keep your encryption passphrase safe. On Windows, profile protection is tied to your user account.
-2. Open **Accounts** and enter the email address. Check the suggested provider. For Gmail, an app password requires two-step verification and an eligible account. For browser sign-in, the public preview requires a Google or Microsoft desktop registration. Follow the [provider setup guide](https://github.com/BatchRouter/MailWiz/blob/v0.2.1/docs/providers.md). Enter the account password only on the provider’s website.
+2. Open **Accounts** and enter the email address. Check the suggested provider. For Gmail, an app password requires two-step verification and an eligible account. For browser sign-in, the public preview requires a Google or Microsoft desktop registration. Follow the [provider setup guide](https://github.com/BatchRouter/MailWiz/blob/v0.2.2/docs/providers.md). Enter the account password only on the provider’s website.
 3. Choose **Check inbox** after connecting. Select a single account and use **Filter and sort → Load older inbox mail** to page back. Open **All mail** to search archived copies.
 
 ### Find a conversation {#search}
 
 Search for `subject:"project notes" OR has:followup`. Enable **Group conversations** in the filter menu to read nearby replies. Open **Mail rules** to preview a rule before giving matching new messages a local label. Choose **Follow up** to set a reminder, then **Mark done** to clear it. Check each sender before replying.
 
+### Open a local message {#open-file}
+
+Choose **Open** or press **Ctrl+O** and select one local EML, EMLX or MBOX file. You can also drop one file onto the window. Wait until you have chosen a profile or temporary session before dropping it. Mail files can contain up to 256 messages and must fit within 4 MiB. Use the same controls for a [supported calendar file](#calendar).
+
+While **Undo send** or **Send later** is pending, MailWiz blocks the file picker and rejects drops. Your draft, recipients and timer stay intact. To keep editing, choose **Undo send** or **Cancel schedule** before the deadline. Then open the file again. If another task is running, wait for it to finish and retry.
+
+In the demo, open or drop files explicitly. MailWiz ignores startup files in demo mode and discards imported data when you close the demo.
+
 ### Review a calendar file {#calendar}
 
-Open **Calendar** and import an ICS file. Use **Open** for a comma-separated Google Calendar spreadsheet or a supported English Outlook export. Review every proposed date and location before adding the events. Cancel to discard the batch. Importing sends no RSVP. Review [file formats](https://github.com/BatchRouter/MailWiz/blob/v0.2.1/docs/calendar-files.md) and [calendar permissions](https://github.com/BatchRouter/MailWiz/blob/v0.2.1/docs/calendar-sync.md).
+Open **Calendar** and import an ICS file. Use **Open** for a comma-separated Google Calendar spreadsheet or a supported English Outlook export. Review every proposed date and location before adding the events. Cancel to discard the batch. Importing sends no RSVP. Review [file formats](https://github.com/BatchRouter/MailWiz/blob/v0.2.2/docs/calendar-files.md) and [calendar permissions](https://github.com/BatchRouter/MailWiz/blob/v0.2.2/docs/calendar-sync.md).
 
 ### Undo a send {#undo}
 
@@ -49,7 +57,7 @@ Open **Calendar → Sync** and check the requested read permission for the chose
 | `is:unread -has:attachment` | Finds unread mail without an attachment |
 | `on:2030-03` | Finds messages dated in March 2030 |
 
-[User guide](https://github.com/BatchRouter/MailWiz/blob/v0.2.1/docs/guide.md) · [Message formats](https://github.com/BatchRouter/MailWiz/blob/v0.2.1/docs/reader.md) · [Profiles](https://github.com/BatchRouter/MailWiz/blob/v0.2.1/docs/storage.md)
+[User guide](https://github.com/BatchRouter/MailWiz/blob/v0.2.2/docs/guide.md) · [Message formats](https://github.com/BatchRouter/MailWiz/blob/v0.2.2/docs/reader.md) · [Profiles](https://github.com/BatchRouter/MailWiz/blob/v0.2.2/docs/storage.md)
 
 ## Troubleshooting {#troubleshooting}
 
