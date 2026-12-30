@@ -1,41 +1,43 @@
 ## Install {#install}
 
-ExeWiz 0.5.5 is a **developer preview**. Choose the installer for your operating system and processor, or the launcher kit to use ExeWiz without installing it. Each kit contains the desktop launcher, the `ewiz` CLI, examples and the offline handbook.
+ExeWiz 0.5.6 is a **developer preview**. Choose the installer for your operating system and processor, or the launcher kit to use ExeWiz without installing it. Each kit contains the desktop launcher, the `ewiz` CLI, examples and the offline handbook.
 
 | Platform | Installer | Launcher kit |
 | --- | --- | --- |
-| Windows x64 | [Setup](https://github.com/BatchRouter/ExeWiz/releases/download/v0.5.5/ExeWiz-0.5.5-windows-x64-setup.exe) | [ZIP](https://github.com/BatchRouter/ExeWiz/releases/download/v0.5.5/ExeWiz-0.5.5-windows-x64.zip) |
-| Windows ARM64 | [Setup](https://github.com/BatchRouter/ExeWiz/releases/download/v0.5.5/ExeWiz-0.5.5-windows-arm64-setup.exe) | [ZIP](https://github.com/BatchRouter/ExeWiz/releases/download/v0.5.5/ExeWiz-0.5.5-windows-arm64.zip) |
-| Linux x64 | [DEB](https://github.com/BatchRouter/ExeWiz/releases/download/v0.5.5/ExeWiz-0.5.5-linux-x64.deb) · [RPM](https://github.com/BatchRouter/ExeWiz/releases/download/v0.5.5/ExeWiz-0.5.5-linux-x64.rpm) | [Tarball](https://github.com/BatchRouter/ExeWiz/releases/download/v0.5.5/ExeWiz-0.5.5-linux-x64.tar.gz) |
-| Linux ARM64 | [DEB](https://github.com/BatchRouter/ExeWiz/releases/download/v0.5.5/ExeWiz-0.5.5-linux-arm64.deb) · [RPM](https://github.com/BatchRouter/ExeWiz/releases/download/v0.5.5/ExeWiz-0.5.5-linux-arm64.rpm) | [Tarball](https://github.com/BatchRouter/ExeWiz/releases/download/v0.5.5/ExeWiz-0.5.5-linux-arm64.tar.gz) |
-| macOS Intel (x64) | [DMG](https://github.com/BatchRouter/ExeWiz/releases/download/v0.5.5/ExeWiz-0.5.5-macos-x64.dmg) | [Tarball](https://github.com/BatchRouter/ExeWiz/releases/download/v0.5.5/ExeWiz-0.5.5-macos-x64.tar.gz) |
-| macOS Apple silicon (ARM64) | [DMG](https://github.com/BatchRouter/ExeWiz/releases/download/v0.5.5/ExeWiz-0.5.5-macos-arm64.dmg) | [Tarball](https://github.com/BatchRouter/ExeWiz/releases/download/v0.5.5/ExeWiz-0.5.5-macos-arm64.tar.gz) |
+| Windows x64 | [Setup](https://github.com/BatchRouter/ExeWiz/releases/download/v0.5.6/ExeWiz-0.5.6-windows-x64-setup.exe) | [ZIP](https://github.com/BatchRouter/ExeWiz/releases/download/v0.5.6/ExeWiz-0.5.6-windows-x64.zip) |
+| Windows ARM64 | [Setup](https://github.com/BatchRouter/ExeWiz/releases/download/v0.5.6/ExeWiz-0.5.6-windows-arm64-setup.exe) | [ZIP](https://github.com/BatchRouter/ExeWiz/releases/download/v0.5.6/ExeWiz-0.5.6-windows-arm64.zip) |
+| Linux x64 | [DEB](https://github.com/BatchRouter/ExeWiz/releases/download/v0.5.6/ExeWiz-0.5.6-linux-x64.deb) · [RPM](https://github.com/BatchRouter/ExeWiz/releases/download/v0.5.6/ExeWiz-0.5.6-linux-x64.rpm) | [Tarball](https://github.com/BatchRouter/ExeWiz/releases/download/v0.5.6/ExeWiz-0.5.6-linux-x64.tar.gz) |
+| Linux ARM64 | [DEB](https://github.com/BatchRouter/ExeWiz/releases/download/v0.5.6/ExeWiz-0.5.6-linux-arm64.deb) · [RPM](https://github.com/BatchRouter/ExeWiz/releases/download/v0.5.6/ExeWiz-0.5.6-linux-arm64.rpm) | [Tarball](https://github.com/BatchRouter/ExeWiz/releases/download/v0.5.6/ExeWiz-0.5.6-linux-arm64.tar.gz) |
+| macOS Intel (x64) | [DMG](https://github.com/BatchRouter/ExeWiz/releases/download/v0.5.6/ExeWiz-0.5.6-macos-x64.dmg) | [Tarball](https://github.com/BatchRouter/ExeWiz/releases/download/v0.5.6/ExeWiz-0.5.6-macos-x64.tar.gz) |
+| macOS Apple silicon (ARM64) | [DMG](https://github.com/BatchRouter/ExeWiz/releases/download/v0.5.6/ExeWiz-0.5.6-macos-arm64.dmg) | [Tarball](https://github.com/BatchRouter/ExeWiz/releases/download/v0.5.6/ExeWiz-0.5.6-macos-arm64.tar.gz) |
 
-To install from a terminal, download [install.sh](https://github.com/BatchRouter/ExeWiz/releases/download/v0.5.5/install.sh) for Linux and macOS or [install.ps1](https://github.com/BatchRouter/ExeWiz/releases/download/v0.5.5/install.ps1) for Windows and run it. Both compare the download with the checksum list.
+To install from a terminal, download [install.sh](https://github.com/BatchRouter/ExeWiz/releases/download/v0.5.6/install.sh) for Linux and macOS or [install.ps1](https://github.com/BatchRouter/ExeWiz/releases/download/v0.5.6/install.ps1) for Windows and run it. Both compare the download with the checksum list.
 
-Compare the download with the matching filename in [SHA256SUMS](https://github.com/BatchRouter/ExeWiz/releases/download/v0.5.5/SHA256SUMS). Windows and Linux previews are unsigned. macOS previews use ad-hoc signing and lack Apple notarization. Keep your system's security protections enabled. Finder launch and file association verification are pending. See the [macOS test plan](https://github.com/BatchRouter/ExeWiz/blob/main/docs/macos-testing.md).
+Compare the download with the matching filename in [SHA256SUMS](https://github.com/BatchRouter/ExeWiz/releases/download/v0.5.6/SHA256SUMS). Windows and Linux previews are unsigned. macOS previews use ad-hoc signing and lack Apple notarization. Keep your system's security protections enabled. Finder launch and file association verification are pending. See the [macOS test plan](https://github.com/BatchRouter/ExeWiz/blob/main/docs/macos-testing.md).
 
 Use the command for your platform and substitute the filename you downloaded.
 
 **Windows PowerShell**
 
 ```powershell
-Get-FileHash .\ExeWiz-0.5.5-windows-x64.zip -Algorithm SHA256
+Get-FileHash .\ExeWiz-0.5.6-windows-x64.zip -Algorithm SHA256
 ```
 
 **Linux**
 
 ```sh
-sha256sum ./ExeWiz-0.5.5-linux-x64.tar.gz
+sha256sum ./ExeWiz-0.5.6-linux-x64.tar.gz
 ```
 
 **macOS**
 
 ```sh
-shasum -a 256 ./ExeWiz-0.5.5-macos-arm64.tar.gz
+shasum -a 256 ./ExeWiz-0.5.6-macos-arm64.tar.gz
 ```
 
 After the hash matches, run the installer. If you chose the kit, extract it to a new folder. In that folder, open `ExeWiz.exe` on Windows, run `./ExeWiz` in a graphical Linux session, or open `ExeWiz.app` on macOS.
+
+[Setup for existing ExeWiz users](https://github.com/BatchRouter/ExeWiz/releases/download/v0.5.6/ExeWiz-Setup.ewz) · [Research archive](https://github.com/BatchRouter/ExeWiz/releases/download/v0.5.6/ExeWiz-Research.zip)
 
 ## Quick start {#quick-start}
 
@@ -65,7 +67,7 @@ For your own native app, use `ewiz init recipe.json --native` to create a templa
 ./ewiz inspect MyApp.ewz
 ```
 
-`--platform-specific` in ExeWiz 0.5.5 selects the format that can carry a native subset. A portable recipe uses one portable build. A full multi-platform native recipe can still use all six targets. Choose a new output file outside the source folders and test launch on the systems you advertise.
+`--platform-specific` in ExeWiz 0.5.6 selects the format that can carry a native subset. A portable recipe uses one portable build. A full multi-platform native recipe can still use all six targets. Choose a new output file outside the source folders and test launch on the systems you advertise.
 
 ### Build a portable Lua example {#build-lua}
 
@@ -84,7 +86,7 @@ Approve your own example to see a count that persists when you reopen the same p
 
 ExeWiz can open `.ewz` and `.ewiz` files, run portable Lua and WebAssembly commands and package browser games. Native packages assemble existing platform builds, with each build supplying its own supported operating system and CPU architecture.
 
-[Website](https://batchrouter.github.io/ExeWiz/) · [Release notes](https://github.com/BatchRouter/ExeWiz/releases/tag/v0.5.5) · [Offline handbook](https://github.com/BatchRouter/ExeWiz/releases/download/v0.5.5/ExeWiz-Manual.html) · [CLI reference](https://github.com/BatchRouter/ExeWiz/blob/main/TERMINAL.md) · [Packaging guide](https://github.com/BatchRouter/ExeWiz/blob/main/docs/packaging.md)
+[Website](https://batchrouter.github.io/ExeWiz/) · [Release notes](https://github.com/BatchRouter/ExeWiz/releases/tag/v0.5.6) · [Offline handbook](https://github.com/BatchRouter/ExeWiz/releases/download/v0.5.6/ExeWiz-Manual.html) · [CLI reference](https://github.com/BatchRouter/ExeWiz/blob/main/TERMINAL.md) · [Packaging guide](https://github.com/BatchRouter/ExeWiz/blob/main/docs/packaging.md)
 
 ## Troubleshooting {#troubleshooting}
 

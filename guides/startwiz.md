@@ -21,6 +21,12 @@ shasum -a 256 ./startwiz-v0.2.22.tar.gz
 sha256sum ./startwiz-v0.2.22.tar.gz
 ```
 
+### Archived picker files {#other-packages}
+
+These downloads reproduce the old picker and its bundled versions. For current releases use the web directory or [StoreWiz](../storewiz/#quick-start). Check every file against the v0.2.22 manifest above.
+
+[Windows x64](https://github.com/BatchRouter/StartWiz/releases/download/v0.2.22/startwiz-windows-x64.exe) · [Windows ARM64](https://github.com/BatchRouter/StartWiz/releases/download/v0.2.22/startwiz-windows-arm64.exe) · [Linux x64 terminal](https://github.com/BatchRouter/StartWiz/releases/download/v0.2.22/startwiz-linux-x64) · [Linux ARM64 terminal](https://github.com/BatchRouter/StartWiz/releases/download/v0.2.22/startwiz-linux-arm64) · [Linux x64 AppImage](https://github.com/BatchRouter/StartWiz/releases/download/v0.2.22/startwiz-linux-x64.AppImage) · [Linux ARM64 AppImage](https://github.com/BatchRouter/StartWiz/releases/download/v0.2.22/startwiz-linux-arm64.AppImage) · [Mac on Intel](https://github.com/BatchRouter/StartWiz/releases/download/v0.2.22/startwiz-macos-x64) · [Mac on Apple silicon](https://github.com/BatchRouter/StartWiz/releases/download/v0.2.22/startwiz-macos-arm64) · [Archived setup](https://github.com/BatchRouter/StartWiz/releases/download/v0.2.22/StartWiz-Setup.ewz) · [PowerShell script](https://github.com/BatchRouter/StartWiz/releases/download/v0.2.22/install.ps1) · [Shell script](https://github.com/BatchRouter/StartWiz/releases/download/v0.2.22/install.sh)
+
 ## Quick start {#quick-start}
 
 1. Search for `SearchWiz` under [Downloads](https://batchrouter.github.io/StartWiz/#downloads) or browse the [Files and search section](https://batchrouter.github.io/StartWiz/#find).
@@ -76,7 +82,7 @@ cwz --help
 
 ### Verify an app download with SHA-256 {#verify-app}
 
-These examples use pinned SearchWiz filenames. Compare the output for your OS with the [SearchWiz v0.4.9 manifest](https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.9/SHA256SUMS). On Windows, use `Get-FileHash -Algorithm SHA256 .\searchwiz-windows-x64-setup.exe`.
+These examples use pinned SearchWiz filenames. Compare the output for your OS with the [SearchWiz v0.4.10 manifest](https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.10/SHA256SUMS). On Windows, use `Get-FileHash -Algorithm SHA256 .\searchwiz-windows-x64-setup.exe`.
 
 ```sh
 # Apple silicon Mac
@@ -84,6 +90,14 @@ shasum -a 256 ./searchwiz-macos-apple-silicon.dmg
 # Linux x64
 sha256sum ./searchwiz-linux-x64.deb
 ```
+
+### Compare dev, main and releases {#release-status}
+
+Open the [Wiz report](https://batchrouter.github.io/StartWiz/report/). Check its snapshot time first. Compare the **Main** and **Dev** columns, then check whether the release contains the same files as main. A merge can add a commit and still have identical file contents.
+
+Choose **Other branches** for open work and unmerged changes. Select **All branches** if you also want merged branches. Save an offline copy of the complete public snapshot, or choose **CSV** to export the matching rows. A scheduled build checks twice an hour. **Refresh** looks for a newer published snapshot.
+
+To try a new mail app, search the web directory for [MailWiz](../mailwiz/#quick-start). Check the developer preview warning and use the sample inbox first. The archived StartWiz command still uses the version list that came with it.
 
 ## Reference {#reference}
 

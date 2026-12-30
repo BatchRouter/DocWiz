@@ -99,6 +99,10 @@ pub fn online_installer(tool: &Tool) -> String {
         "startwiz" => {
             "Choose one or more apps and review the packages before installing.".to_owned()
         }
+        "mailwiz" => {
+            "Enable previews, search for MailWiz and review the version before confirming."
+                .to_owned()
+        }
         "keywiz" => "Search for KeyWiz and check the preview version before confirming.".to_owned(),
         _ => format!(
             "Find {} in the library and review the version. For the specific release documented here, use the direct downloads below.",
@@ -167,8 +171,13 @@ pub fn released(tool: &Tool) -> String {
                 ],
             ),
         ],
-        "notewiz" | "termwiz" => {
-            let mut files = built_files(tool.name, |system, _| format!("{}-{system}", tool.slug));
+        "notewiz" | "termwiz" | "mailwiz" => {
+            let archive = if tool.slug == "mailwiz" {
+                tool.name
+            } else {
+                tool.slug
+            };
+            let mut files = built_files(tool.name, |system, _| format!("{archive}-{system}"));
             files.push((
                 "Windows PowerShell",
                 vec![("install.ps1", "install.ps1".into())],
@@ -193,7 +202,9 @@ pub fn released(tool: &Tool) -> String {
         }
         "shellwiz" | "filewiz" | "keywiz" => return desktop_packages(tool),
         "designwiz" => return design_downloads(tool),
-        "corewiz" | "startwiz" | "docwiz" | "exewiz" => return String::new(),
+        "loginwiz" | "buildwiz" | "corewiz" | "startwiz" | "docwiz" | "exewiz" => {
+            return String::new();
+        }
         _ => return with_commands(tool),
     };
     download_table(tool, &files)
@@ -375,8 +386,9 @@ mod tests {
             "filewiz",
             "keywiz",
             "termwiz",
+            "mailwiz",
         ];
-        let base = "https://github.com/BatchRouter/StoreWiz/releases/download/v0.2.0";
+        let base = "https://github.com/BatchRouter/StoreWiz/releases/download/v0.2.1";
         for tool in TOOLS {
             let guide = fs::read_to_string(format!("guides/{}.md", tool.slug)).unwrap();
             let online = tool.slug == "startwiz" || installable.contains(&tool.slug);
@@ -400,7 +412,7 @@ mod tests {
     fn contextwiz_lists_the_portable_editor_and_developer_files() {
         let tool = TOOLS.iter().find(|tool| tool.slug == "contextwiz").unwrap();
         let packages = released(tool);
-        let base = "https://github.com/BatchRouter/ContextWiz/releases/download/v0.2.0/";
+        let base = "https://github.com/BatchRouter/ContextWiz/releases/download/v0.2.1/";
         let files = packages
             .split(base)
             .skip(1)
@@ -411,8 +423,8 @@ mod tests {
             [
                 "ContextWiz-Setup.ewz",
                 "SHA256SUMS",
-                "contextwiz-0.2.0.crate",
-                "contextwiz-icons-0.2.0.zip",
+                "contextwiz-0.2.1.crate",
+                "contextwiz-icons-0.2.1.zip",
                 "contextwiz-linux-x64.tar.gz",
                 "contextwiz-macos-apple-silicon.tar.gz",
                 "contextwiz-macos-intel.tar.gz",
@@ -422,10 +434,31 @@ mod tests {
     }
 
     #[test]
+    fn mailwiz_keeps_preview_archives_and_excludes_internal_update_files() {
+        let tool = TOOLS.iter().find(|t| t.slug == "mailwiz").unwrap();
+        let packages = released(tool);
+        assert!(tool.status().contains("preview"));
+        for file in [
+            "MailWiz-windows-arm64.zip",
+            "MailWiz-linux-x64.tar.gz",
+            "mailwiz-macos-universal.pkg",
+            "MailWiz-Setup.ewz",
+            "install.ps1",
+            "install.sh",
+        ] {
+            assert!(
+                packages.contains(&format!("/{}/{file}", tool.release)),
+                "{file}"
+            );
+        }
+        assert!(!packages.contains(".zsync"));
+    }
+
+    #[test]
     fn termwiz_offers_only_its_published_files() {
         let tool = TOOLS.iter().find(|tool| tool.slug == "termwiz").unwrap();
         let packages = released(tool);
-        let base = "https://github.com/BatchRouter/TermWiz/releases/download/v0.1.3/";
+        let base = "https://github.com/BatchRouter/TermWiz/releases/download/v0.1.4/";
         let files = packages
             .split(base)
             .skip(1)
@@ -461,13 +494,13 @@ mod tests {
     #[test]
     fn short_commands_keep_the_published_archive_names() {
         for (slug, version) in [
-            ("benchwiz", "0.5.1"),
-            ("taskwiz", "0.3.1"),
-            ("diskwiz", "0.3.0"),
-            ("grepwiz", "0.3.1"),
-            ("hashwiz", "0.3.1"),
-            ("watchwiz", "0.3.1"),
-            ("apiwiz", "0.3.1"),
+            ("benchwiz", "0.5.2"),
+            ("taskwiz", "0.3.2"),
+            ("diskwiz", "0.4.0"),
+            ("grepwiz", "0.3.2"),
+            ("hashwiz", "0.3.2"),
+            ("watchwiz", "0.3.2"),
+            ("apiwiz", "0.3.2"),
         ] {
             let tool = TOOLS.iter().find(|tool| tool.slug == slug).unwrap();
             let packages = released(tool);

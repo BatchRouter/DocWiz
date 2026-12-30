@@ -14,6 +14,10 @@ On Linux x64, install the DEB or RPM, make the AppImage executable, or extract t
 
 KeyWiz edits shortcuts independently. ShellWiz registers them and performs their actions.
 
+### Verified installation scripts {#other-packages}
+
+[Windows PowerShell](https://github.com/BatchRouter/KeyWiz/releases/download/v0.2.3/install.ps1) · [Linux shell](https://github.com/BatchRouter/KeyWiz/releases/download/v0.2.3/install.sh)
+
 ## Quick start {#quick-start}
 
 1. Find an action using the search field. Try **Open FileWiz**.
