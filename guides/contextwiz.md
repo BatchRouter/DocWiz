@@ -58,9 +58,11 @@ For example, to open a terminal in the selected directory, choose a terminal tha
 
 For a restricted view or virtual entries, use `engine::show` with the commands your app permits. For files on disk, check permissions for every selected path before calling `selection_menu`. Call `contextwiz::dialogs(ctx)` once per frame outside the popup so confirmations and results can appear after it closes.
 
-See the [host example](https://github.com/BatchRouter/ContextWiz/blob/v0.2.2/docs/hosts.md) and [list of supported applications](https://github.com/BatchRouter/ContextWiz/blob/v0.2.2/docs/integrations.md) for command IDs, native menu support and launch arguments.
+See the [host example](https://github.com/BatchRouter/ContextWiz/blob/v0.2.3/docs/hosts.md) and [list of supported applications](https://github.com/BatchRouter/ContextWiz/blob/v0.2.3/docs/integrations.md) for command IDs, native menu support and launch arguments.
 
 ## Troubleshooting {#troubleshooting}
+
+- **A shortcut does nothing.** During a search or inside an open group, shortcuts apply only to visible commands. Clear the search or open the group containing the command. Press **Enter** or **Space** on a focused row. In the search field, a space separates words and **Enter** selects a result. Embedded menus require a host app built with the updated library.
 
 - **A command appears in the editor but disappears in the app.** Check the active profile, **Visible**, selection rules and the **Advanced** setting. The host chooses which commands to offer. A built-in action also needs the corresponding program in a supported install location.
 - **The profile has no effect in a system menu.** Test it inside an app that uses the profile API. The editor leaves the operating system’s right-click menus alone.

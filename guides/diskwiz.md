@@ -112,6 +112,8 @@ With [McpWiz](../mcpwiz/#mcp) and the DiskWiz CLI, use `diskwiz_plan` to preview
 
 ## Troubleshooting {#troubleshooting}
 
+- **Open BootWiz is unavailable in sample mode.** Refreshing **Sample layout** keeps the example in memory. Close the sample, clear `DISKWIZ_SAMPLE` and start a normal DiskWiz session to open the separate USB writer. Check the target drive carefully before writing.
+
 - **DiskWiz cannot inspect an image.** Check the image format. Extended MBR partitions, differencing VHDX files and VHDX logs that need replay fall outside the supported layouts.
 - **A drive is missing or has incomplete geometry.** Refresh the inventory, verify that the operating system reports the drive and partitions, and review inventory warnings. Use a new image draft for a self-contained practice case.
 - **A proposed range fails validation.** Check logical sector alignment, reserved table regions, disk bounds and existing partitions.

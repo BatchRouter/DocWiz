@@ -32,11 +32,17 @@ These downloads reproduce the old picker and its bundled versions. For current r
 ## Quick start {#quick-start}
 
 1. Search for `SearchWiz` under [Downloads](https://batchrouter.github.io/StartWiz/#downloads) or browse the [Files and search section](https://batchrouter.github.io/StartWiz/#find).
-2. Select your operating system. Check the processor under **Settings → System → About** on Windows, **About This Mac** on macOS, or with `uname -m` on Linux.
+2. Select your operating system. Expand **Downloads and checksums** on the product card for direct links. **Download SearchWiz** opens its GitHub release. Check the processor under **Settings → System → About** on Windows, **About This Mac** on macOS, or with `uname -m` on Linux.
 3. Choose the correct package. Expand **Other downloads and commands** for additional architectures, package formats and terminal commands.
 4. Compare the file with the [SHA-256 manifest](#verify-app) for its release. Follow the platform instructions or open an `.ewz` file with [ExeWiz](../exewiz/#install).
 
 ## Recipes {#recipes}
+
+### Choose a file tool {#choose-a-tool}
+
+- If you remember part of a filename, [search the local index with SearchWiz](../searchwiz/#quick-start). If you remember a phrase in the file, [look for matching lines with GrepWiz](../grepwiz/#context).
+- If your drive is nearly full, [locate large folders with SpaceWiz](../spacewiz/#quick-start). To compare files with different names, [check for identical contents with HashWiz](../hashwiz/#duplicate-files).
+- To move a folder to another drive, [verify the transfer with CopyWiz](../copywiz/#quick-start). To recover just one document from a backup archive, [extract it with ZipWiz](../zipwiz/#extract-members).
 
 ### Choose StoreWiz or an offline download {#ewz-packages}
 
@@ -84,7 +90,7 @@ cwz --help
 
 ### Verify an app download with SHA-256 {#verify-app}
 
-These examples use pinned SearchWiz filenames. Compare the output for your OS with the [SearchWiz v0.4.11 manifest](https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.11/SHA256SUMS). On Windows, use `Get-FileHash -Algorithm SHA256 .\searchwiz-windows-x64-setup.exe`.
+These examples use pinned SearchWiz filenames. Compare the output for your OS with the [SearchWiz v0.4.12 manifest](https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.12/SHA256SUMS). On Windows, use `Get-FileHash -Algorithm SHA256 .\searchwiz-windows-x64-setup.exe`.
 
 ```sh
 # Apple silicon Mac
@@ -97,13 +103,17 @@ sha256sum ./searchwiz-linux-x64.deb
 
 Open the [Wiz report](https://batchrouter.github.io/StartWiz/report/). Check its snapshot time first. Compare the **Main** and **Dev** columns, then check whether the release contains the same files as main. A merge can add a commit and still have identical file contents.
 
+Select [Release differs](https://batchrouter.github.io/StartWiz/report/?view=branches&state=Release+differs) under **Dev vs main**. **Docs/site only** means the complete comparison contains only recognized documentation and static website paths. **Other paths** includes code, scripts, packaging, workflows and unrecognized paths. **Scope unknown** covers missing evidence, older snapshots and comparisons that reach the file limit.
+
+Use **Details** to compare the exact commits. A difference alone cannot tell you whether a new build is needed. The scope filters also work in the offline report and the **Release change scope** column appears in the CSV export.
+
 Choose **Other branches** for open work and unmerged changes. Select **All branches** if you also want merged branches. Save an offline copy of the complete public snapshot, or choose **CSV** to export the matching rows. A scheduled build checks twice an hour. **Refresh** looks for a newer published snapshot.
 
 To try a new mail app, search the web directory for [MailWiz](../mailwiz/#quick-start). Check the developer preview warning. Use the temporary demo to open a local message before connecting an account. The archived StartWiz command still uses the version list that came with it.
 
 ## Reference {#reference}
 
-The catalog links to native packages and portable archives by architecture. Windows packages commonly include a Setup EXE and ZIP. macOS packages use DMG, PKG or tar archives. Linux packages use DEB, RPM or portable tar archives where supported. Availability is per product. [Portal](https://batchrouter.github.io/StartWiz/) · [Catalog source](https://github.com/BatchRouter/StartWiz/blob/main/src/products.mjs) · [Checkout and verification](https://github.com/BatchRouter/StartWiz#build-from-source)
+The catalog links to native packages and portable archives by architecture. Windows packages commonly include a Setup EXE and ZIP. macOS packages use DMG, PKG or tar archives. Linux packages use DEB, RPM or portable tar archives where supported. Availability is per product. [Portal](https://batchrouter.github.io/StartWiz/) · [Catalog source](https://github.com/BatchRouter/StartWiz/blob/main/src/products.mjs) · [Checkout and verification](https://github.com/BatchRouter/StartWiz#build-the-website)
 
 ## Troubleshooting {#troubleshooting}
 

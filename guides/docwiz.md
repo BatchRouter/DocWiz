@@ -2,19 +2,19 @@
 
 For offline reading, open the [latest DocWiz release](https://github.com/BatchRouter/DocWiz/releases/latest) and download `SHA256SUMS` with the file you choose. If the release includes `DocWiz-Setup.ewz`, verify it and open it with [ExeWiz](https://batchrouter.github.io/DocWiz/exewiz/#install). The viewer uses your browser. You can also verify and extract the site ZIP, then open `site/index.html`.
 
-Check the downloaded file against its entry in `SHA256SUMS`. These examples use the ZIP from [v0.2.6](https://github.com/BatchRouter/DocWiz/releases/tag/v0.2.6). Substitute the filename from your release.
+Check the downloaded file against its entry in `SHA256SUMS`. These examples use the ZIP from [v0.2.7](https://github.com/BatchRouter/DocWiz/releases/tag/v0.2.7). Substitute the filename from your release.
 
 | Platform | Check the download |
 | --- | --- |
-| Windows PowerShell | `Get-FileHash -Algorithm SHA256 .\docwiz-v0.2.6.zip` |
-| macOS | `shasum -a 256 ./docwiz-v0.2.6.zip` |
-| Linux | `sha256sum ./docwiz-v0.2.6.zip` |
+| Windows PowerShell | `Get-FileHash -Algorithm SHA256 .\docwiz-v0.2.7.zip` |
+| macOS | `shasum -a 256 ./docwiz-v0.2.7.zip` |
+| Linux | `sha256sum ./docwiz-v0.2.7.zip` |
 
-[Offline ZIP](https://github.com/BatchRouter/DocWiz/releases/download/v0.2.6/docwiz-v0.2.6.zip) · [Offline viewer for ExeWiz](https://github.com/BatchRouter/DocWiz/releases/download/v0.2.6/DocWiz-Setup.ewz) · [SHA-256 manifest](https://github.com/BatchRouter/DocWiz/releases/download/v0.2.6/SHA256SUMS)
+[Offline ZIP](https://github.com/BatchRouter/DocWiz/releases/download/v0.2.7/docwiz-v0.2.7.zip) · [Offline viewer for ExeWiz](https://github.com/BatchRouter/DocWiz/releases/download/v0.2.7/DocWiz-Setup.ewz) · [SHA-256 manifest](https://github.com/BatchRouter/DocWiz/releases/download/v0.2.7/SHA256SUMS)
 
 ## Quick start {#quick-start}
 
-Press **/** to open search or choose **Search docs**. Try `verify download`, `preview files` or `McpWiz`. Use the arrow keys to select a result, Enter to open it and Escape to close search. The same index works in the offline archive.
+Press **/** to open search or choose **Search guides** in the directory or **Search** in a guide. Try `verify download`, `preview files` or `McpWiz`. Use the arrow keys to select a result, Enter to open it and Escape to close search. The same index works in the offline archive. In a product guide, choose **Install** in the header to jump to that tool’s installation instructions. Use **All tools** to compare guides.
 
 ## Recipes {#recipes}
 
@@ -48,7 +48,7 @@ Enter `Undo send` in the search bar and open the MailWiz result. The preview lab
 ## Reference {#reference}
 
 - [Guide directory](../) · [Contributor instructions](https://github.com/BatchRouter/DocWiz/blob/dev/CONTRIBUTING.md) · [Release history](https://github.com/BatchRouter/DocWiz/releases)
-- [Compare downloads with StartWiz](../startwiz/#install) · [Install apps with StoreWiz](../storewiz/#install)
+- [Compare downloads with StartWiz](../startwiz/#quick-start) · [Install apps with StoreWiz](../storewiz/#install)
 - [Website privacy and analytics notice](../privacy/). The offline archive runs without analytics.
 
 ## Troubleshooting {#troubleshooting}

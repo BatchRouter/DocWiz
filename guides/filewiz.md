@@ -18,7 +18,7 @@ Windows builds are unsigned.
 
 ### Verified installation scripts {#other-packages}
 
-[Windows PowerShell](https://github.com/BatchRouter/FileWiz/releases/download/v0.3.2/install.ps1) · [Linux shell](https://github.com/BatchRouter/FileWiz/releases/download/v0.3.2/install.sh)
+[Windows PowerShell](https://github.com/BatchRouter/FileWiz/releases/download/v0.3.3/install.ps1) · [Linux shell](https://github.com/BatchRouter/FileWiz/releases/download/v0.3.3/install.sh)
 
 ## Quick start {#quick-start}
 
@@ -84,6 +84,8 @@ cargo build --release --locked
 On Windows, start [McpWiz](../mcpwiz/#windows-desktop) with `--allow-desktop` and configure `--filewiz` if the executable is outside PATH. Call `filewiz_open` with `{"path":"notes"}` for an existing workspace folder. This opens a FileWiz window for you to use.
 
 ## Troubleshooting {#troubleshooting}
+
+- **You stop a copy during a name conflict.** FileWiz checks for **Stop** before asking Windows to continue or retrying the final placement. Files already copied stay in place. Review the destination before starting another copy.
 
 - **The filter misses a file in a subfolder.** The filter searches only the current folder. For indexed name search across folders, use [SearchWiz](../searchwiz/).
 - **The preview pane is blank.** Pick a supported image or text file. You can still open other formats with the Windows file association.

@@ -8,20 +8,20 @@ cd CoreWiz
 node scripts/bootstrap.mjs
 ```
 
-CoreWiz holds the shared workspace and Linux mount parser. [DesignWiz](../designwiz/#install) supplies the shared desktop controls. Bootstrap clones tools into `projects/`, each with its own Git history. For the mount parser, download the source package from [v0.4.2](https://github.com/BatchRouter/CoreWiz/releases/tag/v0.4.2) and compare its checksum with [SHA256SUMS](https://github.com/BatchRouter/CoreWiz/releases/download/v0.4.2/SHA256SUMS).
+CoreWiz holds the shared workspace and Linux mount parser. [DesignWiz](../designwiz/#install) supplies the shared desktop controls. Bootstrap clones tools into `projects/`, each with its own Git history. For the mount parser, download the source package from [v0.4.3](https://github.com/BatchRouter/CoreWiz/releases/tag/v0.4.3) and compare its checksum with [SHA256SUMS](https://github.com/BatchRouter/CoreWiz/releases/download/v0.4.3/SHA256SUMS).
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\wiz-mounts-0.4.2.crate
+Get-FileHash -Algorithm SHA256 .\wiz-mounts-0.4.3.crate
 ```
 
 ```sh
 # macOS
-shasum -a 256 ./wiz-mounts-0.4.2.crate
+shasum -a 256 ./wiz-mounts-0.4.3.crate
 # Linux
-sha256sum ./wiz-mounts-0.4.2.crate
+sha256sum ./wiz-mounts-0.4.3.crate
 ```
 
-[Offline workspace with ExeWiz](https://github.com/BatchRouter/CoreWiz/releases/download/v0.4.2/CoreWiz-Setup.ewz) · [Mount parser source crate](https://github.com/BatchRouter/CoreWiz/releases/download/v0.4.2/wiz-mounts-0.4.2.crate)
+[Offline workspace with ExeWiz](https://github.com/BatchRouter/CoreWiz/releases/download/v0.4.3/CoreWiz-Setup.ewz) · [Mount parser source crate](https://github.com/BatchRouter/CoreWiz/releases/download/v0.4.3/wiz-mounts-0.4.3.crate)
 
 ## Quick start {#quick-start}
 
@@ -62,20 +62,22 @@ Choose the entries you need in `Cargo.toml` from the published tags.
 ```toml
 [dependencies]
 wiz-ui = { git = "https://github.com/BatchRouter/DesignWiz.git", tag = "v0.9.2" }
-wiz-mounts = { git = "https://github.com/BatchRouter/CoreWiz.git", tag = "v0.4.2" }
+wiz-mounts = { git = "https://github.com/BatchRouter/CoreWiz.git", tag = "v0.4.3" }
 ```
 
 Initialize egui with `wiz_ui::configure`, and use `wiz_mounts::decode_mount_field` when parsing raw Linux mountinfo paths. Keep each product's Cargo lockfile and branch separate.
 
 ### Package an app with BuildWiz {#buildwiz}
 
-[BuildWiz v1.8.3](https://github.com/BatchRouter/BuildWiz/releases/tag/v1.8.3) provides the shared packaging and website workflows. Keep each app's supported platforms and package options in `packaging/app.toml`. Use the [workflow pin check](../buildwiz/#workflow-pin) to resolve the selected tag to its full commit before adopting it. Verify the app workflow and website separately. The [setup guide](https://github.com/BatchRouter/BuildWiz/blob/v1.8.3/README.md#add-an-app) covers the triggers and permissions.
+[BuildWiz v1.8.4](https://github.com/BatchRouter/BuildWiz/releases/tag/v1.8.4) provides the shared packaging and website workflows. Keep each app's supported platforms and package options in `packaging/app.toml`. Use the [workflow pin check](../buildwiz/#workflow-pin) to resolve the selected tag to its full commit before adopting it. Verify the app workflow and website separately. The [setup guide](https://github.com/BatchRouter/BuildWiz/blob/v1.8.4/README.md#add-an-app) covers the triggers and permissions.
 
 ## Reference {#reference}
 
 [Developer website](https://batchrouter.github.io/CoreWiz/) · [Workspace inventory](https://github.com/BatchRouter/CoreWiz/blob/main/repositories.json) · [Shared development and release instructions](https://github.com/BatchRouter/CoreWiz/tree/main/AI/instructions) · [File copy research](https://github.com/BatchRouter/CoreWiz/tree/main/research/copywiz) · [Compression research](https://github.com/BatchRouter/CoreWiz/tree/main/research/zipwiz)
 
 ## Troubleshooting {#troubleshooting}
+
+- **Windows rejects a path in `save::rename_new`.** Check both paths for an embedded NUL character. Reject invalid input before passing the paths to the save helper.
 
 - **Bootstrap skips a checkout.** Check its branch, upstream and local changes using `git status --short --branch` from that checkout. Preserve work before manually updating it.
 - **A product is missing from `projects/`.** Rerun bootstrap with the product name. Check the inventory and the Git error if the clone fails.

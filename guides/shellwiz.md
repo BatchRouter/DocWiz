@@ -6,7 +6,7 @@ ShellWiz runs on Windows 11 x64 and has a Linux x64 preview. Exit any running Sh
 
 {{packages}}
 
-**Linux x64.** Choose the DEB, RPM or Arch package for your distribution. Try `shellwiz --try` in an X11 session for 15 minutes. The Linux preview was tested on Linux Mint 22.3. Wayland has only run in tests. See the [Linux instructions and limitations](https://github.com/BatchRouter/ShellWiz/blob/v0.1.21/docs/linux.md) before signing in. The .ewz package runs the Windows preview in its own window.
+**Linux x64.** Choose the DEB, RPM or Arch package for your distribution. Try `shellwiz --try` in an X11 session for 15 minutes. The Linux preview was tested on Linux Mint 22.3. Wayland has only run in tests. See the [Linux instructions and limitations](https://github.com/BatchRouter/ShellWiz/blob/v0.1.22/docs/linux.md) before signing in. The .ewz package runs the Windows preview in its own window.
 
 **Windows.** From the extracted folder, open the portable shell or run Setup for a per-user installation.
 
@@ -86,6 +86,8 @@ cargo build --release --locked --bins
 On Windows, start [McpWiz](../mcpwiz/#windows-desktop) with `--allow-desktop` and configure `--shellwiz` if needed. Call `shellwiz_preview` with `{}`. The preview opens as a normal window with the existing Windows desktop available.
 
 ## Troubleshooting {#troubleshooting}
+
+- **Start shortcuts in a Windows preview.** Click **Start** inside the window. The `--preview` and `--compact` modes leave the system shortcuts available to other apps.
 
 - **The main taskbar is covered.** Open Desktop shortcuts and choose **Exit taskbar**. Moving to the primary display’s bottom edge can reveal the bar.
 - **An app is missing from Search.** Check its Start menu registration. For file results, first configure a local index in [SearchWiz](../searchwiz/).
