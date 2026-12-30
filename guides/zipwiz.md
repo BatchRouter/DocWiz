@@ -52,6 +52,8 @@ Open **Settings** or press Ctrl+, (Cmd+, on macOS). Press Ctrl+F (Cmd+F on macOS
 
 ### Extract a single member or folder {#extract-members}
 
+Try [restoring one file from a sample archive](https://batchrouter.github.io/ZipWiz/restore-one-file/). Download `Workshop-demo.zwz` and extract just `Plan.txt` in the desktop app or terminal.
+
 Get the target path with `zwz list`. Member names use forward slashes even on Windows, and selecting a folder includes its descendants.
 
 ```sh

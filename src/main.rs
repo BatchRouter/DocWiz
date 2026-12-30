@@ -542,6 +542,29 @@ mod tests {
     }
 
     #[test]
+    fn release_feed_and_restore_sample_are_searchable_in_the_offline_guides() {
+        for (markdown, anchor, term, url) in [
+            (
+                include_str!("../guides/startwiz.md"),
+                "release-feed",
+                "Atom",
+                "https://batchrouter.github.io/StartWiz/releases.atom",
+            ),
+            (
+                include_str!("../guides/zipwiz.md"),
+                "extract-members",
+                "Workshop-demo.zwz",
+                "https://batchrouter.github.io/ZipWiz/restore-one-file/",
+            ),
+        ] {
+            let guide = guide(markdown).unwrap();
+            let section = guide.headings.iter().find(|h| h.id == anchor).unwrap();
+            assert!(section.text.contains(term));
+            assert!(guide.html.contains(&format!(r#"href="{url}""#)));
+        }
+    }
+
+    #[test]
     fn missing_pages_have_no_privacy_schema_or_canonical() {
         let html = page("404.html", None, "Missing", "", "", "");
         assert!(html.contains(r#"name="robots" content="noindex""#));
