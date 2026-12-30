@@ -6,7 +6,7 @@ ShellWiz runs on Windows 11 x64 and has a Linux x64 preview. Exit any running Sh
 
 {{packages}}
 
-**Linux x64.** Choose the DEB, RPM or Arch package for your distribution. Try `shellwiz --try` in an X11 session for 15 minutes. The Linux preview was tested on Linux Mint 22.3. Wayland has only run in tests. See the [Linux instructions and limitations](https://github.com/BatchRouter/ShellWiz/blob/v0.1.20/docs/linux.md) before signing in. The .ewz package runs the Windows preview in its own window.
+**Linux x64.** Choose the DEB, RPM or Arch package for your distribution. Try `shellwiz --try` in an X11 session for 15 minutes. The Linux preview was tested on Linux Mint 22.3. Wayland has only run in tests. See the [Linux instructions and limitations](https://github.com/BatchRouter/ShellWiz/blob/v0.1.21/docs/linux.md) before signing in. The .ewz package runs the Windows preview in its own window.
 
 **Windows.** From the extracted folder, open the portable shell or run Setup for a per-user installation.
 

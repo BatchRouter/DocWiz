@@ -16,7 +16,7 @@ KeyWiz edits shortcuts independently. ShellWiz registers them and performs their
 
 ### Verified installation scripts {#other-packages}
 
-[Windows PowerShell](https://github.com/BatchRouter/KeyWiz/releases/download/v0.2.3/install.ps1) · [Linux shell](https://github.com/BatchRouter/KeyWiz/releases/download/v0.2.3/install.sh)
+[Windows PowerShell](https://github.com/BatchRouter/KeyWiz/releases/download/v0.2.4/install.ps1) · [Linux shell](https://github.com/BatchRouter/KeyWiz/releases/download/v0.2.4/install.sh)
 
 ## Quick start {#quick-start}
 
@@ -42,7 +42,7 @@ Press Ctrl+, or choose **Settings** to return to **Shortcuts**. Use Ctrl+F to se
 
 ### Change the outlines around settings groups {#settings-borders}
 
-Open [ShellWiz settings](../shellwiz/#settings-borders) and go to **Themes → Settings layout**. **Show settings borders** starts on. Switching it off also hides the outlines in KeyWiz 0.2.3. Your key assignments stay the same.
+Open [ShellWiz settings](../shellwiz/#settings-borders) and go to **Themes → Settings layout**. **Show settings borders** starts on. When you turn it off, the outlines in KeyWiz disappear too. Your key assignments stay the same.
 
 ### Resolve a shortcut conflict {#conflicts}
 

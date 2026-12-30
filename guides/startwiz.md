@@ -8,6 +8,8 @@
 
 The [v0.2.22 archive](https://github.com/BatchRouter/StartWiz/releases/tag/v0.2.22) includes the old desktop and terminal pickers. Their bundled catalog can offer older versions. Use [StoreWiz](../storewiz/#quick-start) to install and update current tools.
 
+If you maintain the Linux picker, build from the current source branch with its checked-in lockfile. The [desktop lockfile](https://github.com/BatchRouter/StartWiz/blob/main/desktop/Cargo.lock) includes D-Bus fixes that the original download predates.
+
 To run the portal offline, download the [v0.2.22 site archive](https://github.com/BatchRouter/StartWiz/releases/download/v0.2.22/startwiz-v0.2.22.tar.gz) and its [SHA-256 manifest](https://github.com/BatchRouter/StartWiz/releases/download/v0.2.22/SHA256SUMS). Compare the output for your platform with the manifest, then extract the archive and open its `index.html`.
 
 ```powershell
@@ -82,7 +84,7 @@ cwz --help
 
 ### Verify an app download with SHA-256 {#verify-app}
 
-These examples use pinned SearchWiz filenames. Compare the output for your OS with the [SearchWiz v0.4.10 manifest](https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.10/SHA256SUMS). On Windows, use `Get-FileHash -Algorithm SHA256 .\searchwiz-windows-x64-setup.exe`.
+These examples use pinned SearchWiz filenames. Compare the output for your OS with the [SearchWiz v0.4.11 manifest](https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.11/SHA256SUMS). On Windows, use `Get-FileHash -Algorithm SHA256 .\searchwiz-windows-x64-setup.exe`.
 
 ```sh
 # Apple silicon Mac

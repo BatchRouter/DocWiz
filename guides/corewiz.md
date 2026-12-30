@@ -8,20 +8,20 @@ cd CoreWiz
 node scripts/bootstrap.mjs
 ```
 
-CoreWiz holds the shared workspace and Linux mount parser. [DesignWiz](../designwiz/#install) supplies the shared desktop controls. Bootstrap clones tools into `projects/`, each with its own Git history. For the mount parser, download the source package from [v0.4.1](https://github.com/BatchRouter/CoreWiz/releases/tag/v0.4.1) and compare its checksum with [SHA256SUMS](https://github.com/BatchRouter/CoreWiz/releases/download/v0.4.1/SHA256SUMS).
+CoreWiz holds the shared workspace and Linux mount parser. [DesignWiz](../designwiz/#install) supplies the shared desktop controls. Bootstrap clones tools into `projects/`, each with its own Git history. For the mount parser, download the source package from [v0.4.2](https://github.com/BatchRouter/CoreWiz/releases/tag/v0.4.2) and compare its checksum with [SHA256SUMS](https://github.com/BatchRouter/CoreWiz/releases/download/v0.4.2/SHA256SUMS).
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\wiz-mounts-0.4.1.crate
+Get-FileHash -Algorithm SHA256 .\wiz-mounts-0.4.2.crate
 ```
 
 ```sh
 # macOS
-shasum -a 256 ./wiz-mounts-0.4.1.crate
+shasum -a 256 ./wiz-mounts-0.4.2.crate
 # Linux
-sha256sum ./wiz-mounts-0.4.1.crate
+sha256sum ./wiz-mounts-0.4.2.crate
 ```
 
-[Offline workspace with ExeWiz](https://github.com/BatchRouter/CoreWiz/releases/download/v0.4.1/CoreWiz-Setup.ewz) · [Mount parser source crate](https://github.com/BatchRouter/CoreWiz/releases/download/v0.4.1/wiz-mounts-0.4.1.crate)
+[Offline workspace with ExeWiz](https://github.com/BatchRouter/CoreWiz/releases/download/v0.4.2/CoreWiz-Setup.ewz) · [Mount parser source crate](https://github.com/BatchRouter/CoreWiz/releases/download/v0.4.2/wiz-mounts-0.4.2.crate)
 
 ## Quick start {#quick-start}
 
@@ -61,8 +61,8 @@ Choose the entries you need in `Cargo.toml` from the published tags.
 
 ```toml
 [dependencies]
-wiz-ui = { git = "https://github.com/BatchRouter/DesignWiz.git", tag = "v0.9.1" }
-wiz-mounts = { git = "https://github.com/BatchRouter/CoreWiz.git", tag = "v0.4.1" }
+wiz-ui = { git = "https://github.com/BatchRouter/DesignWiz.git", tag = "v0.9.2" }
+wiz-mounts = { git = "https://github.com/BatchRouter/CoreWiz.git", tag = "v0.4.2" }
 ```
 
 Initialize egui with `wiz_ui::configure`, and use `wiz_mounts::decode_mount_field` when parsing raw Linux mountinfo paths. Keep each product's Cargo lockfile and branch separate.

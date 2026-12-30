@@ -6,13 +6,13 @@ Install McpWiz and the command-line tools for the jobs you want the agent to do.
 
 **Windows.** Run Setup. It adds McpWiz to the Start menu and puts `mwz` on your PATH. You can also verify and extract the ZIP, then use the absolute path to `mwz.exe` in your MCP client. For a previous installation, the [archived StartWiz portable folder](../startwiz/#windows-portable) is another place to find it.
 
-**macOS 11+ and Linux.** The PKG, DEB and RPM put `mwz` on your PATH. To install only the commands for your account, verify [install.sh](https://github.com/BatchRouter/McpWiz/releases/download/v0.5.2/install.sh) against the release manifest. Run `sh ./install.sh v0.5.2` and ensure `${XDG_BIN_HOME:-$HOME/.local/bin}` is on PATH. The Linux releases require glibc 2.35 or later.
+**macOS 11+ and Linux.** The PKG, DEB and RPM put `mwz` on your PATH. To install only the commands for your account, verify [install.sh](https://github.com/BatchRouter/McpWiz/releases/download/v0.5.3/install.sh) against the release manifest. Run `sh ./install.sh v0.5.3` and ensure `${XDG_BIN_HOME:-$HOME/.local/bin}` is on PATH. The Linux releases require glibc 2.35 or later.
 
 For Claude Desktop, double-click the MCP Bundle from the release and choose the workspace folder.
 
 {{packages}}
 
-[Windows installer script](https://github.com/BatchRouter/McpWiz/releases/download/v0.5.2/install.ps1)
+[Windows installer script](https://github.com/BatchRouter/McpWiz/releases/download/v0.5.3/install.ps1)
 
 ## Quick start {#quick-start}
 
@@ -31,13 +31,13 @@ Install [SearchWiz](../searchwiz/#install) to try the same workspace with filena
 
 Use an absolute executable path when the client cannot find an app on PATH. Each product has a separate option, such as `--searchwiz`, `--grepwiz` or `--startwiz`. Pick the corresponding CLI executable. A file manager or search window is a separate executable from its CLI.
 
-This example uses the folder reported by StartWiz when its catalog includes McpWiz v0.5.2. If you extracted the verified ZIP yourself, replace `$server` with that executable’s absolute path. Open a new client session after changing the command.
+Extract the verified ZIP for your Windows processor to a folder you can keep. This example uses a folder under your account. Set `$server` to the absolute path of the extracted executable. Open a new client session after changing the command.
 
 ```powershell
 $demo = Join-Path $env:USERPROFILE 'mcpwiz-demo'
 $notes = New-Item -ItemType Directory -Force (Join-Path $demo 'notes')
 Set-Content -Path (Join-Path $notes.FullName 'meeting-notes.txt') -Value 'Review project scope'
-$server = "$env:LOCALAPPDATA\StartWiz\Portable\McpWiz\v0.5.2\mwz.exe"
+$server = "$env:LOCALAPPDATA\Programs\McpWiz\v0.5.3\mwz.exe"
 $search = (Get-Command srw.exe -ErrorAction Stop).Source
 codex mcp add mcpwiz -- $server --root $demo --searchwiz $search
 codex mcp list

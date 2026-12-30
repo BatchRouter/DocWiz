@@ -412,7 +412,7 @@ mod tests {
     fn contextwiz_lists_the_portable_editor_and_developer_files() {
         let tool = TOOLS.iter().find(|tool| tool.slug == "contextwiz").unwrap();
         let packages = released(tool);
-        let base = "https://github.com/BatchRouter/ContextWiz/releases/download/v0.2.1/";
+        let base = "https://github.com/BatchRouter/ContextWiz/releases/download/v0.2.2/";
         let files = packages
             .split(base)
             .skip(1)
@@ -423,8 +423,8 @@ mod tests {
             [
                 "ContextWiz-Setup.ewz",
                 "SHA256SUMS",
-                "contextwiz-0.2.1.crate",
-                "contextwiz-icons-0.2.1.zip",
+                "contextwiz-0.2.2.crate",
+                "contextwiz-icons-0.2.2.zip",
                 "contextwiz-linux-x64.tar.gz",
                 "contextwiz-macos-apple-silicon.tar.gz",
                 "contextwiz-macos-intel.tar.gz",
@@ -494,13 +494,13 @@ mod tests {
     #[test]
     fn short_commands_keep_the_published_archive_names() {
         for (slug, version) in [
-            ("benchwiz", "0.5.2"),
-            ("taskwiz", "0.3.2"),
+            ("benchwiz", "0.5.3"),
+            ("taskwiz", "0.3.3"),
             ("diskwiz", "0.4.0"),
-            ("grepwiz", "0.3.2"),
-            ("hashwiz", "0.3.2"),
-            ("watchwiz", "0.3.2"),
-            ("apiwiz", "0.3.2"),
+            ("grepwiz", "0.3.3"),
+            ("hashwiz", "0.3.3"),
+            ("watchwiz", "0.3.3"),
+            ("apiwiz", "0.3.3"),
         ] {
             let tool = TOOLS.iter().find(|tool| tool.slug == slug).unwrap();
             let packages = released(tool);
