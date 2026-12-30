@@ -26,13 +26,13 @@ Open `http://127.0.0.1:8000/`. You can also open `site/index.html` directly. If 
 
 For offline reading, open the [latest DocWiz release](https://github.com/BatchRouter/DocWiz/releases/latest) and download `SHA256SUMS` with the file you choose. If the release includes `DocWiz-Setup.ewz`, verify it and open it with [ExeWiz](https://batchrouter.github.io/DocWiz/exewiz/#install). The viewer uses your browser. You can also verify and extract the site ZIP, then open `site/index.html`.
 
-Check the downloaded file against its entry in `SHA256SUMS`. These examples use the ZIP from [v0.2.7](https://github.com/BatchRouter/DocWiz/releases/tag/v0.2.7). Substitute the filename from your release.
+Check the downloaded file against its entry in `SHA256SUMS`. These examples use the ZIP from [v0.2.8](https://github.com/BatchRouter/DocWiz/releases/tag/v0.2.8). Substitute the filename from your release.
 
 | Platform | Check the download |
 | --- | --- |
-| Windows PowerShell | `Get-FileHash -Algorithm SHA256 .\docwiz-v0.2.7.zip` |
-| macOS | `shasum -a 256 ./docwiz-v0.2.7.zip` |
-| Linux | `sha256sum ./docwiz-v0.2.7.zip` |
+| Windows PowerShell | `Get-FileHash -Algorithm SHA256 .\docwiz-v0.2.8.zip` |
+| macOS | `shasum -a 256 ./docwiz-v0.2.8.zip` |
+| Linux | `sha256sum ./docwiz-v0.2.8.zip` |
 
 [Website](https://batchrouter.github.io/DocWiz/) · [Downloads](https://github.com/BatchRouter/DocWiz/releases) · [Docs](https://batchrouter.github.io/DocWiz/) · [Contribute](CONTRIBUTING.md)
 
@@ -72,7 +72,7 @@ In a guide, the header’s **Install** link opens that tool’s local installati
 | [ContextWiz](https://batchrouter.github.io/DocWiz/contextwiz/) | Preview a right-click menu and save a profile for compatible apps. |
 | [BootWiz](https://batchrouter.github.io/DocWiz/bootwiz/) | Write Linux, Windows and Raspberry Pi images to USB sticks. |
 | [ExeWiz](https://batchrouter.github.io/DocWiz/exewiz/) | Download a native launcher kit to open online installers and portable app packages. |
-| [StartWiz](https://batchrouter.github.io/DocWiz/startwiz/) | Choose the correct download and compare its checksum. |
+| [StartWiz](https://batchrouter.github.io/DocWiz/startwiz/) | Choose a download, check its checksum and [follow releases in an Atom reader](https://batchrouter.github.io/DocWiz/startwiz/#release-feed). |
 | [CoreWiz](https://batchrouter.github.io/DocWiz/corewiz/) | Build the workspace and reuse shared Rust crates. |
 | [DocWiz](https://batchrouter.github.io/DocWiz/docwiz/) | Search the manuals or open the offline guide archive. |
 

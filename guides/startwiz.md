@@ -99,6 +99,14 @@ shasum -a 256 ./searchwiz-macos-apple-silicon.dmg
 sha256sum ./searchwiz-linux-x64.deb
 ```
 
+### Follow Wiz releases in an Atom reader {#release-feed}
+
+Near the bottom of [StartWiz](https://batchrouter.github.io/StartWiz/), copy the [Release feed](https://batchrouter.github.io/StartWiz/releases.atom) link address and paste it into your Atom reader. If your reader can discover feeds automatically, paste the StartWiz homepage address instead.
+
+Each entry shows one product’s current verified version, its GitHub publication date and a link to that exact release. StartWiz labels previews and leaves out drafts and older versions. The feed refreshes with the directory’s scheduled updates.
+
+Subscribing does not install or update apps. To get a new version, use [StoreWiz](../storewiz/#quick-start) or [choose a download](#quick-start).
+
 ### Compare dev, main and releases {#release-status}
 
 Open the [Wiz report](https://batchrouter.github.io/StartWiz/report/). Check its snapshot time first. Compare the **Main** and **Dev** columns, then check whether the release contains the same files as main. A merge can add a commit and still have identical file contents.
