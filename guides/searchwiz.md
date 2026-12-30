@@ -4,7 +4,7 @@
 
 **Windows.** Run the Setup EXE for Start menu and PATH integration. Open a new PowerShell window afterward. The portable ZIP can run from its extracted folder.
 
-**macOS 11+.** Open the DMG and drag SearchWiz into Applications, or run the PKG, which also puts the commands on your PATH. The CLI lives in `SearchWiz.app/Contents/MacOS/`. The [shell installer](https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.11/install.sh) also installs the command in `~/.local/bin`. Verify the script against the release manifest, then run `sh ./install.sh --version v0.4.11`.
+**macOS 11+.** Open the DMG and drag SearchWiz into Applications, or run the PKG, which also puts the commands on your PATH. The CLI lives in `SearchWiz.app/Contents/MacOS/`. The [shell installer](https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.12/install.sh) also installs the command in `~/.local/bin`. Verify the script against the release manifest, then run `sh ./install.sh --version v0.4.12`.
 
 **Linux.** Use `sudo apt install ./searchwiz-linux-x64.deb` or `sudo dnf install ./searchwiz-linux-x64.rpm`. On ARM64, use the package with `arm64` in its name. The native packages include the GNOME search provider.
 
@@ -12,7 +12,7 @@
 
 ### Other packages and installers {#other-packages}
 
-[Windows script](https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.11/install.ps1) · [Apple silicon DMG](https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.11/searchwiz-macos-apple-silicon.dmg) · [Intel DMG](https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.11/searchwiz-macos-intel.dmg)
+[Windows script](https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.12/install.ps1) · [Apple silicon DMG](https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.12/searchwiz-macos-apple-silicon.dmg) · [Intel DMG](https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.12/searchwiz-macos-intel.dmg)
 
 ## Quick start {#quick-start}
 
@@ -92,7 +92,7 @@ Add `"kind":"file"` or `"kind":"folder"` to filter the returned candidates. If `
 
 ## Troubleshooting {#troubleshooting}
 
-- **Unreleased 0.4.12** · **Windows folder exclusions.** The same exclusion applies to drive and network paths in both ordinary and extended Windows formats, including live updates. Refresh the index once to remove entries that matched an exclusion before the update.
+- **Windows folder exclusions.** The same exclusion applies to drive and network paths in both ordinary and extended Windows formats, including live updates. Refresh the index once to remove entries that matched an exclusion before the update.
 
 - **Results are missing.** Confirm `srw roots` includes the folder, run `srw status` and reconnect any offline drives. Consult the desktop footer for paths skipped during indexing.
 - **`srw` cannot be found.** Restart the shell after setup. For an extracted archive, run the CLI directly from the extracted location. A shell install typically links it into `~/.local/bin`.

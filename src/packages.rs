@@ -458,7 +458,7 @@ mod tests {
     fn contextwiz_lists_the_portable_editor_and_developer_files() {
         let tool = TOOLS.iter().find(|tool| tool.slug == "contextwiz").unwrap();
         let packages = released(tool);
-        let base = "https://github.com/BatchRouter/ContextWiz/releases/download/v0.2.2/";
+        let base = "https://github.com/BatchRouter/ContextWiz/releases/download/v0.2.3/";
         let files = packages
             .split(base)
             .skip(1)
@@ -469,8 +469,8 @@ mod tests {
             [
                 "ContextWiz-Setup.ewz",
                 "SHA256SUMS",
-                "contextwiz-0.2.2.crate",
-                "contextwiz-icons-0.2.2.zip",
+                "contextwiz-0.2.3.crate",
+                "contextwiz-icons-0.2.3.zip",
                 "contextwiz-linux-x64.tar.gz",
                 "contextwiz-macos-apple-silicon.tar.gz",
                 "contextwiz-macos-intel.tar.gz",
@@ -504,7 +504,7 @@ mod tests {
     fn termwiz_offers_only_its_published_files() {
         let tool = TOOLS.iter().find(|tool| tool.slug == "termwiz").unwrap();
         let packages = released(tool);
-        let base = "https://github.com/BatchRouter/TermWiz/releases/download/v0.1.4/";
+        let base = "https://github.com/BatchRouter/TermWiz/releases/download/v0.1.5/";
         let files = packages
             .split(base)
             .skip(1)
@@ -540,13 +540,13 @@ mod tests {
     #[test]
     fn short_commands_keep_the_published_archive_names() {
         for (slug, version) in [
-            ("benchwiz", "0.5.3"),
-            ("taskwiz", "0.3.3"),
-            ("diskwiz", "0.4.0"),
-            ("grepwiz", "0.3.3"),
-            ("hashwiz", "0.3.3"),
-            ("watchwiz", "0.3.3"),
-            ("apiwiz", "0.3.3"),
+            ("benchwiz", "0.5.4"),
+            ("taskwiz", "0.3.4"),
+            ("diskwiz", "0.4.1"),
+            ("grepwiz", "0.3.4"),
+            ("hashwiz", "0.3.4"),
+            ("watchwiz", "0.3.4"),
+            ("apiwiz", "0.3.4"),
         ] {
             let tool = TOOLS.iter().find(|tool| tool.slug == slug).unwrap();
             let packages = released(tool);

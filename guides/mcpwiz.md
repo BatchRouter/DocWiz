@@ -6,13 +6,13 @@ Install McpWiz and the command-line tools for the jobs you want the agent to do.
 
 **Windows.** Run Setup. It adds McpWiz to the Start menu and puts `mwz` on your PATH. You can also verify and extract the ZIP, then use the absolute path to `mwz.exe` in your MCP client. For a previous installation, the [archived StartWiz portable folder](../startwiz/#windows-portable) is another place to find it.
 
-**macOS 11+ and Linux.** The PKG, DEB and RPM put `mwz` on your PATH. To install only the commands for your account, verify [install.sh](https://github.com/BatchRouter/McpWiz/releases/download/v0.5.3/install.sh) against the release manifest. Run `sh ./install.sh v0.5.3` and ensure `${XDG_BIN_HOME:-$HOME/.local/bin}` is on PATH. The Linux releases require glibc 2.35 or later.
+**macOS 11+ and Linux.** The PKG, DEB and RPM put `mwz` on your PATH. To install only the commands for your account, verify [install.sh](https://github.com/BatchRouter/McpWiz/releases/download/v0.5.4/install.sh) against the release manifest. Run `sh ./install.sh v0.5.4` and ensure `${XDG_BIN_HOME:-$HOME/.local/bin}` is on PATH. The Linux releases require glibc 2.35 or later.
 
 For Claude Desktop, double-click the MCP Bundle from the release and choose the workspace folder.
 
 {{packages}}
 
-[Windows installer script](https://github.com/BatchRouter/McpWiz/releases/download/v0.5.3/install.ps1)
+[Windows installer script](https://github.com/BatchRouter/McpWiz/releases/download/v0.5.4/install.ps1)
 
 ## Quick start {#quick-start}
 
@@ -37,7 +37,7 @@ Extract the verified ZIP for your Windows processor to a folder you can keep. Th
 $demo = Join-Path $env:USERPROFILE 'mcpwiz-demo'
 $notes = New-Item -ItemType Directory -Force (Join-Path $demo 'notes')
 Set-Content -Path (Join-Path $notes.FullName 'meeting-notes.txt') -Value 'Review project scope'
-$server = "$env:LOCALAPPDATA\Programs\McpWiz\v0.5.3\mwz.exe"
+$server = "$env:LOCALAPPDATA\Programs\McpWiz\v0.5.4\mwz.exe"
 $search = (Get-Command srw.exe -ErrorAction Stop).Source
 codex mcp add mcpwiz -- $server --root $demo --searchwiz $search
 codex mcp list
@@ -130,7 +130,7 @@ Use `"kind":"file"` or `"kind":"folder"` with `searchwiz_search` to filter resul
 
 ## Troubleshooting {#troubleshooting}
 
-- **Unreleased 0.5.4** · **A report or backend returns invalid JSON.** Check the line and column in the error. McpWiz omits rejected field values from the error it sends to the client. Correct the data at the indicated position and retry.
+- **A report or backend returns invalid JSON.** Check the line and column in the error. McpWiz omits rejected field values from the error it sends to the client. Correct the data at the indicated position and retry.
 
 - **A backend is unavailable.** Run `wiz_status`. Install the command-line backend and ensure it is available on the client’s PATH, or [pass an absolute path](#backend-paths). Restart your MCP client.
 - **The server fails to start.** Run `mwz --version` using the same executable path. Check that `--root` names an existing directory and that the client launches the server over stdio.

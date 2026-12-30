@@ -4,7 +4,7 @@
 
 **Windows.** Run Setup for the app, Start menu shortcut and terminal scanner on your user PATH. The portable ZIP runs from its extracted folder.
 
-**macOS.** Open the DMG and drag SpaceWiz into Applications, or run the PKG, which also puts `swz` and `spacewiz-scan` on your PATH. To install for your account only, download and verify the [shell installer](https://github.com/BatchRouter/SpaceWiz/releases/download/v0.7.3/install.sh), then run `sh ./install.sh --version v0.7.3`.
+**macOS.** Open the DMG and drag SpaceWiz into Applications, or run the PKG, which also puts `swz` and `spacewiz-scan` on your PATH. To install for your account only, download and verify the [shell installer](https://github.com/BatchRouter/SpaceWiz/releases/download/v0.7.4/install.sh), then run `sh ./install.sh --version v0.7.4`.
 
 **Linux.** Use `sudo apt install ./spacewiz-linux-x64.deb` on Debian or Ubuntu or `sudo dnf install ./spacewiz-linux-x64.rpm` on Fedora. On ARM64, use the package with `arm64` in its name. The archive includes the desktop executable and scanner. The Linux files need glibc 2.35 or later.
 
@@ -12,7 +12,7 @@
 
 ### Other packages and installers {#other-packages}
 
-[Windows script](https://github.com/BatchRouter/SpaceWiz/releases/download/v0.7.3/install.ps1) · [Apple silicon DMG](https://github.com/BatchRouter/SpaceWiz/releases/download/v0.7.3/spacewiz-macos-apple-silicon.dmg) · [Intel DMG](https://github.com/BatchRouter/SpaceWiz/releases/download/v0.7.3/spacewiz-macos-intel.dmg)
+[Windows script](https://github.com/BatchRouter/SpaceWiz/releases/download/v0.7.4/install.ps1) · [Apple silicon DMG](https://github.com/BatchRouter/SpaceWiz/releases/download/v0.7.4/spacewiz-macos-apple-silicon.dmg) · [Intel DMG](https://github.com/BatchRouter/SpaceWiz/releases/download/v0.7.4/spacewiz-macos-intel.dmg)
 
 ## Quick start {#quick-start}
 
@@ -75,7 +75,7 @@ Install the SpaceWiz scanner alongside [McpWiz](../mcpwiz/#quick-start). In your
 
 ## Troubleshooting {#troubleshooting}
 
-- **Unreleased 0.7.4** · **The watched folder was replaced.** If the system reports missed changes, the live map checks the watch again before refreshing. If the folder is still unavailable, check the path and reopen it.
+- **The watched folder was replaced.** If the system reports missed changes, the live map checks the watch again before refreshing. If the folder is still unavailable, check the path and reopen it.
 
 - **Scan totals differ from the filesystem's Used figure.** The desktop map uses logical file lengths. Sparse files, compression, filesystem metadata, mount boundaries and permissions affect the comparison.
 - **A folder or share did not open.** Check that the OS can open it with your account, then rescan. Look for errors and skipped boundaries in the scan report.

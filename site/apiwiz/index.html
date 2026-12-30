@@ -62,7 +62,7 @@
         <a class="quiet-action" href="#quick-start">Quick start</a>
         <a class="quiet-action" href="https://batchrouter.github.io/ApiWiz/">ApiWiz website <span aria-hidden="true">↗</span></a>
         <a class="quiet-action" href="https://github.com/BatchRouter/ApiWiz">Source <span aria-hidden="true">↗</span></a>
-        <span class="release-label">v0.3.3</span>
+        <span class="release-label">v0.3.4</span>
       </div>
     </div>
     <nav class="mobile-sections" aria-label="On this page">
@@ -71,40 +71,40 @@
     </nav>
     <div class="doc-content"><h2 id="install">Install <a class="permalink" href="#install" aria-label="Link to Install">#</a></h2>
 <div class="online-installer">
-<p><strong>Get ApiWiz v0.3.3</strong></p>
+<p><strong>Get ApiWiz v0.3.4</strong></p>
 <p>For a native installer or portable archive, choose your operating system and processor below. To install several apps, use <a href="../storewiz/#quick-start">StoreWiz</a>.</p>
 <p>Compare the checksum for <code>ApiWiz-Setup.ewz</code> with the manifest, then open the package in <a href="../exewiz/#install">ExeWiz</a>.</p>
 <p class="actions">
-  <a class="primary" href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.3/ApiWiz-Setup.ewz">Download ApiWiz Setup .ewz</a>
-  <a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.3/SHA256SUMS">ApiWiz SHA-256 manifest</a>
+  <a class="primary" href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.4/ApiWiz-Setup.ewz">Download ApiWiz Setup .ewz</a>
+  <a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.4/SHA256SUMS">ApiWiz SHA-256 manifest</a>
 </p>
 </div>
 <p>The Windows setup, DEB and RPM put ApiWiz in the app menu and <code>awz</code> on your PATH. On macOS, the disk image and the package have the app, and the package also puts the commands on your PATH. The archives have <code>ApiWiz.app</code> with the commands inside.</p>
-<p>To install only the commands, use a script. It selects the files for your system and verifies their SHA-256. Download <a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.3/install.ps1">install.ps1</a> for Windows or <a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.3/install.sh">install.sh</a> for macOS and Linux. Compare the script's checksum with the release manifest before running it.</p>
+<p>To install only the commands, use a script. It selects the files for your system and verifies their SHA-256. Download <a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.4/install.ps1">install.ps1</a> for Windows or <a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.4/install.sh">install.sh</a> for macOS and Linux. Compare the script's checksum with the release manifest before running it.</p>
 <p><strong>Windows (PowerShell)</strong></p>
 <div data-install-command data-wiz-product="apiwiz" data-wiz-os="windows" data-wiz-method="script">
-<pre><code class="language-powershell">powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 v0.3.3
+<pre><code class="language-powershell">powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 v0.3.4
 &amp; "$env:LOCALAPPDATA\ApiWiz\awz.exe" --version
 $env:PATH = "$env:LOCALAPPDATA\ApiWiz;$env:PATH"
 </code></pre>
 </div>
 <p><strong>macOS or Linux (terminal)</strong></p>
 <div data-install-command data-wiz-product="apiwiz" data-wiz-os="cross-platform" data-wiz-method="script">
-<pre><code class="language-sh">sh ./install.sh v0.3.3
+<pre><code class="language-sh">sh ./install.sh v0.3.4
 "${XDG_BIN_HOME:-$HOME/.local/bin}/awz" --version
 export PATH="${XDG_BIN_HOME:-$HOME/.local/bin}:$PATH"
 </code></pre>
 </div>
 <p>The last line adds the installation directory to PATH for the current terminal.</p>
 <p>Launch <code>awz desktop</code> from a graphical session. Keep companion files with the executable when using an archive.</p>
-<p><a href="https://github.com/BatchRouter/ApiWiz/releases/tag/v0.3.3">Release v0.3.3</a> · <a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.3/SHA256SUMS">SHA-256 manifest</a></p>
+<p><a href="https://github.com/BatchRouter/ApiWiz/releases/tag/v0.3.4">Release v0.3.4</a> · <a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.4/SHA256SUMS">SHA-256 manifest</a></p>
 <table><thead><tr><th>Platform</th><th>Downloads</th></tr></thead><tbody>
-<tr><td>Supported systems with <a href="../exewiz/#install">ExeWiz</a></td><td><a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.3/ApiWiz-Setup.ewz">Setup .ewz</a></td></tr>
-<tr><td>Windows x64</td><td><a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.3/apiwiz-windows-x64-setup.exe">Setup</a> · <a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.3/apiwiz-0.3.3-x86_64-pc-windows-msvc.zip">ZIP</a></td></tr>
-<tr><td>Windows ARM64</td><td><a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.3/apiwiz-windows-arm64-setup.exe">Setup</a> · <a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.3/apiwiz-0.3.3-aarch64-pc-windows-msvc.zip">ZIP</a></td></tr>
-<tr><td>macOS</td><td><a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.3/apiwiz-macos-universal.dmg">DMG</a> · <a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.3/apiwiz-macos-universal.pkg">PKG</a> · <a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.3/apiwiz-0.3.3-aarch64-apple-darwin.tar.gz">Apple silicon archive</a> · <a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.3/apiwiz-0.3.3-x86_64-apple-darwin.tar.gz">Intel archive</a></td></tr>
-<tr><td>Linux x64</td><td><a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.3/apiwiz-linux-x64.deb">DEB</a> · <a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.3/apiwiz-linux-x64.rpm">RPM</a> · <a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.3/apiwiz-0.3.3-x86_64-unknown-linux-gnu.AppImage">AppImage</a> · <a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.3/apiwiz-0.3.3-x86_64-unknown-linux-gnu.tar.gz">Archive</a></td></tr>
-<tr><td>Linux ARM64</td><td><a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.3/apiwiz-linux-arm64.deb">DEB</a> · <a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.3/apiwiz-linux-arm64.rpm">RPM</a> · <a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.3/apiwiz-0.3.3-aarch64-unknown-linux-gnu.AppImage">AppImage</a> · <a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.3/apiwiz-0.3.3-aarch64-unknown-linux-gnu.tar.gz">Archive</a></td></tr>
+<tr><td>Supported systems with <a href="../exewiz/#install">ExeWiz</a></td><td><a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.4/ApiWiz-Setup.ewz">Setup .ewz</a></td></tr>
+<tr><td>Windows x64</td><td><a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.4/apiwiz-windows-x64-setup.exe">Setup</a> · <a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.4/apiwiz-0.3.4-x86_64-pc-windows-msvc.zip">ZIP</a></td></tr>
+<tr><td>Windows ARM64</td><td><a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.4/apiwiz-windows-arm64-setup.exe">Setup</a> · <a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.4/apiwiz-0.3.4-aarch64-pc-windows-msvc.zip">ZIP</a></td></tr>
+<tr><td>macOS</td><td><a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.4/apiwiz-macos-universal.dmg">DMG</a> · <a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.4/apiwiz-macos-universal.pkg">PKG</a> · <a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.4/apiwiz-0.3.4-aarch64-apple-darwin.tar.gz">Apple silicon archive</a> · <a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.4/apiwiz-0.3.4-x86_64-apple-darwin.tar.gz">Intel archive</a></td></tr>
+<tr><td>Linux x64</td><td><a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.4/apiwiz-linux-x64.deb">DEB</a> · <a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.4/apiwiz-linux-x64.rpm">RPM</a> · <a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.4/apiwiz-0.3.4-x86_64-unknown-linux-gnu.AppImage">AppImage</a> · <a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.4/apiwiz-0.3.4-x86_64-unknown-linux-gnu.tar.gz">Archive</a></td></tr>
+<tr><td>Linux ARM64</td><td><a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.4/apiwiz-linux-arm64.deb">DEB</a> · <a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.4/apiwiz-linux-arm64.rpm">RPM</a> · <a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.4/apiwiz-0.3.4-aarch64-unknown-linux-gnu.AppImage">AppImage</a> · <a href="https://github.com/BatchRouter/ApiWiz/releases/download/v0.3.4/apiwiz-0.3.4-aarch64-unknown-linux-gnu.tar.gz">Archive</a></td></tr>
 </tbody></table>
 <h3 id="verify-download">Verify a download <a class="permalink" href="#verify-download" aria-label="Link to Verify a download">#</a></h3>
 <p>Run the line for your OS in the download folder, using the filename you actually downloaded. Compare the full result with the entry for that filename in the manifest. Re-download any file whose checksum differs.</p>
@@ -180,7 +180,7 @@ export PATH="${XDG_BIN_HOME:-$HOME/.local/bin}:$PATH"
 <h2 id="troubleshooting">Troubleshooting <a class="permalink" href="#troubleshooting" aria-label="Link to Troubleshooting">#</a></h2>
 <ul>
 <li>
-<p><strong>Unreleased 0.3.4</strong> · <strong>The expanded request is too large.</strong> Remove repeated parameters or headers from the template and retry. ApiWiz checks the encoded URL (64 KiB), header count (1,024) and combined header names and values (32 MiB) before sending.</p>
+<p><strong>The expanded request is too large.</strong> Remove repeated parameters or headers from the template and retry. ApiWiz checks the encoded URL (64 KiB), header count (1,024) and combined header names and values (32 MiB) before sending.</p>
 </li>
 <li>
 <p><strong>No response is received.</strong> Check the URL, whether the server is listening, and whether the request timed out. Raise <code>--timeout</code> only if the expected operation needs longer.</p>

@@ -60,9 +60,9 @@
       <div class="actions">
         <a class="primary" href="#install">Install</a>
         <a class="quiet-action" href="#quick-start">Quick start</a>
-        <a class="quiet-action" href="https://github.com/BatchRouter/LoginWiz/releases/tag/v0.1.1">Release notes <span aria-hidden="true">↗</span></a>
+        <a class="quiet-action" href="https://github.com/BatchRouter/LoginWiz/releases/tag/v0.1.2">Release notes <span aria-hidden="true">↗</span></a>
         <a class="quiet-action" href="https://github.com/BatchRouter/LoginWiz">Source <span aria-hidden="true">↗</span></a>
-        <span class="release-label">VM-only prototype v0.1.1</span>
+        <span class="release-label">VM-only prototype v0.1.2</span>
       </div>
     </div>
     <nav class="mobile-sections" aria-label="On this page">
@@ -71,8 +71,8 @@
     </nav>
     <div class="doc-content"><h2 id="install">Install <a class="permalink" href="#install" aria-label="Link to Install">#</a></h2>
 <p><strong>Experimental sign-in components for disposable virtual machines only.</strong> A setup mistake can lock you out. Keep the existing sign-in method and a verified recovery route. No external security review has been completed.</p>
-<p>Read the <a href="https://github.com/BatchRouter/LoginWiz/blob/v0.1.1/docs/releases/0.1.1.md">release and recovery instructions</a> before downloading the <a href="https://github.com/BatchRouter/LoginWiz/releases/tag/v0.1.1">preview</a>. On a test machine, compare each file’s SHA-256 with its entry in the <a href="https://github.com/BatchRouter/LoginWiz/releases/download/v0.1.1/SHA256SUMS">checksum list</a>. The Windows files are unsigned.</p>
-<p><a href="https://github.com/BatchRouter/LoginWiz/releases/download/v0.1.1/loginwiz-linux-x64.tar.gz">Test lock screen for Linux x64</a> · <a href="https://github.com/BatchRouter/LoginWiz/releases/download/v0.1.1/loginwiz-linux-x64.deb">Experimental Linux sign-in DEB</a> · <a href="https://github.com/BatchRouter/LoginWiz/releases/download/v0.1.1/loginwiz-windows-x64.zip">Windows x64 sign-in test ZIP</a></p>
+<p>Read the <a href="https://github.com/BatchRouter/LoginWiz/blob/v0.1.2/docs/releases/0.1.2.md">release and recovery instructions</a> before downloading the <a href="https://github.com/BatchRouter/LoginWiz/releases/tag/v0.1.2">preview</a>. On a test machine, compare each file’s SHA-256 with its entry in the <a href="https://github.com/BatchRouter/LoginWiz/releases/download/v0.1.2/SHA256SUMS">checksum list</a>. The Windows files are unsigned.</p>
+<p><a href="https://github.com/BatchRouter/LoginWiz/releases/download/v0.1.2/loginwiz-linux-x64.tar.gz">Test lock screen for Linux x64</a> · <a href="https://github.com/BatchRouter/LoginWiz/releases/download/v0.1.2/loginwiz-linux-x64.deb">Experimental Linux sign-in DEB</a> · <a href="https://github.com/BatchRouter/LoginWiz/releases/download/v0.1.2/loginwiz-windows-x64.zip">Windows x64 sign-in test ZIP</a></p>
 <h2 id="quick-start">Quick start <a class="permalink" href="#quick-start" aria-label="Link to Quick start">#</a></h2>
 <ol>
 <li>Make a disposable x64 VM and take a snapshot with its original sign-in screen working.</li>
@@ -88,13 +88,13 @@
 </tbody></table>
 <p>Use a separate snapshot for each component. Keep the original credentials and normal recovery tools available. Leave the production sign-in configuration intact.</p>
 <h3 id="recovery">Recover access to a test VM <a class="permalink" href="#recovery" aria-label="Link to Recover access to a test VM">#</a></h3>
-<p>Stop testing if the screen will not unlock or the original sign-in choice disappears. Use the VM host to restore the known-good snapshot. Follow the <a href="https://github.com/BatchRouter/LoginWiz/blob/v0.1.1/docs/releases/0.1.1.md">versioned recovery procedures</a> for a supported guest. Verify that the original login works before taking another snapshot.</p>
+<p>Stop testing if the screen will not unlock or the original sign-in choice disappears. Use the VM host to restore the known-good snapshot. Follow the <a href="https://github.com/BatchRouter/LoginWiz/blob/v0.1.2/docs/releases/0.1.2.md">versioned recovery procedures</a> for a supported guest. Verify that the original login works before taking another snapshot.</p>
 <h2 id="reference">Reference <a class="permalink" href="#reference" aria-label="Link to Reference">#</a></h2>
-<p><a href="https://github.com/BatchRouter/LoginWiz/tree/v0.1.1">Prototype status</a> · <a href="https://github.com/BatchRouter/LoginWiz/blob/v0.1.1/docs/how-it-works.md">Design and limits</a> · <a href="../shellwiz/#install">ShellWiz guide</a></p>
+<p><a href="https://github.com/BatchRouter/LoginWiz/tree/v0.1.2">Prototype status</a> · <a href="https://github.com/BatchRouter/LoginWiz/blob/v0.1.2/docs/how-it-works.md">Design and limits</a> · <a href="../shellwiz/#install">ShellWiz guide</a></p>
 <h2 id="troubleshooting">Troubleshooting <a class="permalink" href="#troubleshooting" aria-label="Link to Troubleshooting">#</a></h2>
 <ul>
 <li>
-<p><strong>Unreleased 0.1.2</strong> · <strong>A Windows sign-in tile disappears in a test VM.</strong> Windows clears cached tiles when a replacement user list cannot be read or a request is unsupported. Keep the existing sign-in method available and follow the recovery instructions in this guide.</p>
+<p><strong>A Windows sign-in tile disappears in a test VM.</strong> Windows clears cached tiles when a replacement user list cannot be read or a request is unsupported. Keep the existing sign-in method available and follow the recovery instructions in this guide.</p>
 </li>
 <li>
 <p><strong>Missing system or architecture.</strong> This preview supplies x64 Windows and Linux test files. Use the platform’s built-in sign-in system on other computers.</p>

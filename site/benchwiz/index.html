@@ -62,7 +62,7 @@
         <a class="quiet-action" href="#quick-start">Quick start</a>
         <a class="quiet-action" href="https://batchrouter.github.io/BenchWiz/">BenchWiz website <span aria-hidden="true">↗</span></a>
         <a class="quiet-action" href="https://github.com/BatchRouter/BenchWiz">Source <span aria-hidden="true">↗</span></a>
-        <span class="release-label">v0.5.3</span>
+        <span class="release-label">v0.5.4</span>
       </div>
     </div>
     <nav class="mobile-sections" aria-label="On this page">
@@ -71,40 +71,40 @@
     </nav>
     <div class="doc-content"><h2 id="install">Install <a class="permalink" href="#install" aria-label="Link to Install">#</a></h2>
 <div class="online-installer">
-<p><strong>Get BenchWiz v0.5.3</strong></p>
+<p><strong>Get BenchWiz v0.5.4</strong></p>
 <p>For a native installer or portable archive, choose your operating system and processor below. To install several apps, use <a href="../storewiz/#quick-start">StoreWiz</a>.</p>
 <p>Compare the checksum for <code>BenchWiz-Setup.ewz</code> with the manifest, then open the package in <a href="../exewiz/#install">ExeWiz</a>.</p>
 <p class="actions">
-  <a class="primary" href="https://github.com/BatchRouter/BenchWiz/releases/download/v0.5.3/BenchWiz-Setup.ewz">Download BenchWiz Setup .ewz</a>
-  <a href="https://github.com/BatchRouter/BenchWiz/releases/download/v0.5.3/SHA256SUMS">BenchWiz SHA-256 manifest</a>
+  <a class="primary" href="https://github.com/BatchRouter/BenchWiz/releases/download/v0.5.4/BenchWiz-Setup.ewz">Download BenchWiz Setup .ewz</a>
+  <a href="https://github.com/BatchRouter/BenchWiz/releases/download/v0.5.4/SHA256SUMS">BenchWiz SHA-256 manifest</a>
 </p>
 </div>
 <p>The Windows setup, DEB and RPM put BenchWiz in the app menu and <code>bwiz</code> on your PATH. On macOS, the disk image and the package have the app, and the package also puts the commands on your PATH. The archives have the commands only.</p>
-<p>To install only the commands, use a script. It selects the files for your system and verifies their SHA-256. Download <a href="https://github.com/BatchRouter/BenchWiz/releases/download/v0.5.3/install.ps1">install.ps1</a> for Windows or <a href="https://github.com/BatchRouter/BenchWiz/releases/download/v0.5.3/install.sh">install.sh</a> for macOS and Linux. Compare the script's checksum with the release manifest before running it.</p>
+<p>To install only the commands, use a script. It selects the files for your system and verifies their SHA-256. Download <a href="https://github.com/BatchRouter/BenchWiz/releases/download/v0.5.4/install.ps1">install.ps1</a> for Windows or <a href="https://github.com/BatchRouter/BenchWiz/releases/download/v0.5.4/install.sh">install.sh</a> for macOS and Linux. Compare the script's checksum with the release manifest before running it.</p>
 <p><strong>Windows (PowerShell)</strong></p>
 <div data-install-command data-wiz-product="benchwiz" data-wiz-os="windows" data-wiz-method="script">
-<pre><code class="language-powershell">powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 v0.5.3
+<pre><code class="language-powershell">powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 v0.5.4
 &amp; "$env:LOCALAPPDATA\BenchWiz\bwiz.exe" --version
 $env:PATH = "$env:LOCALAPPDATA\BenchWiz;$env:PATH"
 </code></pre>
 </div>
 <p><strong>macOS or Linux (terminal)</strong></p>
 <div data-install-command data-wiz-product="benchwiz" data-wiz-os="cross-platform" data-wiz-method="script">
-<pre><code class="language-sh">sh ./install.sh v0.5.3
+<pre><code class="language-sh">sh ./install.sh v0.5.4
 "${XDG_BIN_HOME:-$HOME/.local/bin}/bwiz" --version
 export PATH="${XDG_BIN_HOME:-$HOME/.local/bin}:$PATH"
 </code></pre>
 </div>
 <p>The last line adds the installation directory to PATH for the current terminal.</p>
 <p>Launch <code>bwiz desktop</code> from a graphical session. Keep companion files with the executable when using an archive.</p>
-<p><a href="https://github.com/BatchRouter/BenchWiz/releases/tag/v0.5.3">Release v0.5.3</a> · <a href="https://github.com/BatchRouter/BenchWiz/releases/download/v0.5.3/SHA256SUMS">SHA-256 manifest</a></p>
+<p><a href="https://github.com/BatchRouter/BenchWiz/releases/tag/v0.5.4">Release v0.5.4</a> · <a href="https://github.com/BatchRouter/BenchWiz/releases/download/v0.5.4/SHA256SUMS">SHA-256 manifest</a></p>
 <table><thead><tr><th>Platform</th><th>Downloads</th></tr></thead><tbody>
-<tr><td>Supported systems with <a href="../exewiz/#install">ExeWiz</a></td><td><a href="https://github.com/BatchRouter/BenchWiz/releases/download/v0.5.3/BenchWiz-Setup.ewz">Setup .ewz</a></td></tr>
-<tr><td>Windows x64</td><td><a href="https://github.com/BatchRouter/BenchWiz/releases/download/v0.5.3/benchwiz-windows-x64-setup.exe">Setup</a> · <a href="https://github.com/BatchRouter/BenchWiz/releases/download/v0.5.3/benchwiz-0.5.3-x86_64-pc-windows-msvc.zip">ZIP</a></td></tr>
-<tr><td>Windows ARM64</td><td><a href="https://github.com/BatchRouter/BenchWiz/releases/download/v0.5.3/benchwiz-windows-arm64-setup.exe">Setup</a> · <a href="https://github.com/BatchRouter/BenchWiz/releases/download/v0.5.3/benchwiz-0.5.3-aarch64-pc-windows-msvc.zip">ZIP</a></td></tr>
-<tr><td>macOS</td><td><a href="https://github.com/BatchRouter/BenchWiz/releases/download/v0.5.3/benchwiz-macos-universal.dmg">DMG</a> · <a href="https://github.com/BatchRouter/BenchWiz/releases/download/v0.5.3/benchwiz-macos-universal.pkg">PKG</a> · <a href="https://github.com/BatchRouter/BenchWiz/releases/download/v0.5.3/benchwiz-0.5.3-aarch64-apple-darwin.tar.gz">Apple silicon archive</a> · <a href="https://github.com/BatchRouter/BenchWiz/releases/download/v0.5.3/benchwiz-0.5.3-x86_64-apple-darwin.tar.gz">Intel archive</a></td></tr>
-<tr><td>Linux x64</td><td><a href="https://github.com/BatchRouter/BenchWiz/releases/download/v0.5.3/benchwiz-linux-x64.deb">DEB</a> · <a href="https://github.com/BatchRouter/BenchWiz/releases/download/v0.5.3/benchwiz-linux-x64.rpm">RPM</a> · <a href="https://github.com/BatchRouter/BenchWiz/releases/download/v0.5.3/benchwiz-linux-x64.AppImage">AppImage</a> · <a href="https://github.com/BatchRouter/BenchWiz/releases/download/v0.5.3/benchwiz-0.5.3-x86_64-unknown-linux-gnu.tar.gz">Archive</a></td></tr>
-<tr><td>Linux ARM64</td><td><a href="https://github.com/BatchRouter/BenchWiz/releases/download/v0.5.3/benchwiz-linux-arm64.deb">DEB</a> · <a href="https://github.com/BatchRouter/BenchWiz/releases/download/v0.5.3/benchwiz-linux-arm64.rpm">RPM</a> · <a href="https://github.com/BatchRouter/BenchWiz/releases/download/v0.5.3/benchwiz-linux-arm64.AppImage">AppImage</a> · <a href="https://github.com/BatchRouter/BenchWiz/releases/download/v0.5.3/benchwiz-0.5.3-aarch64-unknown-linux-gnu.tar.gz">Archive</a></td></tr>
+<tr><td>Supported systems with <a href="../exewiz/#install">ExeWiz</a></td><td><a href="https://github.com/BatchRouter/BenchWiz/releases/download/v0.5.4/BenchWiz-Setup.ewz">Setup .ewz</a></td></tr>
+<tr><td>Windows x64</td><td><a href="https://github.com/BatchRouter/BenchWiz/releases/download/v0.5.4/benchwiz-windows-x64-setup.exe">Setup</a> · <a href="https://github.com/BatchRouter/BenchWiz/releases/download/v0.5.4/benchwiz-0.5.4-x86_64-pc-windows-msvc.zip">ZIP</a></td></tr>
+<tr><td>Windows ARM64</td><td><a href="https://github.com/BatchRouter/BenchWiz/releases/download/v0.5.4/benchwiz-windows-arm64-setup.exe">Setup</a> · <a href="https://github.com/BatchRouter/BenchWiz/releases/download/v0.5.4/benchwiz-0.5.4-aarch64-pc-windows-msvc.zip">ZIP</a></td></tr>
+<tr><td>macOS</td><td><a href="https://github.com/BatchRouter/BenchWiz/releases/download/v0.5.4/benchwiz-macos-universal.dmg">DMG</a> · <a href="https://github.com/BatchRouter/BenchWiz/releases/download/v0.5.4/benchwiz-macos-universal.pkg">PKG</a> · <a href="https://github.com/BatchRouter/BenchWiz/releases/download/v0.5.4/benchwiz-0.5.4-aarch64-apple-darwin.tar.gz">Apple silicon archive</a> · <a href="https://github.com/BatchRouter/BenchWiz/releases/download/v0.5.4/benchwiz-0.5.4-x86_64-apple-darwin.tar.gz">Intel archive</a></td></tr>
+<tr><td>Linux x64</td><td><a href="https://github.com/BatchRouter/BenchWiz/releases/download/v0.5.4/benchwiz-linux-x64.deb">DEB</a> · <a href="https://github.com/BatchRouter/BenchWiz/releases/download/v0.5.4/benchwiz-linux-x64.rpm">RPM</a> · <a href="https://github.com/BatchRouter/BenchWiz/releases/download/v0.5.4/benchwiz-linux-x64.AppImage">AppImage</a> · <a href="https://github.com/BatchRouter/BenchWiz/releases/download/v0.5.4/benchwiz-0.5.4-x86_64-unknown-linux-gnu.tar.gz">Archive</a></td></tr>
+<tr><td>Linux ARM64</td><td><a href="https://github.com/BatchRouter/BenchWiz/releases/download/v0.5.4/benchwiz-linux-arm64.deb">DEB</a> · <a href="https://github.com/BatchRouter/BenchWiz/releases/download/v0.5.4/benchwiz-linux-arm64.rpm">RPM</a> · <a href="https://github.com/BatchRouter/BenchWiz/releases/download/v0.5.4/benchwiz-linux-arm64.AppImage">AppImage</a> · <a href="https://github.com/BatchRouter/BenchWiz/releases/download/v0.5.4/benchwiz-0.5.4-aarch64-unknown-linux-gnu.tar.gz">Archive</a></td></tr>
 </tbody></table>
 <h3 id="verify-download">Verify a download <a class="permalink" href="#verify-download" aria-label="Link to Verify a download">#</a></h3>
 <p>Run the line for your OS in the download folder, using the filename you actually downloaded. Compare the full result with the entry for that filename in the manifest. Re-download any file whose checksum differs.</p>
@@ -162,7 +162,7 @@ export PATH="${XDG_BIN_HOME:-$HOME/.local/bin}:$PATH"
 <li><strong>GPU.</strong> Three 3D scenes: Ember Strait, Ion Orrery and Verdant Array (76,800 pillars).</li>
 </ul>
 <p>Higher is better for every test. Scores compare your rates with fixed reference rates. They are not percentiles, and drivers, load, cache and power limits change them. The GPU tests need hardware-accelerated OpenGL 3.3 or OpenGL ES 3.0. Storage tests use the OS temporary folder and write up to 320 MiB per pass. A buffered read can reflect memory speed. To measure another drive, use <strong>Tools</strong> and <strong>File I/O</strong>.</p>
-<p>History is saved in <code>%LOCALAPPDATA%\BenchWiz\history-v3.json</code> on Windows, <code>~/Library/Application Support/BenchWiz/history-v3.json</code> on macOS and <code>~/.local/share/BenchWiz/history-v3.json</code> on Linux, or under <code>$XDG_DATA_HOME</code>. BenchWiz copies earlier standard results from <code>history-v2.json</code> the first time you save a run. It stores up to 1,000 standard reports and up to 100 advanced or combined reports in the adjacent <code>advanced-v1.json</code> file. <a href="https://github.com/BatchRouter/BenchWiz/blob/v0.5.3/HARDWARE.md">Hardware guide and scoring</a></p>
+<p>History is saved in <code>%LOCALAPPDATA%\BenchWiz\history-v3.json</code> on Windows, <code>~/Library/Application Support/BenchWiz/history-v3.json</code> on macOS and <code>~/.local/share/BenchWiz/history-v3.json</code> on Linux, or under <code>$XDG_DATA_HOME</code>. BenchWiz copies earlier standard results from <code>history-v2.json</code> the first time you save a run. It stores up to 1,000 standard reports and up to 100 advanced or combined reports in the adjacent <code>advanced-v1.json</code> file. <a href="https://github.com/BatchRouter/BenchWiz/blob/v0.5.4/HARDWARE.md">Hardware guide and scoring</a></p>
 <h3 id="commands">Commands <a class="permalink" href="#commands" aria-label="Link to Commands">#</a></h3>
 <table><thead><tr><th>Command</th><th>Purpose</th></tr></thead><tbody>
 <tr><td><code>bwiz run [OPTIONS] -- PROGRAM [ARGS...]</code></td><td>Time one process.</td></tr>
@@ -177,7 +177,7 @@ export PATH="${XDG_BIN_HOME:-$HOME/.local/bin}:$PATH"
 <h2 id="troubleshooting">Troubleshooting <a class="permalink" href="#troubleshooting" aria-label="Link to Troubleshooting">#</a></h2>
 <ul>
 <li>
-<p><strong>Unreleased 0.5.4</strong> · <strong>A test is incomplete.</strong> An invalid measurement leaves that test incomplete. Review the other results and rerun the affected test before comparing scores.</p>
+<p><strong>A test is incomplete.</strong> An invalid measurement leaves that test incomplete. Review the other results and rerun the affected test before comparing scores.</p>
 </li>
 <li>
 <p><strong>A command cannot run.</strong> Supply the actual executable and arguments. BenchWiz passes argv directly without interpreting redirects, pipes or shell built-ins. On Windows choose an EXE or COM executable. On Unix an executable script can specify its interpreter in a shebang.</p>

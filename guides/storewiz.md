@@ -2,14 +2,14 @@
 
 Choose a native installer from the table below. If you already have [ExeWiz](../exewiz/#install), open `StoreWiz-Setup.ewz` in it. Compare each file with its entry in the SHA-256 manifest for the same release.
 
-StoreWiz supports x64 and ARM64 on Windows, macOS 11 or later and Linux with glibc 2.35 or later. For a per-user installation, review the [shell](https://github.com/BatchRouter/StoreWiz/releases/download/v0.2.1/install.sh) or [PowerShell](https://github.com/BatchRouter/StoreWiz/releases/download/v0.2.1/install.ps1) script first. The commands below use the scripts from v0.2.1. They download the latest version, verify the release checksums and add StoreWiz to your app menu.
+StoreWiz supports x64 and ARM64 on Windows, macOS 11 or later and Linux with glibc 2.35 or later. For a per-user installation, review the [shell](https://github.com/BatchRouter/StoreWiz/releases/download/v0.2.2/install.sh) or [PowerShell](https://github.com/BatchRouter/StoreWiz/releases/download/v0.2.2/install.ps1) script first. The commands below use the scripts from v0.2.2. They download the latest version, verify the release checksums and add StoreWiz to your app menu.
 
 On macOS and Linux, in a terminal:
 
 <div data-install-command data-wiz-product="storewiz" data-wiz-os="cross-platform" data-wiz-method="script">
 
 ```sh
-curl -fsSL https://github.com/BatchRouter/StoreWiz/releases/download/v0.2.1/install.sh | sh
+curl -fsSL https://github.com/BatchRouter/StoreWiz/releases/download/v0.2.2/install.sh | sh
 ```
 
 </div>
@@ -19,7 +19,7 @@ On Windows, in PowerShell:
 <div data-install-command data-wiz-product="storewiz" data-wiz-os="windows" data-wiz-method="script">
 
 ```powershell
-irm https://github.com/BatchRouter/StoreWiz/releases/download/v0.2.1/install.ps1 | iex
+irm https://github.com/BatchRouter/StoreWiz/releases/download/v0.2.2/install.ps1 | iex
 ```
 
 </div>
@@ -104,11 +104,11 @@ A listing means that the file is the one that was reviewed. It is not a promise 
 
 StoreWiz updates the ExeWiz that it set up. It leaves an ExeWiz from a Linux package alone and tells you about the new version. StoreWiz offers an update of itself when you installed it with ExeWiz. In all other cases, run the install command again.
 
-[StoreWiz source and release notes](https://github.com/BatchRouter/StoreWiz/releases/tag/v0.2.1)
+[StoreWiz source and release notes](https://github.com/BatchRouter/StoreWiz/releases/tag/v0.2.2)
 
 ## Troubleshooting {#troubleshooting}
 
-- **Unreleased 0.2.2** · **The ExeWiz update stops.** Check that the release has exactly one stable installer for your operating system and processor. StoreWiz skips preview installers and ambiguous matches. A change to version build metadata alone does not trigger an update.
+- **The ExeWiz update stops.** Check that the release has exactly one stable installer for your operating system and processor. StoreWiz skips preview installers and ambiguous matches. A change to version build metadata alone does not trigger an update.
 
 - **StoreWiz reports an old list.** Check your connection and press **F5**. The store can display the last saved list offline. Installs and updates require a list no more than seven days old.
 - **An app is missing from the list.** It may not have a package for your system or processor. The [library page](https://batchrouter.github.io/StoreWiz/) shows the systems of every app.

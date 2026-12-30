@@ -12,7 +12,7 @@
 
 ### Other packages and installers {#other-packages}
 
-[Apple silicon DMG](https://github.com/BatchRouter/CopyWiz/releases/download/v0.5.9/copywiz-macos-apple-silicon.dmg) · [Apple silicon PKG](https://github.com/BatchRouter/CopyWiz/releases/download/v0.5.9/copywiz-macos-apple-silicon.pkg) · [Intel DMG](https://github.com/BatchRouter/CopyWiz/releases/download/v0.5.9/copywiz-macos-intel.dmg) · [Intel PKG](https://github.com/BatchRouter/CopyWiz/releases/download/v0.5.9/copywiz-macos-intel.pkg) · [Universal archive](https://github.com/BatchRouter/CopyWiz/releases/download/v0.5.9/copywiz-macos-universal.tar.gz) · [Windows script](https://github.com/BatchRouter/CopyWiz/releases/download/v0.5.9/install.ps1) · [macOS and Linux script](https://github.com/BatchRouter/CopyWiz/releases/download/v0.5.9/install.sh)
+[Apple silicon DMG](https://github.com/BatchRouter/CopyWiz/releases/download/v0.5.10/copywiz-macos-apple-silicon.dmg) · [Apple silicon PKG](https://github.com/BatchRouter/CopyWiz/releases/download/v0.5.10/copywiz-macos-apple-silicon.pkg) · [Intel DMG](https://github.com/BatchRouter/CopyWiz/releases/download/v0.5.10/copywiz-macos-intel.dmg) · [Intel PKG](https://github.com/BatchRouter/CopyWiz/releases/download/v0.5.10/copywiz-macos-intel.pkg) · [Universal archive](https://github.com/BatchRouter/CopyWiz/releases/download/v0.5.10/copywiz-macos-universal.tar.gz) · [Windows script](https://github.com/BatchRouter/CopyWiz/releases/download/v0.5.10/install.ps1) · [macOS and Linux script](https://github.com/BatchRouter/CopyWiz/releases/download/v0.5.10/install.sh)
 
 ## Quick start {#quick-start}
 
@@ -75,7 +75,7 @@ With [McpWiz](../mcpwiz/#quick-start) started using `--allow-write`, call `copyw
 
 ## Troubleshooting {#troubleshooting}
 
-- **Unreleased 0.5.10** · **Sync reports conflicting names.** Run `cwz sync --dry-run SRC DST` against the existing destination. Rename the conflicting source entry and preview again before copying.
+- **Sync reports conflicting names.** Run `cwz sync --dry-run SRC DST` against the existing destination. Rename the conflicting source entry and preview again before copying.
 
 - **Verification reports a mismatch.** Review the error path, check for a changing source or storage errors, then retry with a stable source and fresh target.
 - **Metadata differs.** Check the target filesystem's capabilities. The report can contain metadata notices even when the file bytes verify.

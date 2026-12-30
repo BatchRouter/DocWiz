@@ -18,13 +18,13 @@ Download the script for your system from the table above. Read it and compare it
 **Windows PowerShell**
 
 ```powershell
-.\install.ps1 -Version v0.2.3
+.\install.ps1 -Version v0.2.4
 ```
 
 **macOS or Linux terminal**
 
 ```sh
-sh install.sh --version v0.2.3
+sh install.sh --version v0.2.4
 ```
 
 Open `~/Applications/NoteWiz.app` on macOS or run `~/.local/bin/notewiz` on Linux. On Windows, the app goes in `%LOCALAPPDATA%\Programs\NoteWiz`.
@@ -66,7 +66,7 @@ Use `[[Projects/Garden|planting plan]]` to display a different link label. If se
 
 Back up the vault first. Sync carries edits and deletions in both directions. Local notes remain readable on disk. NoteWiz encrypts the cloud copy before uploading it.
 
-1. On the first computer, open **Settings → Accounts & sync**. Connect Google Drive or a dedicated private GitHub repository named `notewiz-vault` using the [account guide](https://github.com/BatchRouter/NoteWiz/blob/v0.2.3/CLOUD.md).
+1. On the first computer, open **Settings → Accounts & sync**. Connect Google Drive or a dedicated private GitHub repository named `notewiz-vault` using the [account guide](https://github.com/BatchRouter/NoteWiz/blob/v0.2.4/CLOUD.md).
 2. Choose **Set up sync** and verify **This folder**. For a new vault, choose **New vault → Generate recovery key**. Store the key outside the vault before choosing **Unlock and sync**.
 3. On the second computer, open an empty folder. Connect the same provider account and choose **Use existing key**. Enter the original key, then choose **Unlock and sync**.
 4. Wait for the notes to appear. Use **Sync now** before switching devices or enable **Automatic sync** while the vault is open.
@@ -86,11 +86,11 @@ Each provider account has one cloud vault. NoteWiz cannot reset a lost recovery 
 | Paste an image into a note | Ctrl+Shift+V |
 | Open settings | Ctrl+, |
 
-The [feature guide](https://github.com/BatchRouter/NoteWiz/blob/v0.2.3/docs/features.md) covers attachments, link updates and keyboard shortcuts.
+The [feature guide](https://github.com/BatchRouter/NoteWiz/blob/v0.2.4/docs/features.md) covers attachments, link updates and keyboard shortcuts.
 
 ## Troubleshooting {#troubleshooting}
 
-- **Unreleased 0.2.4** · **Sync asks about a restored note.** After a successful sync, an older Trash entry no longer authorizes removal of the restored note, even if its contents stayed the same. If Trash and the previous sync have the same timestamp, NoteWiz asks you to review the removal. Check for a disconnected or missing folder before approving any change.
+- **Sync asks about a restored note.** After a successful sync, an older Trash entry no longer authorizes removal of the restored note, even if its contents stayed the same. If Trash and the previous sync have the same timestamp, NoteWiz asks you to review the removal. Check for a disconnected or missing folder before approving any change.
 
 - **A link opens the wrong note.** Use a path from the vault root. Check the preview under **Rename or move** before changing a filename.
 - **Another program edited the same note.** Save a separate copy of your edits before reloading the vault.

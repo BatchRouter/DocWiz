@@ -90,7 +90,7 @@ cwz --help
 
 ### Verify an app download with SHA-256 {#verify-app}
 
-These examples use pinned SearchWiz filenames. Compare the output for your OS with the [SearchWiz v0.4.11 manifest](https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.11/SHA256SUMS). On Windows, use `Get-FileHash -Algorithm SHA256 .\searchwiz-windows-x64-setup.exe`.
+These examples use pinned SearchWiz filenames. Compare the output for your OS with the [SearchWiz v0.4.12 manifest](https://github.com/BatchRouter/SearchWiz/releases/download/v0.4.12/SHA256SUMS). On Windows, use `Get-FileHash -Algorithm SHA256 .\searchwiz-windows-x64-setup.exe`.
 
 ```sh
 # Apple silicon Mac

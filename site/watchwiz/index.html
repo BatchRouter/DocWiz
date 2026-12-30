@@ -62,7 +62,7 @@
         <a class="quiet-action" href="#quick-start">Quick start</a>
         <a class="quiet-action" href="https://batchrouter.github.io/WatchWiz/">WatchWiz website <span aria-hidden="true">↗</span></a>
         <a class="quiet-action" href="https://github.com/BatchRouter/WatchWiz">Source <span aria-hidden="true">↗</span></a>
-        <span class="release-label">v0.3.3</span>
+        <span class="release-label">v0.3.4</span>
       </div>
     </div>
     <nav class="mobile-sections" aria-label="On this page">
@@ -71,40 +71,40 @@
     </nav>
     <div class="doc-content"><h2 id="install">Install <a class="permalink" href="#install" aria-label="Link to Install">#</a></h2>
 <div class="online-installer">
-<p><strong>Get WatchWiz v0.3.3</strong></p>
+<p><strong>Get WatchWiz v0.3.4</strong></p>
 <p>For a native installer or portable archive, choose your operating system and processor below. To install several apps, use <a href="../storewiz/#quick-start">StoreWiz</a>.</p>
 <p>Compare the checksum for <code>WatchWiz-Setup.ewz</code> with the manifest, then open the package in <a href="../exewiz/#install">ExeWiz</a>.</p>
 <p class="actions">
-  <a class="primary" href="https://github.com/BatchRouter/WatchWiz/releases/download/v0.3.3/WatchWiz-Setup.ewz">Download WatchWiz Setup .ewz</a>
-  <a href="https://github.com/BatchRouter/WatchWiz/releases/download/v0.3.3/SHA256SUMS">WatchWiz SHA-256 manifest</a>
+  <a class="primary" href="https://github.com/BatchRouter/WatchWiz/releases/download/v0.3.4/WatchWiz-Setup.ewz">Download WatchWiz Setup .ewz</a>
+  <a href="https://github.com/BatchRouter/WatchWiz/releases/download/v0.3.4/SHA256SUMS">WatchWiz SHA-256 manifest</a>
 </p>
 </div>
 <p>The Windows setup, DEB and RPM put WatchWiz in the app menu and <code>wwz</code> on your PATH. On macOS, the disk image and the package have the app, and the package also puts the commands on your PATH. The archives have the commands only.</p>
-<p>To install only the commands, use a script. It selects the files for your system and verifies their SHA-256. Download <a href="https://github.com/BatchRouter/WatchWiz/releases/download/v0.3.3/install.ps1">install.ps1</a> for Windows or <a href="https://github.com/BatchRouter/WatchWiz/releases/download/v0.3.3/install.sh">install.sh</a> for macOS and Linux. Compare the script's checksum with the release manifest before running it.</p>
+<p>To install only the commands, use a script. It selects the files for your system and verifies their SHA-256. Download <a href="https://github.com/BatchRouter/WatchWiz/releases/download/v0.3.4/install.ps1">install.ps1</a> for Windows or <a href="https://github.com/BatchRouter/WatchWiz/releases/download/v0.3.4/install.sh">install.sh</a> for macOS and Linux. Compare the script's checksum with the release manifest before running it.</p>
 <p><strong>Windows (PowerShell)</strong></p>
 <div data-install-command data-wiz-product="watchwiz" data-wiz-os="windows" data-wiz-method="script">
-<pre><code class="language-powershell">powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 v0.3.3
+<pre><code class="language-powershell">powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 v0.3.4
 &amp; "$env:LOCALAPPDATA\WatchWiz\wwz.exe" --version
 $env:PATH = "$env:LOCALAPPDATA\WatchWiz;$env:PATH"
 </code></pre>
 </div>
 <p><strong>macOS or Linux (terminal)</strong></p>
 <div data-install-command data-wiz-product="watchwiz" data-wiz-os="cross-platform" data-wiz-method="script">
-<pre><code class="language-sh">sh ./install.sh v0.3.3
+<pre><code class="language-sh">sh ./install.sh v0.3.4
 "${XDG_BIN_HOME:-$HOME/.local/bin}/wwz" --version
 export PATH="${XDG_BIN_HOME:-$HOME/.local/bin}:$PATH"
 </code></pre>
 </div>
 <p>The last line adds the installation directory to PATH for the current terminal.</p>
 <p>Launch <code>wwz desktop</code> from a graphical session. Keep companion files with the executable when using an archive.</p>
-<p><a href="https://github.com/BatchRouter/WatchWiz/releases/tag/v0.3.3">Release v0.3.3</a> · <a href="https://github.com/BatchRouter/WatchWiz/releases/download/v0.3.3/SHA256SUMS">SHA-256 manifest</a></p>
+<p><a href="https://github.com/BatchRouter/WatchWiz/releases/tag/v0.3.4">Release v0.3.4</a> · <a href="https://github.com/BatchRouter/WatchWiz/releases/download/v0.3.4/SHA256SUMS">SHA-256 manifest</a></p>
 <table><thead><tr><th>Platform</th><th>Downloads</th></tr></thead><tbody>
-<tr><td>Supported systems with <a href="../exewiz/#install">ExeWiz</a></td><td><a href="https://github.com/BatchRouter/WatchWiz/releases/download/v0.3.3/WatchWiz-Setup.ewz">Setup .ewz</a></td></tr>
-<tr><td>Windows x64</td><td><a href="https://github.com/BatchRouter/WatchWiz/releases/download/v0.3.3/watchwiz-windows-x64-setup.exe">Setup</a> · <a href="https://github.com/BatchRouter/WatchWiz/releases/download/v0.3.3/watchwiz-0.3.3-x86_64-pc-windows-msvc.zip">ZIP</a></td></tr>
-<tr><td>Windows ARM64</td><td><a href="https://github.com/BatchRouter/WatchWiz/releases/download/v0.3.3/watchwiz-windows-arm64-setup.exe">Setup</a> · <a href="https://github.com/BatchRouter/WatchWiz/releases/download/v0.3.3/watchwiz-0.3.3-aarch64-pc-windows-msvc.zip">ZIP</a></td></tr>
-<tr><td>macOS</td><td><a href="https://github.com/BatchRouter/WatchWiz/releases/download/v0.3.3/watchwiz-macos-universal.dmg">DMG</a> · <a href="https://github.com/BatchRouter/WatchWiz/releases/download/v0.3.3/watchwiz-macos-universal.pkg">PKG</a> · <a href="https://github.com/BatchRouter/WatchWiz/releases/download/v0.3.3/watchwiz-0.3.3-aarch64-apple-darwin.tar.gz">Apple silicon archive</a> · <a href="https://github.com/BatchRouter/WatchWiz/releases/download/v0.3.3/watchwiz-0.3.3-x86_64-apple-darwin.tar.gz">Intel archive</a></td></tr>
-<tr><td>Linux x64</td><td><a href="https://github.com/BatchRouter/WatchWiz/releases/download/v0.3.3/watchwiz-linux-x64.deb">DEB</a> · <a href="https://github.com/BatchRouter/WatchWiz/releases/download/v0.3.3/watchwiz-linux-x64.rpm">RPM</a> · <a href="https://github.com/BatchRouter/WatchWiz/releases/download/v0.3.3/watchwiz-linux-x64.AppImage">AppImage</a> · <a href="https://github.com/BatchRouter/WatchWiz/releases/download/v0.3.3/watchwiz-0.3.3-x86_64-unknown-linux-gnu.tar.gz">Archive</a></td></tr>
-<tr><td>Linux ARM64</td><td><a href="https://github.com/BatchRouter/WatchWiz/releases/download/v0.3.3/watchwiz-linux-arm64.deb">DEB</a> · <a href="https://github.com/BatchRouter/WatchWiz/releases/download/v0.3.3/watchwiz-linux-arm64.rpm">RPM</a> · <a href="https://github.com/BatchRouter/WatchWiz/releases/download/v0.3.3/watchwiz-linux-arm64.AppImage">AppImage</a> · <a href="https://github.com/BatchRouter/WatchWiz/releases/download/v0.3.3/watchwiz-0.3.3-aarch64-unknown-linux-gnu.tar.gz">Archive</a></td></tr>
+<tr><td>Supported systems with <a href="../exewiz/#install">ExeWiz</a></td><td><a href="https://github.com/BatchRouter/WatchWiz/releases/download/v0.3.4/WatchWiz-Setup.ewz">Setup .ewz</a></td></tr>
+<tr><td>Windows x64</td><td><a href="https://github.com/BatchRouter/WatchWiz/releases/download/v0.3.4/watchwiz-windows-x64-setup.exe">Setup</a> · <a href="https://github.com/BatchRouter/WatchWiz/releases/download/v0.3.4/watchwiz-0.3.4-x86_64-pc-windows-msvc.zip">ZIP</a></td></tr>
+<tr><td>Windows ARM64</td><td><a href="https://github.com/BatchRouter/WatchWiz/releases/download/v0.3.4/watchwiz-windows-arm64-setup.exe">Setup</a> · <a href="https://github.com/BatchRouter/WatchWiz/releases/download/v0.3.4/watchwiz-0.3.4-aarch64-pc-windows-msvc.zip">ZIP</a></td></tr>
+<tr><td>macOS</td><td><a href="https://github.com/BatchRouter/WatchWiz/releases/download/v0.3.4/watchwiz-macos-universal.dmg">DMG</a> · <a href="https://github.com/BatchRouter/WatchWiz/releases/download/v0.3.4/watchwiz-macos-universal.pkg">PKG</a> · <a href="https://github.com/BatchRouter/WatchWiz/releases/download/v0.3.4/watchwiz-0.3.4-aarch64-apple-darwin.tar.gz">Apple silicon archive</a> · <a href="https://github.com/BatchRouter/WatchWiz/releases/download/v0.3.4/watchwiz-0.3.4-x86_64-apple-darwin.tar.gz">Intel archive</a></td></tr>
+<tr><td>Linux x64</td><td><a href="https://github.com/BatchRouter/WatchWiz/releases/download/v0.3.4/watchwiz-linux-x64.deb">DEB</a> · <a href="https://github.com/BatchRouter/WatchWiz/releases/download/v0.3.4/watchwiz-linux-x64.rpm">RPM</a> · <a href="https://github.com/BatchRouter/WatchWiz/releases/download/v0.3.4/watchwiz-linux-x64.AppImage">AppImage</a> · <a href="https://github.com/BatchRouter/WatchWiz/releases/download/v0.3.4/watchwiz-0.3.4-x86_64-unknown-linux-gnu.tar.gz">Archive</a></td></tr>
+<tr><td>Linux ARM64</td><td><a href="https://github.com/BatchRouter/WatchWiz/releases/download/v0.3.4/watchwiz-linux-arm64.deb">DEB</a> · <a href="https://github.com/BatchRouter/WatchWiz/releases/download/v0.3.4/watchwiz-linux-arm64.rpm">RPM</a> · <a href="https://github.com/BatchRouter/WatchWiz/releases/download/v0.3.4/watchwiz-linux-arm64.AppImage">AppImage</a> · <a href="https://github.com/BatchRouter/WatchWiz/releases/download/v0.3.4/watchwiz-0.3.4-aarch64-unknown-linux-gnu.tar.gz">Archive</a></td></tr>
 </tbody></table>
 <h3 id="verify-download">Verify a download <a class="permalink" href="#verify-download" aria-label="Link to Verify a download">#</a></h3>
 <p>Run the line for your OS in the download folder, using the filename you actually downloaded. Compare the full result with the entry for that filename in the manifest. Re-download any file whose checksum differs.</p>
@@ -159,7 +159,7 @@ export PATH="${XDG_BIN_HOME:-$HOME/.local/bin}:$PATH"
 <h2 id="troubleshooting">Troubleshooting <a class="permalink" href="#troubleshooting" aria-label="Link to Troubleshooting">#</a></h2>
 <ul>
 <li>
-<p><strong>Unreleased 0.3.4</strong> · <strong>The same path appears twice.</strong> Removing and recreating a file can produce a second creation event within the debounce interval. With <code>--kind create</code>, the removal itself stays hidden.</p>
+<p><strong>The same path appears twice.</strong> Removing and recreating a file can produce a second creation event within the debounce interval. With <code>--kind create</code>, the removal itself stays hidden.</p>
 </li>
 <li>
 <p><strong>No output arrives.</strong> First watch without a filter. Wait for readiness before editing a file. If the mount does not publish native events, use <code>--poll</code>.</p>

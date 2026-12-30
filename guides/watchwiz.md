@@ -76,7 +76,7 @@ For 30 measured file creations on Windows 11 and NTFS with a Ryzen 5 3600, the m
 
 ## Troubleshooting {#troubleshooting}
 
-- **Unreleased 0.3.4** · **The same path appears twice.** Removing and recreating a file can produce a second creation event within the debounce interval. With `--kind create`, the removal itself stays hidden.
+- **The same path appears twice.** Removing and recreating a file can produce a second creation event within the debounce interval. With `--kind create`, the removal itself stays hidden.
 
 - **No output arrives.** First watch without a filter. Wait for readiness before editing a file. If the mount does not publish native events, use `--poll`.
 - **Several records follow one save.** Some editors save via a temporary file and rename. Review the paths and kinds and adjust debounce or filtering.

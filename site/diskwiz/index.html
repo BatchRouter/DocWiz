@@ -62,7 +62,7 @@
         <a class="quiet-action" href="#quick-start">Quick start</a>
         <a class="quiet-action" href="https://batchrouter.github.io/DiskWiz/">DiskWiz website <span aria-hidden="true">↗</span></a>
         <a class="quiet-action" href="https://github.com/BatchRouter/DiskWiz">Source <span aria-hidden="true">↗</span></a>
-        <span class="release-label">v0.4.0</span>
+        <span class="release-label">v0.4.1</span>
       </div>
     </div>
     <nav class="mobile-sections" aria-label="On this page">
@@ -71,40 +71,40 @@
     </nav>
     <div class="doc-content"><h2 id="install">Install <a class="permalink" href="#install" aria-label="Link to Install">#</a></h2>
 <div class="online-installer">
-<p><strong>Get DiskWiz v0.4.0</strong></p>
+<p><strong>Get DiskWiz v0.4.1</strong></p>
 <p>For a native installer or portable archive, choose your operating system and processor below. To install several apps, use <a href="../storewiz/#quick-start">StoreWiz</a>.</p>
 <p>Compare the checksum for <code>DiskWiz-Setup.ewz</code> with the manifest, then open the package in <a href="../exewiz/#install">ExeWiz</a>.</p>
 <p class="actions">
-  <a class="primary" href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.4.0/DiskWiz-Setup.ewz">Download DiskWiz Setup .ewz</a>
-  <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.4.0/SHA256SUMS">DiskWiz SHA-256 manifest</a>
+  <a class="primary" href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.4.1/DiskWiz-Setup.ewz">Download DiskWiz Setup .ewz</a>
+  <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.4.1/SHA256SUMS">DiskWiz SHA-256 manifest</a>
 </p>
 </div>
 <p>The Windows setup, DEB and RPM put DiskWiz in the app menu and <code>dwz</code> on your PATH. On macOS, the disk image and the package have the app, and the package also puts the commands on your PATH. The archives have <code>DiskWiz.app</code> with the commands inside.</p>
-<p>To install only the commands, use a script. It selects the files for your system and verifies their SHA-256. Download <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.4.0/install.ps1">install.ps1</a> for Windows or <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.4.0/install.sh">install.sh</a> for macOS and Linux. Compare the script's checksum with the release manifest before running it.</p>
+<p>To install only the commands, use a script. It selects the files for your system and verifies their SHA-256. Download <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.4.1/install.ps1">install.ps1</a> for Windows or <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.4.1/install.sh">install.sh</a> for macOS and Linux. Compare the script's checksum with the release manifest before running it.</p>
 <p><strong>Windows (PowerShell)</strong></p>
 <div data-install-command data-wiz-product="diskwiz" data-wiz-os="windows" data-wiz-method="script">
-<pre><code class="language-powershell">powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 v0.4.0
+<pre><code class="language-powershell">powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 v0.4.1
 &amp; "$env:LOCALAPPDATA\DiskWiz\dwz.exe" --version
 $env:PATH = "$env:LOCALAPPDATA\DiskWiz;$env:PATH"
 </code></pre>
 </div>
 <p><strong>macOS or Linux (terminal)</strong></p>
 <div data-install-command data-wiz-product="diskwiz" data-wiz-os="cross-platform" data-wiz-method="script">
-<pre><code class="language-sh">sh ./install.sh v0.4.0
+<pre><code class="language-sh">sh ./install.sh v0.4.1
 "${XDG_BIN_HOME:-$HOME/.local/bin}/dwz" --version
 export PATH="${XDG_BIN_HOME:-$HOME/.local/bin}:$PATH"
 </code></pre>
 </div>
 <p>The last line adds the installation directory to PATH for the current terminal.</p>
 <p>Launch <code>dwz desktop</code> from a graphical session. Keep companion files with the executable when using an archive.</p>
-<p><a href="https://github.com/BatchRouter/DiskWiz/releases/tag/v0.4.0">Release v0.4.0</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.4.0/SHA256SUMS">SHA-256 manifest</a></p>
+<p><a href="https://github.com/BatchRouter/DiskWiz/releases/tag/v0.4.1">Release v0.4.1</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.4.1/SHA256SUMS">SHA-256 manifest</a></p>
 <table><thead><tr><th>Platform</th><th>Downloads</th></tr></thead><tbody>
-<tr><td>Supported systems with <a href="../exewiz/#install">ExeWiz</a></td><td><a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.4.0/DiskWiz-Setup.ewz">Setup .ewz</a></td></tr>
-<tr><td>Windows x64</td><td><a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.4.0/diskwiz-windows-x64-setup.exe">Setup</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.4.0/diskwiz-0.4.0-x86_64-pc-windows-msvc.zip">ZIP</a></td></tr>
-<tr><td>Windows ARM64</td><td><a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.4.0/diskwiz-windows-arm64-setup.exe">Setup</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.4.0/diskwiz-0.4.0-aarch64-pc-windows-msvc.zip">ZIP</a></td></tr>
-<tr><td>macOS</td><td><a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.4.0/diskwiz-macos-universal.dmg">DMG</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.4.0/diskwiz-macos-universal.pkg">PKG</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.4.0/diskwiz-0.4.0-aarch64-apple-darwin.tar.gz">Apple silicon archive</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.4.0/diskwiz-0.4.0-x86_64-apple-darwin.tar.gz">Intel archive</a></td></tr>
-<tr><td>Linux x64</td><td><a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.4.0/diskwiz-linux-x64.deb">DEB</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.4.0/diskwiz-linux-x64.rpm">RPM</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.4.0/diskwiz-linux-x64.AppImage">AppImage</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.4.0/diskwiz-0.4.0-x86_64-unknown-linux-gnu.tar.gz">Archive</a></td></tr>
-<tr><td>Linux ARM64</td><td><a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.4.0/diskwiz-linux-arm64.deb">DEB</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.4.0/diskwiz-linux-arm64.rpm">RPM</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.4.0/diskwiz-linux-arm64.AppImage">AppImage</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.4.0/diskwiz-0.4.0-aarch64-unknown-linux-gnu.tar.gz">Archive</a></td></tr>
+<tr><td>Supported systems with <a href="../exewiz/#install">ExeWiz</a></td><td><a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.4.1/DiskWiz-Setup.ewz">Setup .ewz</a></td></tr>
+<tr><td>Windows x64</td><td><a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.4.1/diskwiz-windows-x64-setup.exe">Setup</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.4.1/diskwiz-0.4.1-x86_64-pc-windows-msvc.zip">ZIP</a></td></tr>
+<tr><td>Windows ARM64</td><td><a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.4.1/diskwiz-windows-arm64-setup.exe">Setup</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.4.1/diskwiz-0.4.1-aarch64-pc-windows-msvc.zip">ZIP</a></td></tr>
+<tr><td>macOS</td><td><a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.4.1/diskwiz-macos-universal.dmg">DMG</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.4.1/diskwiz-macos-universal.pkg">PKG</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.4.1/diskwiz-0.4.1-aarch64-apple-darwin.tar.gz">Apple silicon archive</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.4.1/diskwiz-0.4.1-x86_64-apple-darwin.tar.gz">Intel archive</a></td></tr>
+<tr><td>Linux x64</td><td><a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.4.1/diskwiz-linux-x64.deb">DEB</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.4.1/diskwiz-linux-x64.rpm">RPM</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.4.1/diskwiz-linux-x64.AppImage">AppImage</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.4.1/diskwiz-0.4.1-x86_64-unknown-linux-gnu.tar.gz">Archive</a></td></tr>
+<tr><td>Linux ARM64</td><td><a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.4.1/diskwiz-linux-arm64.deb">DEB</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.4.1/diskwiz-linux-arm64.rpm">RPM</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.4.1/diskwiz-linux-arm64.AppImage">AppImage</a> · <a href="https://github.com/BatchRouter/DiskWiz/releases/download/v0.4.1/diskwiz-0.4.1-aarch64-unknown-linux-gnu.tar.gz">Archive</a></td></tr>
 </tbody></table>
 <h3 id="verify-download">Verify a download <a class="permalink" href="#verify-download" aria-label="Link to Verify a download">#</a></h3>
 <p>Run the line for your OS in the download folder, using the filename you actually downloaded. Compare the full result with the entry for that filename in the manifest. Re-download any file whose checksum differs.</p>
@@ -185,7 +185,7 @@ dwz create-image --output demo.img --image-size 33554432 --operations operations
 <h2 id="troubleshooting">Troubleshooting <a class="permalink" href="#troubleshooting" aria-label="Link to Troubleshooting">#</a></h2>
 <ul>
 <li>
-<p><strong>Unreleased 0.4.1</strong> · <strong>Open BootWiz is unavailable in sample mode.</strong> Refreshing <strong>Sample layout</strong> keeps the example in memory. Close the sample, clear <code>DISKWIZ_SAMPLE</code> and start a normal DiskWiz session to open the separate USB writer. Check the target drive carefully before writing.</p>
+<p><strong>Open BootWiz is unavailable in sample mode.</strong> Refreshing <strong>Sample layout</strong> keeps the example in memory. Close the sample, clear <code>DISKWIZ_SAMPLE</code> and start a normal DiskWiz session to open the separate USB writer. Check the target drive carefully before writing.</p>
 </li>
 <li>
 <p><strong>DiskWiz cannot inspect an image.</strong> Check the image format. Extended MBR partitions, differencing VHDX files and VHDX logs that need replay fall outside the supported layouts.</p>

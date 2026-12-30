@@ -9,7 +9,7 @@ On macOS and Linux, in a terminal:
 <div data-install-command data-wiz-product="bootwiz" data-wiz-os="cross-platform" data-wiz-method="script">
 
 ```sh
-curl -fsSLO https://github.com/BatchRouter/BootWiz/releases/download/v0.1.3/install.sh
+curl -fsSLO https://github.com/BatchRouter/BootWiz/releases/download/v0.1.4/install.sh
 # Compare the hash with SHA256SUMS before running the installer.
 sh ./install.sh
 ```
@@ -21,14 +21,14 @@ On Windows, in PowerShell:
 <div data-install-command data-wiz-product="bootwiz" data-wiz-os="windows" data-wiz-method="script">
 
 ```powershell
-Invoke-WebRequest https://github.com/BatchRouter/BootWiz/releases/download/v0.1.3/install.ps1 -OutFile install.ps1
+Invoke-WebRequest https://github.com/BatchRouter/BootWiz/releases/download/v0.1.4/install.ps1 -OutFile install.ps1
 # Compare the hash with SHA256SUMS before running the installer.
 .\install.ps1
 ```
 
 </div>
 
-[Windows script](https://github.com/BatchRouter/BootWiz/releases/download/v0.1.3/install.ps1) · [macOS and Linux script](https://github.com/BatchRouter/BootWiz/releases/download/v0.1.3/install.sh)
+[Windows script](https://github.com/BatchRouter/BootWiz/releases/download/v0.1.4/install.ps1) · [macOS and Linux script](https://github.com/BatchRouter/BootWiz/releases/download/v0.1.4/install.sh)
 
 {{packages}}
 
@@ -97,7 +97,7 @@ Open **Empty**, choose exFAT for all computers and large files, or FAT32 for old
 
 ## Troubleshooting {#troubleshooting}
 
-- **Unreleased 0.1.4** · **Save as closes without saving.** If the stick, task or amount to copy changes while the dialog is open, BootWiz discards the old request. Check the settings and choose **Save as** again.
+- **Save as closes without saving.** If the stick, task or amount to copy changes while the dialog is open, BootWiz discards the old request. Check the settings and choose **Save as** again.
 
 - **A drive disappears during a refresh.** Wait for the drive list to load, then select the USB drive again and check its name and capacity. Losing the drive list or changing the source image cancels the pending erase confirmation in 0.1.4. Check the image and destination before choosing **Write** again.
 

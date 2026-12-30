@@ -9,7 +9,7 @@ On macOS and Linux, in a terminal:
 <div data-install-command data-wiz-product="sortwiz" data-wiz-os="cross-platform" data-wiz-method="script">
 
 ```sh
-curl -fsSL https://github.com/BatchRouter/SortWiz/releases/download/v0.1.3/install.sh | sh
+curl -fsSL https://github.com/BatchRouter/SortWiz/releases/download/v0.1.4/install.sh | sh
 ```
 
 </div>
@@ -19,7 +19,7 @@ On Windows, in PowerShell:
 <div data-install-command data-wiz-product="sortwiz" data-wiz-os="windows" data-wiz-method="script">
 
 ```powershell
-irm https://github.com/BatchRouter/SortWiz/releases/download/v0.1.3/install.ps1 | iex
+irm https://github.com/BatchRouter/SortWiz/releases/download/v0.1.4/install.ps1 | iex
 ```
 
 </div>
@@ -28,7 +28,7 @@ irm https://github.com/BatchRouter/SortWiz/releases/download/v0.1.3/install.ps1 
 
 The files are not signed by Microsoft or Apple, so your system can warn about one that you downloaded with a browser. On Linux you also need OpenGL, and `curl` for the online services.
 
-[Windows installer script](https://github.com/BatchRouter/SortWiz/releases/download/v0.1.3/install.ps1) · [Unix installer script](https://github.com/BatchRouter/SortWiz/releases/download/v0.1.3/install.sh)
+[Windows installer script](https://github.com/BatchRouter/SortWiz/releases/download/v0.1.4/install.ps1) · [Unix installer script](https://github.com/BatchRouter/SortWiz/releases/download/v0.1.4/install.sh)
 
 ## Quick start {#quick-start}
 
@@ -39,7 +39,7 @@ The files are not signed by Microsoft or Apple, so your system can warn about on
 
 ## Recipes {#recipes}
 
-**Unreleased 0.1.4** · SortWiz adds a leading underscore to generated names that would match the Windows console devices `CONIN$` or `CONOUT$`, even on other systems.
+SortWiz adds a leading underscore to generated names that would match the Windows console devices `CONIN$` or `CONOUT$`, even on other systems.
 
 ### Put everything back {#undo}
 
@@ -107,11 +107,11 @@ SortWiz does not replace a file. If a name is taken, the new file gets a number.
 
 You can also start it with a folder: `sortwiz ~/Downloads`.
 
-[SortWiz source and release notes](https://github.com/BatchRouter/SortWiz/releases/tag/v0.1.3)
+[SortWiz source and release notes](https://github.com/BatchRouter/SortWiz/releases/tag/v0.1.4)
 
 ## Troubleshooting {#troubleshooting}
 
-- **Unreleased 0.1.4** · **Undo stops at a redirected folder.** Check whether a selected folder or its parent leads elsewhere, or a subfolder links outside the sorted folders. Restore the original location and retry **Put the files back**. Older runs did not record link destinations. For an older run that used a link deliberately, check the original location and restore the files manually.
+- **Undo stops at a redirected folder.** Check whether a selected folder or its parent leads elsewhere, or a subfolder links outside the sorted folders. Restore the original location and retry **Put the files back**. Older runs did not record link destinations. For an older run that used a link deliberately, check the original location and restore the files manually.
 
 - **A photo has the wrong date.** Photos sent through chat apps often lose their data. SortWiz then uses the file name, or the date the file was changed, and says so under **Every file**.
 - **A file is listed under Staying.** The reason is next to it. Pick another way to sort for that kind, or add text in quotes to your pattern.

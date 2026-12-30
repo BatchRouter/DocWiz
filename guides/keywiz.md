@@ -16,7 +16,7 @@ KeyWiz edits shortcuts independently. ShellWiz registers them and performs their
 
 ### Verified installation scripts {#other-packages}
 
-[Windows PowerShell](https://github.com/BatchRouter/KeyWiz/releases/download/v0.2.4/install.ps1) · [Linux shell](https://github.com/BatchRouter/KeyWiz/releases/download/v0.2.4/install.sh)
+[Windows PowerShell](https://github.com/BatchRouter/KeyWiz/releases/download/v0.2.5/install.ps1) · [Linux shell](https://github.com/BatchRouter/KeyWiz/releases/download/v0.2.5/install.sh)
 
 ## Quick start {#quick-start}
 
@@ -67,7 +67,7 @@ On Windows, start [McpWiz](../mcpwiz/#windows-desktop) with `--allow-desktop` an
 
 ## Troubleshooting {#troubleshooting}
 
-- **Unreleased 0.2.5** · **A saved shortcut shows Choose keys.** Select a combination that includes Ctrl, then choose **Save shortcuts**. You can keep the original key.
+- **A saved shortcut shows Choose keys.** Select a combination that includes Ctrl, then choose **Save shortcuts**. You can keep the original key.
 
 - **The action does not start.** Run ShellWiz or enable the background option, then check the registration status in KeyWiz.
 - **The action selects the wrong app.** Check the saved binding and test the corresponding action from ShellWiz before changing more shortcuts.
