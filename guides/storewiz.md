@@ -2,14 +2,14 @@
 
 Choose a native installer from the table below. If you already have [ExeWiz](../exewiz/#install), open `StoreWiz-Setup.ewz` in it. Compare each file with its entry in the SHA-256 manifest for the same release.
 
-StoreWiz supports x64 and ARM64 on Windows, macOS 11 or later and Linux with glibc 2.35 or later. For a per-user installation, review the [shell](https://github.com/BatchRouter/StoreWiz/releases/download/v0.2.0/install.sh) or [PowerShell](https://github.com/BatchRouter/StoreWiz/releases/download/v0.2.0/install.ps1) script first. The commands below use the scripts from v0.2.0. They download the latest version, verify the release checksums and add StoreWiz to your app menu.
+StoreWiz supports x64 and ARM64 on Windows, macOS 11 or later and Linux with glibc 2.35 or later. For a per-user installation, review the [shell](https://github.com/BatchRouter/StoreWiz/releases/download/v0.2.1/install.sh) or [PowerShell](https://github.com/BatchRouter/StoreWiz/releases/download/v0.2.1/install.ps1) script first. The commands below use the scripts from v0.2.1. They download the latest version, verify the release checksums and add StoreWiz to your app menu.
 
 On macOS and Linux, in a terminal:
 
 <div data-install-command data-wiz-product="storewiz" data-wiz-os="cross-platform" data-wiz-method="script">
 
 ```sh
-curl -fsSL https://github.com/BatchRouter/StoreWiz/releases/download/v0.2.0/install.sh | sh
+curl -fsSL https://github.com/BatchRouter/StoreWiz/releases/download/v0.2.1/install.sh | sh
 ```
 
 </div>
@@ -19,7 +19,7 @@ On Windows, in PowerShell:
 <div data-install-command data-wiz-product="storewiz" data-wiz-os="windows" data-wiz-method="script">
 
 ```powershell
-irm https://github.com/BatchRouter/StoreWiz/releases/download/v0.2.0/install.ps1 | iex
+irm https://github.com/BatchRouter/StoreWiz/releases/download/v0.2.1/install.ps1 | iex
 ```
 
 </div>
@@ -27,6 +27,8 @@ irm https://github.com/BatchRouter/StoreWiz/releases/download/v0.2.0/install.ps1
 StoreWiz opens and installs apps with [ExeWiz](../exewiz/). If ExeWiz is missing, StoreWiz gets the newest one by itself.
 
 The [online library](https://batchrouter.github.io/StoreWiz/) links each app to its exact release and the installation options in StartWiz. Choose a native installer there if you prefer a system package. The ExeWiz listing provides a separate copy of the development tools. StoreWiz manages its own launcher automatically. The CoreWiz package opens an offline source viewer.
+
+Try [MailWiz](../mailwiz/#quick-start) with the sample inbox before connecting any accounts. Look for its developer preview label. The [LoginWiz recovery guide](../loginwiz/#recovery) covers isolated virtual machines. A sign-in prototype can lock out a computer.
 
 {{packages}}
 
@@ -102,7 +104,7 @@ A listing means that the file is the one that was reviewed. It is not a promise 
 
 StoreWiz updates the ExeWiz that it set up. It leaves an ExeWiz from a Linux package alone and tells you about the new version. StoreWiz offers an update of itself when you installed it with ExeWiz. In all other cases, run the install command again.
 
-[StoreWiz source and release notes](https://github.com/BatchRouter/StoreWiz/releases/tag/v0.2.0)
+[StoreWiz source and release notes](https://github.com/BatchRouter/StoreWiz/releases/tag/v0.2.1)
 
 ## Troubleshooting {#troubleshooting}
 

@@ -58,7 +58,7 @@ For example, to open a terminal in the selected directory, choose a terminal tha
 
 For a restricted view or virtual entries, use `engine::show` with the commands your app permits. For files on disk, check permissions for every selected path before calling `selection_menu`. Call `contextwiz::dialogs(ctx)` once per frame outside the popup so confirmations and results can appear after it closes.
 
-See the [host example](https://github.com/BatchRouter/ContextWiz/blob/v0.2.0/docs/hosts.md) and [list of supported applications](https://github.com/BatchRouter/ContextWiz/blob/v0.2.0/docs/integrations.md) for command IDs, native menu support and launch arguments.
+See the [host example](https://github.com/BatchRouter/ContextWiz/blob/v0.2.1/docs/hosts.md) and [list of supported applications](https://github.com/BatchRouter/ContextWiz/blob/v0.2.1/docs/integrations.md) for command IDs, native menu support and launch arguments.
 
 ## Troubleshooting {#troubleshooting}
 

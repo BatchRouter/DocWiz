@@ -26,13 +26,13 @@ Open `http://127.0.0.1:8000/`. You can also open `site/index.html` directly. If 
 
 For offline reading, open the [latest DocWiz release](https://github.com/BatchRouter/DocWiz/releases/latest) and download `SHA256SUMS` with the file you choose. If the release includes `DocWiz-Setup.ewz`, verify it and open it with [ExeWiz](https://batchrouter.github.io/DocWiz/exewiz/#install). The viewer uses your browser. You can also verify and extract the site ZIP, then open `site/index.html`.
 
-Check the downloaded file against its entry in `SHA256SUMS`. These examples use the ZIP from [v0.2.4](https://github.com/BatchRouter/DocWiz/releases/tag/v0.2.4). Substitute the filename from your release.
+Check the downloaded file against its entry in `SHA256SUMS`. These examples use the ZIP from [v0.2.5](https://github.com/BatchRouter/DocWiz/releases/tag/v0.2.5). Substitute the filename from your release.
 
 | Platform | Check the download |
 | --- | --- |
-| Windows PowerShell | `Get-FileHash -Algorithm SHA256 .\docwiz-v0.2.4.zip` |
-| macOS | `shasum -a 256 ./docwiz-v0.2.4.zip` |
-| Linux | `sha256sum ./docwiz-v0.2.4.zip` |
+| Windows PowerShell | `Get-FileHash -Algorithm SHA256 .\docwiz-v0.2.5.zip` |
+| macOS | `shasum -a 256 ./docwiz-v0.2.5.zip` |
+| Linux | `sha256sum ./docwiz-v0.2.5.zip` |
 
 [Website](https://batchrouter.github.io/DocWiz/) · [Downloads](https://github.com/BatchRouter/DocWiz/releases) · [Docs](https://batchrouter.github.io/DocWiz/) · [Contribute](CONTRIBUTING.md)
 
@@ -65,6 +65,9 @@ The **Install** section lists direct downloads for the documented version. Use [
 | [StoreWiz](https://batchrouter.github.io/DocWiz/storewiz/) | Install several tools in one go from a window or terminal. |
 | [SortWiz](https://batchrouter.github.io/DocWiz/sortwiz/) | Sort a folder full of files by what is in them. |
 | [TermWiz](https://batchrouter.github.io/DocWiz/termwiz/) | Run shells in tabs and split panes. |
+| [MailWiz](https://batchrouter.github.io/DocWiz/mailwiz/) | Try an offline inbox, set up accounts and review calendar imports. |
+| [LoginWiz](https://batchrouter.github.io/DocWiz/loginwiz/) | Review recovery steps before testing sign-in on a disposable VM. |
+| [BuildWiz](https://batchrouter.github.io/DocWiz/buildwiz/) | Check a workflow pin and audit platform packages. |
 | [NoteWiz](https://batchrouter.github.io/DocWiz/notewiz/) | Link Markdown notes, restore a copy and sync a vault. |
 | [ContextWiz](https://batchrouter.github.io/DocWiz/contextwiz/) | Preview a right-click menu and save a profile for compatible apps. |
 | [BootWiz](https://batchrouter.github.io/DocWiz/bootwiz/) | Write Linux, Windows and Raspberry Pi images to USB sticks. |

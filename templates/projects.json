@@ -24,5 +24,6 @@
   {"name": "BootWiz", "site": "site", "action": "Install", "target": "install", "style": "preview"},
   {"name": "NoteWiz", "site": "site", "action": "Install", "target": "install", "style": "preview"},
   {"name": "ContextWiz", "site": "site", "action": "Set up", "target": "setup"},
+  {"name": "MailWiz"},
   {"name": "DesignWiz"}
 ]

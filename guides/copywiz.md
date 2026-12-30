@@ -10,6 +10,10 @@
 
 {{packages}}
 
+### Other packages and installers {#other-packages}
+
+[Apple silicon DMG](https://github.com/BatchRouter/CopyWiz/releases/download/v0.5.8/copywiz-macos-apple-silicon.dmg) · [Apple silicon PKG](https://github.com/BatchRouter/CopyWiz/releases/download/v0.5.8/copywiz-macos-apple-silicon.pkg) · [Intel DMG](https://github.com/BatchRouter/CopyWiz/releases/download/v0.5.8/copywiz-macos-intel.dmg) · [Intel PKG](https://github.com/BatchRouter/CopyWiz/releases/download/v0.5.8/copywiz-macos-intel.pkg) · [Universal archive](https://github.com/BatchRouter/CopyWiz/releases/download/v0.5.8/copywiz-macos-universal.tar.gz) · [Windows script](https://github.com/BatchRouter/CopyWiz/releases/download/v0.5.8/install.ps1) · [macOS and Linux script](https://github.com/BatchRouter/CopyWiz/releases/download/v0.5.8/install.sh)
+
 ## Quick start {#quick-start}
 
 In the directory containing an existing `Photos` folder, choose a fresh destination. The source folder contents go directly into the destination. The final report counts verified files and mismatches.
