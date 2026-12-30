@@ -30,9 +30,9 @@ Search for `subject:"project notes" OR has:followup`. Enable **Group conversatio
 
 ### Open a local message {#open-file}
 
-Choose **Open** or press **Ctrl+O** and select one local EML, EMLX or MBOX file. You can also drop one file onto the window. Wait until you have chosen a profile or temporary session before dropping it. Mail files can contain up to 256 messages and must fit within 4 MiB. Use the same controls for a [supported calendar file](#calendar).
+Choose **Open** or press **Ctrl+O** and select one local EML, EMLX or MBOX file. You can also drop one file onto the window. Dropping several files together opens none of them. Wait until you have chosen a profile or temporary session before dropping it. Mail files can contain up to 256 messages and must fit within 4 MiB. Use the same controls for a [supported calendar file](#calendar).
 
-While **Undo send** or **Send later** is pending, MailWiz blocks the file picker and rejects drops. Your draft, recipients and timer stay intact. To keep editing, choose **Undo send** or **Cancel schedule** before the deadline. Then open the file again. If another task is running, wait for it to finish and retry.
+If a draft is waiting to send, MailWiz blocks the file picker and rejects drops. Your draft, recipients and timer stay intact. To keep editing, choose **Undo send** or **Cancel schedule**, or press **Esc** before the deadline. Then open the file again. If another task is running, wait for it to finish and retry.
 
 In the demo, open or drop files explicitly. MailWiz ignores startup files in demo mode and discards imported data when you close the demo.
 
