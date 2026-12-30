@@ -61,10 +61,22 @@ fn built_files(name: &str, archive: impl Fn(&str, &str) -> String) -> Files {
 }
 
 fn ewz(name: &str) -> (&'static str, Vec<(&'static str, String)>) {
-    (
-        "Every system, with [ExeWiz](../exewiz/#install)",
-        vec![("Setup .ewz", format!("{name}-Setup.ewz"))],
-    )
+    let platform = match name {
+        "ShellWiz" => "Windows 11 x64 preview with [ExeWiz](../exewiz/#install)",
+        "FileWiz" | "KeyWiz" => {
+            "Windows 11 x64 or ARM64 and Linux x64 with [ExeWiz](../exewiz/#install)"
+        }
+        _ => "Supported systems with [ExeWiz](../exewiz/#install)",
+    };
+    (platform, vec![("Setup .ewz", format!("{name}-Setup.ewz"))])
+}
+
+fn manifest_name(tool: &Tool) -> &'static str {
+    if tool.slug == "spacewiz" {
+        "SHA256SUMS.txt"
+    } else {
+        "SHA256SUMS"
+    }
 }
 
 /// ZipWiz also has the command alone, and calls its Windows ZIP portable.
@@ -95,38 +107,56 @@ fn zipwiz_files() -> Files {
 }
 
 pub fn online_installer(tool: &Tool) -> String {
+    // StartWiz is a web directory. Its own package contains an archived picker.
+    let directory = tool.slug == "startwiz";
+    let setup = if directory {
+        crate::catalog::TOOLS
+            .iter()
+            .find(|entry| entry.slug == "storewiz")
+            .expect("StoreWiz belongs in the installer catalog")
+    } else {
+        tool
+    };
+    let name = setup.name;
+    let base = format!("{}/releases/download/{}", setup.source(), setup.release);
+    let manifest = manifest_name(setup);
     let details = match tool.slug {
         "startwiz" => {
-            "Choose one or more apps and review the packages before installing.".to_owned()
+            "Use the [native StoreWiz installer](../storewiz/#install) on a new computer. StoreWiz needs internet access to install the apps you select."
         }
-        "mailwiz" => {
-            "Enable previews, search for MailWiz and review the version before confirming."
-                .to_owned()
+        "shellwiz" => {
+            "The package opens an offline preview on Windows 11 x64 only. Use the Windows ZIP for Setup or choose a Linux package below."
         }
-        "keywiz" => "Search for KeyWiz and check the preview version before confirming.".to_owned(),
-        _ => format!(
-            "Find {} in the library and review the version. For the specific release documented here, use the direct downloads below.",
-            tool.name
-        ),
+        "filewiz" | "keywiz" => {
+            "Choose a package for Windows 11 x64 or ARM64, or Linux x64. See the table below for native downloads."
+        }
+        _ => {
+            "For a native installer or portable archive, choose your operating system and processor below."
+        }
     };
-    let setup = crate::catalog::TOOLS
-        .iter()
-        .find(|entry| entry.slug == "storewiz")
-        .expect("StoreWiz belongs in the installer catalog");
-    let base = format!("{}/releases/download/{}", setup.source(), setup.release);
+    let alternative = match tool.slug {
+        "startwiz" | "shellwiz" => "",
+        "mailwiz" | "keywiz" => {
+            " To install several apps, enable previews in [StoreWiz](../storewiz/#quick-start) and review the selection."
+        }
+        _ => " To install several apps, use [StoreWiz](../storewiz/#quick-start).",
+    };
     format!(
         r#"<div class="online-installer">
 
-<strong>Install with StoreWiz</strong>
+<strong>Get {name} {version}</strong>
 
-Use the [native StoreWiz installer](../storewiz/#install) or verify the setup package below and open it in [ExeWiz](../exewiz/#install). StoreWiz needs internet access to install the selected apps. {details}
+{details}{alternative}
+
+Compare the checksum for `{name}-Setup.ewz` with the manifest, then open the package in [ExeWiz](../exewiz/#install).
 
 <p class="actions">
-  <a class="primary" href="{base}/StoreWiz-Setup.ewz">Download StoreWiz Setup .ewz</a>
-  <a href="{base}/SHA256SUMS">SHA-256 checksums</a>
+  <a class="primary" href="{base}/{name}-Setup.ewz">Download {name} Setup .ewz</a>
+  <a href="{base}/{manifest}">{name} SHA-256 manifest</a>
 </p>
 
-</div>"#
+</div>"#,
+        version = setup.status()
     )
 }
 
@@ -297,11 +327,7 @@ fn download_table(tool: &Tool, files: &Files) -> String {
         &row.expect("every app here has files for this system").1[0].1
     };
     let (windows_file, mac_file, linux_file) = (first("Windows"), first("macOS"), first("Linux"));
-    let manifest = if tool.slug == "spacewiz" {
-        "SHA256SUMS.txt"
-    } else {
-        "SHA256SUMS"
-    };
+    let manifest = manifest_name(tool);
     let table = table(&base, files);
     format!(
         "[Release {tag}]({source}/releases/tag/{tag}) · [SHA-256 manifest]({base}/{manifest})\n\n\
@@ -364,7 +390,7 @@ mod tests {
     use std::fs;
 
     #[test]
-    fn guides_offer_the_store_installer_for_supported_apps() {
+    fn guides_offer_the_matching_setup_and_manifest_for_supported_apps() {
         let installable = [
             "spacewiz",
             "searchwiz",
@@ -388,7 +414,7 @@ mod tests {
             "termwiz",
             "mailwiz",
         ];
-        let base = "https://github.com/BatchRouter/StoreWiz/releases/download/v0.2.1";
+        let store = TOOLS.iter().find(|t| t.slug == "storewiz").unwrap();
         for tool in TOOLS {
             let guide = fs::read_to_string(format!("guides/{}.md", tool.slug)).unwrap();
             let online = tool.slug == "startwiz" || installable.contains(&tool.slug);
@@ -401,9 +427,29 @@ mod tests {
             if online {
                 let installer = online_installer(tool);
                 assert_eq!(installer.matches(".ewz\"").count(), 1);
-                assert!(installer.contains(&format!("{base}/StoreWiz-Setup.ewz")));
+                let expected = if tool.slug == "startwiz" { store } else { tool };
+                let base = format!(
+                    "{}/releases/download/{}",
+                    expected.source(),
+                    expected.release
+                );
+                let name = expected.name;
+                let manifest = if name == "SpaceWiz" {
+                    "SHA256SUMS.txt"
+                } else {
+                    "SHA256SUMS"
+                };
+                for file in [format!("{name}-Setup.ewz"), manifest.to_owned()] {
+                    let url = format!("{base}/{file}");
+                    assert!(installer.contains(&format!(r#"href="{url}""#)), "{url}");
+                    assert!(released(expected).contains(&url), "{url}");
+                }
                 assert!(!installer.contains("StartWiz-Setup"));
-                assert!(installer.contains(&format!("{base}/SHA256SUMS")));
+                if tool.slug == "shellwiz" {
+                    assert!(installer.contains("Windows 11 x64 only"));
+                    assert!(released(tool).contains("Windows 11 x64 preview"));
+                }
+                assert!(!released(expected).contains("Every system"));
             }
         }
     }
