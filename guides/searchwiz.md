@@ -92,6 +92,8 @@ Add `"kind":"file"` or `"kind":"folder"` to filter the returned candidates. If `
 
 ## Troubleshooting {#troubleshooting}
 
+- **Unreleased 0.4.12** · **Windows folder exclusions.** The same exclusion applies to drive and network paths in both ordinary and extended Windows path formats.
+
 - **Results are missing.** Confirm `srw roots` includes the folder, run `srw status` and reconnect any offline drives. Consult the desktop footer for paths skipped during indexing.
 - **`srw` cannot be found.** Restart the shell after setup. For an extracted archive, run the CLI directly from the extracted location. A shell install typically links it into `~/.local/bin`.
 - **Upgrading from FindWiz.** Quit the legacy desktop and stop old `fwz background` jobs first. SearchWiz reopens legacy settings and custom index locations. Use the same install route to preserve integration. [Upgrade instructions](https://github.com/BatchRouter/SearchWiz#upgrade-from-findwiz)

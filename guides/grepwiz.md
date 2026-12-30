@@ -12,7 +12,7 @@ Run from a project with a `src` folder. GrepWiz prints each matched line with it
 gwz --literal TODO ./src
 ```
 
-Pipe text as standard input with `-`, or omit paths when stdin is piped.
+Pipe text as standard input with `-`, or omit paths when stdin is piped. Send results to a different file. Redirecting output to your input file can truncate it before GrepWiz starts.
 
 ```powershell
 'INFO startup', 'ERROR device offline' | gwz --ignore-case error -

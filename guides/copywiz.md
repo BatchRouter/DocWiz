@@ -75,6 +75,8 @@ With [McpWiz](../mcpwiz/#quick-start) started using `--allow-write`, call `copyw
 
 ## Troubleshooting {#troubleshooting}
 
+- **Unreleased 0.5.10** · **Sync reports conflicting names.** Run `cwz sync --dry-run SRC DST` against the existing destination. Rename the conflicting source entry and preview again before copying.
+
 - **Verification reports a mismatch.** Review the error path, check for a changing source or storage errors, then retry with a stable source and fresh target.
 - **Metadata differs.** Check the target filesystem's capabilities. The report can contain metadata notices even when the file bytes verify.
 - **An operand starts with a dash.** Use an explicit relative path such as `./-source.txt` so the leading dash is part of the filename.

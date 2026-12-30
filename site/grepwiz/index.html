@@ -121,7 +121,7 @@ export PATH="${XDG_BIN_HOME:-$HOME/.local/bin}:$PATH"
 <p>Run from a project with a <code>src</code> folder. GrepWiz prints each matched line with its path and line number. To find a filename you remember, <a href="../searchwiz/#quick-start">search indexed filenames with SearchWiz</a>.</p>
 <pre><code class="language-sh">gwz --literal TODO ./src
 </code></pre>
-<p>Pipe text as standard input with <code>-</code>, or omit paths when stdin is piped.</p>
+<p>Pipe text as standard input with <code>-</code>, or omit paths when stdin is piped. Send results to a different file. Redirecting output to your input file can truncate it before GrepWiz starts.</p>
 <pre><code class="language-powershell">'INFO startup', 'ERROR device offline' | gwz --ignore-case error -
 </code></pre>
 <h2 id="recipes">Recipes <a class="permalink" href="#recipes" aria-label="Link to Recipes">#</a></h2>

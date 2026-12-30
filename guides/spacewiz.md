@@ -75,6 +75,8 @@ Install the SpaceWiz scanner alongside [McpWiz](../mcpwiz/#quick-start). In your
 
 ## Troubleshooting {#troubleshooting}
 
+- **Unreleased 0.7.4** · **The watched folder was replaced.** If the system reports missed changes, the live map checks the watch again before refreshing. If the folder is still unavailable, check the path and reopen it.
+
 - **Scan totals differ from the filesystem's Used figure.** The desktop map uses logical file lengths. Sparse files, compression, filesystem metadata, mount boundaries and permissions affect the comparison.
 - **A folder or share did not open.** Check that the OS can open it with your account, then rescan. Look for errors and skipped boundaries in the scan report.
 - **Linux picker or desktop launch fails.** Enter the path in **New scan** if the picker is unavailable. Consult the release prerequisites for the X11/OpenGL backend and your distribution.

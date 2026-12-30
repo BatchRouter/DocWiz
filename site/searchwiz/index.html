@@ -150,9 +150,18 @@ srw storage compact
 <p>Add <code>"kind":"file"</code> or <code>"kind":"folder"</code> to filter the returned candidates. If <code>candidate_limit_reached</code> is true, more matches may exist beyond the candidates checked by McpWiz.</p>
 <h2 id="troubleshooting">Troubleshooting <a class="permalink" href="#troubleshooting" aria-label="Link to Troubleshooting">#</a></h2>
 <ul>
-<li><strong>Results are missing.</strong> Confirm <code>srw roots</code> includes the folder, run <code>srw status</code> and reconnect any offline drives. Consult the desktop footer for paths skipped during indexing.</li>
-<li><strong><code>srw</code> cannot be found.</strong> Restart the shell after setup. For an extracted archive, run the CLI directly from the extracted location. A shell install typically links it into <code>~/.local/bin</code>.</li>
-<li><strong>Upgrading from FindWiz.</strong> Quit the legacy desktop and stop old <code>fwz background</code> jobs first. SearchWiz reopens legacy settings and custom index locations. Use the same install route to preserve integration. <a href="https://github.com/BatchRouter/SearchWiz#upgrade-from-findwiz">Upgrade instructions</a></li>
+<li>
+<p><strong>Unreleased 0.4.12</strong> · <strong>Windows folder exclusions.</strong> The same exclusion applies to drive and network paths in both ordinary and extended Windows path formats.</p>
+</li>
+<li>
+<p><strong>Results are missing.</strong> Confirm <code>srw roots</code> includes the folder, run <code>srw status</code> and reconnect any offline drives. Consult the desktop footer for paths skipped during indexing.</p>
+</li>
+<li>
+<p><strong><code>srw</code> cannot be found.</strong> Restart the shell after setup. For an extracted archive, run the CLI directly from the extracted location. A shell install typically links it into <code>~/.local/bin</code>.</p>
+</li>
+<li>
+<p><strong>Upgrading from FindWiz.</strong> Quit the legacy desktop and stop old <code>fwz background</code> jobs first. SearchWiz reopens legacy settings and custom index locations. Use the same install route to preserve integration. <a href="https://github.com/BatchRouter/SearchWiz#upgrade-from-findwiz">Upgrade instructions</a></p>
+</li>
 </ul>
 </div>
   </main>

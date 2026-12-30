@@ -28,7 +28,7 @@ Try [opening a local message](#open-file) or [reviewing calendar events](#calend
 
 1. Start MailWiz with a writable saved profile. Choose **Import from Thunderbird** on the empty inbox or under **Accounts**.
 2. Select **Find profiles**, or use **Choose folder…** to select a Thunderbird profile folder containing `prefs.js`. In Thunderbird, find it under **Help → Troubleshooting Information → Profile Folder**.
-3. Choose a profile. Check the email addresses, IMAP and SMTP hosts, ports and TLS settings. No accounts start selected. A disabled row explains why MailWiz skipped an address, for example a duplicate or an unsupported server combination.
+3. Choose a profile. Check the email addresses, IMAP and SMTP hosts, ports, TLS settings and sign-in method. If MailWiz cannot interpret a setting in `prefs.js`, set up that account manually. No accounts start selected. A disabled row explains why MailWiz skipped an address, for example a duplicate or an unsupported server combination.
 4. Check each account you want. Confirm the count on **Import selected**, then open **Accounts** and choose **Connect** for each address to review the provider and sign in.
 
 Only account settings transfer. Passwords, OAuth tokens, messages, events, contacts and signatures stay in Thunderbird. Importing settings starts no provider connections.

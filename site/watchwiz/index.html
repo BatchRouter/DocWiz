@@ -158,9 +158,18 @@ export PATH="${XDG_BIN_HOME:-$HOME/.local/bin}:$PATH"
 <p><a href="../mcpwiz/#mcp">McpWiz</a> can expose <code>watchwiz_watch</code> with WatchWiz installed. Call <code>{"path":"src","timeout_ms":200,"max_events":10}</code> to observe one workspace directory and its direct children for a short interval.</p>
 <h2 id="troubleshooting">Troubleshooting <a class="permalink" href="#troubleshooting" aria-label="Link to Troubleshooting">#</a></h2>
 <ul>
-<li><strong>No output arrives.</strong> First watch without a filter. Wait for readiness before editing a file. If the mount does not publish native events, use <code>--poll</code>.</li>
-<li><strong>Several records follow one save.</strong> Some editors save via a temporary file and rename. Review the paths and kinds and adjust debounce or filtering.</li>
-<li><strong>The watch stops before any change.</strong> The timeout starts after the watcher is installed. Extend <code>--timeout-ms</code> or omit it during interactive use.</li>
+<li>
+<p><strong>Unreleased 0.3.4</strong> · <strong>The same path appears twice.</strong> Removing and recreating a file can produce a second creation event within the debounce interval. With <code>--kind create</code>, the removal itself stays hidden.</p>
+</li>
+<li>
+<p><strong>No output arrives.</strong> First watch without a filter. Wait for readiness before editing a file. If the mount does not publish native events, use <code>--poll</code>.</p>
+</li>
+<li>
+<p><strong>Several records follow one save.</strong> Some editors save via a temporary file and rename. Review the paths and kinds and adjust debounce or filtering.</p>
+</li>
+<li>
+<p><strong>The watch stops before any change.</strong> The timeout starts after the watcher is installed. Extend <code>--timeout-ms</code> or omit it during interactive use.</p>
+</li>
 </ul>
 </div>
   </main>

@@ -139,9 +139,18 @@
 <p>Install the SpaceWiz scanner alongside <a href="../mcpwiz/#quick-start">McpWiz</a>. In your client call <code>spacewiz_scan</code> with <code>{"path":"Downloads"}</code>, using a path relative to the configured workspace. Check the returned <code>complete</code> flag and diagnostics before using totals.</p>
 <h2 id="troubleshooting">Troubleshooting <a class="permalink" href="#troubleshooting" aria-label="Link to Troubleshooting">#</a></h2>
 <ul>
-<li><strong>Scan totals differ from the filesystem's Used figure.</strong> The desktop map uses logical file lengths. Sparse files, compression, filesystem metadata, mount boundaries and permissions affect the comparison.</li>
-<li><strong>A folder or share did not open.</strong> Check that the OS can open it with your account, then rescan. Look for errors and skipped boundaries in the scan report.</li>
-<li><strong>Linux picker or desktop launch fails.</strong> Enter the path in <strong>New scan</strong> if the picker is unavailable. Consult the release prerequisites for the X11/OpenGL backend and your distribution.</li>
+<li>
+<p><strong>Unreleased 0.7.4</strong> · <strong>The watched folder was replaced.</strong> If the system reports missed changes, the live map checks the watch again before refreshing. If the folder is still unavailable, check the path and reopen it.</p>
+</li>
+<li>
+<p><strong>Scan totals differ from the filesystem's Used figure.</strong> The desktop map uses logical file lengths. Sparse files, compression, filesystem metadata, mount boundaries and permissions affect the comparison.</p>
+</li>
+<li>
+<p><strong>A folder or share did not open.</strong> Check that the OS can open it with your account, then rescan. Look for errors and skipped boundaries in the scan report.</p>
+</li>
+<li>
+<p><strong>Linux picker or desktop launch fails.</strong> Enter the path in <strong>New scan</strong> if the picker is unavailable. Consult the release prerequisites for the X11/OpenGL backend and your distribution.</p>
+</li>
 </ul>
 </div>
   </main>

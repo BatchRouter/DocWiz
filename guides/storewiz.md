@@ -108,6 +108,8 @@ StoreWiz updates the ExeWiz that it set up. It leaves an ExeWiz from a Linux pac
 
 ## Troubleshooting {#troubleshooting}
 
+- **Unreleased 0.2.2** · **The ExeWiz update stops.** Check that the release has exactly one stable installer for your operating system and processor. StoreWiz skips preview installers and ambiguous matches.
+
 - **StoreWiz reports an old list.** Check your connection and press **F5**. The store can display the last saved list offline. Installs and updates require a list no more than seven days old.
 - **An app is missing from the list.** It may not have a package for your system or processor. The [library page](https://batchrouter.github.io/StoreWiz/) shows the systems of every app.
 - **The window stays open when you close it.** An app is being installed or removed. The window closes when that step has ended.

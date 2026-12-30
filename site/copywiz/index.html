@@ -140,9 +140,18 @@ cwz copy --verify --json ./Photos ./Photos-report &gt; copy-report.json
 <p>With <a href="../mcpwiz/#quick-start">McpWiz</a> started using <code>--allow-write</code>, call <code>copywiz_copy</code> with <code>{"source":"Photos","destination":"Photos-verified","verify":true}</code>. Use a new destination outside the source tree with an existing parent. For two existing directories, McpWiz also offers a read-only <code>copywiz_sync_preview</code>. The server compares the trees and reports planned additions and updates. It keeps entries that exist only in the destination.</p>
 <h2 id="troubleshooting">Troubleshooting <a class="permalink" href="#troubleshooting" aria-label="Link to Troubleshooting">#</a></h2>
 <ul>
-<li><strong>Verification reports a mismatch.</strong> Review the error path, check for a changing source or storage errors, then retry with a stable source and fresh target.</li>
-<li><strong>Metadata differs.</strong> Check the target filesystem's capabilities. The report can contain metadata notices even when the file bytes verify.</li>
-<li><strong>An operand starts with a dash.</strong> Use an explicit relative path such as <code>./-source.txt</code> so the leading dash is part of the filename.</li>
+<li>
+<p><strong>Unreleased 0.5.10</strong> · <strong>Sync reports conflicting names.</strong> Run <code>cwz sync --dry-run SRC DST</code> against the existing destination. Rename the conflicting source entry and preview again before copying.</p>
+</li>
+<li>
+<p><strong>Verification reports a mismatch.</strong> Review the error path, check for a changing source or storage errors, then retry with a stable source and fresh target.</p>
+</li>
+<li>
+<p><strong>Metadata differs.</strong> Check the target filesystem's capabilities. The report can contain metadata notices even when the file bytes verify.</p>
+</li>
+<li>
+<p><strong>An operand starts with a dash.</strong> Use an explicit relative path such as <code>./-source.txt</code> so the leading dash is part of the filename.</p>
+</li>
 </ul>
 </div>
   </main>

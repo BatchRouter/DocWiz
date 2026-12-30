@@ -70,7 +70,7 @@ A minimal configuration for clients that accept an `mcpServers` object looks lik
 
 Call `wiz_status` with `{}` to inspect the suite and available backends. Call `wiz_guide` with `{"project":"FileWiz"}` for install links and help with that product. Documentation and browser resources are listed alongside executable tools.
 
-Use the archived [StartWiz picker](../startwiz/#dry-run) with `startwiz_plan` and `{"tools":["CopyWiz","ZipWiz"]}` to review an install plan. The call previews the archived catalog without installing anything. Review current versions separately in [StoreWiz](../storewiz/#terminal-picker).
+Use the archived [StartWiz picker](../startwiz/#dry-run) with `startwiz_plan` and `{"tools":["CopyWiz","ZipWiz"]}` to review an install plan. The call previews the archived catalog without installing anything. For current versions, browse the [StartWiz web directory](https://batchrouter.github.io/StartWiz/#downloads) or run `storewiz --terminal` to [review a selection in StoreWiz](../storewiz/#terminal-picker). Only the separate legacy picker works with `startwiz_plan`.
 
 ### Inspect a workspace with read-only tools {#read-only}
 

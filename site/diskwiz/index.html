@@ -184,11 +184,24 @@ dwz create-image --output demo.img --image-size 33554432 --operations operations
 <p>With <a href="../mcpwiz/#mcp">McpWiz</a> and the DiskWiz CLI, use <code>diskwiz_plan</code> to preview a hypothetical GPT image. For the 32 MiB example above, send <code>{"image_size_bytes":33554432,"operations":[{"kind":"create","start_bytes":1048576,"size_bytes":8388608,"name":"Data"}]}</code>. The call neither writes an image nor touches a physical disk.</p>
 <h2 id="troubleshooting">Troubleshooting <a class="permalink" href="#troubleshooting" aria-label="Link to Troubleshooting">#</a></h2>
 <ul>
-<li><strong>DiskWiz cannot inspect an image.</strong> Check the image format. Extended MBR partitions, differencing VHDX files and VHDX logs that need replay fall outside the supported layouts.</li>
-<li><strong>A drive is missing or has incomplete geometry.</strong> Refresh the inventory, verify that the operating system reports the drive and partitions, and review inventory warnings. Use a new image draft for a self-contained practice case.</li>
-<li><strong>A proposed range fails validation.</strong> Check logical sector alignment, reserved table regions, disk bounds and existing partitions.</li>
-<li><strong>The output exists.</strong> Pick a new filename. DiskWiz writes images and exports to new paths.</li>
-<li><strong>The desktop fails to open on Linux.</strong> Verify that an X11 or Wayland desktop session and working OpenGL are available. The <code>list</code> and <code>plan</code> commands work from a terminal.</li>
+<li>
+<p><strong>Unreleased 0.4.1</strong> · <strong>Open BootWiz is unavailable in sample mode.</strong> Use a normal DiskWiz session to open the separate USB writer. Check the target drive carefully before writing.</p>
+</li>
+<li>
+<p><strong>DiskWiz cannot inspect an image.</strong> Check the image format. Extended MBR partitions, differencing VHDX files and VHDX logs that need replay fall outside the supported layouts.</p>
+</li>
+<li>
+<p><strong>A drive is missing or has incomplete geometry.</strong> Refresh the inventory, verify that the operating system reports the drive and partitions, and review inventory warnings. Use a new image draft for a self-contained practice case.</p>
+</li>
+<li>
+<p><strong>A proposed range fails validation.</strong> Check logical sector alignment, reserved table regions, disk bounds and existing partitions.</p>
+</li>
+<li>
+<p><strong>The output exists.</strong> Pick a new filename. DiskWiz writes images and exports to new paths.</p>
+</li>
+<li>
+<p><strong>The desktop fails to open on Linux.</strong> Verify that an X11 or Wayland desktop session and working OpenGL are available. The <code>list</code> and <code>plan</code> commands work from a terminal.</p>
+</li>
 </ul>
 </div>
   </main>

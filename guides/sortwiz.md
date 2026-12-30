@@ -109,6 +109,8 @@ You can also start it with a folder: `sortwiz ~/Downloads`.
 
 ## Troubleshooting {#troubleshooting}
 
+- **Unreleased 0.1.4** · **Undo stops at a redirected folder.** Check whether a subfolder now links outside the sorted folders. Restore the original folder and retry **Put the files back**.
+
 - **A photo has the wrong date.** Photos sent through chat apps often lose their data. SortWiz then uses the file name, or the date the file was changed, and says so under **Every file**.
 - **A file is listed under Staying.** The reason is next to it. Pick another way to sort for that kind, or add text in quotes to your pattern.
 - **A folder is refused.** SortWiz does not sort folders that the system needs, such as `C:\Windows` or your whole home folder.

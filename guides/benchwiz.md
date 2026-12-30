@@ -102,6 +102,8 @@ In one Windows 11 run on a Ryzen 5 3600 with a Kingston A2000 NVMe SSD, the medi
 
 ## Troubleshooting {#troubleshooting}
 
+- **Unreleased 0.5.4** · **A test is incomplete.** An invalid measurement leaves that test incomplete. Review the other results and rerun the affected test before comparing scores.
+
 - **A command cannot run.** Supply the actual executable and arguments. BenchWiz passes argv directly without interpreting redirects, pipes or shell built-ins. On Windows choose an EXE or COM executable. On Unix an executable script can specify its interpreter in a shebang.
 - **Run stops without a report.** Run the child directly first, since BenchWiz suppresses child output while timing it.
 - **GPU tests do not run.** Install your graphics driver. A software renderer cannot produce a full system score. A lower resolution helps on older graphics cards, or run the CPU, memory and storage tests only.

@@ -62,6 +62,8 @@ See the [host example](https://github.com/BatchRouter/ContextWiz/blob/v0.2.2/doc
 
 ## Troubleshooting {#troubleshooting}
 
+- **Unreleased 0.2.3** · **A shortcut does nothing.** During a search or inside an open group, shortcuts apply only to visible commands. Clear the search or open the group containing the command. Press **Enter** or **Space** on a focused row. In the search field, a space separates words and **Enter** selects a result. Embedded menus require a host app built with the updated library.
+
 - **A command appears in the editor but disappears in the app.** Check the active profile, **Visible**, selection rules and the **Advanced** setting. The host chooses which commands to offer. A built-in action also needs the corresponding program in a supported install location.
 - **The profile has no effect in a system menu.** Test it inside an app that uses the profile API. The editor leaves the operating system’s right-click menus alone.
 - **An imported action is disabled.** Review the program and argument list on this computer. Import clears previous trust decisions.

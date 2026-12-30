@@ -137,10 +137,21 @@
 <p>See the <a href="https://github.com/BatchRouter/ContextWiz/blob/v0.2.2/docs/hosts.md">host example</a> and <a href="https://github.com/BatchRouter/ContextWiz/blob/v0.2.2/docs/integrations.md">list of supported applications</a> for command IDs, native menu support and launch arguments.</p>
 <h2 id="troubleshooting">Troubleshooting <a class="permalink" href="#troubleshooting" aria-label="Link to Troubleshooting">#</a></h2>
 <ul>
-<li><strong>A command appears in the editor but disappears in the app.</strong> Check the active profile, <strong>Visible</strong>, selection rules and the <strong>Advanced</strong> setting. The host chooses which commands to offer. A built-in action also needs the corresponding program in a supported install location.</li>
-<li><strong>The profile has no effect in a system menu.</strong> Test it inside an app that uses the profile API. The editor leaves the operating system’s right-click menus alone.</li>
-<li><strong>An imported action is disabled.</strong> Review the program and argument list on this computer. Import clears previous trust decisions.</li>
-<li><strong>Another window saved a newer profile.</strong> Export your edits before reloading the saved profiles. Reapply the changes you need and save again.</li>
+<li>
+<p><strong>Unreleased 0.2.3</strong> · <strong>A shortcut does nothing.</strong> During a search or inside an open group, shortcuts apply only to visible commands. Clear the search or open the group containing the command. Press <strong>Enter</strong> or <strong>Space</strong> on a focused row. In the search field, a space separates words and <strong>Enter</strong> selects a result. Embedded menus require a host app built with the updated library.</p>
+</li>
+<li>
+<p><strong>A command appears in the editor but disappears in the app.</strong> Check the active profile, <strong>Visible</strong>, selection rules and the <strong>Advanced</strong> setting. The host chooses which commands to offer. A built-in action also needs the corresponding program in a supported install location.</p>
+</li>
+<li>
+<p><strong>The profile has no effect in a system menu.</strong> Test it inside an app that uses the profile API. The editor leaves the operating system’s right-click menus alone.</p>
+</li>
+<li>
+<p><strong>An imported action is disabled.</strong> Review the program and argument list on this computer. Import clears previous trust decisions.</p>
+</li>
+<li>
+<p><strong>Another window saved a newer profile.</strong> Export your edits before reloading the saved profiles. Reapply the changes you need and save again.</p>
+</li>
 </ul>
 </div>
   </main>

@@ -97,6 +97,8 @@ Open **Empty**, choose exFAT for all computers and large files, or FAT32 for old
 
 ## Troubleshooting {#troubleshooting}
 
+- **A drive disappears during a refresh.** Wait for the drive list to load, then select the USB drive again and check its name and capacity. If you change the source image, review both paths again before confirming the erase.
+
 - **The computer does not start from the stick.** Open its boot menu while it starts, often with **F12**, **F9** or **Esc**, and choose the stick. A Windows stick needs a computer with UEFI. Computers with only an old BIOS, mostly from before 2012, do not start from it.
 - **The stick is not in the list.** Plug it in again. If it is larger than 256 GB, turn on **Show large disks too**.
 - **A Linux stick does not keep my files.** Room for saved files on a Linux stick is not there yet.

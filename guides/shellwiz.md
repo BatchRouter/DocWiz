@@ -87,6 +87,8 @@ On Windows, start [McpWiz](../mcpwiz/#windows-desktop) with `--allow-desktop` an
 
 ## Troubleshooting {#troubleshooting}
 
+- **Unreleased 0.1.22** · **Start shortcuts in a Windows preview.** Click **Start** inside the window. The `--preview` and `--compact` modes leave the system shortcuts available to other apps.
+
 - **The main taskbar is covered.** Open Desktop shortcuts and choose **Exit taskbar**. Moving to the primary display’s bottom edge can reveal the bar.
 - **An app is missing from Search.** Check its Start menu registration. For file results, first configure a local index in [SearchWiz](../searchwiz/).
 - **Trying an independent desktop.** Save work first and use **Ctrl+Alt+F11** to return to Windows. Keep the existing Explorer sign-in configuration.

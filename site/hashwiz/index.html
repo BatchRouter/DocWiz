@@ -158,9 +158,18 @@ hwz check ./photos.checksums.json --root ./Photos
 <p><a href="../mcpwiz/#mcp">McpWiz</a> can expose <code>hashwiz_hash</code> when it finds HashWiz. For example, call it with <code>{"paths":["Exports/report.zip"],"algorithm":"sha256"}</code> to get the digest for an existing file in the workspace.</p>
 <h2 id="troubleshooting">Troubleshooting <a class="permalink" href="#troubleshooting" aria-label="Link to Troubleshooting">#</a></h2>
 <ul>
-<li><strong>The check cannot find files after a move.</strong> Use <code>--root</code> to point at the directory whose immediate entries match the paths in the manifest.</li>
-<li><strong>The manifest already exists.</strong> Keep it as a previous record and choose a new output filename.</li>
-<li><strong>A checksum mismatch appears.</strong> Inspect the reported path and compare it with the expected version. Verify a stable snapshot when the source is being edited.</li>
+<li>
+<p><strong>Unreleased 0.3.4</strong> · <strong>Two manifest entries resolve to one file.</strong> Check whether the destination treats upper- and lowercase names as identical. Verify both entries on a filesystem that preserves them as distinct files.</p>
+</li>
+<li>
+<p><strong>The check cannot find files after a move.</strong> Use <code>--root</code> to point at the directory whose immediate entries match the paths in the manifest.</p>
+</li>
+<li>
+<p><strong>The manifest already exists.</strong> Keep it as a previous record and choose a new output filename.</p>
+</li>
+<li>
+<p><strong>A checksum mismatch appears.</strong> Inspect the reported path and compare it with the expected version. Verify a stable snapshot when the source is being edited.</p>
+</li>
 </ul>
 </div>
   </main>

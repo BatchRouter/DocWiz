@@ -150,8 +150,15 @@ cargo build --release --locked
 <p>On Windows, start <a href="../mcpwiz/#windows-desktop">McpWiz</a> with <code>--allow-desktop</code> and configure <code>--filewiz</code> if the executable is outside PATH. Call <code>filewiz_open</code> with <code>{"path":"notes"}</code> for an existing workspace folder. This opens a FileWiz window for you to use.</p>
 <h2 id="troubleshooting">Troubleshooting <a class="permalink" href="#troubleshooting" aria-label="Link to Troubleshooting">#</a></h2>
 <ul>
-<li><strong>The filter misses a file in a subfolder.</strong> The filter searches only the current folder. For indexed name search across folders, use <a href="../searchwiz/">SearchWiz</a>.</li>
-<li><strong>The preview pane is blank.</strong> Pick a supported image or text file. You can still open other formats with the Windows file association.</li>
+<li>
+<p><strong>Unreleased 0.3.3</strong> · <strong>You stop a copy during a name conflict.</strong> FileWiz checks for <strong>Stop</strong> before asking Windows to continue or retrying the final placement. Review the destination before starting another copy.</p>
+</li>
+<li>
+<p><strong>The filter misses a file in a subfolder.</strong> The filter searches only the current folder. For indexed name search across folders, use <a href="../searchwiz/">SearchWiz</a>.</p>
+</li>
+<li>
+<p><strong>The preview pane is blank.</strong> Pick a supported image or text file. You can still open other formats with the Windows file association.</p>
+</li>
 </ul>
 </div>
   </main>

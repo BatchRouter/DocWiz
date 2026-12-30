@@ -176,10 +176,21 @@ export PATH="${XDG_BIN_HOME:-$HOME/.local/bin}:$PATH"
 <p><a href="../mcpwiz/#mcp">McpWiz</a> exposes <code>benchwiz_read_report</code> to read a saved schema-1 report under 2 MiB. Pass <code>{"path":"benchmark.json"}</code>. To run a small temporary-file measurement, enable <code>--allow-write</code>, install the BenchWiz CLI and call <code>benchwiz_io</code> with <code>{"size_mib":1,"repeat":1,"warmup":0}</code>.</p>
 <h2 id="troubleshooting">Troubleshooting <a class="permalink" href="#troubleshooting" aria-label="Link to Troubleshooting">#</a></h2>
 <ul>
-<li><strong>A command cannot run.</strong> Supply the actual executable and arguments. BenchWiz passes argv directly without interpreting redirects, pipes or shell built-ins. On Windows choose an EXE or COM executable. On Unix an executable script can specify its interpreter in a shebang.</li>
-<li><strong>Run stops without a report.</strong> Run the child directly first, since BenchWiz suppresses child output while timing it.</li>
-<li><strong>GPU tests do not run.</strong> Install your graphics driver. A software renderer cannot produce a full system score. A lower resolution helps on older graphics cards, or run the CPU, memory and storage tests only.</li>
-<li><strong>Samples have high variance.</strong> Check for competing activity and report the full distribution. For I/O, compare measurements on the same filesystem and cache conditions.</li>
+<li>
+<p><strong>Unreleased 0.5.4</strong> · <strong>A test is incomplete.</strong> An invalid measurement leaves that test incomplete. Review the other results and rerun the affected test before comparing scores.</p>
+</li>
+<li>
+<p><strong>A command cannot run.</strong> Supply the actual executable and arguments. BenchWiz passes argv directly without interpreting redirects, pipes or shell built-ins. On Windows choose an EXE or COM executable. On Unix an executable script can specify its interpreter in a shebang.</p>
+</li>
+<li>
+<p><strong>Run stops without a report.</strong> Run the child directly first, since BenchWiz suppresses child output while timing it.</p>
+</li>
+<li>
+<p><strong>GPU tests do not run.</strong> Install your graphics driver. A software renderer cannot produce a full system score. A lower resolution helps on older graphics cards, or run the CPU, memory and storage tests only.</p>
+</li>
+<li>
+<p><strong>Samples have high variance.</strong> Check for competing activity and report the full distribution. For I/O, compare measurements on the same filesystem and cache conditions.</p>
+</li>
 </ul>
 </div>
   </main>

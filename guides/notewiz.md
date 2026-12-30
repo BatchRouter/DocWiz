@@ -71,7 +71,7 @@ Back up the vault first. Sync carries edits and deletions in both directions. Lo
 3. On the second computer, open an empty folder. Connect the same provider account and choose **Use existing key**. Enter the original key, then choose **Unlock and sync**.
 4. Wait for the notes to appear. Use **Sync now** before switching devices or enable **Automatic sync** while the vault is open.
 
-Each provider account has one cloud vault. NoteWiz cannot reset a lost recovery key. Back up the entire local folder, including hidden files. Trash and history stay on the original device.
+Each provider account has one cloud vault. NoteWiz cannot reset a lost recovery key. Back up the entire local folder, including hidden files. Trash and history stay on the original device. After restoring a note, finish a sync. If the folder goes missing later, check that the vault is available and retry before approving any cloud removals.
 
 ## Reference {#reference}
 

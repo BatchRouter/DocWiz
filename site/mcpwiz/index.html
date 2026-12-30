@@ -141,7 +141,7 @@ codex mcp list
 </code></pre>
 <h3 id="backend-status">Check what the client can use <a class="permalink" href="#backend-status" aria-label="Link to Check what the client can use">#</a></h3>
 <p>Call <code>wiz_status</code> with <code>{}</code> to inspect the suite and available backends. Call <code>wiz_guide</code> with <code>{"project":"FileWiz"}</code> for install links and help with that product. Documentation and browser resources are listed alongside executable tools.</p>
-<p>Use the archived <a href="../startwiz/#dry-run">StartWiz picker</a> with <code>startwiz_plan</code> and <code>{"tools":["CopyWiz","ZipWiz"]}</code> to review an install plan. The call previews the archived catalog without installing anything. Review current versions separately in <a href="../storewiz/#terminal-picker">StoreWiz</a>.</p>
+<p>Use the archived <a href="../startwiz/#dry-run">StartWiz picker</a> with <code>startwiz_plan</code> and <code>{"tools":["CopyWiz","ZipWiz"]}</code> to review an install plan. The call previews the archived catalog without installing anything. For current versions, browse the <a href="https://batchrouter.github.io/StartWiz/#downloads">StartWiz web directory</a> or run <code>storewiz --terminal</code> to <a href="../storewiz/#terminal-picker">review a selection in StoreWiz</a>. Only the separate legacy picker works with <code>startwiz_plan</code>.</p>
 <h3 id="read-only">Inspect a workspace with read-only tools <a class="permalink" href="#read-only" aria-label="Link to Inspect a workspace with read-only tools">#</a></h3>
 <table><thead><tr><th>Job</th><th>Tool call</th><th>Example arguments</th></tr></thead><tbody>
 <tr><td>Find text</td><td><code>grepwiz_search</code></td><td><code>{"pattern":"TODO","path":"src"}</code></td></tr>

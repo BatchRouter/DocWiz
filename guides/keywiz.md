@@ -67,5 +67,7 @@ On Windows, start [McpWiz](../mcpwiz/#windows-desktop) with `--allow-desktop` an
 
 ## Troubleshooting {#troubleshooting}
 
+- **Unreleased 0.2.5** · **A saved shortcut shows Choose keys.** Select a combination that includes Ctrl, then choose **Save shortcuts**. You can keep the original key.
+
 - **The action does not start.** Run ShellWiz or enable the background option, then check the registration status in KeyWiz.
 - **The action selects the wrong app.** Check the saved binding and test the corresponding action from ShellWiz before changing more shortcuts.

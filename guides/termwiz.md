@@ -109,6 +109,8 @@ TermWiz has no telemetry and no account, and it does not write transcripts by it
 
 ## Troubleshooting {#troubleshooting}
 
+- **Unreleased 0.1.5** · **A profile or folder is unavailable.** The error pane starts no shell. Run `termwiz --list-profiles` and retry with the exact profile name and an existing folder. Choose **New tab** for the default shell.
+
 - **Two windows changed the same setting or list.** TermWiz keeps the first save and warns the other window. Copy your unsaved edits before reopening that window. Compare the saved value and reapply your edit. Different options save independently. Profiles and the default shell are saved together.
 
 - **A shell is missing.** Choose **Settings → Profiles → Rescan**, or add the program with its full path.

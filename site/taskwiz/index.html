@@ -145,7 +145,7 @@ twz desktop --demo
 <p>Keep the test process's terminal available so you can stop it with <strong>Ctrl+C</strong> if needed.</p>
 <ol>
 <li>Use live mode and filter for the recorded PID. Check that the selected row has that exact PID and the expected process name. If the test process is missing, restart it and record the new PID before continuing.</li>
-<li>Select the row. In the desktop app, open <strong>End process</strong> from <strong>Process details</strong>. In the terminal monitor, close the details view and press <strong>Delete</strong> on the selected row to open <strong>End Task</strong>.</li>
+<li>Select the row. In the desktop app, open <strong>End process</strong> from <strong>Process details</strong>. In the terminal monitor, close the details view. If the list is paused, press <strong>p</strong> to resume. Check the selected process again and press <strong>Delete</strong> to open <strong>End Task</strong>.</li>
 <li>Check the name and PID in the prompt. Choose <strong>Cancel</strong> on the desktop or press <strong>N</strong> or <strong>Esc</strong> in the terminal to leave the test process running. To complete the test, reopen the prompt for that same disposable process and choose <strong>End process</strong> or press <strong>Y</strong>.</li>
 <li>Watch the process list and the original terminal. A successful request can take time to show up in the list. On Linux, TaskWiz sends SIGTERM and the process can handle or ignore it. On Windows, the end action force-stops the process and can lose unsaved work. Use an app's normal close action for work you want to keep.</li>
 </ol>
