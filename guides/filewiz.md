@@ -16,6 +16,10 @@ Open FileWiz from the Start menu. From the extracted ZIP, run it in your home fo
 
 Windows builds are unsigned.
 
+### Verified installation scripts {#other-packages}
+
+[Windows PowerShell](https://github.com/BatchRouter/FileWiz/releases/download/v0.3.1/install.ps1) · [Linux shell](https://github.com/BatchRouter/FileWiz/releases/download/v0.3.1/install.sh)
+
 ## Quick start {#quick-start}
 
 Use **Ctrl+T** to open a tab or **Ctrl+L** to enter a folder path. Browse with independent Back and Forward history in each tab. Use **Ctrl+F** to filter names in the current folder.

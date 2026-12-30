@@ -15,15 +15,15 @@ The Windows and Linux files are unsigned. The Mac app is ad hoc signed and not n
 
 ### Install with a script {#install-script}
 
-On Windows, download `install.ps1` from the table above. Check its SHA-256 against the release manifest. From that folder run `.\install.ps1 -Version v0.1.3` in PowerShell.
+On Windows, download `install.ps1` from the table above. Check its SHA-256 against the release manifest. From that folder run `.\install.ps1 -Version v0.1.4` in PowerShell.
 
 On macOS and Linux, the script downloads the archive for your system and checks its SHA-256. It installs to `~/.local/bin/termwiz` on Linux or `~/Applications/TermWiz.app` on a Mac. It stops if TermWiz is already there. Download it, compare it with the checksum list, then run it.
 
 <div data-install-command data-wiz-product="termwiz" data-wiz-os="cross-platform" data-wiz-method="script">
 
 ```sh
-curl -fsSLO https://github.com/BatchRouter/TermWiz/releases/download/v0.1.3/install.sh
-sh install.sh --version v0.1.3
+curl -fsSLO https://github.com/BatchRouter/TermWiz/releases/download/v0.1.4/install.sh
+sh install.sh --version v0.1.4
 ```
 
 </div>
@@ -103,11 +103,13 @@ Put a name with spaces in quotes, as in `termwiz --profile "Command Prompt"`. Th
 
 ### Data and safety {#data}
 
-TermWiz has no telemetry and no account, and it does not write transcripts by itself. Your shell can still keep its own history. Settings, profiles, snippets and workspaces are stored on your computer as plain text. **Settings → About** shows the file. A shell runs with your own permissions. TermWiz asks before a paste with several lines or control characters, unless you turn that off. [Security notes](https://github.com/BatchRouter/TermWiz/blob/v0.1.3/SECURITY.md)
+TermWiz has no telemetry and no account, and it does not write transcripts by itself. Your shell can still keep its own history. Settings, profiles, snippets and workspaces are stored on your computer as plain text. **Settings → About** shows the file. A shell runs with your own permissions. TermWiz asks before a paste with several lines or control characters, unless you turn that off. [Security notes](https://github.com/BatchRouter/TermWiz/blob/v0.1.4/SECURITY.md)
 
-[TermWiz features](https://github.com/BatchRouter/TermWiz/blob/v0.1.3/docs/features.md) · [TermWiz source and release notes](https://github.com/BatchRouter/TermWiz/releases/tag/v0.1.3)
+[TermWiz features](https://github.com/BatchRouter/TermWiz/blob/v0.1.4/docs/features.md) · [TermWiz source and release notes](https://github.com/BatchRouter/TermWiz/releases/tag/v0.1.4)
 
 ## Troubleshooting {#troubleshooting}
+
+- **Two windows changed the same setting or list.** TermWiz keeps the first save and warns the other window. Copy your unsaved edits before reopening that window. Compare the saved value and reapply your edit. Different options save independently. Profiles and the default shell are saved together.
 
 - **A shell is missing.** Choose **Settings → Profiles → Rescan**, or add the program with its full path.
 - **A workspace will not open.** One of its profiles is missing or has another name. Add that profile again.

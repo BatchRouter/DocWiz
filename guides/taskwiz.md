@@ -80,7 +80,7 @@ JSON includes `cpu`, `memory_used`, `memory_total` and a `tasks` array. Each tas
 
 Both interactive monitors recheck the selected process's identity. TaskWiz blocks ending itself, system processes it recognizes as protected, and targets it cannot verify. Windows requires termination access and the same interactive session, and excludes critical and protected processes. Linux requires a matching `/proc` PID namespace, pidfd support and a process owned by the current non-root user. The end action applies to one process. `twz list`, `--demo` and macOS monitoring are read-only.
 
-[TaskWiz source and release notes](https://github.com/BatchRouter/TaskWiz/releases/tag/v0.3.1)
+[TaskWiz source and release notes](https://github.com/BatchRouter/TaskWiz/releases/tag/v0.3.2)
 
 ## Troubleshooting {#troubleshooting}
 

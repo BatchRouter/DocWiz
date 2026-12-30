@@ -425,6 +425,13 @@ fn card(tool: &Tool) -> String {
 }
 
 fn website_link(tool: &Tool) -> String {
+    if tool.website() == tool.source() {
+        return format!(
+            r#"<a class="quiet-action" href="{}/releases/tag/{}">Release notes <span aria-hidden="true">↗</span></a>"#,
+            tool.source(),
+            tool.release
+        );
+    }
     format!(
         r#"<a class="quiet-action" href="{}">Product website <span aria-hidden="true">↗</span></a>"#,
         tool.website()

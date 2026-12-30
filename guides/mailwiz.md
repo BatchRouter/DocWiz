@@ -1,0 +1,59 @@
+## Install {#install}
+
+**Developer preview for Windows, macOS and Linux.** Start with the sample inbox or a disposable account. Keep a backup of your messages and mailbox profile. The preview has unsigned packages and lacks Apple notarization. Verify each download before opening it.
+
+{{online-installer}}
+
+{{packages}}
+
+- On Windows choose Setup for your processor, or extract the ZIP and open `mailwiz.exe`.
+- On a Mac use the universal installer or the archive for your chip. Keep the app bundle together.
+- On Linux install the DEB or RPM for your distribution, make the AppImage executable or extract the archive and run `./mailwiz`.
+
+## Quick start {#quick-start}
+
+Open a terminal in the folder containing the executable. Run `.\mailwiz.exe --demo` on Windows or `./mailwiz --demo` on Linux. On macOS use `open -na MailWiz --args --demo` with the installed application. The sample inbox and calendar run in memory with sign-in and sending disabled.
+
+Search for `from:mira subject:coast` and open **A quiet weekend on the coast**. Choose **Calendar** to look at the sample events. Close the demo before connecting a mailbox.
+
+## Recipes {#recipes}
+
+### Connect a test account {#accounts}
+
+1. Launch MailWiz normally. Choose a saved or temporary profile. Temporary sessions lose mail and calendar changes on exit. On Linux and macOS, keep your encryption passphrase safe. On Windows, profile protection is tied to your user account.
+2. Open **Accounts** and enter the email address. Check the suggested provider. For Gmail, an app password requires two-step verification and an eligible account. For browser sign-in, the public preview requires a Google or Microsoft desktop registration. Follow the [provider setup guide](https://github.com/BatchRouter/MailWiz/blob/v0.2.1/docs/providers.md). Enter the account password only on the provider’s website.
+3. Choose **Check inbox** after connecting. Select a single account and use **Filter and sort → Load older inbox mail** to page back. Open **All mail** to search archived copies.
+
+### Find a conversation {#search}
+
+Search for `subject:"project notes" OR has:followup`. Enable **Group conversations** in the filter menu to read nearby replies. Open **Mail rules** to preview a rule before giving matching new messages a local label. Choose **Follow up** to set a reminder, then **Mark done** to clear it. Check each sender before replying.
+
+### Review a calendar file {#calendar}
+
+Open **Calendar** and import an ICS file. Use **Open** for a comma-separated Google Calendar spreadsheet or a supported English Outlook export. Review every proposed date and location before adding the events. Cancel to discard the batch. Importing sends no RSVP. Review [file formats](https://github.com/BatchRouter/MailWiz/blob/v0.2.1/docs/calendar-files.md) and [calendar permissions](https://github.com/BatchRouter/MailWiz/blob/v0.2.1/docs/calendar-sync.md).
+
+### Undo a send {#undo}
+
+In **Sending options**, choose an **Undo send** interval. Review the addresses and attachments. MailWiz first saves the reviewed draft in a saved profile. Your full undo interval begins only after that save succeeds. Choose **Undo send** before the countdown ends to return to the draft. Once submission starts, MailWiz cannot recall it. For **Send later**, keep Compose open. If saving leaves fewer than five seconds or less than the chosen undo interval, select a new time and review the message again.
+
+### Refresh a connected calendar {#refresh}
+
+Open **Calendar → Sync** and check the requested read permission for the chosen account. Each manual check covers the primary calendar from 30 days ago to 90 days ahead. Open the proposed events to check the time zone. Changes in MailWiz stay local.
+
+## Reference {#reference}
+
+| Command or search | Result |
+| --- | --- |
+| `mailwiz --demo` | Opens sample messages in memory |
+| `mailwiz --self-check` | Checks the reader, calendar and attachment metadata locally |
+| `is:unread -has:attachment` | Finds unread mail without an attachment |
+| `on:2030-03` | Finds messages dated in March 2030 |
+
+[User guide](https://github.com/BatchRouter/MailWiz/blob/v0.2.1/docs/guide.md) · [Message formats](https://github.com/BatchRouter/MailWiz/blob/v0.2.1/docs/reader.md) · [Profiles](https://github.com/BatchRouter/MailWiz/blob/v0.2.1/docs/storage.md)
+
+## Troubleshooting {#troubleshooting}
+
+- **Sign-in stops.** Check the desktop registration and your organization’s account policy. Try the sample inbox independently of your account settings.
+- **A message disappears from the list.** Clear filters, select **All accounts** and check **All mail**. Trash is separate.
+- **Submission was interrupted.** Check your provider's Sent folder and delivery status before retrying. A missing local copy alone cannot tell you whether the server accepted the message.
+- **An unexpected link or file appears.** Inspect the full address and confirm its source independently. The reader displays untrusted mail with local controls. Its sandbox cannot verify the sender or detect every malicious attachment.

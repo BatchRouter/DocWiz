@@ -52,7 +52,11 @@ impl Tool {
     }
 
     pub fn status(&self) -> String {
-        if self.slug == "keywiz" {
+        if self.slug == "mailwiz" {
+            format!("Developer preview {}", self.release)
+        } else if self.slug == "loginwiz" {
+            format!("VM-only prototype {}", self.release)
+        } else if self.slug == "keywiz" {
             format!("Windows and Linux preview {}", self.release)
         } else if self.slug == "startwiz" {
             format!("Offline archive {}", self.release)
@@ -68,6 +72,9 @@ impl Tool {
     }
 
     pub fn website(&self) -> String {
+        if matches!(self.slug, "mailwiz" | "loginwiz" | "buildwiz") {
+            return self.source();
+        }
         format!("https://batchrouter.github.io/{}/", self.name)
     }
 }
@@ -79,6 +86,18 @@ pub const TASKS: &[(&str, &str, &str)] = &[
         "Find what is taking up disk space",
     ),
     ("searchwiz", "quick-start", "Find a file by name"),
+    ("mailwiz", "quick-start", "Try an inbox without signing in"),
+    (
+        "mailwiz",
+        "calendar",
+        "Review an invitation or calendar export",
+    ),
+    (
+        "buildwiz",
+        "release-check",
+        "Check release files before publishing",
+    ),
+    ("loginwiz", "recovery", "Recover access to a test VM"),
     ("notewiz", "quick-start", "Link a daily note to a project"),
     (
         "contextwiz",
@@ -176,7 +195,7 @@ pub const TOOLS: &[Tool] = &[
         title: "See what fills your drive",
         summary: "Explore a live disk map, review caches and installed apps, or scan a folder from your terminal.",
         command: "swz",
-        release: "v0.7.1",
+        release: "v0.7.2",
     },
     Tool {
         slug: "searchwiz",
@@ -185,7 +204,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Find files by name",
         summary: "Index folders you choose and find files from the desktop or a terminal, even while the index is building.",
         command: "srw",
-        release: "v0.4.9",
+        release: "v0.4.10",
     },
     Tool {
         slug: "copywiz",
@@ -194,7 +213,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Copy and verify files",
         summary: "Move a working copy across drives or filesystems with content verification and a transfer report.",
         command: "cwz",
-        release: "v0.5.7",
+        release: "v0.5.8",
     },
     Tool {
         slug: "zipwiz",
@@ -203,7 +222,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Create and check archives",
         summary: "Browse members, compress files, test integrity and extract what you need from an archive.",
         command: "zwz",
-        release: "v0.3.13",
+        release: "v0.3.14",
     },
     Tool {
         slug: "grepwiz",
@@ -212,7 +231,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Search inside files",
         summary: "Search text or regular expressions across a tree, print surrounding lines and preview substitutions.",
         command: "gwz",
-        release: "v0.3.1",
+        release: "v0.3.2",
     },
     Tool {
         slug: "hashwiz",
@@ -221,7 +240,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Verify files and find duplicates",
         summary: "Compute BLAKE3 or SHA-256, check a portable manifest and report identical file contents.",
         command: "hwz",
-        release: "v0.3.1",
+        release: "v0.3.2",
     },
     Tool {
         slug: "watchwiz",
@@ -230,7 +249,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Watch files change",
         summary: "Stream filtered filesystem events from native notifications or poll an unreliable mount.",
         command: "wwz",
-        release: "v0.3.1",
+        release: "v0.3.2",
     },
     Tool {
         slug: "benchwiz",
@@ -239,7 +258,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Benchmark your PC, commands and storage",
         summary: "Test the CPU, GPU, memory and storage of your PC, or time commands and file reads and writes.",
         command: "bwiz",
-        release: "v0.5.1",
+        release: "v0.5.2",
     },
     Tool {
         slug: "taskwiz",
@@ -248,7 +267,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Monitor processes and resource use",
         summary: "See live CPU, memory and I/O in a desktop window or terminal, filter by name or PID, and export a read-only JSON snapshot.",
         command: "twz",
-        release: "v0.3.1",
+        release: "v0.3.2",
     },
     Tool {
         slug: "diskwiz",
@@ -257,7 +276,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Inspect disks and stage partitions",
         summary: "Read inventory and partition geometry, rehearse a change, and write a fresh GPT image to inspect.",
         command: "dwz",
-        release: "v0.3.0",
+        release: "v0.4.0",
     },
     Tool {
         slug: "apiwiz",
@@ -266,7 +285,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Send and inspect HTTP requests",
         summary: "Use a desktop request editor or a terminal, reuse saved requests, and inspect bounded response bodies.",
         command: "awz",
-        release: "v0.3.1",
+        release: "v0.3.2",
     },
     Tool {
         slug: "mcpwiz",
@@ -275,7 +294,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Connect a local MCP client",
         summary: "Expose Wiz commands to an MCP client within a workspace you choose, with read-only defaults.",
         command: "mwz",
-        release: "v0.5.1",
+        release: "v0.5.2",
     },
     Tool {
         slug: "shellwiz",
@@ -284,7 +303,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Try the ShellWiz desktop",
         summary: "Find and pin apps, arrange the taskbar, and choose a shared theme on Windows or Linux.",
         command: "Windows and Linux",
-        release: "v0.1.19",
+        release: "v0.1.20",
     },
     Tool {
         slug: "filewiz",
@@ -293,7 +312,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Browse and preview files in tabs",
         summary: "Arrange two folders in split panes, tag files, preview batch renames and track copies.",
         command: "Windows and Linux",
-        release: "v0.3.0",
+        release: "v0.3.1",
     },
     Tool {
         slug: "keywiz",
@@ -311,7 +330,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Reuse the Wiz web styles",
         summary: "Try the shared colors, icons, controls and settings patterns in an interactive gallery.",
         command: "Design gallery",
-        release: "v0.9.0",
+        release: "v0.9.1",
     },
     Tool {
         slug: "storewiz",
@@ -320,7 +339,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Find, install and update apps",
         summary: "Review several apps, install them from a window or terminal and check for updates on Windows, macOS and Linux.",
         command: "storewiz",
-        release: "v0.2.0",
+        release: "v0.2.1",
     },
     Tool {
         slug: "sortwiz",
@@ -329,7 +348,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Sort a folder by what is in the files",
         summary: "Sort photos, music, films and documents into folders, look at the result before anything moves and put it all back if you want.",
         command: "sortwiz",
-        release: "v0.1.1",
+        release: "v0.1.2",
     },
     Tool {
         slug: "termwiz",
@@ -338,7 +357,16 @@ pub const TOOLS: &[Tool] = &[
         title: "Run shells side by side",
         summary: "Open PowerShell, WSL, Bash and your own shell profiles in tabs and split panes, search the scrollback and save workspace layouts.",
         command: "termwiz",
-        release: "v0.1.3",
+        release: "v0.1.4",
+    },
+    Tool {
+        slug: "mailwiz",
+        name: "MailWiz",
+        color: "#73c7ff",
+        title: "Read email and plan your day",
+        summary: "Try a sample inbox, connect an account and review calendar invitations before adding them.",
+        command: "Desktop preview",
+        release: "v0.2.1",
     },
     Tool {
         slug: "notewiz",
@@ -347,7 +375,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Write and link Markdown notes",
         summary: "Create a local vault, follow backlinks, restore deleted notes and set up optional sync across devices.",
         command: "notewiz",
-        release: "v0.2.2",
+        release: "v0.2.3",
     },
     Tool {
         slug: "contextwiz",
@@ -356,7 +384,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Customize a file menu",
         summary: "Arrange commands, test selection rules in the Playground and save a profile for compatible Wiz apps.",
         command: "contextwiz",
-        release: "v0.2.0",
+        release: "v0.2.1",
     },
     Tool {
         slug: "bootwiz",
@@ -365,7 +393,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Write an image to a USB stick",
         summary: "Write Linux, Windows and Raspberry Pi images to USB sticks and memory cards, and check what was written.",
         command: "bootwiz",
-        release: "v0.1.1",
+        release: "v0.1.2",
     },
     Tool {
         slug: "exewiz",
@@ -374,7 +402,7 @@ pub const TOOLS: &[Tool] = &[
         title: "Open and build .ewz packages",
         summary: "Open Wiz online installers, or create and inspect portable app packages with a native launcher and command-line tools.",
         command: "ewiz",
-        release: "v0.5.5",
+        release: "v0.5.6",
     },
     Tool {
         slug: "startwiz",
@@ -386,13 +414,31 @@ pub const TOOLS: &[Tool] = &[
         release: "v0.2.22",
     },
     Tool {
+        slug: "loginwiz",
+        name: "LoginWiz",
+        color: "#f7d56f",
+        title: "Test a sign-in screen in a disposable VM",
+        summary: "Check recovery options for the experimental Windows sign-in method and the Linux lock screen.",
+        command: "Disposable VM only",
+        release: "v0.1.1",
+    },
+    Tool {
+        slug: "buildwiz",
+        name: "BuildWiz",
+        color: "#ffa97e",
+        title: "Build and test Wiz release packages",
+        summary: "Pin the shared GitHub workflows, check the package list and inspect a release before publishing.",
+        command: "GitHub Actions",
+        release: "v1.8.2",
+    },
+    Tool {
         slug: "corewiz",
         name: "CoreWiz",
         color: "#82c9ff",
         title: "Build with the shared Rust crates",
         summary: "Set up the development workspace and use shared UI controls, mount handling and reproducible research.",
         command: "Rust workspace",
-        release: "v0.4.0",
+        release: "v0.4.1",
     },
     Tool {
         slug: "docwiz",

@@ -8,18 +8,20 @@ cd CoreWiz
 node scripts/bootstrap.mjs
 ```
 
-CoreWiz holds the shared workspace and Linux mount parser. [DesignWiz](../designwiz/#install) supplies the shared desktop controls. Bootstrap clones tools into `projects/`, each with its own Git history. For the mount parser, download the source package from [v0.4.0](https://github.com/BatchRouter/CoreWiz/releases/tag/v0.4.0) and compare its checksum with [SHA256SUMS](https://github.com/BatchRouter/CoreWiz/releases/download/v0.4.0/SHA256SUMS).
+CoreWiz holds the shared workspace and Linux mount parser. [DesignWiz](../designwiz/#install) supplies the shared desktop controls. Bootstrap clones tools into `projects/`, each with its own Git history. For the mount parser, download the source package from [v0.4.1](https://github.com/BatchRouter/CoreWiz/releases/tag/v0.4.1) and compare its checksum with [SHA256SUMS](https://github.com/BatchRouter/CoreWiz/releases/download/v0.4.1/SHA256SUMS).
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\wiz-mounts-0.4.0.crate
+Get-FileHash -Algorithm SHA256 .\wiz-mounts-0.4.1.crate
 ```
 
 ```sh
 # macOS
-shasum -a 256 ./wiz-mounts-0.4.0.crate
+shasum -a 256 ./wiz-mounts-0.4.1.crate
 # Linux
-sha256sum ./wiz-mounts-0.4.0.crate
+sha256sum ./wiz-mounts-0.4.1.crate
 ```
+
+[Offline workspace with ExeWiz](https://github.com/BatchRouter/CoreWiz/releases/download/v0.4.1/CoreWiz-Setup.ewz) · [Mount parser source crate](https://github.com/BatchRouter/CoreWiz/releases/download/v0.4.1/wiz-mounts-0.4.1.crate)
 
 ## Quick start {#quick-start}
 
@@ -59,15 +61,15 @@ Choose the entries you need in `Cargo.toml` from the published tags.
 
 ```toml
 [dependencies]
-wiz-ui = { git = "https://github.com/BatchRouter/DesignWiz.git", tag = "v0.9.0" }
-wiz-mounts = { git = "https://github.com/BatchRouter/CoreWiz.git", tag = "v0.4.0" }
+wiz-ui = { git = "https://github.com/BatchRouter/DesignWiz.git", tag = "v0.9.1" }
+wiz-mounts = { git = "https://github.com/BatchRouter/CoreWiz.git", tag = "v0.4.1" }
 ```
 
 Initialize egui with `wiz_ui::configure`, and use `wiz_mounts::decode_mount_field` when parsing raw Linux mountinfo paths. Keep each product's Cargo lockfile and branch separate.
 
 ### Package an app with BuildWiz {#buildwiz}
 
-[BuildWiz v1.8.1](https://github.com/BatchRouter/BuildWiz/releases/tag/v1.8.1) provides the shared packaging and website workflows. Keep each app's supported platforms and package options in `packaging/app.toml`. In GitHub Actions, pin the workflow to the release commit. For example, use `BatchRouter/BuildWiz/.github/workflows/app.yml@f6e109d73a501753570e944196ea7d7202eea833`. The [setup guide](https://github.com/BatchRouter/BuildWiz/blob/v1.8.1/README.md#add-an-app) covers the triggers and permissions.
+[BuildWiz v1.8.2](https://github.com/BatchRouter/BuildWiz/releases/tag/v1.8.2) provides the shared packaging and website workflows. Keep each app's supported platforms and package options in `packaging/app.toml`. In GitHub Actions, pin the workflow to the release commit. For example, use `BatchRouter/BuildWiz/.github/workflows/app.yml@f6e109d73a501753570e944196ea7d7202eea833`. The [setup guide](https://github.com/BatchRouter/BuildWiz/blob/v1.8.2/README.md#add-an-app) covers the triggers and permissions.
 
 ## Reference {#reference}
 

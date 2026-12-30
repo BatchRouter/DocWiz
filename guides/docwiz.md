@@ -2,13 +2,15 @@
 
 For offline reading, open the [latest DocWiz release](https://github.com/BatchRouter/DocWiz/releases/latest) and download `SHA256SUMS` with the file you choose. If the release includes `DocWiz-Setup.ewz`, verify it and open it with [ExeWiz](https://batchrouter.github.io/DocWiz/exewiz/#install). The viewer uses your browser. You can also verify and extract the site ZIP, then open `site/index.html`.
 
-Check the downloaded file against its entry in `SHA256SUMS`. These examples use the ZIP from [v0.2.4](https://github.com/BatchRouter/DocWiz/releases/tag/v0.2.4). Substitute the filename from your release.
+Check the downloaded file against its entry in `SHA256SUMS`. These examples use the ZIP from [v0.2.5](https://github.com/BatchRouter/DocWiz/releases/tag/v0.2.5). Substitute the filename from your release.
 
 | Platform | Check the download |
 | --- | --- |
-| Windows PowerShell | `Get-FileHash -Algorithm SHA256 .\docwiz-v0.2.4.zip` |
-| macOS | `shasum -a 256 ./docwiz-v0.2.4.zip` |
-| Linux | `sha256sum ./docwiz-v0.2.4.zip` |
+| Windows PowerShell | `Get-FileHash -Algorithm SHA256 .\docwiz-v0.2.5.zip` |
+| macOS | `shasum -a 256 ./docwiz-v0.2.5.zip` |
+| Linux | `sha256sum ./docwiz-v0.2.5.zip` |
+
+[Offline ZIP](https://github.com/BatchRouter/DocWiz/releases/download/v0.2.5/docwiz-v0.2.5.zip) · [Offline viewer for ExeWiz](https://github.com/BatchRouter/DocWiz/releases/download/v0.2.5/DocWiz-Setup.ewz) · [SHA-256 manifest](https://github.com/BatchRouter/DocWiz/releases/download/v0.2.5/SHA256SUMS)
 
 ## Quick start {#quick-start}
 
@@ -38,6 +40,10 @@ cargo run --locked -- --check
 ```
 
 Open `site/index.html`, exercise the updated example, and check its search results. The source and generated site belong in the same contribution.
+
+### Check an app version offline {#check-version}
+
+Enter `Undo send` in the search bar and open the MailWiz result. The preview label and tag at the top tell you which build the guide describes. Follow **Install** to compare downloads for that version. Use [the live Wiz report](../startwiz/#release-status) to check a more recent publication. A saved ZIP retains the guides, search index and examples from its own tag.
 
 ## Reference {#reference}
 
