@@ -99,7 +99,7 @@ Open the [Wiz report](https://batchrouter.github.io/StartWiz/report/). Check its
 
 Choose **Other branches** for open work and unmerged changes. Select **All branches** if you also want merged branches. Save an offline copy of the complete public snapshot, or choose **CSV** to export the matching rows. A scheduled build checks twice an hour. **Refresh** looks for a newer published snapshot.
 
-To try a new mail app, search the web directory for [MailWiz](../mailwiz/#quick-start). Check the developer preview warning and use the sample inbox first. The archived StartWiz command still uses the version list that came with it.
+To try a new mail app, search the web directory for [MailWiz](../mailwiz/#quick-start). Check the developer preview warning. Use the temporary demo to open a local message before connecting an account. The archived StartWiz command still uses the version list that came with it.
 
 ## Reference {#reference}
 

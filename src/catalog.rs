@@ -364,7 +364,7 @@ pub const TOOLS: &[Tool] = &[
         name: "MailWiz",
         color: "#73c7ff",
         title: "Read email and plan your day",
-        summary: "Try a sample inbox, connect an account and review calendar invitations before adding them.",
+        summary: "Read local mail, import Thunderbird settings and review calendar invitations before adding them.",
         command: "Desktop preview",
         release: "v0.2.2",
     },

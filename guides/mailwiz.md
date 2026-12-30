@@ -1,6 +1,6 @@
 ## Install {#install}
 
-**Developer preview for Windows, macOS and Linux.** Start with the sample inbox or a disposable account. Keep a backup of your messages and mailbox profile. The preview has unsigned packages and lacks Apple notarization. Verify each download before opening it.
+**Developer preview for Windows, macOS and Linux.** Start with a temporary session or a disposable account. Keep a backup of your messages and mailbox profile. The preview has unsigned packages and lacks Apple notarization. Verify each download before opening it.
 
 {{online-installer}}
 
@@ -12,9 +12,9 @@
 
 ## Quick start {#quick-start}
 
-Open a terminal in the folder containing the executable. Run `.\mailwiz.exe --demo` on Windows or `./mailwiz --demo` on Linux. On macOS use `open -na MailWiz --args --demo` with the installed application. The sample inbox and calendar run in memory with sign-in and sending disabled.
+Open a terminal in the folder containing the executable. Run `.\mailwiz.exe --demo` on Windows or `./mailwiz --demo` on Linux. On macOS use `open -na MailWiz --args --demo` with the installed application. The demo opens an empty inbox and calendar in memory with sign-in and sending disabled.
 
-Search for `from:mira subject:coast` and open **A quiet weekend on the coast**. Choose **Calendar** to look at the sample events. Close the demo before connecting a mailbox.
+Try [opening a local message](#open-file) or [reviewing calendar events](#calendar). Close the demo before connecting a mailbox. A normal first launch also starts with an empty inbox.
 
 ## Recipes {#recipes}
 
@@ -23,6 +23,15 @@ Search for `from:mira subject:coast` and open **A quiet weekend on the coast**. 
 1. Launch MailWiz normally. Choose a saved or temporary profile. Temporary sessions lose mail and calendar changes on exit. On Linux and macOS, keep your encryption passphrase safe. On Windows, profile protection is tied to your user account.
 2. Open **Accounts** and enter the email address. Check the suggested provider. For Gmail, an app password requires two-step verification and an eligible account. For browser sign-in, the public preview requires a Google or Microsoft desktop registration. Follow the [provider setup guide](https://github.com/BatchRouter/MailWiz/blob/v0.2.2/docs/providers.md). Enter the account password only on the provider’s website.
 3. Choose **Check inbox** after connecting. Select a single account and use **Filter and sort → Load older inbox mail** to page back. Open **All mail** to search archived copies.
+
+### Import Thunderbird settings {#thunderbird}
+
+1. Start MailWiz with a writable saved profile. Open **Accounts → Import from Thunderbird**.
+2. Choose **Find profiles**, or use **Choose folder** to select a Thunderbird profile folder containing `prefs.js`. In Thunderbird, find it under **Help → Troubleshooting Information → Profile Folder**.
+3. Choose a profile. Check the email addresses, IMAP and SMTP hosts, ports and TLS settings. No accounts start selected. If a row is unavailable, check its explanation for a duplicate, saved address or unsupported server combination.
+4. Select the accounts to add, choose **Import selected**, then use **Connect** to sign in to each account separately.
+
+Only account settings transfer. Passwords, OAuth tokens, messages, events, contacts and signatures stay in Thunderbird. Importing settings starts no provider connections.
 
 ### Find a conversation {#search}
 
@@ -52,7 +61,7 @@ Open **Calendar → Sync** and check the requested read permission for the chose
 
 | Command or search | Result |
 | --- | --- |
-| `mailwiz --demo` | Opens sample messages in memory |
+| `mailwiz --demo` | Opens an empty session in memory |
 | `mailwiz --self-check` | Checks the reader, calendar and attachment metadata locally |
 | `is:unread -has:attachment` | Finds unread mail without an attachment |
 | `on:2030-03` | Finds messages dated in March 2030 |
@@ -61,7 +70,7 @@ Open **Calendar → Sync** and check the requested read permission for the chose
 
 ## Troubleshooting {#troubleshooting}
 
-- **Sign-in stops.** Check the desktop registration and your organization’s account policy. Try the sample inbox independently of your account settings.
+- **Sign-in stops.** Check the desktop registration and your organization’s account policy. Try opening a local message in the demo to check the reader separately.
 - **A message disappears from the list.** Clear filters, select **All accounts** and check **All mail**. Trash is separate.
 - **Submission was interrupted.** Check your provider's Sent folder and delivery status before retrying. A missing local copy alone cannot tell you whether the server accepted the message.
 - **An unexpected link or file appears.** Inspect the full address and confirm its source independently. The reader displays untrusted mail with local controls. Its sandbox cannot verify the sender or detect every malicious attachment.
