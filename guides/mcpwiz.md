@@ -130,6 +130,8 @@ Use `"kind":"file"` or `"kind":"folder"` with `searchwiz_search` to filter resul
 
 ## Troubleshooting {#troubleshooting}
 
+- **Unreleased 0.5.4** · **A report or backend returns invalid JSON.** Check the line and column in the error. McpWiz omits rejected field values from the error it sends to the client. Correct the data at the indicated position and retry.
+
 - **A backend is unavailable.** Run `wiz_status`. Install the command-line backend and ensure it is available on the client’s PATH, or [pass an absolute path](#backend-paths). Restart your MCP client.
 - **The server fails to start.** Run `mwz --version` using the same executable path. Check that `--root` names an existing directory and that the client launches the server over stdio.
 - **A tool rejects an input path.** Supply a path relative to the configured workspace. Write tools require fresh destinations and explicit `--allow-write`.

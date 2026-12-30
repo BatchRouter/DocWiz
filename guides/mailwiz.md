@@ -31,6 +31,8 @@ Try [opening a local message](#open-file) or [reviewing calendar events](#calend
 3. Choose a profile. Check the email addresses, IMAP and SMTP hosts, ports, TLS settings and sign-in method. If MailWiz cannot interpret a setting in `prefs.js`, set up that account manually. No accounts start selected. A disabled row explains why MailWiz skipped an address, for example a duplicate or an unsupported server combination.
 4. Check each account you want. Confirm the count on **Import selected**, then open **Accounts** and choose **Connect** for each address to review the provider and sign in.
 
+**Unreleased 0.2.3** · MailWiz reads explicit sign-in settings after comments on the same line. If the file is ambiguous, configure the account manually. Existing saved settings stay unchanged.
+
 Only account settings transfer. Passwords, OAuth tokens, messages, events, contacts and signatures stay in Thunderbird. Importing settings starts no provider connections.
 
 ### Find a conversation {#search}

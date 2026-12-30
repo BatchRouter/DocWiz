@@ -85,7 +85,7 @@ On Windows, start [McpWiz](../mcpwiz/#windows-desktop) with `--allow-desktop` an
 
 ## Troubleshooting {#troubleshooting}
 
-- **Unreleased 0.3.3** · **You stop a copy during a name conflict.** FileWiz checks for **Stop** before asking Windows to continue or retrying the final placement. Review the destination before starting another copy.
+- **Unreleased 0.3.3** · **You stop a copy during a name conflict.** FileWiz checks for **Stop** before asking Windows to continue or retrying the final placement. Files already copied stay in place. Review the destination before starting another copy.
 
 - **The filter misses a file in a subfolder.** The filter searches only the current folder. For indexed name search across folders, use [SearchWiz](../searchwiz/).
 - **The preview pane is blank.** Pick a supported image or text file. You can still open other formats with the Windows file association.
